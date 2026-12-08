@@ -5,6 +5,7 @@
 // the site's recipe sheet.
 import "./globals.css";
 import SiteEvents from "@/components/native/SiteEvents";
+import Analytics from "@/components/native/Analytics";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <>
       {children}
       <SiteEvents />
+      <Analytics />
     </>
   );
 }
