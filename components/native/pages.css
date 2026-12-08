@@ -1,5 +1,12 @@
 /* Shared styles for the pricing, legal and contact pages, on the site's tokens. */
 
+/* One content edge across the whole pricing page: prose sections keep the
+   container's left edge like the plan grid and the comparison table do, and
+   read at 80ch from there instead of sitting in a centred narrower column. */
+.pricing-page .ss-section[data-reading]>.ss-container {
+  max-width: var(--container, 1200px);
+}
+
 .plans {
   display: grid;
   gap: 20px;

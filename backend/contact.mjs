@@ -6,7 +6,14 @@ export async function handleContact(request, env) {
   if (request.method !== "POST") return err(405, "method_not_allowed");
   const ip = visitorKey(request);
   if (!rateLimit(`contact:${ip}`, 5, 3600)) return err(429, "too_many_requests");
-  const body = await readJson(request);
+  const type = request.headers.get("Content-Type") ?? "";
+  let body;
+  if (type.includes("multipart/form-data") || type.includes("application/x-www-form-urlencoded")) {
+    const form = await request.formData();
+    body = Object.fromEntries([...form.entries()].map(([k, v]) => [k, typeof v === "string" ? v : ""]));
+  } else {
+    body = await readJson(request);
+  }
   const message = String(body.message ?? "").trim();
   const email = String(body.email ?? "").trim();
   if (!message) return err(400, "message_required");

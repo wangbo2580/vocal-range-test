@@ -34,7 +34,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   return (
     <>
       <SiteHeader config={config} />
-      <main id="main">
+      <main id="main" className="pricing-page">
         <Section id="intro" level={1}>
           <h1 style={{ margin: 0 }}>{content.h1}</h1>
           <p className="lead"><Copy text={content.heroText} /></p>
@@ -42,6 +42,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         {sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
             {section.items?.length ? (
+              // Wrapped in a div so the Section primitive treats this as a component block, not prose:
+              // the plan grid spans the container's width instead of sitting in the 80ch reading column.
+              <div>
               <ul className="plans">
                 {section.items.map((item) => {
                   const { name, price } = splitPlan(item.title ?? "");
@@ -64,6 +67,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   );
                 })}
               </ul>
+              </div>
             ) : null}
             {section.table ? (
               <figure style={{ margin: 0, overflowX: "auto" }}>
@@ -101,6 +105,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               </figure>
             ) : null}
             {section.id === "faq" && faq.length ? (
+              <div>
               <ul className="faq-list">
                 {faq.map((item) => (
                   <li key={item.question}>
@@ -111,6 +116,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   </li>
                 ))}
               </ul>
+              </div>
             ) : null}
           </Section>
         ))}

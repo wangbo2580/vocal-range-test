@@ -287,7 +287,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
   const resultBand = result ? closestVoiceType(result.lo, result.hi).name : "";
 
   return (
-    <section className="rt-card" id="range-test" aria-label={t.toolAriaLabel} data-tool="mic-range-test">
+    <section className="rt-card" id="range-test" aria-label={t.toolAriaLabel} data-tool="mic-range-test" data-capability="mic-range-test" data-operation="pitch-detect">
       <div className="rt-kbdwrap">
         <svg className="kbd" viewBox="0 0 1000 110" role="img" aria-label={t.keyboardAria} data-tool-output="keyboard">
           {keys.whites.map((m) => (
@@ -326,10 +326,10 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         </p>
       ) : null}
 
-      <div className="manual" id="manual-panel" data-open={manualOpen || phase === "error" ? "" : undefined} data-tool="manual-range-test">
+      <div className="manual" id="manual-panel" data-open={manualOpen || phase === "error" ? "" : undefined} data-tool="manual-range-test" data-capability="manual-range-test" data-operation="pitch-detect">
         <div className="rt-field">
           <label htmlFor="loSel">{t.lowestNoteLabel}</label>
-          <select id="loSel" value={loSel} onChange={(event) => setLoSel(event.target.value)}>
+          <select id="loSel" data-tool-input="lowest-note" value={loSel} onChange={(event) => setLoSel(event.target.value)}>
             {NOTE_OPTIONS.map((option) => (
               <option key={option} value={option}>{option}</option>
             ))}
@@ -337,7 +337,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         </div>
         <div className="rt-field">
           <label htmlFor="hiSel">{t.highestNoteLabel}</label>
-          <select id="hiSel" value={hiSel} onChange={(event) => setHiSel(event.target.value)}>
+          <select id="hiSel" data-tool-input="highest-note" value={hiSel} onChange={(event) => setHiSel(event.target.value)}>
             {NOTE_OPTIONS.map((option) => (
               <option key={option} value={option}>{option}</option>
             ))}
