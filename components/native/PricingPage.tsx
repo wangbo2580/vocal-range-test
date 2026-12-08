@@ -33,7 +33,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const faq = (content.faq ?? []) as Array<{ question: string; answer: string }>;
   return (
     <>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={config} />
       <main id="main">
         <Section id="intro" level={1}>
           <h1 style={{ margin: 0 }}>{content.h1}</h1>
@@ -115,7 +115,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           </Section>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import { siteConfig } from "@/lib/site-config";
+import { usePathname } from "next/navigation";
+import type { SiteConfig } from "@/lib/site-config";
 import { Footer, Header } from "@/components/Layout";
 
 /** The site's brand mark: three piano keys, the middle one brass. */
@@ -16,8 +19,16 @@ function BrandMark({ size = 28 }: { size?: number }) {
   );
 }
 
-export function SiteHeader({ path }: { path: string }) {
-  const links = siteConfig.nav.map((item) => {
+export function SiteHeader({
+  config,
+  currentPath,
+}: {
+  config: SiteConfig;
+  currentPath?: string;
+}) {
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? "/";
+  const links = config.nav.map((item) => {
     const current = path === item.href || (item.href !== "/" && path.startsWith(item.href));
     return (
       <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined}>
@@ -29,8 +40,12 @@ export function SiteHeader({ path }: { path: string }) {
     <Header
       brand={
         <Link className="ss-brand" href="/">
-          <BrandMark />
-          <span>{siteConfig.brandName}</span>
+          {config.brandLogo ? (
+            <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
+          ) : (
+            <BrandMark />
+          )}
+          <span>{config.brandName}</span>
         </Link>
       }
       links={<>{links}</>}
@@ -39,10 +54,10 @@ export function SiteHeader({ path }: { path: string }) {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
-    <Footer smallprint={siteConfig.footerNote}>
-      {(siteConfig.footerGroups ?? []).map((group) => (
+    <Footer smallprint={config.footerNote}>
+      {(config.footerGroups ?? []).map((group) => (
         <div className="ss-footer-col" key={group.title}>
           <p className="ss-footer-heading">{group.title}</p>
           <ul>

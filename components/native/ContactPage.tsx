@@ -16,7 +16,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
   const after = formAfter < 0 ? [] : sections.slice(formAfter);
   return (
     <>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={config} />
       <main id="main">
         <Section id="top" level={1}>
           <h1 style={{ margin: 0 }}>{content.h1}</h1>
@@ -35,7 +35,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
           </Section>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

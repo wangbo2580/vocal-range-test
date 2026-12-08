@@ -1,5 +1,6 @@
 import { Container, Section, Points, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import type { SiteConfig } from "@/lib/site-config";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import RangeTestTool from "./RangeTestTool";
@@ -25,9 +26,9 @@ function Linked({ text }: { text: string }) {
   );
 }
 
-type Props = { content: unknown };
+type Props = { config: SiteConfig; content: unknown };
 
-export default function HomePage({ content }: Props) {
+export default function HomePage({ config, content }: Props) {
   const c = content as {
     h1: string;
     heroText: string;
@@ -51,7 +52,7 @@ export default function HomePage({ content }: Props) {
 
   return (
     <>
-      <SiteHeader path="/" />
+      <SiteHeader config={config} />
       <main id="main">
         <Container className="home-hero-wrap">
           <div className="home-hero">
@@ -149,7 +150,7 @@ export default function HomePage({ content }: Props) {
           }
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

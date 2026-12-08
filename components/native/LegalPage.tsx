@@ -5,11 +5,11 @@ import type { NativeRouteProps } from "./registry";
 
 type SectionData = { id?: string; title?: string; body?: string };
 
-export default function LegalPage({ route, content }: NativeRouteProps) {
+export default function LegalPage({ route, config, content }: NativeRouteProps) {
   const sections = (content.sections ?? []) as SectionData[];
   return (
     <>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={config} />
       <main id="main">
         <Container>
           <Section id="top" level={1}>
@@ -23,7 +23,7 @@ export default function LegalPage({ route, content }: NativeRouteProps) {
           ))}
         </Container>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

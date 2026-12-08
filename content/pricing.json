@@ -8,14 +8,14 @@
       "label": "Start Pro at $5.99/mo",
       "href": "/pricing/",
       "primary": true,
-      "action": "checkout",
+      "action": "coming-soon",
       "product": "pro"
     },
     {
       "label": "Buy the 30-Day Pass for $4.99",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "coming-soon",
       "product": "practice-pass"
     }
   ],
