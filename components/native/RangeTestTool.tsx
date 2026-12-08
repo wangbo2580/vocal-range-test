@@ -8,6 +8,11 @@ const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", 
 const BLACK_SEMIS = new Set([1, 3, 6, 8, 10]);
 const LOW_MIDI = 36; // C2
 const HIGH_MIDI = 84; // C6
+// A note counts as held after this much accumulated detected time (bursts
+// count, silence never erases progress); once a note is held and nothing new
+// has been held for QUIET_MS, the test finishes itself.
+const HOLD_MS = 150;
+const QUIET_MS = 1500;
 
 export function midiToName(midi: number): string {
   return `${NOTE_NAMES[((midi % 12) + 12) % 12]}${Math.floor(midi / 12) - 1}`;
@@ -143,27 +148,38 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
     source.connect(analyser);
     const buf = new Float32Array(analyser.fftSize);
     const startedAt = performance.now();
+    // Sustained time accumulates per note across bursty mic frames (a silent
+    // frame never erases progress), and a quiet spell after the first held
+    // note finishes the test on its own.
+    const holdMs = new Map<number, number>();
+    let lastTick = startedAt;
+    let lastNew = startedAt;
     const tick = () => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      const now = performance.now();
+      const dt = Math.min(now - lastTick, 200);
+      lastTick = now;
       analyser.getFloatTimeDomainData(buf);
       const midi = detectPitch(buf, ctx.sampleRate);
       if (midi >= 0) {
         const rounded = Math.round(midi);
         setLiveMidi(rounded);
-        const now = performance.now();
-        const prev = detectRef.current;
-        if (prev && prev.candidate === rounded && now - prev.since >= 1000) {
-          if (!heldRef.current.has(rounded)) {
-            heldRef.current.add(rounded);
-            setHeld([...heldRef.current].sort((a, b) => a - b));
-          }
-        } else if (!prev || prev.candidate !== rounded) {
-          detectRef.current = { candidate: rounded, since: now };
+        const total = (holdMs.get(rounded) ?? 0) + dt;
+        holdMs.set(rounded, total);
+        if (total >= HOLD_MS && !heldRef.current.has(rounded)) {
+          heldRef.current.add(rounded);
+          lastNew = now;
+          setHeld([...heldRef.current].sort((a, b) => a - b));
         }
       } else {
         setLiveMidi(null);
-        detectRef.current = null;
       }
-      if (performance.now() - startedAt > 180_000) finishRef.current();
+      if (heldRef.current.size > 0 && now - lastNew >= QUIET_MS) {
+        finishRef.current();
+        return;
+      }
+      if (now - startedAt > 180_000) finishRef.current();
       else audioRef.current = { ...audioRef.current!, raf: requestAnimationFrame(tick) };
     };
     audioRef.current = { ctx, stream, raf: requestAnimationFrame(tick) };
@@ -174,7 +190,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
   const finish = useCallback(() => {
     stopAudio();
     const notes = [...heldRef.current].sort((a, b) => a - b);
-    if (notes.length < 2) {
+    if (notes.length < 1) {
       setPhase("error");
       setManualOpen(true);
       setMessage(t.tooFewNotes);
@@ -209,8 +225,11 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
 
   const copyLink = useCallback(() => {
     if (!result) return;
-    const href = `${window.location.origin}${window.location.pathname}?lo=${midiToName(result.lo)}&hi=${midiToName(result.hi)}#range-test-result`;
-    void navigator.clipboard.writeText(href).then(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("lo", midiToName(result.lo));
+    url.searchParams.set("hi", midiToName(result.hi));
+    url.hash = "range-test-result";
+    void navigator.clipboard.writeText(url.toString()).then(() => {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2500);
     });
@@ -287,7 +306,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
   const resultBand = result ? closestVoiceType(result.lo, result.hi).name : "";
 
   return (
-    <section className="rt-card" id="range-test" aria-label={t.toolAriaLabel} data-tool="mic-range-test" data-capability="mic-range-test" data-operation="pitch-detect">
+    <section className="rt-card" id="range-test" aria-label={t.toolAriaLabel} data-tool="mic-range-test" data-capability="mic-range-test" data-operation="pitch-detect" data-state={phase === "result" ? "result" : phase}>
       <div className="rt-kbdwrap">
         <svg className="kbd" viewBox="0 0 1000 110" role="img" aria-label={t.keyboardAria} data-tool-output="keyboard">
           {keys.whites.map((m) => (
@@ -308,6 +327,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         <button
           type="button"
           className="rt-primary"
+          data-jtbd-action="pitch-detect"
           data-primary-state={phase === "working" ? "working" : phase === "error" ? "error" : notReady ? "not-ready" : "ready"}
           aria-disabled={notReady || undefined}
           aria-busy={phase === "working" || undefined}

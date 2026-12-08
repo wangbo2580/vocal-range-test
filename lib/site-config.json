@@ -6,695 +6,281 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Vocal Range Test – Find Your Lowest & Highest Note in Your Browser",
-    "description": "Free vocal range test in your browser. Sing to find your lowest and highest note, get your range in semitones, a voice-type estimate and a pitch chart. No sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Vocal Range Test",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "c7679fa7c57e66a9101300d57c562e8555ae4467ad6e7555aae471b80c7f19c5",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:5954e5ddd059dc8f6e82a24f30bdc2536febf1f5949950c4f9c97cf8c5168fa6",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing – Vocal Range Test",
-    "description": "The vocal range test stays free. Pro ($5.99/mo or $59.99/yr) adds a daily practice plan built from your range and retest tracking; the 30-Day Practice Pass is $4.99 once.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "4b6d95d730c00443f09d160dc83933f4c9b265067d4113ce45abc1af1cef33f3",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:23b1d7d3faef857d1ca1678ca8f4906d3ddbbfca8fff889a984b1c33fb167eb5",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – Vocal Range Test",
-    "description": "How Vocal Range Test handles data: pitch analysis runs in your browser, no microphone audio is uploaded, and no account is required.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "221ec05345be80b142a737f4b65d292d0876526addca9b3c5b0667e24ecba4e2",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:67612ec560572e220677fa26ac61595720dba1660b96cf6356d098b8dbb7d5e8",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – Vocal Range Test",
-    "description": "The terms for using Vocal Range Test: what the tool provides, what its voice-type estimate means, and the rules for paid plans.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c5efcc1ede55c6b1c95c76eef1215ed46d4c6a6e08592129e9be730cfdc0b5e7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:fecfcc53baf11bba11c067aa535342b55c8bc70ad3156c43aa7cb4acf74b2505",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/refund-policy/",
-    "contentKey": "refund-policy",
-    "title": "Refund Policy – Vocal Range Test",
-    "description": "Refund terms for Vocal Range Test Pro and the 30-Day Practice Pass: how to cancel, what happens to saved baselines, and how to ask for a refund.",
-    "index": false,
-    "canonical": "/refund-policy/",
-    "navLabel": "Refund Policy",
-    "role": "legal",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund-policy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b7d28ea6e4ec699176735a5bf01946cf01a4ebd877a9af4be0c75b759d7c6217",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:c1a0558c102723d5854981ad0f8a2bb7489fbc081b037755ac6af08cee1d2f8e",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact – Vocal Range Test",
-    "description": "Reach the team behind Vocal Range Test: report a wrong range result, ask about a plan or billing, or request deletion of your saved data.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e3d026e7c97195fc827d0f1789d900cedc7c274918cc229ebb6b9b5839a82a0f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:64010ce842052a6f4a018f1c3173899de587b8905332ee12962c81dd6065b5e8",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Vocal Range Test – Find Your Lowest & Highest Note in Your Browser",
+      "description": "Free vocal range test in your browser. Sing to find your lowest and highest note, get your range in semitones, a voice-type estimate and a pitch chart. No sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Vocal Range Test",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "c7679fa7c57e66a9101300d57c562e8555ae4467ad6e7555aae471b80c7f19c5",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:5954e5ddd059dc8f6e82a24f30bdc2536febf1f5949950c4f9c97cf8c5168fa6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Vocal Range Test",
+      "description": "The vocal range test stays free. Pro ($5.99/mo or $59.99/yr) adds a daily practice plan built from your range and retest tracking; the 30-Day Practice Pass is $4.99 once.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "4b6d95d730c00443f09d160dc83933f4c9b265067d4113ce45abc1af1cef33f3",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:23b1d7d3faef857d1ca1678ca8f4906d3ddbbfca8fff889a984b1c33fb167eb5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Vocal Range Test",
+      "description": "How Vocal Range Test handles data: pitch analysis runs in your browser, no microphone audio is uploaded, and no account is required.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "221ec05345be80b142a737f4b65d292d0876526addca9b3c5b0667e24ecba4e2",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:67612ec560572e220677fa26ac61595720dba1660b96cf6356d098b8dbb7d5e8",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – Vocal Range Test",
+      "description": "The terms for using Vocal Range Test: what the tool provides, what its voice-type estimate means, and the rules for paid plans.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c5efcc1ede55c6b1c95c76eef1215ed46d4c6a6e08592129e9be730cfdc0b5e7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:fecfcc53baf11bba11c067aa535342b55c8bc70ad3156c43aa7cb4acf74b2505",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/refund-policy/",
+      "contentKey": "refund-policy",
+      "title": "Refund Policy – Vocal Range Test",
+      "description": "Refund terms for Vocal Range Test Pro and the 30-Day Practice Pass: how to cancel, what happens to saved baselines, and how to ask for a refund.",
+      "index": false,
+      "canonical": "/refund-policy/",
+      "navLabel": "Refund Policy",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund-policy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b7d28ea6e4ec699176735a5bf01946cf01a4ebd877a9af4be0c75b759d7c6217",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c1a0558c102723d5854981ad0f8a2bb7489fbc081b037755ac6af08cee1d2f8e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact – Vocal Range Test",
+      "description": "Reach the team behind Vocal Range Test: report a wrong range result, ask about a plan or billing, or request deletion of your saved data.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e3d026e7c97195fc827d0f1789d900cedc7c274918cc229ebb6b9b5839a82a0f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:64010ce842052a6f4a018f1c3173899de587b8905332ee12962c81dd6065b5e8",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    }
+  ],
   "nav": [
-  {
-    "label": "Vocal Range Test",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Vocal Range Test",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#171210",
-  "surface": "#231b16",
-  "text": "#f3eae0",
-  "accent": "#e8a23c",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "One container, warm-black stage: a headline row, then full-w",
-  "navigationModel": "Quiet header: mark and wordmark left, three links grouped cl",
-  "heroComposition": "",
-  "radiusFamily": "14px on cards and the tool stage, 8px on controls; nested co",
-  "buttonGeometry": "Flat filled rectangles, 48px minimum height, one brass-fille",
-  "surfaceTreatment": "Panels are fill-only, one tone step up from the warm-black g",
-  "backgroundTexture": "None drawn — the warm-black ground stays clean; the keyboard",
-  "dataDisplay": "Everything measurable sits on the keyboard axis: voice-type",
-  "iconLanguage": "None as a system: marks are drawn keyboard glyphs only, sing",
-  "sectionSequence": [
-    "headline-photo",
-    "tool-card",
-    "how-it-works",
-    "voice-types-on-the-keyboard",
-    "what-your-result-means",
-    "faq",
-    "closing-action-back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 400,
-  "headingCase": "none",
-  "contentMeasure": 78,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#171210",
     "surface": "#231b16",
     "text": "#f3eae0",
     "accent": "#e8a23c",
-    "secondary": "#9fc0b2",
-    "gradient": {
-      "angle": 150,
-      "from": "#302315",
-      "to": "#563d1d"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One container, warm-black stage: a headline row, then full-w",
+    "navigationModel": "Quiet header: mark and wordmark left, three links grouped cl",
+    "heroComposition": "",
+    "radiusFamily": "14px on cards and the tool stage, 8px on controls; nested co",
+    "buttonGeometry": "Flat filled rectangles, 48px minimum height, one brass-fille",
+    "surfaceTreatment": "Panels are fill-only, one tone step up from the warm-black g",
+    "backgroundTexture": "None drawn — the warm-black ground stays clean; the keyboard",
+    "dataDisplay": "Everything measurable sits on the keyboard axis: voice-type",
+    "iconLanguage": "None as a system: marks are drawn keyboard glyphs only, sing",
+    "sectionSequence": [
+      "headline-photo",
+      "tool-card",
+      "how-it-works",
+      "voice-types-on-the-keyboard",
+      "what-your-result-means",
+      "faq",
+      "closing-action-back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 400,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#171210",
+      "surface": "#231b16",
+      "text": "#f3eae0",
+      "accent": "#e8a23c",
+      "secondary": "#9fc0b2",
+      "gradient": {
+        "angle": 150,
+        "from": "#302315",
+        "to": "#563d1d"
+      },
+      "font": "'Atkinson Hyperlegible', 'Segoe UI', sans-serif",
+      "headingFont": "'Young Serif', Georgia, serif"
     },
-    "font": "'Atkinson Hyperlegible', 'Segoe UI', sans-serif",
-    "headingFont": "'Young Serif', Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "result": "",
-    "media": ""
-  },
-  "aestheticDirection": "range on the keys",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.1
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "result": "",
+      "media": ""
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.15,
-    "textureOpacity": 0.06,
-    "motion": {
-      "duration": 0.9,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Find the notes you can hold.",
-    "lede": "Sing a few sustained notes and get your range, voice-type estimate and a result card — free, with no sign-up."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "range on the keys",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.1
       },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "two-line serif headline on the warm-black ground, one lede s",
-                "emphasis": "lead"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "one warm-lit singing photo, dimmed under a warm-black scrim"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "span": 12,
-        "children": [
-          {
-            "type": "tool",
-            "variant": "one bounded stage card: a drawn piano-keyboard strip C2–C6 a",
-            "source": "how-it-works",
-            "capability": "mic-range-test",
-            "motion": "keys light as pitch lands; the result figures enter with a s"
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "four plainly numbered steps in a reading column, no icons",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "one photo of a person mid-song at home, warm light, framed w",
-                "source": "how-it-works"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "table",
-                "variant": "the six voice types as range bands on a shared keyboard-octa",
-                "source": "voice-type-chart"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 4,
-            "children": [
-              {
-                "type": "media",
-                "variant": "choir rehearsal photo, captioned",
-                "source": "voice-type-chart"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "result-interpretation"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "practice-at-the-piano photo, captioned",
-                "source": "result-interpretation"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "span": 12,
-        "children": [
-          {
-            "type": "faq",
-            "variant": "six questions, answer-first, one column",
-            "source": "faq"
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "span": 12,
-        "children": [
-          {
-            "type": "actions",
-            "variant": "one closing action in the tool's own verb, linked back to th",
-            "source": "faq"
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.15,
+      "textureOpacity": 0.06,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "group",
-          "span": 12,
-          "children": [
-            {
-              "type": "hero",
-              "variant": "short headline and one line: the test stays free; the plans",
-              "emphasis": "lead"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 3,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "Free column, quiet, outline call to action",
-                  "source": "plans"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "span": 12,
-          "children": [
-            {
-              "type": "table",
-              "variant": "only the rows that differ, tabular",
-              "source": "comparison"
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "span": 12,
-          "children": [
-            {
-              "type": "faq",
-              "variant": "billing questions, answer-first, one column",
-              "source": "faq"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Find the notes you can hold.",
+      "lede": "Sing a few sustained notes and get your range, voice-type estimate and a result card — free, with no sign-up."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "headline Contact Vocal Range Test and one line",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "form",
-                  "capability": "contact-message",
-                  "children": [
-                    {
-                      "type": "input",
-                      "label": "Your email",
-                      "name": "email",
-                      "required": true,
-                      "inputType": "email"
-                    },
-                    {
-                      "type": "select",
-                      "label": "Subject",
-                      "name": "subject",
-                      "required": true,
-                      "options": [
-                        "A result that looks wrong",
-                        "Plans, billing and refunds",
-                        "Privacy and deletion requests",
-                        "Something else"
-                      ]
-                    },
-                    {
-                      "type": "textarea",
-                      "label": "Your message",
-                      "name": "message",
-                      "required": true
-                    },
-                    {
-                      "type": "input",
-                      "label": "Email you paid with (billing only)",
-                      "name": "paid-email",
-                      "inputType": "email"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "wrong-result"
-                },
-                {
-                  "type": "prose",
-                  "source": "billing"
-                },
-                {
-                  "type": "prose",
-                  "source": "privacy-requests"
-                },
-                {
-                  "type": "prose",
-                  "source": "not-covered"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "group",
-          "span": 8,
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-we-collect"
-            },
-            {
-              "type": "prose",
-              "source": "browser-storage"
-            },
-            {
-              "type": "prose",
-              "source": "contact-data"
-            },
-            {
-              "type": "prose",
-              "source": "changes"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "group",
-          "span": 8,
-          "children": [
-            {
-              "type": "prose",
-              "source": "using-the-tool"
-            },
-            {
-              "type": "prose",
-              "source": "estimates-not-advice"
-            },
-            {
-              "type": "prose",
-              "source": "acceptable-use"
-            },
-            {
-              "type": "prose",
-              "source": "paid-plans"
-            },
-            {
-              "type": "prose",
-              "source": "liability"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund-policy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "group",
-          "span": 8,
-          "children": [
-            {
-              "type": "prose",
-              "source": "subscriptions"
-            },
-            {
-              "type": "prose",
-              "source": "pass"
-            },
-            {
-              "type": "prose",
-              "source": "how-to-request"
-            },
-            {
-              "type": "prose",
-              "source": "edge-cases"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -847,597 +433,1033 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Send a contact message",
-    "summary": "The contact form posts a message to the site owner and confirms it was sent.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim",
-        "collapse-whitespace"
-      ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Messages are kept only to reply, never used for marketing.",
-    "inputs": [
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your email",
-        "required": true
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
-        "required": true
-      },
-      {
-        "id": "paid-email",
-        "kind": "text",
-        "label": "Email you paid with (billing only)"
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Confirmation"
-      }
-    ],
-    "states": {
-      "idle": "form ready",
-      "working": "sending",
-      "success": "message sent confirmation inline",
-      "error": "inline error naming what to fix",
-      "empty": "required fields marked"
-    },
-    "validation": [
-      {
-        "id": "email-format",
-        "rule": "email must contain @",
-        "message": "Enter the email we should reply to."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 20000,
-      "notes": "one message per submission"
-    },
-    "telemetry": [
-      "contact-submit"
-    ]
-  }
-],
-  "toolSpecs": [
-  {
-    "id": "mic-range-test",
-    "title": "Vocal range test (microphone)",
-    "jtbd": "Detects the lowest and highest sustained pitches of the visitor's microphone singing in the browser (no upload) and returns the range in note names with semitone and octave spans, a voice-type estimate and a pitch chart.",
-    "inputs": [],
-    "output": {
-      "label": "Your range",
-      "description": "Lowest and highest note names, semitone and octave span, closest voice type with an honest 'closest by range' wording, and a pitch chart drawn on the keyboard strip; a result card is downloadable as P"
-    },
-    "acceptance": [
-      {
-        "id": "mic-success",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "lowest note"
-          },
-          {
-            "kind": "contains",
-            "value": "highest note"
-          },
-          {
-            "kind": "contains",
-            "value": "semitones"
-          },
-          {
-            "kind": "contains",
-            "value": "closest by range"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ]
-      },
-      {
-        "id": "mic-denied",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Enter your notes"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ]
-      },
-      {
-        "id": "toggle",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Stop"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The one-line trust claim sits beside the mic step: your voice never leaves your device."
   },
-  {
-    "id": "manual-range-test",
-    "title": "Range from two notes (no microphone)",
-    "jtbd": "Computes the same range, voice-type estimate and result card from two note names the visitor enters by hand, without a microphone.",
-    "inputs": [
-      {
-        "id": "lowest-note",
-        "kind": "select",
-        "label": "Lowest note",
-        "required": true,
-        "options": [
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "value": "A2",
-            "label": "A2"
+            "type": "nav"
           },
           {
-            "value": "G4",
-            "label": "G4"
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "short headline and one line: the test stays free; the plans",
+                "emphasis": "lead"
+              }
+            ]
           },
           {
-            "value": "C3",
-            "label": "C3"
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 3,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Free column, quiet, outline call to action",
+                    "source": "plans"
+                  }
+                ]
+              }
+            ]
           },
           {
-            "value": "E5",
-            "label": "E5"
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "table",
+                "variant": "only the rows that differ, tabular",
+                "source": "comparison"
+              }
+            ]
           },
           {
-            "value": "F3",
-            "label": "F3"
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "faq",
+                "variant": "billing questions, answer-first, one column",
+                "source": "faq"
+              }
+            ]
           },
           {
-            "value": "C4",
-            "label": "C4"
-          }
-        ]
-      },
-      {
-        "id": "highest-note",
-        "kind": "select",
-        "label": "Highest note",
-        "required": true,
-        "options": [
-          {
-            "value": "A2",
-            "label": "A2"
-          },
-          {
-            "value": "G4",
-            "label": "G4"
-          },
-          {
-            "value": "C3",
-            "label": "C3"
-          },
-          {
-            "value": "E5",
-            "label": "E5"
-          },
-          {
-            "value": "F3",
-            "label": "F3"
-          },
-          {
-            "value": "C4",
-            "label": "C4"
+            "type": "footer"
           }
         ]
       }
-    ],
-    "output": {
-      "label": "Your range",
-      "description": "Identical result panel to the mic path: note names, semitone and octave span, voice-type estimate and the same keyboard-span chart and result card."
     },
-    "acceptance": [
-      {
-        "id": "manual-success",
-        "given": {
-          "highest-note": "G4",
-          "lowest-note": "A2"
-        },
-        "expect": [
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "contains",
-            "value": "A2"
+            "type": "nav"
           },
           {
-            "kind": "contains",
-            "value": "G4"
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "headline Contact Vocal Range Test and one line",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "form",
+                    "capability": "contact-message",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Your email",
+                        "name": "email",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "select",
+                        "label": "Subject",
+                        "name": "subject",
+                        "required": true,
+                        "options": [
+                          "A result that looks wrong",
+                          "Plans, billing and refunds",
+                          "Privacy and deletion requests",
+                          "Something else"
+                        ]
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Your message",
+                        "name": "message",
+                        "required": true
+                      },
+                      {
+                        "type": "input",
+                        "label": "Email you paid with (billing only)",
+                        "name": "paid-email",
+                        "inputType": "email"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "wrong-result"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "billing"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "privacy-requests"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "not-covered"
+                  }
+                ]
+              }
+            ]
           },
           {
-            "kind": "contains",
-            "value": "26"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ]
-      },
-      {
-        "id": "manual-inverted",
-        "given": {
-          "highest-note": "A2",
-          "lowest-note": "G4"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "swap"
-          },
-          {
-            "kind": "non-empty"
+            "type": "footer"
           }
         ]
       }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-we-collect"
+              },
+              {
+                "type": "prose",
+                "source": "browser-storage"
+              },
+              {
+                "type": "prose",
+                "source": "contact-data"
+              },
+              {
+                "type": "prose",
+                "source": "changes"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "prose",
+                "source": "using-the-tool"
+              },
+              {
+                "type": "prose",
+                "source": "estimates-not-advice"
+              },
+              {
+                "type": "prose",
+                "source": "acceptable-use"
+              },
+              {
+                "type": "prose",
+                "source": "paid-plans"
+              },
+              {
+                "type": "prose",
+                "source": "liability"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund-policy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "prose",
+                "source": "subscriptions"
+              },
+              {
+                "type": "prose",
+                "source": "pass"
+              },
+              {
+                "type": "prose",
+                "source": "how-to-request"
+              },
+              {
+                "type": "prose",
+                "source": "edge-cases"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "two-line serif headline on the warm-black ground, one lede s",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "one warm-lit singing photo, dimmed under a warm-black scrim"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "one bounded stage card: a drawn piano-keyboard strip C2–C6 a",
+                "source": "how-it-works",
+                "capability": "mic-range-test",
+                "motion": "keys light as pitch lands; the result figures enter with a s"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "four plainly numbered steps in a reading column, no icons",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "one photo of a person mid-song at home, warm light, framed w",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "the six voice types as range bands on a shared keyboard-octa",
+                    "source": "voice-type-chart"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "choir rehearsal photo, captioned",
+                    "source": "voice-type-chart"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "result-interpretation"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "practice-at-the-piano photo, captioned",
+                    "source": "result-interpretation"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "faq",
+                "variant": "six questions, answer-first, one column",
+                "source": "faq"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "actions",
+                "variant": "one closing action in the tool's own verb, linked back to th",
+                "source": "faq"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "contact-message",
+      "title": "Send a contact message",
+      "summary": "The contact form posts a message to the site owner and confirms it was sent.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Messages are kept only to reply, never used for marketing.",
+      "inputs": [
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        },
+        {
+          "id": "paid-email",
+          "kind": "text",
+          "label": "Email you paid with (billing only)"
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Confirmation"
+        }
+      ],
+      "states": {
+        "idle": "form ready",
+        "working": "sending",
+        "success": "message sent confirmation inline",
+        "error": "inline error naming what to fix",
+        "empty": "required fields marked"
+      },
+      "validation": [
+        {
+          "id": "email-format",
+          "rule": "email must contain @",
+          "message": "Enter the email we should reply to."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "one message per submission"
+      },
+      "telemetry": [
+        "contact-submit"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "mic-range-test",
+      "title": "Vocal range test (microphone)",
+      "jtbd": "Detects the lowest and highest sustained pitches of the visitor's microphone singing in the browser (no upload) and returns the range in note names with semitone and octave spans, a voice-type estimate and a pitch chart.",
+      "inputs": [],
+      "output": {
+        "label": "Your range",
+        "description": "Lowest and highest note names, semitone and octave span, closest voice type with an honest 'closest by range' wording, and a pitch chart drawn on the keyboard strip; a result card is downloadable as P"
+      },
+      "acceptance": [
+        {
+          "id": "mic-success",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "lowest note"
+            },
+            {
+              "kind": "contains",
+              "value": "highest note"
+            },
+            {
+              "kind": "contains",
+              "value": "semitones"
+            },
+            {
+              "kind": "contains",
+              "value": "closest by range"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "mic-denied",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Enter your notes"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "toggle",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Stop"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The one-line trust claim sits beside the mic step: your voice never leaves your device."
+    },
+    {
+      "id": "manual-range-test",
+      "title": "Range from two notes (no microphone)",
+      "jtbd": "Computes the same range, voice-type estimate and result card from two note names the visitor enters by hand, without a microphone.",
+      "inputs": [
+        {
+          "id": "lowest-note",
+          "kind": "select",
+          "label": "Lowest note",
+          "required": true,
+          "options": [
+            {
+              "value": "A2",
+              "label": "A2"
+            },
+            {
+              "value": "G4",
+              "label": "G4"
+            },
+            {
+              "value": "C3",
+              "label": "C3"
+            },
+            {
+              "value": "E5",
+              "label": "E5"
+            },
+            {
+              "value": "F3",
+              "label": "F3"
+            },
+            {
+              "value": "C4",
+              "label": "C4"
+            }
+          ]
+        },
+        {
+          "id": "highest-note",
+          "kind": "select",
+          "label": "Highest note",
+          "required": true,
+          "options": [
+            {
+              "value": "A2",
+              "label": "A2"
+            },
+            {
+              "value": "G4",
+              "label": "G4"
+            },
+            {
+              "value": "C3",
+              "label": "C3"
+            },
+            {
+              "value": "E5",
+              "label": "E5"
+            },
+            {
+              "value": "F3",
+              "label": "F3"
+            },
+            {
+              "value": "C4",
+              "label": "C4"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Your range",
+        "description": "Identical result panel to the mic path: note names, semitone and octave span, voice-type estimate and the same keyboard-span chart and result card."
+      },
+      "acceptance": [
+        {
+          "id": "manual-success",
+          "given": {
+            "highest-note": "G4",
+            "lowest-note": "A2"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "A2"
+            },
+            {
+              "kind": "contains",
+              "value": "G4"
+            },
+            {
+              "kind": "contains",
+              "value": "26"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "manual-inverted",
+          "given": {
+            "highest-note": "A2",
+            "lowest-note": "G4"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "swap"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The mic-free path is the standing fallback when a microphone is unavailable."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Detects the lowest and highest sustained pitches of the visitor's microphone singing in the browser (no upload) and returns the range in note names with semitone and octave spans, a voice-type estimate and a pitch chart.",
+      "Computes the same range, voice-type estimate and result card from two note names the visitor enters by hand, without a microphone."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The mic-free path is the standing fallback when a microphone is unavailable."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Detects the lowest and highest sustained pitches of the visitor's microphone singing in the browser (no upload) and returns the range in note names with semitone and octave spans, a voice-type estimate and a pitch chart.","Computes the same range, voice-type estimate and result card from two note names the visitor enters by hand, without a microphone."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "ac6ee48c02d91fe8f4221cc11648b5d23e41592f12addb82566bd8de42662940",
   "assetPlan": [
-  {
-    "path": "/images/hero-singer.png",
-    "subject": "A person singing into a microphone at home in warm evening light",
-    "purpose": "",
-    "alt": "A person singing into a microphone in a warmly lit room",
-    "source": "https://images.pexels.com/photos/7086729/pexels-photo-7086729.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/side-view-of-a-woman-in-a-music-studio-7086729/",
-    "license": "pexels-license",
-    "attribution": "cottonbro studio via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Cut as a tall rounded-corner panel at the headline's right, dimmed to about 35% under a warm-black scrim so the tool card stays the brightest object on the scre",
-    "shape": "tall rounded panel"
-  },
-  {
-    "path": "/images/how-it-works-singing.png",
-    "subject": "A person mid-song practising at home, seen from the side",
-    "purpose": "",
-    "alt": "A person singing while practising at home in the evening",
-    "source": "https://images.pexels.com/photos/23225007/pexels-photo-23225007.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/woman-in-blue-shirt-and-headphones-singing-with-microphone-23225007/",
-    "license": "pexels-license",
-    "attribution": "Vitaly Gariev via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Framed figure with a caption under it, warm-toned to match the ground"
-  },
-  {
-    "path": "/images/voice-type-choir.png",
-    "subject": "A choir singing in rehearsal, mixed voice parts",
-    "purpose": "",
-    "alt": "A choir of mixed voices rehearsing together",
-    "source": "https://images.pexels.com/photos/6193846/pexels-photo-6193846.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-choir-singing-while-holding-music-sheets-6193846/",
-    "license": "pexels-license",
-    "attribution": "Thirdman via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "voice-type-chart",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Framed figure with a caption, dimmed one step so the table leads"
-  },
-  {
-    "path": "/images/result-practice.png",
-    "subject": "A singer practising at a piano with sheet music",
-    "purpose": "",
-    "alt": "A singer practising at a piano with sheet music open",
-    "source": "https://images.pexels.com/photos/19262080/pexels-photo-19262080.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/woman-playing-a-musical-keyboard-and-singing-19262080/",
-    "license": "pexels-license",
-    "attribution": "Rajesh Syangtan via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "result-interpretation",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Framed figure with a caption about retesting after practice"
-  },
-  {
-    "path": "/images/entities/vt-soprano.svg",
-    "subject": "Soprano",
-    "purpose": "",
-    "alt": "Soprano",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vt-soprano",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vt-mezzo.svg",
-    "subject": "Mezzo-soprano",
-    "purpose": "",
-    "alt": "Mezzo-soprano",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vt-mezzo",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vt-alto.svg",
-    "subject": "Alto",
-    "purpose": "",
-    "alt": "Alto",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vt-alto",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vt-tenor.svg",
-    "subject": "Tenor",
-    "purpose": "",
-    "alt": "Tenor",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vt-tenor",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vt-baritone.svg",
-    "subject": "Baritone",
-    "purpose": "",
-    "alt": "Baritone",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vt-baritone",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vt-bass.svg",
-    "subject": "Bass",
-    "purpose": "",
-    "alt": "Bass",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vt-bass",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-price.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-plan.svg",
-    "subject": "Daily practice plan from your range",
-    "purpose": "",
-    "alt": "Daily practice plan from your range",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-plan",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-tracking.svg",
-    "subject": "Progress tracking across retests",
-    "purpose": "",
-    "alt": "Progress tracking across retests",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-tracking",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-baselines.svg",
-    "subject": "Saved baselines",
-    "purpose": "",
-    "alt": "Saved baselines",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-baselines",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-renew.svg",
-    "subject": "Renews",
-    "purpose": "",
-    "alt": "Renews",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-renew",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/hero-singer.png",
+      "subject": "A person singing into a microphone at home in warm evening light",
+      "purpose": "",
+      "alt": "A person singing into a microphone in a warmly lit room",
+      "source": "https://images.pexels.com/photos/7086729/pexels-photo-7086729.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/side-view-of-a-woman-in-a-music-studio-7086729/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Cut as a tall rounded-corner panel at the headline's right, dimmed to about 35% under a warm-black scrim so the tool card stays the brightest object on the scre",
+      "shape": "tall rounded panel"
+    },
+    {
+      "path": "/images/how-it-works-singing.png",
+      "subject": "A person mid-song practising at home, seen from the side",
+      "purpose": "",
+      "alt": "A person singing while practising at home in the evening",
+      "source": "https://images.pexels.com/photos/23225007/pexels-photo-23225007.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-in-blue-shirt-and-headphones-singing-with-microphone-23225007/",
+      "license": "pexels-license",
+      "attribution": "Vitaly Gariev via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Framed figure with a caption under it, warm-toned to match the ground"
+    },
+    {
+      "path": "/images/voice-type-choir.png",
+      "subject": "A choir singing in rehearsal, mixed voice parts",
+      "purpose": "",
+      "alt": "A choir of mixed voices rehearsing together",
+      "source": "https://images.pexels.com/photos/6193846/pexels-photo-6193846.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-choir-singing-while-holding-music-sheets-6193846/",
+      "license": "pexels-license",
+      "attribution": "Thirdman via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "voice-type-chart",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Framed figure with a caption, dimmed one step so the table leads"
+    },
+    {
+      "path": "/images/result-practice.png",
+      "subject": "A singer practising at a piano with sheet music",
+      "purpose": "",
+      "alt": "A singer practising at a piano with sheet music open",
+      "source": "https://images.pexels.com/photos/19262080/pexels-photo-19262080.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-playing-a-musical-keyboard-and-singing-19262080/",
+      "license": "pexels-license",
+      "attribution": "Rajesh Syangtan via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "result-interpretation",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Framed figure with a caption about retesting after practice"
+    },
+    {
+      "path": "/images/entities/vt-soprano.svg",
+      "subject": "Soprano",
+      "purpose": "",
+      "alt": "Soprano",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vt-soprano",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vt-mezzo.svg",
+      "subject": "Mezzo-soprano",
+      "purpose": "",
+      "alt": "Mezzo-soprano",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vt-mezzo",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vt-alto.svg",
+      "subject": "Alto",
+      "purpose": "",
+      "alt": "Alto",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vt-alto",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vt-tenor.svg",
+      "subject": "Tenor",
+      "purpose": "",
+      "alt": "Tenor",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vt-tenor",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vt-baritone.svg",
+      "subject": "Baritone",
+      "purpose": "",
+      "alt": "Baritone",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vt-baritone",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vt-bass.svg",
+      "subject": "Bass",
+      "purpose": "",
+      "alt": "Bass",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vt-bass",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-plan.svg",
+      "subject": "Daily practice plan from your range",
+      "purpose": "",
+      "alt": "Daily practice plan from your range",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-plan",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-tracking.svg",
+      "subject": "Progress tracking across retests",
+      "purpose": "",
+      "alt": "Progress tracking across retests",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-tracking",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-baselines.svg",
+      "subject": "Saved baselines",
+      "purpose": "",
+      "alt": "Saved baselines",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-baselines",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-renew.svg",
+      "subject": "Renews",
+      "purpose": "",
+      "alt": "Renews",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-renew",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#171210;--surface:#231B16;--text:#F3EAE0;--accent:#E8A23C;--secondary:#9FC0B2;} html,body{background:var(--background);color:var(--text);font-family:'Atkinson Hyperlegible','Segoe UI',sans-serif;font-size:18px;line-height:1.6;} h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;letter-spacing:-0.01em;} @keyframes result-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}} [data-state=\"result\"] .result-card{animation:result-in 200ms cubic-bezier(0.3,0,0.2,1);} @media (prefers-reduced-motion: reduce){[data-state=\"result\"] .result-card{animation:none;opacity:1;transform:none;}} button,select,a{transition:background 150ms ease,border-color 150ms ease,color 150ms ease;} .btn-primary{background:var(--accent);color:#241703;min-height:48px;border-radius:8px;padding:12px 28px;} .btn-primary:hover{background:#F0B155;} .btn-primary:focus-visible{outline:2px solid var(--text);outline-offset:2px;} .btn-primary:active{transform:translateY(2px);background:#D18F2B;} .btn-primary:disabled,.btn-primary[aria-disabled=\"true\"]{background:#5A4A36;color:#B9AA97;cursor:not-allowed;transform:none;} select{background:var(--surface);color:var(--text);border:1.5px solid #6B5A48;border-radius:8px;min-height:44px;padding:0 12px;appearance:none;} select:hover{border-color:var(--accent);} select:focus-visible{outline:2px solid var(--accent);outline-offset:1px;} select:disabled{opacity:0.5;cursor:not-allowed;} .link-quiet{text-decoration:underline;text-underline-offset:3px;min-height:24px;} .link-quiet:active{transform:translateY(2px);} @media (prefers-reduced-motion: reduce){*{transition-duration:0ms;animation-duration:0ms;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "mic-range-test",
-    "manual-range-test"
+    "executableCapabilityIds": [
+      "contact-message",
+      "mic-range-test",
+      "manual-range-test"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Young+Serif:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Young+Serif:wght@400;700&display=swap"],
   "ogImage": "/images/hero-singer.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Vocal range test",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Help",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Refund policy",
-        "href": "/refund-policy/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of service",
-        "href": "/terms/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Vocal range test",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refund policy",
+          "href": "/refund-policy/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of service",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Vocal Range Test is an independent site and is not affiliated with any singer, choir or training platform named or compared here. Results are estimates from a short browser test, not voice training or medical advice.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
     ]
   }
-],
-  "footerNote": "Vocal Range Test is an independent site and is not affiliated with any singer, choir or training platform named or compared here. Results are estimates from a short browser test, not voice training or medical advice."
 }
