@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-08 · On this Next static export, canceled route prefetches fire requestfailed with net::ERR_ABORTED and Next's hydration replaceState fires a second same-URL framenavigated in Playwright — neither is a page reload and neither — why: Two turns were spent disproving exactly this false lead after QA's tool-sample driver reported ERR_ABORTED load failures; the real evidence was #range-test present and the chunk-reload session key never set. (from run_eb7ea678-d98)
 - 2026-12-08 · 本站视觉体系已定稿：暖黑舞台底 #171210 + 象牙 #F3EAE0 + 黄铜 #E8A23C，签名母题为工具卡顶沿的 C2–C6 键盘条（检测中逐键点亮，结果点亮两端）；手机端顺序为标题→两行 lede→工具卡→照片，手动入口是工具卡内的安静链接。 — why: 首轮渲染实测手机端主按钮落到 972px（首屏 844px 之外）、控件缺态、结果无入场动效，修复已全部写回 design_system 与 visual_recipe.css，后续 build/QA 按契约测量，不要再按旧草图重画首页。 (from run_f5242d06-e46-design)
