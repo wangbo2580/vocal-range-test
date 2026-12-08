@@ -116,7 +116,10 @@ export async function handleAuth(request, env, path) {
 
   if (path === "/api/auth/me") {
     const user = await userForRequest(request, env);
-    if (!user) return json({ signed_in: false, tier: "free", entitlements: { practice_plan: false, retest_tracking: false, pass_days_remaining: null } });
+    // 401 without a session (auth-token-required): the page client only asks
+    // /api/auth/me while the session-hint cookie says a session may exist, so
+    // a logged-out visit never sees this answer in its console.
+    if (!user) return json({ signed_in: false, tier: "free", entitlements: { practice_plan: false, retest_tracking: false, pass_days_remaining: null } }, 401);
     const ent = await entitlementsForUser(env, user.id);
     return json({
       signed_in: true,
