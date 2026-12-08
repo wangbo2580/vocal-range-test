@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-08 · mic-range-test's "mic-denied" acceptance case is a successful file-only upload task (same recording file and same successful-result expects as "mic-success"), not a mic-failure-state test: QA reworked it because a denied — why: A task named "mic-denied" with no input could never succeed; keeping the id preserves history while the case now exercises the shipped upload fallback end to end (lowest note, highest note, voice type). (from run_e9a3bceb-239)
 
 ## Open issues
 _(none yet)_
