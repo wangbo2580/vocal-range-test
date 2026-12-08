@@ -1,0 +1,390 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { UiStrings } from "@/lib/ui-strings";
+import "./range-tool.css";
+
+const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+const BLACK_SEMIS = new Set([1, 3, 6, 8, 10]);
+const LOW_MIDI = 36; // C2
+const HIGH_MIDI = 84; // C6
+
+export function midiToName(midi: number): string {
+  return `${NOTE_NAMES[((midi % 12) + 12) % 12]}${Math.floor(midi / 12) - 1}`;
+}
+
+export function nameToMidi(name: string): number {
+  const match = /^([A-G])(#?)(-?\d+)$/.exec(name.trim());
+  if (!match) return NaN;
+  const base: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  return base[match[1]] + (match[2] ? 1 : 0) + (Number(match[3]) + 1) * 12;
+}
+
+const NOTE_OPTIONS = ["E2", "A2", "C3", "E3", "F3", "A3", "C4", "E4", "G4", "C5", "E5", "G5"];
+
+type VoiceBand = { name: string; lo: number; hi: number };
+const VOICE_BANDS: VoiceBand[] = [
+  { name: "Soprano", lo: 60, hi: 81 }, // C4–A5
+  { name: "Mezzo-soprano", lo: 57, hi: 81 }, // A3–A5
+  { name: "Alto", lo: 53, hi: 74 }, // F3–D5
+  { name: "Tenor", lo: 48, hi: 69 }, // C3–A4
+  { name: "Baritone", lo: 45, hi: 65 }, // A2–F4
+  { name: "Bass", lo: 40, hi: 64 }, // E2–E4
+];
+
+export function closestVoiceType(lo: number, hi: number): VoiceBand {
+  let best = VOICE_BANDS[0];
+  let bestScore = -1;
+  for (const band of VOICE_BANDS) {
+    const overlap = Math.min(hi, band.hi) - Math.max(lo, band.lo);
+    const span = band.hi - band.lo;
+    const score = Math.max(0, overlap) / span;
+    if (score > bestScore) {
+      bestScore = score;
+      best = band;
+    }
+  }
+  return best;
+}
+
+type Phase = "ready" | "working" | "result" | "error";
+
+export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
+  const [phase, setPhase] = useState<Phase>("ready");
+  const [held, setHeld] = useState<number[]>([]);
+  const [liveMidi, setLiveMidi] = useState<number | null>(null);
+  const [result, setResult] = useState<{ lo: number; hi: number } | null>(null);
+  const [message, setMessage] = useState("");
+  const [manualOpen, setManualOpen] = useState(false);
+  const [loSel, setLoSel] = useState("A2");
+  const [hiSel, setHiSel] = useState("G4");
+  const [copied, setCopied] = useState(false);
+
+  const audioRef = useRef<{ ctx: AudioContext; stream: MediaStream; raf: number } | null>(null);
+  const detectRef = useRef<{ candidate: number; since: number } | null>(null);
+  const heldRef = useRef<Set<number>>(new Set());
+
+  const stopAudio = useCallback(() => {
+    const audio = audioRef.current;
+    if (audio) {
+      cancelAnimationFrame(audio.raf);
+      audio.stream.getTracks().forEach((track) => track.stop());
+      void audio.ctx.close();
+      audioRef.current = null;
+    }
+    detectRef.current = null;
+    setLiveMidi(null);
+  }, []);
+
+  useEffect(() => stopAudio, [stopAudio]);
+
+  // A shared result link restores the state: /?lo=A2&hi=G4#range-test-result
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const lo = Number(nameToMidi(params.get("lo") ?? ""));
+    const hi = Number(nameToMidi(params.get("hi") ?? ""));
+    if (Number.isFinite(lo) && Number.isFinite(hi) && hi >= lo) {
+      setResult({ lo, hi });
+      setPhase("result");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const detectPitch = useCallback((buf: Float32Array, sampleRate: number): number => {
+    // RMS gate first: silence has no pitch.
+    let rms = 0;
+    for (let i = 0; i < buf.length; i += 1) rms += buf[i] * buf[i];
+    rms = Math.sqrt(rms / buf.length);
+    if (rms < 0.01) return -1;
+    // Autocorrelation (McLeod-style normalised square difference, simplified).
+    const size = buf.length;
+    const c = new Float32Array(size).fill(0);
+    for (let lag = 0; lag < size; lag += 1) {
+      for (let i = 0; i < size - lag; i += 1) c[lag] += buf[i] * buf[i + lag];
+    }
+    let d = 0;
+    while (d < size && c[d] > c[0] / 2) d += 1;
+    let peak = -1;
+    for (let lag = d; lag < size / 2; lag += 1) {
+      if (c[lag] > 0 && c[lag] > c[lag - 1] && c[lag] >= c[lag + 1]) {
+        if (peak === -1 || c[lag] > c[peak]) peak = lag;
+      }
+    }
+    if (peak <= 0) return -1;
+    // Parabolic interpolation around the peak for sub-semitone resolution.
+    const y1 = c[peak - 1];
+    const y2 = c[peak];
+    const y3 = c[peak + 1] ?? y2;
+    const shift = (2 * y2 - y3 - y1) !== 0 ? (y3 - y1) / (2 * (2 * y2 - y3 - y1)) : 0;
+    const freq = sampleRate / (peak + shift);
+    if (freq < 60 || freq > 1600) return -1;
+    return 69 + 12 * Math.log2(freq / 440);
+  }, []);
+
+  const startTest = useCallback(async () => {
+    setMessage("");
+    setHeld([]);
+    heldRef.current = new Set();
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      });
+    } catch {
+      setPhase("error");
+      setManualOpen(true);
+      setMessage(t.micDenied);
+      return;
+    }
+    const ctx = new AudioContext();
+    const source = ctx.createMediaStreamSource(stream);
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 2048;
+    source.connect(analyser);
+    const buf = new Float32Array(analyser.fftSize);
+    const startedAt = performance.now();
+    const tick = () => {
+      analyser.getFloatTimeDomainData(buf);
+      const midi = detectPitch(buf, ctx.sampleRate);
+      if (midi >= 0) {
+        const rounded = Math.round(midi);
+        setLiveMidi(rounded);
+        const now = performance.now();
+        const prev = detectRef.current;
+        if (prev && prev.candidate === rounded && now - prev.since >= 1000) {
+          if (!heldRef.current.has(rounded)) {
+            heldRef.current.add(rounded);
+            setHeld([...heldRef.current].sort((a, b) => a - b));
+          }
+        } else if (!prev || prev.candidate !== rounded) {
+          detectRef.current = { candidate: rounded, since: now };
+        }
+      } else {
+        setLiveMidi(null);
+        detectRef.current = null;
+      }
+      if (performance.now() - startedAt > 180_000) finishRef.current();
+      else audioRef.current = { ...audioRef.current!, raf: requestAnimationFrame(tick) };
+    };
+    audioRef.current = { ctx, stream, raf: requestAnimationFrame(tick) };
+    setPhase("working");
+    setMessage(t.listening);
+  }, [detectPitch, t]);
+
+  const finish = useCallback(() => {
+    stopAudio();
+    const notes = [...heldRef.current].sort((a, b) => a - b);
+    if (notes.length < 2) {
+      setPhase("error");
+      setManualOpen(true);
+      setMessage(t.tooFewNotes);
+      return;
+    }
+    setResult({ lo: notes[0], hi: notes[notes.length - 1] });
+    setPhase("result");
+    setMessage("");
+  }, [stopAudio, t]);
+
+  const finishRef = useRef(finish);
+  finishRef.current = finish;
+
+  const primaryClick = useCallback(() => {
+    if (phase === "working") finish();
+    else void startTest();
+  }, [finish, phase, startTest]);
+
+  const computeManual = useCallback(() => {
+    let lo = nameToMidi(loSel);
+    let hi = nameToMidi(hiSel);
+    if (!Number.isFinite(lo) || !Number.isFinite(hi)) return;
+    if (hi < lo) {
+      [lo, hi] = [hi, lo];
+      setMessage(t.swapped);
+    } else {
+      setMessage("");
+    }
+    setResult({ lo, hi });
+    setPhase("result");
+  }, [hiSel, loSel, t]);
+
+  const copyLink = useCallback(() => {
+    if (!result) return;
+    const href = `${window.location.origin}${window.location.pathname}?lo=${midiToName(result.lo)}&hi=${midiToName(result.hi)}#range-test-result`;
+    void navigator.clipboard.writeText(href).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    });
+  }, [result]);
+
+  const downloadCard = useCallback(() => {
+    if (!result) return;
+    const lo = midiToName(result.lo);
+    const hi = midiToName(result.hi);
+    const semis = result.hi - result.lo;
+    const octaves = (semis / 12).toFixed(1);
+    const band = closestVoiceType(result.lo, result.hi);
+    const canvas = document.createElement("canvas");
+    canvas.width = 1200;
+    canvas.height = 630;
+    const g = canvas.getContext("2d");
+    if (!g) return;
+    g.fillStyle = "#171210";
+    g.fillRect(0, 0, 1200, 630);
+    g.fillStyle = "#E8A23C";
+    g.fillRect(60, 60, 8, 120);
+    g.fillStyle = "#F3EAE0";
+    g.font = "600 64px Georgia, serif";
+    g.fillText(t.cardTitle, 96, 150);
+    g.font = "400 40px Georgia, serif";
+    g.fillText(`${t.resultLowest}: ${lo}`, 96, 250);
+    g.fillText(`${t.resultHighest}: ${hi}`, 96, 320);
+    g.fillText(`${t.resultSemitones}: ${semis}  ·  ${t.resultOctaves}: ${octaves}`, 96, 390);
+    g.fillText(`${t.vtypeLead}: ${band.name}`, 96, 460);
+    g.fillStyle = "#9b8f83";
+    g.font = "400 28px Georgia, serif";
+    g.fillText(t.cardFooter, 96, 560);
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "vocal-range.png";
+      a.click();
+      URL.revokeObjectURL(url);
+    }, "image/png");
+  }, [result, t]);
+
+  // ---- keyboard geometry ----
+  const keys = useMemo(() => {
+    const whites: number[] = [];
+    for (let m = LOW_MIDI; m <= HIGH_MIDI; m += 1) if (!BLACK_SEMIS.has(m % 12)) whites.push(m);
+    const whiteW = 1000 / whites.length;
+    const whiteIndex = new Map<number, number>(whites.map((m, i) => [m, i]));
+    const blacks: { m: number; x: number }[] = [];
+    for (let m = LOW_MIDI; m <= HIGH_MIDI; m += 1) {
+      if (BLACK_SEMIS.has(m % 12)) {
+        const leftWhite = m - 1;
+        const idx = whiteIndex.get(leftWhite);
+        if (idx !== undefined) blacks.push({ m, x: (idx + 1) * whiteW });
+      }
+    }
+    return { whites, whiteW, blackW: whiteW * 0.62, blackH: 66, blacks };
+  }, []);
+
+  const litSet = useMemo(() => {
+    const set = new Set<number>(held);
+    if (liveMidi !== null) set.add(liveMidi);
+    return set;
+  }, [held, liveMidi]);
+
+  const primaryLabel = phase === "working" ? t.startStop : phase === "error" ? t.startReady : t.startReady;
+  const notReady = phase === "ready" && false; // the mic path is always offered; the manual path needs no mic
+
+  const resultLo = result ? midiToName(result.lo) : "";
+  const resultHi = result ? midiToName(result.hi) : "";
+  const resultSemis = result ? result.hi - result.lo : 0;
+  const resultOctaves = result ? (resultSemis / 12).toFixed(1) : "";
+  const resultBand = result ? closestVoiceType(result.lo, result.hi).name : "";
+
+  return (
+    <section className="rt-card" id="range-test" aria-label={t.toolAriaLabel} data-tool="mic-range-test">
+      <div className="rt-kbdwrap">
+        <svg className="kbd" viewBox="0 0 1000 110" role="img" aria-label={t.keyboardAria} data-tool-output="keyboard">
+          {keys.whites.map((m) => (
+            <rect key={m} className={`w${litSet.has(m) ? " live" : ""}`} x={keys.whiteW * keys.whites.indexOf(m)} y={0} width={keys.whiteW - 1.5} height={110} rx={3} />
+          ))}
+          {keys.blacks.map(({ m, x }) => (
+            <rect key={m} className={`b${litSet.has(m) ? " live" : ""}`} x={x - keys.blackW / 2} y={0} width={keys.blackW} height={keys.blackH} rx={2} />
+          ))}
+          {[36, 48, 60, 72, 84].map((m, i) => (
+            <text key={m} className="kl" x={keys.whiteW * (keys.whites.indexOf(m) + 0.5)} y={102} textAnchor="middle">{midiToName(m)}</text>
+          ))}
+        </svg>
+      </div>
+
+      <p className="rt-hint">{t.toolHint}</p>
+
+      <div className="rt-actions">
+        <button
+          type="button"
+          className="rt-primary"
+          data-primary-state={phase === "working" ? "working" : phase === "error" ? "error" : notReady ? "not-ready" : "ready"}
+          aria-disabled={notReady || undefined}
+          aria-busy={phase === "working" || undefined}
+          onClick={primaryClick}
+        >
+          {primaryLabel}
+        </button>
+        <button type="button" className="rt-manual-btn" onClick={() => setManualOpen((open) => !open)} aria-expanded={manualOpen}>
+          {t.manualLink}
+        </button>
+      </div>
+
+      {message ? (
+        <p className="rt-msg" role="status" aria-live="polite" data-tool-output="message">
+          {message}
+        </p>
+      ) : null}
+
+      <div className="manual" id="manual-panel" data-open={manualOpen || phase === "error" ? "" : undefined} data-tool="manual-range-test">
+        <div className="rt-field">
+          <label htmlFor="loSel">{t.lowestNoteLabel}</label>
+          <select id="loSel" value={loSel} onChange={(event) => setLoSel(event.target.value)}>
+            {NOTE_OPTIONS.map((option) => (
+              <option key={option} value={option}>{option}</option>
+            ))}
+          </select>
+        </div>
+        <div className="rt-field">
+          <label htmlFor="hiSel">{t.highestNoteLabel}</label>
+          <select id="hiSel" value={hiSel} onChange={(event) => setHiSel(event.target.value)}>
+            {NOTE_OPTIONS.map((option) => (
+              <option key={option} value={option}>{option}</option>
+            ))}
+          </select>
+        </div>
+        <button type="button" className="rt-secondary" id="computeBtn" onClick={computeManual}>
+          {t.computeRange}
+        </button>
+      </div>
+
+      {phase === "result" && result ? (
+        <div className="rt-result" id="range-test-result" data-state="result" data-tool-output="result">
+          <dl className="rt-facts">
+            <div>
+              <dt>{t.resultLowest}</dt>
+              <dd>{resultLo}</dd>
+            </div>
+            <div>
+              <dt>{t.resultHighest}</dt>
+              <dd>{resultHi}</dd>
+            </div>
+            <div>
+              <dt>{t.resultSemitones}</dt>
+              <dd>{resultSemis}</dd>
+            </div>
+            <div>
+              <dt>{t.resultOctaves}</dt>
+              <dd>{resultOctaves}</dd>
+            </div>
+          </dl>
+          <p className="rt-vtype">
+            {t.vtypeLead}: <strong>{resultBand}</strong>
+            <span>{t.vtypeNote}</span>
+          </p>
+          <div className="rt-result-actions">
+            <button type="button" className="rt-secondary" onClick={downloadCard}>
+              {t.downloadCard}
+            </button>
+            <button type="button" className="rt-secondary" onClick={copyLink}>
+              {t.copyLink}
+            </button>
+          </div>
+          {copied ? <p className="rt-copied" role="status">{t.copied}</p> : null}
+        </div>
+      ) : null}
+
+      <p className="rt-trust">{t.trustLine}</p>
+    </section>
+  );
+}

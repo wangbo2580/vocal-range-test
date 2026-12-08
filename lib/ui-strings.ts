@@ -10,24 +10,70 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // chrome
+  skipToTool: "Skip to the range test",
+  menuLabel: "Menu",
+  brandName: "Vocal Range Test",
+  // tool card
+  toolAriaLabel: "Vocal range test",
+  toolHint: "Sing from your lowest note up to your highest, holding each note a second or two. Your range lights up on the keys.",
+  keyboardAria: "Piano keyboard from C2 to C6; notes you hold light up",
+  trustLine: "Your voice never leaves your device — the test runs in your browser and nothing is uploaded.",
+  startNotReady: "Add your microphone to start",
+  startReady: "Start the test",
+  startStop: "Stop and see my range",
+  manualLink: "Already know your notes? Enter them by hand",
+  micDenied: "We could not reach your microphone. Enter your notes by hand below — the range comes out the same.",
+  tooFewNotes: "Not enough held notes yet. Hold each note for a second or two, or enter your notes by hand below.",
+  listening: "Listening — hold each note for a second so it counts.",
+  lowestNoteLabel: "Lowest note",
+  highestNoteLabel: "Highest note",
+  computeRange: "Compute range",
+  swapped: "Your highest note was below your lowest, so we swapped them.",
+  resultLowest: "Lowest note",
+  resultHighest: "Highest note",
+  resultSemitones: "Semitones",
+  resultOctaves: "Octaves",
+  vtypeLead: "Closest voice type by range",
+  vtypeNote: " — your range overlaps this band clearly more than its neighbours. A short test is a hint, not a teacher's verdict.",
+  downloadCard: "Download result card",
+  copyLink: "Copy result link",
+  copied: "Copied — the link scrolls back to your result.",
+  cardTitle: "My vocal range",
+  cardFooter: "vocalrangetest.test",
+  // pricing page
+  recommendedNote: "Recommended",
+  proCta: "Start Pro",
+  yearlyCta: "Choose yearly",
+  passCta: "Buy the pass",
+  freeCta: "Take the free test",
+  comingSoon: "Checkout opens when the owner connects payments — take the free test meanwhile.",
+  compareHeader: "What changes",
+  // contact form
+  emailLabel: "Your email (for the reply)",
+  subjectLabel: "Subject",
+  messageLabel: "Your message",
+  sendLabel: "Send a message",
+  sendingLabel: "Sending…",
+  statusSending: "Sending your message…",
+  statusStored: "Thanks — your message is stored and we will reply by email.",
+  statusError: "Could not store the message. Please try again.",
+  statusNetwork: "Could not reach the server. Please try again.",
+  subjectResult: "A result that looks wrong",
+  subjectBilling: "Plans, billing and refunds",
+  subjectPrivacy: "Privacy and deletion requests",
+  subjectOther: "Something else",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
 /** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
+ * for that market, not translated word for word. A key left out shows the
+ * primary text, which QA reports on that locale's pages. */
 const translations: Record<string, Partial<UiStrings>> = {
 };
 

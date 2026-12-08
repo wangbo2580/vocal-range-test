@@ -110,10 +110,21 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+import { handleApi } from "./backend/api.mjs";
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // The site's own API. Static serving never answers these paths; each
+    // module's handler owns its paths and its errors.
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      const api = await handleApi(request, env);
+      const apiHeaders = new Headers(api.headers);
+      apiHeaders.set("X-Content-Type-Options", "nosniff");
+      if (env.CF_VERSION_METADATA?.id) apiHeaders.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
+      return new Response(api.body, { status: api.status, statusText: api.statusText, headers: apiHeaders });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

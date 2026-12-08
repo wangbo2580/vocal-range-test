@@ -1,0 +1,24 @@
+// Dispatcher: worker.mjs calls handleApi for every /api/… request before it
+// touches the static assets. Each module owns its own path family and answers
+// its own 404.
+import { handleAuth } from "./auth.mjs";
+import { handleContact } from "./contact.mjs";
+import { handlePay } from "./pay.mjs";
+import { handlePlan } from "./plan.mjs";
+import { handleResults } from "./results.mjs";
+import { err } from "./util.mjs";
+
+export async function handleApi(request, env) {
+  let path = "";
+  try {
+    path = new URL(request.url).pathname;
+  } catch {
+    return err(400, "bad_request");
+  }
+  if (path === "/api/_site/contact") return handleContact(request, env);
+  if (path.startsWith("/api/auth/")) return handleAuth(request, env, path);
+  if (path.startsWith("/api/pay/")) return handlePay(request, env, path);
+  if (path === "/api/results") return handleResults(request, env);
+  if (path.startsWith("/api/plan")) return handlePlan(request, env, path);
+  return err(404, "not_found");
+}

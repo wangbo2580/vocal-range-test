@@ -1,0 +1,77 @@
+// Shared helpers for the site's Worker API routes.
+
+export function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
+export function err(status, code, extra = {}) {
+  return json({ error: code, ...extra }, status);
+}
+
+export async function readJson(request) {
+  try {
+    const body = await request.json();
+    return body && typeof body === "object" ? body : {};
+  } catch {
+    return {};
+  }
+}
+
+const rateBuckets = new Map();
+
+// In-Worker rate limit per visitor (contact form, auth, result saves).
+// Best effort per isolate; D1-backed persistence is not needed for abuse
+// damping, and the contract calls for Worker-local coverage.
+export function rateLimit(key, limit, windowSeconds) {
+  const now = Date.now();
+  const bucket = rateBuckets.get(key);
+  if (!bucket || now > bucket.until) {
+    rateBuckets.set(key, { count: 1, until: now + windowSeconds * 1000 });
+    return true;
+  }
+  bucket.count += 1;
+  return bucket.count <= limit;
+}
+
+export function visitorKey(request) {
+  return request.headers.get("CF-Connecting-IP") ?? "unknown";
+}
+
+export function cookieValue(request, name) {
+  const header = request.headers.get("Cookie") ?? "";
+  for (const part of header.split(";")) {
+    const [k, ...rest] = part.trim().split("=");
+    if (k === name) return decodeURIComponent(rest.join("="));
+  }
+  return null;
+}
+
+export function setCookie(name, value, maxAgeSeconds, extra = "") {
+  const parts = [`${name}=${encodeURIComponent(value)}`, "Path=/", "HttpOnly", "SameSite=Lax", `Max-Age=${maxAgeSeconds}`];
+  if (extra) parts.push(extra);
+  return parts.join("; ");
+}
+
+export function nowIso() {
+  return new Date().toISOString();
+}
+
+// Scientific pitch notation: A2, C#4, Fb3 …
+const NOTE_RE = /^([A-G])(#|b)(-?\d)$/;
+
+export function noteToSemitone(note) {
+  const m = NOTE_RE.exec(String(note ?? "").trim());
+  if (!m) return null;
+  const base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]];
+  const alter = m[2] === "#" ? 1 : -1;
+  return (Number(m[3]) + 1) * 12 + base + alter;
+}
+
+export function semitoneToNote(semi) {
+  const names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  const octave = Math.floor(semi / 12) - 1;
+  return `${names[semi % 12]}${octave}`;
+}

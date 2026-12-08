@@ -136,7 +136,7 @@
         },
         {
           "title": "Retest and watch it move",
-          "body": "Your range changes with warm-up, practice and rest. Save your result as a baseline on your own device, then retest and compare. The plans on the [pricing page](/pricing/) add a daily practice plan built from your own range and track your retests on one chart."
+          "body": "Your range changes with warm-up, practice and rest. Retest after warming up or a few weeks of practice and compare against your last result card, or copy the result link to keep this test's range for later. The plans on the [pricing page](/pricing/) add a daily practice plan built from your own range and track your retests on one chart."
         },
         {
           "title": "Something looks off?",
@@ -157,7 +157,7 @@
     },
     {
       "question": "Does my audio leave my device?",
-      "answer": "No. Pitch detection runs in your browser and your voice is never recorded or uploaded. Only you see your results, and the only data kept is a baseline you choose to save, which stays in your browser."
+      "answer": "No. Pitch detection runs in your browser and your voice is never recorded or uploaded. Only you see your results, and nothing about them is stored: the result card downloads to your own device, and a copied result link carries your range in its address."
     },
     {
       "question": "What counts as my lowest note?",
@@ -207,7 +207,7 @@
             "name": "Does my audio leave my device?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Pitch detection runs in your browser and your voice is never recorded or uploaded. Only you see your results, and the only data kept is a baseline you choose to save, which stays in your browser."
+              "text": "No. Pitch detection runs in your browser and your voice is never recorded or uploaded. Only you see your results, and nothing about them is stored: the result card downloads to your own device, and a copied result link carries your range in its address."
             }
           },
           {

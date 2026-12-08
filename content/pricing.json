@@ -61,7 +61,8 @@
               "Price",
               "$0",
               "$5.99/mo",
-              "$59.99/yr"
+              "$59.99/yr",
+              "$4.99 once"
             ],
             "status": "working",
             "recordKey": "cmp-price",
@@ -72,7 +73,8 @@
               "Daily practice plan from your range",
               "None",
               "Yes, recalibrated on every retest",
-              "Yes"
+              "Yes",
+              "Yes, inside your 30 days"
             ],
             "status": "working",
             "recordKey": "cmp-plan",
@@ -82,6 +84,7 @@
             "cells": [
               "Progress tracking across retests",
               "None",
+              "Yes",
               "Yes",
               "Yes"
             ],
@@ -94,7 +97,8 @@
               "Saved baselines",
               "1",
               "12",
-              "36"
+              "36",
+              "2"
             ],
             "status": "working",
             "recordKey": "cmp-baselines",
@@ -105,7 +109,8 @@
               "Renews",
               "Never",
               "Monthly",
-              "Yearly"
+              "Yearly",
+              "Never"
             ],
             "status": "working",
             "recordKey": "cmp-renew",
