@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-08 · 本站视觉体系已定稿：暖黑舞台底 #171210 + 象牙 #F3EAE0 + 黄铜 #E8A23C，签名母题为工具卡顶沿的 C2–C6 键盘条（检测中逐键点亮，结果点亮两端）；手机端顺序为标题→两行 lede→工具卡→照片，手动入口是工具卡内的安静链接。 — why: 首轮渲染实测手机端主按钮落到 972px（首屏 844px 之外）、控件缺态、结果无入场动效，修复已全部写回 design_system 与 visual_recipe.css，后续 build/QA 按契约测量，不要再按旧草图重画首页。 (from run_f5242d06-e46-design)

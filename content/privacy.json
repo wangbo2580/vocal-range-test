@@ -1,0 +1,48 @@
+{
+  "title": "Privacy Policy – Vocal Range Test",
+  "description": "How Vocal Range Test handles data: pitch analysis runs in your browser, no microphone audio is uploaded, and no account is required.",
+  "h1": "Privacy Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What the tool collects",
+      "body": "Vocal Range Test listens to your microphone only to measure pitch while you sing. The audio is analysed in your browser and never uploaded: no sound recording leaves your device.",
+      "items": [
+        {
+          "title": "No audio upload",
+          "body": "Microphone input stays local. The tool reads pitch in real time and keeps only the note names, such as your lowest and highest note, needed to show your result."
+        },
+        {
+          "title": "No account needed",
+          "body": "You can run a range test without signing in. Nothing about your voice is tied to a named profile unless you choose to save a baseline in the browser."
+        }
+      ]
+    },
+    {
+      "id": "browser-storage",
+      "title": "Data kept in your browser",
+      "body": "Saved baselines and past results are stored on your own device, in your browser's local storage. Clearing your browser data removes them completely. Pro plans keep baselines server-side so they survive a new device; those entries hold note names and dates, never audio."
+    },
+    {
+      "id": "contact-data",
+      "title": "Messages you send us",
+      "body": "If you write through the contact form, we keep your message and the details you include so we can reply. We do not use them for marketing and we do not share them with anyone else."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If this policy changes, the updated version appears on this page with a new date. Questions about privacy go through the form on our contact page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Range Test"
+    }
+  }
+}

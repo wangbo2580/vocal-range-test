@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-08T15:48:22.248Z",
+  "assets": {
+    "/images/hero-singer.png": {
+      "path": "/images/hero-singer.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#170d09",
+        "#0a0806",
+        "#25130c",
+        "#1b120c",
+        "#3b2d25"
+      ],
+      "contentDescription": "A woman with dark curly hair sings into a studio condenser microphone with pop filter in a dim, warmly lit room.",
+      "subjectTags": [
+        "singing",
+        "microphone",
+        "studio",
+        "woman",
+        "music"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T15:48:22.248Z",
+      "sourceEtag": "829e644626c78032a1c8ac7b36ce4d94"
+    },
+    "/images/how-it-works-singing.png": {
+      "path": "/images/how-it-works-singing.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#7b7978",
+        "#4a474a",
+        "#9d9a96",
+        "#5d5968",
+        "#a7a5a1"
+      ],
+      "contentDescription": "A woman wearing headphones sings into a handheld microphone in a living room, gesturing with her free hand.",
+      "subjectTags": [
+        "singing",
+        "headphones",
+        "microphone",
+        "home",
+        "woman"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T15:48:22.248Z",
+      "sourceEtag": "4b26ec230f6757a388388f2c5c909c14"
+    },
+    "/images/result-practice.png": {
+      "path": "/images/result-practice.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#14050c",
+        "#090509",
+        "#181418",
+        "#161923",
+        "#242423"
+      ],
+      "contentDescription": "A woman in a patterned shawl plays an electronic keyboard beside a microphone in a dimly lit room with red curtains.",
+      "subjectTags": [
+        "keyboard",
+        "singing",
+        "woman",
+        "microphone",
+        "performance"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T15:48:22.248Z",
+      "sourceEtag": "012f455d65ca2304a51e309169271051"
+    },
+    "/images/voice-type-choir.png": {
+      "path": "/images/voice-type-choir.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#080608",
+        "#191314",
+        "#241918",
+        "#130e11",
+        "#140e0e"
+      ],
+      "contentDescription": "A mixed choir in dark clothing sings from folders while a conductor's hands and sheet music are visible in the foreground.",
+      "subjectTags": [
+        "choir",
+        "singing",
+        "conductor",
+        "sheet-music",
+        "rehearsal"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "section-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T15:48:22.248Z",
+      "sourceEtag": "7c88b525ae5305637227bb0a90a9b5cb"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-08T15:48:22.248Z"
+  }
+}

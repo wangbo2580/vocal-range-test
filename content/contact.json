@@ -1,0 +1,49 @@
+{
+  "title": "Contact – Vocal Range Test",
+  "description": "Reach the team behind Vocal Range Test: report a wrong range result, ask about a plan or billing, or request deletion of your saved data.",
+  "h1": "Contact Vocal Range Test",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "write-to-us",
+      "title": "Write to us",
+      "body": "Use the form below. It reaches the site's owner directly, and most messages get an answer within two business days. Tell us what you need and include the details listed under each subject below."
+    },
+    {
+      "id": "wrong-result",
+      "title": "A result that looks wrong",
+      "body": "If your range test came back with a note name, an octave span or a voice type that does not match what you hear, write and tell us the two notes you got (for example C3 to G5) and what you expected. Note names in scientific pitch notation help most — if you are unsure, just say the lowest and highest note as you know them."
+    },
+    {
+      "id": "billing",
+      "title": "Plans, billing and refunds",
+      "body": "Questions about Pro, the 30-Day Practice Pass, a renewal charge or a refund go here too. Include the email address you paid with and the date of the charge. Refund terms are on the refund policy page."
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Privacy and deletion requests",
+      "body": "You can ask what data we hold about you or ask for it to be deleted. Say which email address the purchase or saved baselines belong to and we will remove them and confirm."
+    },
+    {
+      "id": "not-covered",
+      "title": "What we cannot help with",
+      "body": "We cannot coach your voice, diagnose a health problem, or judge a recording you send for feedback. The tool measures range; for training and vocal health, a qualified teacher is the right place to go."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Range Test"
+    }
+  }
+}
