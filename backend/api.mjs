@@ -3,6 +3,7 @@
 // its own 404.
 import { handleAuth } from "./auth.mjs";
 import { handleContact } from "./contact.mjs";
+import { handleEvents } from "./events.mjs";
 import { handlePay } from "./pay.mjs";
 import { handlePlan } from "./plan.mjs";
 import { handleResults } from "./results.mjs";
@@ -16,6 +17,7 @@ export async function handleApi(request, env) {
     return err(400, "bad_request");
   }
   if (path === "/api/_site/contact") return handleContact(request, env);
+  if (path === "/api/_site/events") return handleEvents(request, env);
   if (path.startsWith("/api/auth/")) return handleAuth(request, env, path);
   if (path.startsWith("/api/pay/")) return handlePay(request, env, path);
   if (path === "/api/results") return handleResults(request, env);

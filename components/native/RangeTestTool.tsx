@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
+import { trackEvent, trackTask } from "@/lib/telemetry";
 import "./range-tool.css";
 
 const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
@@ -137,6 +138,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
   const analyzeRecording = useCallback(async (file: File) => {
     setMessage(t.analyzing);
     setPhase("working");
+    trackTask("task_start", { mode: "recording" });
     setManualComputed(false);
     setSwapped(false);
     heldRef.current = new Set();
@@ -180,6 +182,12 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         return;
       }
       setResult({ lo: notes[0], hi: notes[notes.length - 1] });
+      trackTask("task_complete", {
+        mode: "recording",
+        lowest: midiToName(notes[0]),
+        highest: midiToName(notes[notes.length - 1]),
+        semitones: notes[notes.length - 1] - notes[0],
+      });
       setManualOpen(false);
       setPhase("result");
       setMessage("");
@@ -215,6 +223,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       return;
     }
     const ctx = new AudioContext();
+    trackTask("task_start", { mode: "mic" });
     const source = ctx.createMediaStreamSource(stream);
     const analyser = ctx.createAnalyser();
     analyser.fftSize = 2048;
@@ -270,6 +279,12 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       return;
     }
     setResult({ lo: notes[0], hi: notes[notes.length - 1] });
+    trackTask("task_complete", {
+      mode: "mic",
+      lowest: midiToName(notes[0]),
+      highest: midiToName(notes[notes.length - 1]),
+      semitones: notes[notes.length - 1] - notes[0],
+    });
     setManualComputed(false);
     setSwapped(false);
     setPhase("result");
@@ -302,6 +317,13 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       setSwapped(false);
     }
     setResult({ lo, hi });
+    trackTask("task_start", { mode: "manual" });
+    trackTask("task_complete", {
+      mode: "manual",
+      lowest: midiToName(lo),
+      highest: midiToName(hi),
+      semitones: hi - lo,
+    });
     setManualComputed(true);
     setPhase("result");
     setMessage("");
@@ -332,6 +354,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
 
   const downloadCard = useCallback(() => {
     if (!result) return;
+    trackEvent("export", { format: "png", mode: manualComputed ? "manual" : "test" });
     const lo = midiToName(result.lo);
     const hi = midiToName(result.hi);
     const semis = result.hi - result.lo;
