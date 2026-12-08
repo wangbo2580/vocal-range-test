@@ -73,7 +73,9 @@ export default function HomePage({ config, content }: Props) {
         </Container>
 
         <Container>
-          <div id="range-test">
+          <div>
+            {/* The tool's own <section> carries id="range-test" (and data-state);
+                a wrapper with the same id would shadow it for #range-test queries. */}
             <RangeTestTool strings={strings} />
           </div>
         </Container>

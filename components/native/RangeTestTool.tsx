@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import "./range-tool.css";
 
@@ -66,10 +66,12 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
   const [swapped, setSwapped] = useState(false);
   const [manualComputed, setManualComputed] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [recName, setRecName] = useState("");
 
   const audioRef = useRef<{ ctx: AudioContext; stream: MediaStream; raf: number } | null>(null);
   const detectRef = useRef<{ candidate: number; since: number } | null>(null);
   const heldRef = useRef<Set<number>>(new Set());
+  const fileRef = useRef<File | null>(null);
 
   const stopAudio = useCallback(() => {
     const audio = audioRef.current;
@@ -130,12 +132,77 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
     return 69 + 12 * Math.log2(freq / 440);
   }, []);
 
+  // The no-microphone path: the same detector runs over windows of a decoded
+  // recording, accumulating held time per note exactly as live mic frames do.
+  const analyzeRecording = useCallback(async (file: File) => {
+    setMessage(t.analyzing);
+    setPhase("working");
+    setManualComputed(false);
+    setSwapped(false);
+    heldRef.current = new Set();
+    setHeld([]);
+    let ctx: AudioContext | null = null;
+    try {
+      const bytes = await file.arrayBuffer();
+      ctx = new AudioContext();
+      const decoded = await ctx.decodeAudioData(bytes);
+      const data = decoded.getChannelData(0);
+      const rate = decoded.sampleRate;
+      const win = 2048;
+      const hopMs = 25;
+      // A window needs half its length of audio, so short clips still get
+      // analyzed; on long recordings the hop widens so the pass stays quick
+      // (never more than about 1200 windows).
+      const hop = Math.max(
+        1,
+        Math.round((rate * hopMs) / 1000),
+        Math.ceil((data.length - win / 2) / 1200),
+      );
+      const holdMs = new Map<number, number>();
+      for (let start = 0; start + win / 2 <= data.length; start += hop) {
+        const midi = detectPitch(data.subarray(start, Math.min(start + win, data.length)), rate);
+        if (midi < 0) continue;
+        const rounded = Math.round(midi);
+        setLiveMidi(rounded);
+        const total = (holdMs.get(rounded) ?? 0) + hopMs;
+        holdMs.set(rounded, total);
+        if (total >= HOLD_MS && !heldRef.current.has(rounded)) {
+          heldRef.current.add(rounded);
+          setHeld([...heldRef.current].sort((a, b) => a - b));
+        }
+      }
+      const notes = [...heldRef.current].sort((a, b) => a - b);
+      stopAudio();
+      if (notes.length < 1) {
+        setPhase("error");
+        setManualOpen(true);
+        setMessage(t.recordingNoNotes);
+        return;
+      }
+      setResult({ lo: notes[0], hi: notes[notes.length - 1] });
+      setManualOpen(false);
+      setPhase("result");
+      setMessage("");
+    } catch {
+      stopAudio();
+      setPhase("error");
+      setManualOpen(true);
+      setMessage(t.recordingFailed);
+    }
+  }, [detectPitch, stopAudio, t]);
+
   const startTest = useCallback(async () => {
     setMessage("");
     setHeld([]);
     setManualComputed(false);
     setSwapped(false);
     heldRef.current = new Set();
+    const picked = fileRef.current;
+    if (picked) {
+      // A recording was chosen in the upload row: analyze it instead of the mic.
+      void analyzeRecording(picked);
+      return;
+    }
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({
@@ -191,7 +258,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
     audioRef.current = { ctx, stream, raf: requestAnimationFrame(tick) };
     setPhase("working");
     setMessage(t.listening);
-  }, [detectPitch, t]);
+  }, [analyzeRecording, detectPitch, t]);
 
   const finish = useCallback((auto = false) => {
     stopAudio();
@@ -239,6 +306,17 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
     setPhase("result");
     setMessage("");
   }, [hiSel, loSel]);
+
+  const onRecordingChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0] ?? null;
+    fileRef.current = file;
+    setRecName(file ? file.name : "");
+  }, []);
+
+  const analyzeClick = useCallback(() => {
+    const file = fileRef.current;
+    if (file) void analyzeRecording(file);
+  }, [analyzeRecording]);
 
   const copyLink = useCallback(() => {
     if (!result) return;
@@ -354,6 +432,21 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         </button>
         <button type="button" className="rt-manual-btn" onClick={() => setManualOpen((open) => !open)} aria-expanded={manualOpen} aria-controls="manual-panel">
           {t.manualLink}
+        </button>
+      </div>
+
+      <div className="rt-upload" data-upload-state={phase === "error" ? "attention" : phase === "working" ? "working" : "idle"}>
+        <label className="rt-upload-label" htmlFor="recordingInput">{t.uploadLabel}</label>
+        <input
+          type="file"
+          id="recordingInput"
+          className="rt-upload-input"
+          accept="audio/*"
+          data-tool-input="recording"
+          onChange={onRecordingChange}
+        />
+        <button type="button" className="rt-secondary" onClick={analyzeClick} disabled={!recName || phase === "working"}>
+          {t.analyzeRecording}
         </button>
       </div>
 
