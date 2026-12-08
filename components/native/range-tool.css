@@ -159,6 +159,17 @@
 .rt-secondary:hover { border-color: var(--accent, #E8A23C); background: var(--surface-2, #171210); }
 .rt-secondary:active { background: var(--accent-soft, #3a2f1c); }
 .rt-secondary:focus-visible { outline: 2px solid var(--accent, #E8A23C); outline-offset: 2px; }
+.rt-manual-out {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--accent, #E8A23C);
+  background: var(--surface-2, #171210);
+  color: var(--text-muted, #d8cabb);
+  font: 500 0.95rem var(--font-text, system-ui, sans-serif);
+  line-height: 1.5;
+}
+.rt-manual-out strong { color: var(--text, #f3eae0); }
 
 /* ---- result ---- */
 .rt-result {

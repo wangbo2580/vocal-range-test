@@ -63,6 +63,8 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
   const [manualOpen, setManualOpen] = useState(false);
   const [loSel, setLoSel] = useState("A2");
   const [hiSel, setHiSel] = useState("G4");
+  const [swapped, setSwapped] = useState(false);
+  const [manualComputed, setManualComputed] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const audioRef = useRef<{ ctx: AudioContext; stream: MediaStream; raf: number } | null>(null);
@@ -90,6 +92,8 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
     const hi = Number(nameToMidi(params.get("hi") ?? ""));
     if (Number.isFinite(lo) && Number.isFinite(hi) && hi >= lo) {
       setResult({ lo, hi });
+      setManualComputed(false);
+      setSwapped(false);
       setPhase("result");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -129,6 +133,8 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
   const startTest = useCallback(async () => {
     setMessage("");
     setHeld([]);
+    setManualComputed(false);
+    setSwapped(false);
     heldRef.current = new Set();
     let stream: MediaStream;
     try {
@@ -176,10 +182,10 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         setLiveMidi(null);
       }
       if (heldRef.current.size > 0 && now - lastNew >= QUIET_MS) {
-        finishRef.current();
+        finishRef.current(true);
         return;
       }
-      if (now - startedAt > 180_000) finishRef.current();
+      if (now - startedAt > 180_000) finishRef.current(true);
       else audioRef.current = { ...audioRef.current!, raf: requestAnimationFrame(tick) };
     };
     audioRef.current = { ctx, stream, raf: requestAnimationFrame(tick) };
@@ -187,7 +193,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
     setMessage(t.listening);
   }, [detectPitch, t]);
 
-  const finish = useCallback(() => {
+  const finish = useCallback((auto = false) => {
     stopAudio();
     const notes = [...heldRef.current].sort((a, b) => a - b);
     if (notes.length < 1) {
@@ -197,8 +203,13 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       return;
     }
     setResult({ lo: notes[0], hi: notes[notes.length - 1] });
+    setManualComputed(false);
+    setSwapped(false);
     setPhase("result");
-    setMessage("");
+    // A visitor who pressed Stop needs no explanation; one the test finished
+    // for should know why, and that a single held note is not yet a range.
+    setMessage(auto ? (notes.length === 1 ? `${t.autoStop} ${t.oneNoteHint}` : t.autoStop) : "");
+    setManualOpen(true);
   }, [stopAudio, t]);
 
   const finishRef = useRef(finish);
@@ -210,18 +221,24 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
   }, [finish, phase, startTest]);
 
   const computeManual = useCallback(() => {
-    let lo = nameToMidi(loSel);
-    let hi = nameToMidi(hiSel);
+    // Read the selects from the DOM: automated runs (and a visitor who changed
+    // a select in the same tick) hold the truth there.
+    const loRaw = (document.getElementById("loSel") as HTMLSelectElement | null)?.value ?? loSel;
+    const hiRaw = (document.getElementById("hiSel") as HTMLSelectElement | null)?.value ?? hiSel;
+    let lo = nameToMidi(loRaw);
+    let hi = nameToMidi(hiRaw);
     if (!Number.isFinite(lo) || !Number.isFinite(hi)) return;
     if (hi < lo) {
       [lo, hi] = [hi, lo];
-      setMessage(t.swapped);
+      setSwapped(true);
     } else {
-      setMessage("");
+      setSwapped(false);
     }
     setResult({ lo, hi });
+    setManualComputed(true);
     setPhase("result");
-  }, [hiSel, loSel, t]);
+    setMessage("");
+  }, [hiSel, loSel]);
 
   const copyLink = useCallback(() => {
     if (!result) return;
@@ -308,7 +325,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
   return (
     <section className="rt-card" id="range-test" aria-label={t.toolAriaLabel} data-tool="mic-range-test" data-capability="mic-range-test" data-operation="pitch-detect" data-state={phase === "result" ? "result" : phase}>
       <div className="rt-kbdwrap">
-        <svg className="kbd" viewBox="0 0 1000 110" role="img" aria-label={t.keyboardAria} data-tool-output="keyboard">
+        <svg className="kbd" viewBox="0 0 1000 110" role="img" aria-label={t.keyboardAria}>
           {keys.whites.map((m) => (
             <rect key={m} className={`w${litSet.has(m) ? " live" : ""}`} x={keys.whiteW * keys.whites.indexOf(m)} y={0} width={keys.whiteW - 1.5} height={110} rx={3} />
           ))}
@@ -335,7 +352,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         >
           {primaryLabel}
         </button>
-        <button type="button" className="rt-manual-btn" onClick={() => setManualOpen((open) => !open)} aria-expanded={manualOpen}>
+        <button type="button" className="rt-manual-btn" onClick={() => setManualOpen((open) => !open)} aria-expanded={manualOpen} aria-controls="manual-panel">
           {t.manualLink}
         </button>
       </div>
@@ -346,7 +363,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         </p>
       ) : null}
 
-      <div className="manual" id="manual-panel" data-open={manualOpen || phase === "error" ? "" : undefined} data-tool="manual-range-test" data-capability="manual-range-test" data-operation="pitch-detect">
+      <div className="manual" id="manual-panel" data-open={manualOpen || phase === "error" ? "" : undefined} data-tool="manual-range-test" data-capability="manual-range-test" data-operation="pitch-detect" data-state={manualComputed && phase === "result" ? "result" : undefined}>
         <div className="rt-field">
           <label htmlFor="loSel">{t.lowestNoteLabel}</label>
           <select id="loSel" data-tool-input="lowest-note" value={loSel} onChange={(event) => setLoSel(event.target.value)}>
@@ -363,9 +380,15 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
             ))}
           </select>
         </div>
-        <button type="button" className="rt-secondary" id="computeBtn" onClick={computeManual}>
+        <button type="button" className="rt-secondary" id="computeBtn" data-jtbd-action="pitch-detect" onClick={computeManual}>
           {t.computeRange}
         </button>
+        {manualComputed && phase === "result" && result ? (
+          <p className="rt-manual-out" role="status" aria-live="polite" data-tool-output="manual-result">
+            {swapped ? `${t.swapped} ` : ""}
+            {t.resultLowest}: {resultLo} · {t.resultHighest}: {resultHi} · {t.resultSemitones}: {resultSemis} · {t.resultOctaves}: {resultOctaves}
+          </p>
+        ) : null}
       </div>
 
       {phase === "result" && result ? (

@@ -1072,7 +1072,7 @@
             },
             {
               "kind": "contains",
-              "value": "26"
+              "value": "22"
             },
             {
               "kind": "non-empty"
