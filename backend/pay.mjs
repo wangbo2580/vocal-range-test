@@ -1,7 +1,8 @@
 // Payment-platform routes. This site launches free first: the owner's Waffo
 // credentials are not connected yet, so no page links here. When the keys go
 // on the Worker these routes turn on; until then every selling route answers
-// 503 payment_not_connected, and /api/pay/plan answers the tier limits from
+// 503 payments_not_ready (the platform's canonical owner-setup code), and
+// /api/pay/plan answers the tier limits from
 // the plans table (the contract's public tier facts).
 import { json, err, readJson, nowIso } from "./util.mjs";
 import { userForRequest, entitlementsForUser } from "./auth.mjs";
@@ -47,7 +48,7 @@ export async function handlePay(request, env, path) {
 
   // Selling routes: the Waffo checkout, return landing, portal and webhook.
   // Without the owner's credentials nothing is sold and nothing is charged.
-  if (!credsReady(env)) return err(503, "payment_not_connected");
+  if (!credsReady(env)) return err(503, "payments_not_ready");
 
   const { WaffoPancake, verifyWebhook } = await import("@waffo/pancake-ts");
   const client = new WaffoPancake({ merchantId: env.WAFFO_MERCHANT_ID, privateKey: env.WAFFO_PRIVATE_KEY });
