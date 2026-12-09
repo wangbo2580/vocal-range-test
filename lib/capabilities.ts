@@ -5,61 +5,86 @@ import { run as textTransform } from "./capability-ops/text-transform";
 export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
-    "title": "Send a contact message",
-    "summary": "The contact form posts a message to the site owner and confirms it was sent.",
+    "title": "Send a message to the owner",
+    "summary": "The contact page's message form: the browser-side handling of the visitor's message text (trim, strip markup, collapse whitespace) before the site's contact handler delivers it.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
-        "trim",
-        "collapse-whitespace"
+        "strip-html",
+        "collapse-whitespace",
+        "trim"
       ],
       "sourceInput": "message"
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "Messages are kept only to reply, never used for marketing.",
+    "privacyNote": "The message and reply address go only to the site owner through the site's contact handler; nothing is published.",
     "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Your name",
+        "required": true
+      },
       {
         "id": "email",
         "kind": "text",
-        "label": "Your email",
+        "label": "Reply address",
         "required": true
+      },
+      {
+        "id": "topic",
+        "kind": "select",
+        "label": "What is this about?",
+        "required": true,
+        "options": [
+          {
+            "value": "result",
+            "label": "A range result that looks off"
+          },
+          {
+            "value": "billing",
+            "label": "A plan or billing question"
+          },
+          {
+            "value": "privacy",
+            "label": "A privacy or deletion request"
+          },
+          {
+            "value": "feature",
+            "label": "A feature you wish the test had"
+          }
+        ]
       },
       {
         "id": "message",
         "kind": "text",
         "label": "Your message",
         "required": true
-      },
-      {
-        "id": "paid-email",
-        "kind": "text",
-        "label": "Email you paid with (billing only)"
       }
     ],
     "outputs": [
       {
         "kind": "text",
-        "label": "Confirmation"
+        "label": "Status line"
       }
     ],
     "states": {
-      "idle": "form ready",
-      "working": "sending",
-      "success": "message sent confirmation inline",
-      "error": "inline error naming what to fix",
-      "empty": "required fields marked"
+      "idle": "Form ready, status line quiet",
+      "working": "Sending…",
+      "success": "Message sent — we answer within a few business days",
+      "error": "Names the missing or invalid field",
+      "empty": "All fields quiet"
     },
     "validation": [
       {
-        "id": "email-format",
-        "rule": "email must contain @",
-        "message": "Enter the email we should reply to."
+        "id": "email-shape",
+        "rule": "email matches a name@host shape",
+        "message": "Add a reply address we can answer"
       }
     ],
     "limits": {
-      "maxInputBytes": 20000,
-      "notes": "one message per submission"
+      "notes": "Rendered by the site's contact form component (data-shipsite-contact); the transform prepares the message text client-side."
     },
     "telemetry": [
       "contact-submit"

@@ -1,34 +1,65 @@
 {
   "title": "Terms of Service – Vocal Range Test",
-  "description": "The terms for using Vocal Range Test: what the tool provides, what its voice-type estimate means, and the rules for paid plans.",
+  "description": "The terms for using Vocal Range Test: how the browser-based range test works, what paid plans include, and the limits of the voice-type estimate.",
   "h1": "Terms of Service",
-  "heroText": "",
-  "ctas": [],
-  "sections": [
+  "heroText": "These terms govern your use of Vocal Range Test, including the free browser test and any paid plan you buy. By using the site you agree to them.",
+  "ctas": [
     {
-      "id": "using-the-tool",
-      "title": "Using the tool",
-      "body": "Vocal Range Test measures the lowest and highest sustained pitches you sing into your microphone, or the same range from two note names you enter by hand. It reports semitones, octave span and a voice-type estimate. The tool is free to use in your browser; the paid plans on the pricing page add practice features and saved baselines."
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": true
     },
     {
-      "id": "estimates-not-advice",
-      "title": "Results are estimates, not voice training",
-      "body": "A voice-type estimate such as mezzo-soprano or bass is a starting reference based on your measured extremes and where your voice sits most comfortably. It is not a diagnosis, and it is not a substitute for a qualified teacher. Falsetto notes are not counted as your top range unless you sustain them the same way; singers vary, and one test does not fix a voice type forever."
+      "label": "Read the refund policy",
+      "href": "/refund-policy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "service",
+      "title": "What the service does",
+      "body": "Vocal Range Test detects the lowest and highest sustained pitches you sing into your microphone and reports your range in scientific pitch notation, with a semitone and octave count and a voice-type estimate.",
+      "items": [
+        {
+          "title": "A guide, not a verdict",
+          "body": "The voice-type estimate (soprano, mezzo-soprano, tenor, bass and so on) is a hedged estimate from one session. Warm-up, technique and a falsetto attempt at the top all change the measured result."
+        },
+        {
+          "title": "Not professional advice",
+          "body": "The result is for singers' self-understanding. It is not a medical or clinical assessment, and it is not a substitute for a qualified teacher or doctor."
+        }
+      ]
+    },
+    {
+      "id": "free-and-paid",
+      "title": "Free use and paid plans",
+      "body": "The range test in your browser is free. Paid plans add practice days, retest recalibrations and saved baselines; the plans and their limits are listed on the pricing page.",
+      "items": [
+        {
+          "title": "Billing",
+          "body": "Subscriptions renew per the billing period shown at checkout until you cancel. Cancelling stops the next charge and keeps access to the end of the paid period. One-time passes last the period stated on their card."
+        },
+        {
+          "title": "No resale",
+          "body": "A plan is for your own use. Do not resell access, share accounts or automate the service in ways that degrade it for others."
+        }
+      ]
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Use the site as it is offered: one person, one browser session at a time. Do not attempt to disrupt the service, resell access, or scrape it. Notation follows scientific pitch notation, where middle C is C4."
-    },
-    {
-      "id": "paid-plans",
-      "title": "Paid plans and billing",
-      "body": "Paid plans are billed through our payment provider at the prices shown on the pricing page. Subscriptions renew until cancelled; cancelling stops the next charge and keeps access to the end of the paid period. The 30-Day Practice Pass is a one-time purchase and does not renew. Refunds follow the refund policy page."
+      "body": "Use the site lawfully and as intended: point the microphone at your own voice, don't attempt to disrupt the service, and don't use automated tools to scrape or overload it."
     },
     {
       "id": "liability",
-      "title": "Availability and liability",
-      "body": "The site is provided as is. We aim to keep it available and accurate but do not guarantee uninterrupted service. To the extent the law allows, our liability for any claim is limited to what you paid us in the twelve months before it."
+      "title": "Disclaimers and liability",
+      "body": "The service is provided as is, without warranties of any kind. To the fullest extent the law allows, Vocal Range Test is not liable for indirect or consequential loss arising from your use of the site or your reliance on a result. Nothing here limits liability that cannot be limited by law."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and contact",
+      "body": "We may update these terms as the service changes; the current version on this page applies. Questions about the terms go through the contact form. Our Privacy Policy explains how your data is handled."
     }
   ],
   "schema": {
