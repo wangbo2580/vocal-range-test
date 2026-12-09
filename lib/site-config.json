@@ -1373,14 +1373,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1735,6 +1727,14 @@
     }
   ],
   "footerNote": "Vocal Range Test is an independent site, not affiliated with any singer, competitor or platform named on it. Results are estimates from one session — not medical advice or a teacher's verdict.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-GLSGNPKPX1"
   }
