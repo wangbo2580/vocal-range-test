@@ -39,7 +39,7 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
 
   return (
     <div className="vt-page">
-      <SiteHeader config={config} routePath={route?.path} />
+      <SiteHeader config={config} currentPath={route?.path} />
       <main id="main">
         <Container className="vt-page-head">
           <h1>{content.h1}</h1>

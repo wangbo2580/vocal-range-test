@@ -37,10 +37,10 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
   return (
     <div className="vt-page">
-      <SiteHeader config={config} routePath={route?.path} />
+      <SiteHeader config={config} currentPath={route?.path} />
       <main id="main">
         {/* First screen: title + lede | tool. Nothing else above the fold. */}
-        <div className="vt-stage vt-container">
+        <div className="vt-stage ss-container">
           <div className="vt-intro">
             <h1>{c.h1}</h1>
             <p className="vt-lede">

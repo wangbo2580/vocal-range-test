@@ -1,16 +1,22 @@
+"use client";
+
 // The site's shared chrome: the header row (brand, nav, phone menu) and the footer
 // (every top-level page, grouped, plus the small print), styled by the site's own CSS.
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Header, Footer } from "../Layout";
 import type { SiteConfig } from "@/lib/site-config";
 
-export function SiteHeader({ config, routePath }: { config: SiteConfig; routePath?: string }) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  // aria-current comes from the router, not from each page passing a path.
+  const pathname = usePathname();
+  const here = pathname ?? currentPath;
   const links = config.nav.map((item) => (
     <Link
       key={item.href}
       href={item.href}
-      aria-current={routePath === item.href ? "page" : undefined}
+      aria-current={here === item.href ? "page" : undefined}
       className="vt-nav-link"
     >
       {item.label}

@@ -11,7 +11,7 @@ export default function LegalPage({ content, config, route }: NativeRouteProps) 
   const secondary = content.ctas?.find((c) => !c.primary);
   return (
     <div className="vt-page">
-      <SiteHeader config={config} routePath={route?.path} />
+      <SiteHeader config={config} currentPath={route?.path} />
       <main id="main">
         <Container className="vt-page-head">
           <h1>{content.h1}</h1>

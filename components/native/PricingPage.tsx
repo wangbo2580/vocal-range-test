@@ -10,12 +10,6 @@ import type { NativeRouteProps } from "./registry";
 
 type PlanItem = { title: string; body: string };
 
-const CHECKOUT: Record<string, { tier: string; cta: string }> = {
-  pro: { tier: "pro", cta: "Start Pro — $5.99/month" },
-  "pro-annual": { tier: "pro-annual", cta: "Start Pro yearly — $59.99/year" },
-  "practice-pass": { tier: "practice-pass", cta: "Buy the 30-Day Pass — $4.99" },
-};
-
 export default function PricingPage({ content, config, route }: NativeRouteProps) {
   const [yearly, setYearly] = useState(false);
   const plans = (content.sections?.find((s) => s.id === "plans")?.items ?? []) as PlanItem[];
@@ -35,14 +29,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
         <Prose text={body} />
       </p>
       {tier ? (
-        <a
-          className={featured ? "ss-btn ss-btn-primary" : "ss-btn"}
-          href={`/api/pay/checkout?plan=${tier}`}
-          data-shipsite-checkout
-          data-product={tier}
-        >
-          {CHECKOUT[tier]?.cta ?? "Choose this plan"}
-        </a>
+        <p className="ss-plan-note" data-plan-soon={tier}>Paid plans open soon — nothing to buy today.</p>
       ) : (
         <a className="ss-btn" href="/">Test my range first</a>
       )}
@@ -51,7 +38,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
 
   return (
     <div className="vt-page">
-      <SiteHeader config={config} routePath={route?.path} />
+      <SiteHeader config={config} currentPath={route?.path} />
       <main id="main">
         <Container className="vt-page-head">
           <h1>{content.h1}</h1>
