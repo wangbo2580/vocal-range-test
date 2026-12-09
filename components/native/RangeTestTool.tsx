@@ -26,7 +26,7 @@ export function nameToMidi(name: string): number {
   return base[match[1]] + (match[2] ? 1 : 0) + (Number(match[3]) + 1) * 12;
 }
 
-const NOTE_OPTIONS = ["E2", "A2", "C3", "E3", "F3", "A3", "C4", "E4", "G4", "C5", "E5", "G5"];
+const NOTE_OPTIONS = Array.from({ length: HIGH_MIDI - LOW_MIDI + 1 }, (_, i) => midiToName(LOW_MIDI + i));
 
 type VoiceBand = { name: string; lo: number; hi: number };
 const VOICE_BANDS: VoiceBand[] = [
@@ -61,10 +61,13 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
   const [liveMidi, setLiveMidi] = useState<number | null>(null);
   const [result, setResult] = useState<{ lo: number; hi: number } | null>(null);
   const [message, setMessage] = useState("");
-  const [manualOpen, setManualOpen] = useState(false);
+  // The two-note calculator is open from the start: it is the path that works
+  // without a microphone, so it is always visible and pressable before any mic
+  // attempt, on every device.
   const [loSel, setLoSel] = useState("A2");
   const [hiSel, setHiSel] = useState("G4");
   const [swapped, setSwapped] = useState(false);
+  const [manualError, setManualError] = useState("");
   const [manualComputed, setManualComputed] = useState(false);
   const [copied, setCopied] = useState(false);
   const [recName, setRecName] = useState("");
@@ -177,7 +180,6 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       stopAudio();
       if (notes.length < 1) {
         setPhase("error");
-        setManualOpen(true);
         setMessage(t.recordingNoNotes);
         return;
       }
@@ -188,22 +190,40 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         highest: midiToName(notes[notes.length - 1]),
         semitones: notes[notes.length - 1] - notes[0],
       });
-      setManualOpen(false);
       setPhase("result");
       setMessage("");
     } catch {
       stopAudio();
       setPhase("error");
-      setManualOpen(true);
       setMessage(t.recordingFailed);
     }
   }, [detectPitch, stopAudio, t]);
+
+  const runExample = useCallback(() => {
+    void (async () => {
+      try {
+        const res = await fetch("/examples/gettysburg-address-64kb.mp3");
+        if (!res.ok) throw new Error("example download failed");
+        const blob = await res.blob();
+        const file = new File([blob], "gettysburg-address.mp3", { type: blob.type || "audio/mpeg" });
+        // The example loads into the same input a visitor's own recording uses,
+        // so Start (now or pressed right after) runs on the picked recording.
+        fileRef.current = file;
+        setRecName(file.name);
+        await analyzeRecording(file);
+      } catch {
+        setPhase("error");
+        setMessage(t.recordingFailed);
+      }
+    })();
+  }, [analyzeRecording, t]);
 
   const startTest = useCallback(async () => {
     setMessage("");
     setHeld([]);
     setManualComputed(false);
     setSwapped(false);
+    setManualError("");
     heldRef.current = new Set();
     const picked = fileRef.current;
     if (picked) {
@@ -218,7 +238,6 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       });
     } catch {
       setPhase("error");
-      setManualOpen(true);
       setMessage(t.micDenied);
       return;
     }
@@ -260,7 +279,6 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       if (!heardAnything && silentMs >= 450) {
         stopAudio();
         setPhase("error");
-        setManualOpen(true);
         setMessage(t.micDenied);
         return;
       }
@@ -295,7 +313,6 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       // A range needs two ends: one held note (or none) is not a result.
       stopAudio();
       setPhase("error");
-      setManualOpen(true);
       setMessage(notes.length === 1 ? `${t.autoStop} ${t.oneNoteHint}` : t.tooFewNotes);
       return;
     }
@@ -313,7 +330,6 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
     // A visitor who pressed Stop needs no explanation; one the test finished
     // for should know why, and that a single held note is not yet a range.
     setMessage(auto ? (notes.length === 1 ? `${t.autoStop} ${t.oneNoteHint}` : t.autoStop) : "");
-    setManualOpen(true);
   }, [stopAudio, t]);
 
   const finishRef = useRef(finish);
@@ -333,11 +349,17 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
     let hi = nameToMidi(hiRaw);
     if (!Number.isFinite(lo) || !Number.isFinite(hi)) return;
     if (hi < lo) {
-      [lo, hi] = [hi, lo];
-      setSwapped(true);
-    } else {
+      // An inverted pair is an invalid input, not a guess: say so at the
+      // control, keep both selects as the visitor chose them and show no result.
       setSwapped(false);
+      setResult(null);
+      setManualComputed(false);
+      setPhase("error");
+      setManualError(t.invertedNotes);
+      return;
     }
+    setSwapped(false);
+    setManualError("");
     setResult({ lo, hi });
     trackTask("task_start", { mode: "manual" });
     trackTask("task_complete", {
@@ -349,7 +371,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
     setManualComputed(true);
     setPhase("result");
     setMessage("");
-  }, [hiSel, loSel]);
+  }, [hiSel, loSel, t]);
 
   const onRecordingChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null;
@@ -409,7 +431,9 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       a.href = url;
       a.download = "vocal-range.png";
       a.click();
-      URL.revokeObjectURL(url);
+      // Revoking immediately cancels the download in WebKit (and sometimes
+      // Chromium): keep the blob URL alive until the save has started.
+      window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
     }, "image/png");
   }, [result, t]);
 
@@ -475,9 +499,6 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         >
           {primaryLabel}
         </button>
-        <button type="button" className="rt-manual-btn" onClick={() => setManualOpen((open) => !open)} aria-expanded={manualOpen} aria-controls="manual-panel">
-          {t.manualLink}
-        </button>
       </div>
 
       <div className="rt-upload" data-upload-state={phase === "error" ? "attention" : phase === "working" ? "working" : "idle"}>
@@ -493,6 +514,16 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         <button type="button" className="rt-secondary" onClick={analyzeClick} disabled={!recName || phase === "working"}>
           {t.analyzeRecording}
         </button>
+        <button
+          type="button"
+          className="rt-example-btn"
+          data-shipsite-example
+          disabled={phase === "working"}
+          onClick={runExample}
+        >
+          {t.exampleLabel}
+        </button>
+        <p className="rt-example-credit" data-shipsite-example-credit>{t.exampleCredit}</p>
       </div>
 
       {message ? (
@@ -501,7 +532,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         </p>
       ) : null}
 
-      <div className="manual" id="manual-panel" data-open={manualOpen || phase === "error" ? "" : undefined} data-tool="manual-range-test" data-capability="manual-range-test" data-operation="pitch-detect" data-state={manualComputed && phase === "result" ? "result" : undefined}>
+      <div className="manual" id="manual-panel" data-open="" data-tool="range-from-notes" data-capability="range-from-notes" data-operation="pitch-detect" data-state={manualError ? "error" : manualComputed && phase === "result" ? "result" : undefined}>
         <div className="rt-field">
           <label htmlFor="loSel">{t.lowestNoteLabel}</label>
           <select id="loSel" data-tool-input="lowest-note" value={loSel} onChange={(event) => setLoSel(event.target.value)}>
@@ -521,10 +552,15 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         <button type="button" className="rt-secondary" id="computeBtn" data-jtbd-action="pitch-detect" onClick={computeManual}>
           {t.computeRange}
         </button>
+        {manualError ? (
+          <p className="rt-msg rt-err" role="alert" data-tool-error>
+            {manualError}
+          </p>
+        ) : null}
         {manualComputed && phase === "result" && result ? (
           <p className="rt-manual-out" role="status" aria-live="polite" data-tool-output="manual-result">
             {swapped ? `${t.swapped} ` : ""}
-            {t.resultLowest}: {resultLo} · {t.resultHighest}: {resultHi} · {t.resultSemitones}: {resultSemis} · {t.resultOctaves}: {resultOctaves}
+            {resultLo} to {resultHi}: {resultSemis} semitones ({Number(((result.hi - result.lo) / 12).toFixed(1))} {result.hi - result.lo === 12 ? "octave" : "octaves"}) · {closestVoiceType(result.lo, result.hi).name}
           </p>
         ) : null}
       </div>
