@@ -16,6 +16,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     <Link
       key={item.href}
       href={item.href}
+      prefetch={false}
       aria-current={here === item.href ? "page" : undefined}
       className="vt-nav-link"
     >

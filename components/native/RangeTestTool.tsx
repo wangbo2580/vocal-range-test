@@ -20,8 +20,8 @@ export function nameToMidi(name: string): number {
   return base[match[1]] + (match[2] ? 1 : 0) + (Number(match[3]) + 1) * 12;
 }
 
-const LOW_OPTIONS = ["C2", "E2", "G2", "B2", "D3", "G3", "B3", "D4", "F4", "G4"];
-const HIGH_OPTIONS = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5", "E5", "G5", "C6"];
+const LOW_OPTIONS = ["C2", "E2", "G2", "B2", "D3", "G3", "B3", "D4", "F4", "G4", "A4", "C6"];
+const HIGH_OPTIONS = LOW_OPTIONS;
 
 type VoiceBand = { name: string; lo: number; hi: number };
 const VOICE_BANDS: VoiceBand[] = [
@@ -66,7 +66,6 @@ function cellIndex(midi: number): number {
 export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
   const [phase, setPhase] = useState<Phase>("empty");
   const [mode, setMode] = useState<Mode>("mic");
-  const [uploadOpen, setUploadOpen] = useState(true);
   const [live, setLive] = useState<Live>(null);
   const [result, setResult] = useState<{ lo: number; hi: number } | null>(null);
   const [held, setHeld] = useState<number[]>([]);
@@ -171,7 +170,6 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       const notes = [...heldRef.current].sort((a, b) => a - b);
       if (notes.length < 1) {
         setPhase("empty");
-        setUploadOpen(true);
         setMessage(`${t.noNoteTitle} ${t.noNote}`);
         return;
       }
@@ -199,21 +197,41 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         const decoded = await ctx.decodeAudioData(bytes);
         const data = decoded.getChannelData(0);
         const rate = decoded.sampleRate;
-        const win = 2048;
+        // Pitch detection works fine at ~8 kHz; decimating there first keeps
+        // the per-window autocorrelation cheap enough that a whole song's
+        // recording analyzes in seconds and the page stays responsive (the
+        // progress bar paints, the controls keep answering).
+        const step = Math.max(1, Math.round(rate / 8000));
+        const dsLen = Math.floor(data.length / step);
+        const ds = new Float32Array(dsLen);
+        for (let i = 0; i < dsLen; i += 1) {
+          let sum = 0;
+          for (let j = 0; j < step; j += 1) sum += data[i * step + j];
+          ds[i] = sum / step;
+        }
+        const dsRate = rate / step;
+        const win = 512;
         const hopMs = 25;
-        const hop = Math.max(
-          1,
-          Math.round((rate * hopMs) / 1000),
-          Math.ceil((data.length - win / 2) / 1200),
-        );
+        const hop = Math.max(1, Math.round((dsRate * hopMs) / 1000));
         const holdMs = new Map<number, number>();
-        const windows = Math.max(1, Math.floor((data.length - win / 2) / hop));
+        const windows = Math.max(1, Math.floor((dsLen - win) / hop));
         let done = 0;
-        for (let start = 0; start + win / 2 <= data.length; start += hop) {
-          const midi = detectPitch(data.subarray(start, Math.min(start + win, data.length)), rate);
+        for (let start = 0; start + win <= dsLen; start += hop) {
+          const midi = detectPitch(ds.subarray(start, start + win), dsRate);
           done += 1;
-          if (done % 24 === 0) setProgress(Math.min(96, Math.round((done / windows) * 96)));
+          if (done % 32 === 0) {
+            setProgress(Math.min(96, Math.round((done / windows) * 96)));
+            // Yield so the progress bar paints and the controls keep answering.
+            await new Promise((r) => setTimeout(r, 0));
+          }
           if (midi < 0) continue;
+          // Reject windows that straddle a note change or a silence edge:
+          // their autocorrelation peaks at a spurious low frequency, which
+          // read as phantom low notes. Both halves must agree.
+          const half = win / 2;
+          const m1 = detectPitch(ds.subarray(start, start + half), dsRate);
+          const m2 = detectPitch(ds.subarray(start + half, start + win), dsRate);
+          if (m1 < 0 || m2 < 0 || Math.abs(m1 - m2) > 0.6) continue;
           const rounded = Math.round(midi);
           setLive({ midi: rounded, hz: 440 * Math.pow(2, (rounded - 69) / 12) });
           const total = (holdMs.get(rounded) ?? 0) + hopMs;
@@ -230,7 +248,6 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         setLive(null);
         if (notes.length < 1) {
           setPhase("empty");
-          setUploadOpen(true);
           setMessage(`${t.noResultUploadTitle} ${t.noResultUpload}`);
           return;
         }
@@ -241,7 +258,6 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         if (ctx) void ctx.close();
         setProgress(null);
         setPhase("error");
-        setUploadOpen(true);
         setMessage(`${t.badFileTitle} ${t.badFile}`);
       }
     },
@@ -265,7 +281,6 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       });
     } catch {
       setPhase("error");
-      setUploadOpen(true);
       setMessage(`${t.micDeniedTitle} ${t.micDenied}`);
       return;
     }
@@ -427,12 +442,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
   // Leaving hand-entry clears the stale note picks, so the selects always
   // read what the visitor actually chose last.
   const handleModeChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    const next = event.target.value as Mode;
-    setMode(next);
-    if (next !== "notes") {
-      setLoSel("");
-      setHiSel("");
-    }
+    setMode(event.target.value as Mode);
   };
 
   const runExample = () => {
@@ -457,7 +467,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       data-operation="tool-spec"
       data-state={phase}
       data-mode={mode}
-      data-upload={uploadOpen ? "open" : "closed"}
+      data-upload="open"
       aria-label={t.toolLabel}
     >
       <p className="vt-tool-label" id="howto">
@@ -490,20 +500,12 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         </div>
       </div>
 
-      {message !== "" && (
-        <p className="vt-error" role="status">
-          <b>{message}</b>
-        </p>
-      )}
-
-      <div className="vt-readout" aria-live="polite">
-        <span className="vt-note">{live ? midiToName(live.midi) : "—"}</span>
-        <span className="vt-hz">
-          {live ? `${Math.round(live.hz)} Hz` : t.listeningForNote}
-        </span>
-      </div>
-
       <div className="vt-result" data-tool-output>
+        {message !== "" && (
+          <p className="vt-error" role="status">
+            <b>{message}</b>
+          </p>
+        )}
         <p className="vt-range">
           {result ? `${midiToName(result.lo)} – ${midiToName(result.hi)}` : ""}
         </p>
@@ -566,17 +568,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
           <span className="when-working">{t.analyzing}</span>
         </button>
 
-        {mode === "mic" ? (
-          <button
-            className="vt-quiet"
-            type="button"
-            aria-expanded={uploadOpen}
-            aria-controls="uploadForm"
-            onClick={() => setUploadOpen((open) => !open)}
-          >
-            {uploadOpen ? t.singInstead : t.analyzeRecording}
-          </button>
-        ) : (
+        {mode === "notes" && (
           <button
             className="vt-quiet"
             type="button"
@@ -593,7 +585,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
               data-tool-input="mode"
               aria-label={t.modeLabel}
               value={mode}
-              onChange={(event) => setMode(event.target.value as "mic" | "notes")}
+              onChange={handleModeChange}
             >
               <option value="mic">{t.modeMic}</option>
               <option value="notes">{t.modeNotes}</option>

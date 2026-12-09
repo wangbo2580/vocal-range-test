@@ -120,6 +120,7 @@ export default {
     // module's handler owns its paths and its errors.
     if (new URL(request.url).pathname.startsWith("/api/")) {
       const api = await handleApi(request, env);
+      if (!api) return new Response(JSON.stringify({ error: "not_found" }), { status: 404, headers: { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff" } });
       const apiHeaders = new Headers(api.headers);
       apiHeaders.set("X-Content-Type-Options", "nosniff");
       if (env.CF_VERSION_METADATA?.id) apiHeaders.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
