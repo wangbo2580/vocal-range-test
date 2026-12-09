@@ -1,16 +1,16 @@
 {
-  "title": "Vocal Range Test – Find Your Lowest & Highest Note in Your Browser",
-  "description": "Free vocal range test in your browser. Sing to find your lowest and highest note, get your range in semitones, a voice-type estimate and a pitch chart. No sign-up.",
-  "h1": "Vocal Range Test: Find Your Lowest and Highest Note",
-  "heroText": "Sing a few sustained notes into your microphone and this free vocal range test measures the lowest and highest pitches you can hold. You get your range in note names, semitones and octaves, a voice-type estimate and a pitch chart in under two minutes, with no sign-up and no audio leaving your device.",
+  "title": "Vocal Range Test – Find Your Vocal Range in Your Browser",
+  "description": "Find your vocal range in your browser: sing your lowest and highest note into the mic and get your range in notes, semitones and octaves, with a voice-type estimate. Free, no sign-up.",
+  "h1": "Vocal range test",
+  "heroText": "Sing your lowest and highest sustained note into the microphone and see your vocal range in about a minute: the notes, the semitones between them, and where your voice sits most comfortably. Everything runs in your browser, so your audio never leaves your device. No sign-up, and the complete result is free. Want to grow the range you measure? Our [pricing](/pricing/) turns it into a daily practice plan.",
   "ctas": [
     {
-      "label": "Test my voice now",
+      "label": "Start the free test",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See the practice plans",
+      "label": "See what Pro adds",
       "href": "/pricing/",
       "primary": false
     }
@@ -19,107 +19,85 @@
     {
       "id": "how-it-works",
       "title": "How the test works",
-      "body": "The test listens for sustained pitches, not quick slides, because a range is the notes you can hold steady, not touch for a moment.",
+      "body": "Three sung notes are all the tool needs. Sing steadily and hold each note, because only sustained pitches are measured — slides and spikes are ignored. Your microphone input is analyzed in your browser and never uploaded; the details are in our [privacy policy](/privacy/).",
       "steps": [
         {
-          "title": "Start humming or singing",
-          "body": "Allow the microphone when the browser asks. Your voice is analysed on your own device and nothing is recorded or uploaded, as the [privacy policy](/privacy/) explains."
+          "title": "Allow the microphone",
+          "body": "The page asks for microphone access the moment you start. Nothing is recorded to a file and nothing is sent anywhere: pitch detection happens on your device, in real time."
         },
         {
-          "title": "Slide down to your lowest note",
-          "body": "Start from a comfortable pitch near middle C and glide down until you reach the lowest note you can still hold clearly. Hold each candidate note for a second or two so the test measures a sustained pitch, not a passing one."
+          "title": "Sing your lowest note",
+          "body": "Hum down until you reach the deepest note you can hold for about two seconds without it breaking into air. The tool locks onto the pitch and remembers it as your lowest sustained note."
         },
         {
-          "title": "Slide up to your highest note",
-          "body": "Then glide up, holding each note you can sustain without strain. The chart marks every note you hold, and the result uses the lowest and highest ones."
+          "title": "Climb to your highest",
+          "body": "Now sing upward, note by note, and hold the top note you can sustain without strain. Give yourself a few tries at the peak; the tool tracks the highest pitch that holds steady."
         },
         {
-          "title": "Or type the two notes",
-          "body": "Already know your limits? Enter your lowest and highest note by hand and get the same range, voice-type estimate and result card without the microphone."
+          "title": "Read your result",
+          "body": "You get your range in note names, the semitone count from bottom to top, an octave span, a hedged voice-type estimate and a comfortable zone — the part of your range you can actually sing on for a whole song."
         }
       ]
     },
     {
       "id": "voice-type-chart",
-      "title": "Voice types and typical ranges",
-      "body": "Your voice-type estimate places you in the common choral categories. They are conventions singers and choirs use, not rules: many voices sit across two of them.",
-      "items": [
-        {
-          "title": "Semitones count the distance",
-          "body": "A semitone is one step on a keyboard, so an octave is 12 semitones. The result reports your span both ways: note names for reading music, semitones for measuring it."
-        },
-        {
-          "title": "Comfortable range vs full range",
-          "body": "Your full range is every note you can sustain at all. Your comfortable range is the band in the middle where the voice sits easily, your tessitura, and it is the range to pick songs in."
-        }
-      ],
+      "title": "Where your range fits",
+      "body": "Voice types are named by where a singer's usable notes fall. The chart below uses scientific pitch notation, where middle C is written C4 — the C about three octaves above the lowest C on a piano. Compare your result with the typical choral ranges: soprano and tenor sit at opposite ends, and most beginners fall somewhere in the middle.",
       "table": {
-        "caption": "Typical ranges for the six standard voice types (scientific pitch notation; middle C = C4)",
+        "caption": "Typical choral voice-type ranges",
         "columns": [
           "Voice type",
           "Typical range",
-          "Usual tessitura"
+          "Character of the voice"
         ],
         "rows": [
           {
             "cells": [
               "Soprano",
-              "C4-A5",
-              "A4-F5"
+              "C4 – A5",
+              "The highest common female voice, bright at the top"
             ],
-            "status": "working",
-            "recordKey": "vt-soprano",
-            "observedAt": "2026-12-08"
+            "status": "working"
           },
           {
             "cells": [
               "Mezzo-soprano",
-              "A3-A5",
-              "G4-D5"
+              "A3 – A5",
+              "Warm middle, with most of a soprano's top"
             ],
-            "status": "working",
-            "recordKey": "vt-mezzo",
-            "observedAt": "2026-12-08"
+            "status": "working"
           },
           {
             "cells": [
-              "Alto",
-              "F3-D5",
-              "A3-B4"
+              "Alto (contralto)",
+              "G3 – E5",
+              "The lowest common female voice, rich and full"
             ],
-            "status": "working",
-            "recordKey": "vt-alto",
-            "observedAt": "2026-12-08"
+            "status": "working"
           },
           {
             "cells": [
               "Tenor",
-              "C3-A4",
-              "A3-E4"
+              "C3 – A4",
+              "The highest common male voice, ringing above the staff"
             ],
-            "status": "working",
-            "recordKey": "vt-tenor",
-            "observedAt": "2026-12-08"
+            "status": "working"
           },
           {
             "cells": [
               "Baritone",
-              "A2-F4",
-              "C3-C4"
+              "G2 – F4",
+              "The most common male range, between tenor and bass"
             ],
-            "status": "working",
-            "recordKey": "vt-baritone",
-            "observedAt": "2026-12-08"
+            "status": "working"
           },
           {
             "cells": [
               "Bass",
-              "E2-E4",
-              "F2-A3"
+              "E2 – E4",
+              "The deepest common male voice, dark and resonant"
             ],
-            "status": "working",
-            "recordKey": "vt-bass",
-            "observedAt": "2026-12-08"
+            "status": "working"
           }
         ],
         "lastCheckedAt": "2026-12-08"
@@ -128,118 +106,140 @@
     {
       "id": "result-interpretation",
       "title": "What your result means",
-      "body": "The result card shows your range in notes, the span in semitones and octaves, the voice type it most resembles and a pitch chart of every sustained note you held.",
+      "body": "Your range is the distance between your lowest and highest sustained notes. Read it in three layers, and remember the estimate is a guide, not a verdict — a single test on an unwarmed voice understates what you can do.",
       "items": [
         {
-          "title": "Read the estimate with care",
-          "body": "A one-minute test cannot settle your voice type the way a teacher can. Treat the estimate as a starting point: untrained voices usually gain range at both ends with practice."
+          "title": "The extremes",
+          "body": "The bottom and top notes mark the edges of your voice. They are useful for knowing your limits, but you will rarely build a song on them."
         },
         {
-          "title": "Retest and watch it move",
-          "body": "Your range changes with warm-up, practice and rest. Retest after warming up or a few weeks of practice and compare against your last result card, or copy the result link to keep this test's range for later. The plans on the [pricing page](/pricing/) add a daily practice plan built from your own range and track your retests on one chart."
+          "title": "The comfortable range",
+          "body": "This is your tessitura — the zone where notes feel easy and sound your best. Pick songs whose melodies mostly sit inside it and singing stops feeling like work."
         },
         {
-          "title": "Something looks off?",
-          "body": "If a result looks wrong or a feature is missing, tell us what you sang and what you expected through the [contact form](/contact/). It goes straight to the person who runs this site."
+          "title": "The voice-type estimate",
+          "body": "The tool compares your measured range against the standard voice types and gives a hedged answer, because range alone cannot settle a voice type. Retest after a few practice weeks; singers gain a semitone or two at the edges surprisingly fast. If a result looks wrong, [tell us](/contact/) what you sang and what you expected."
         }
       ]
     },
     {
       "id": "faq",
-      "title": "Vocal range test FAQ",
-      "body": "Questions people ask before and after testing."
+      "title": "Questions singers ask",
+      "body": "The short answers, before you take the test."
+    },
+    {
+      "id": "start-test",
+      "title": "Find your range now",
+      "body": "The tool is at the top of this page, ready when you are."
     }
   ],
   "faq": [
     {
-      "question": "Is this vocal range test really free?",
-      "answer": "Yes. The complete test is free with no sign-up, and your result card is free to download. The only paid products are optional practice plans that build on your result. The test itself stays free."
+      "question": "What is vocal range, exactly?",
+      "answer": "The span between the lowest and highest notes a singer can produce and hold steadily, counted in semitones. A typical untrained adult covers about two octaves; trained singers often reach more. It is measured on sustained notes, not the brief squeaks a voice can flicker through."
     },
     {
-      "question": "Does my audio leave my device?",
-      "answer": "No. Pitch detection runs in your browser and your voice is never recorded or uploaded. Only you see your results, and nothing about them is stored: the result card downloads to your own device, and a copied result link carries your range in its address."
+      "question": "How do I find my vocal range without a piano?",
+      "answer": "Use this test: it generates the reference for you. Start from a comfortable note, slide down to your lowest sustainable pitch, then climb to your highest and hold each endpoint for a couple of seconds. The tool names the notes for you — no keyboard or ear training needed."
     },
     {
-      "question": "What counts as my lowest note?",
-      "answer": "The lowest pitch you can sustain clearly for a second or two, not the lowest grunt or the note you touch once while sliding down. If a note breaks, is breathy air, or wobbles badly, it is not in your range yet."
+      "question": "What do the note names in my result mean?",
+      "answer": "They use scientific pitch notation. Middle C is C4, each octave runs from one C to the next, and there are twelve semitones in an octave. So C4 – A4 is a range of nine semitones. The result gives you both the note names and the counts, so you can compare with any chart."
     },
     {
-      "question": "How accurate is a browser test?",
-      "answer": "The pitch measurement itself is accurate to the semitone. The honest limits are on your side: warm up first, sing sustained notes rather than slides, and retest, because one cold run usually understates your high range."
+      "question": "Should falsetto notes count?",
+      "answer": "For everyday purposes, no — most singers cannot use falsetto continuously in a song the way they use their regular voice. If you want your full technical range, sing the falsetto peak and hold it steadily; the tool will measure it. Just note the difference when you compare results."
     },
     {
-      "question": "Why does my voice type differ from what the test says?",
-      "answer": "Voice type also depends on timbre, tessitura and training, which a pitch test cannot hear. The estimate is based on range alone, so treat it as a hint, not a label."
+      "question": "Why does my result differ from another app or a friend's estimate?",
+      "answer": "Different tools judge different things: some track any momentary pitch, others only sustained notes, and background noise shifts the edges. Test in a quiet room, warm up first, and compare a tool against itself over time — that trend is the signal worth watching."
     },
     {
-      "question": "Can I test without a microphone?",
-      "answer": "Yes. Enter your lowest and highest note by hand and you get the same range, semitone span, voice-type estimate and result card. Useful if your microphone is unavailable or you already know your limits."
+      "question": "Which plan fits me?",
+      "answer": "If you want to measure your range once, the free test on this page is complete and needs no account. If you retest weekly and want your range to grow — a daily practice plan built from your own notes and progress tracking — see the [plans](/pricing/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebApplication",
+        "@type": "SoftwareApplication",
         "name": "Vocal Range Test",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "description": "Free browser-based vocal range test: find your lowest and highest sustained note, your range in semitones and octaves, and a voice-type estimate."
+        "operatingSystem": "Web",
+        "description": "Browser-based vocal range test: detects your lowest and highest sustained sung notes from live microphone input and returns your range in note names, semitones and octaves with a hedged voice-type estimate and a comfortable zone.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "5.99",
+            "priceCurrency": "USD",
+            "unitText": "month"
+          },
+          {
+            "@type": "Offer",
+            "name": "30-Day Practice Pass",
+            "price": "4.99",
+            "priceCurrency": "USD",
+            "@id": "https://site.example/#pass"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is this vocal range test really free?",
+            "name": "What is vocal range, exactly?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The complete test is free with no sign-up, and your result card is free to download. The only paid products are optional practice plans that build on your result. The test itself stays free."
+              "text": "The span between the lowest and highest notes a singer can produce and hold steadily, counted in semitones. A typical untrained adult covers about two octaves; trained singers often reach more. It is measured on sustained notes, not the brief squeaks a voice can flicker through."
             }
           },
           {
             "@type": "Question",
-            "name": "Does my audio leave my device?",
+            "name": "How do I find my vocal range without a piano?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Pitch detection runs in your browser and your voice is never recorded or uploaded. Only you see your results, and nothing about them is stored: the result card downloads to your own device, and a copied result link carries your range in its address."
+              "text": "Use this test: it generates the reference for you. Start from a comfortable note, slide down to your lowest sustainable pitch, then climb to your highest and hold each endpoint for a couple of seconds. The tool names the notes for you — no keyboard or ear training needed."
             }
           },
           {
             "@type": "Question",
-            "name": "What counts as my lowest note?",
+            "name": "What do the note names in my result mean?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The lowest pitch you can sustain clearly for a second or two, not the lowest grunt or the note you touch once while sliding down. If a note breaks, is breathy air, or wobbles badly, it is not in your range yet."
+              "text": "They use scientific pitch notation. Middle C is C4, each octave runs from one C to the next, and there are twelve semitones in an octave. So C4 – A4 is a range of nine semitones. The result gives you both the note names and the counts, so you can compare with any chart."
             }
           },
           {
             "@type": "Question",
-            "name": "How accurate is a browser test?",
+            "name": "Should falsetto notes count?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The pitch measurement itself is accurate to the semitone. The honest limits are on your side: warm up first, sing sustained notes rather than slides, and retest, because one cold run usually understates your high range."
+              "text": "For everyday purposes, no — most singers cannot use falsetto continuously in a song the way they use their regular voice. If you want your full technical range, sing the falsetto peak and hold it steadily; the tool will measure it. Just note the difference when you compare results."
             }
           },
           {
             "@type": "Question",
-            "name": "Why does my voice type differ from what the test says?",
+            "name": "Why does my result differ from another app or a friend's estimate?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Voice type also depends on timbre, tessitura and training, which a pitch test cannot hear. The estimate is based on range alone, so treat it as a hint, not a label."
+              "text": "Different tools judge different things: some track any momentary pitch, others only sustained notes, and background noise shifts the edges. Test in a quiet room, warm up first, and compare a tool against itself over time — that trend is the signal worth watching."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I test without a microphone?",
+            "name": "Which plan fits me?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Enter your lowest and highest note by hand and you get the same range, semitone span, voice-type estimate and result card. Useful if your microphone is unavailable or you already know your limits."
+              "text": "If you want to measure your range once, the free test on this page is complete and needs no account. If you retest weekly and want your range to grow — a daily practice plan built from your own notes and progress tracking — see the plans on the pricing page."
             }
           }
         ]

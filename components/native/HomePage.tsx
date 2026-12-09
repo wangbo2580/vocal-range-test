@@ -1,158 +1,139 @@
-import { Container, Section, Points, Closing } from "@/components/Layout";
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import type { SiteConfig } from "@/lib/site-config";
-import { siteConfig } from "@/lib/site-config";
-import { uiStringsFor } from "@/lib/ui-strings";
+// The home page: the tool first, then the questions a singer asks in the order they ask them.
+// The first screen follows the approved comp: title and lede on the left of the stage grid,
+// the working tool card on the right, the example line under the card, the photo below.
+
+import Link from "next/link";
+import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { Section, Closing } from "../Layout";
 import RangeTestTool from "./RangeTestTool";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
 
-/** The approved first-screen drawing (.shipsite/plan/approved-drafts/home.html). */
-const heroLede =
-  "Find the notes you can hold. Sing a few sustained notes and get your range, voice-type estimate and a result card — free, with no sign-up.";
+type Step = { title?: string; body?: string };
+type Row = { cells: string[]; status?: string };
 
-/** Render the [text](href) links the approved copy uses. */
-function Linked({ text }: { text: string }) {
+/** Frozen copy prose carries [label](/path/) links; render them as links, never as literal markdown. */
+function Prose({ text }: { text?: string }) {
+  if (!text) return null;
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
   return (
     <>
       {parts.map((part, i) => {
         const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        return m ? (
-          <a key={i} href={m[2]}>{m[1]}</a>
-        ) : (
-          <span key={i}>{part}</span>
-        );
+        return m ? <Link key={i} href={m[2]}>{m[1]}</Link> : <span key={i}>{part}</span>;
       })}
     </>
   );
 }
 
-type Props = { config: SiteConfig; content: unknown };
-
-export default function HomePage({ config, content }: Props) {
-  const c = content as {
-    h1: string;
-    heroText: string;
-    ctas: { label: string; href: string; primary: boolean }[];
-    sections: {
-      id: string;
-      title: string;
-      body: string;
-      steps?: { title: string; body: string }[];
-      items?: { title: string; body: string }[];
-      table?: {
-        caption: string;
-        columns: string[];
-        rows: { cells: string[] }[];
-        lastCheckedAt?: string;
-      };
-    }[];
-    faq: { question: string; answer: string }[];
-  };
-  const strings = uiStringsFor(siteConfig.language);
+export default function HomePage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor("en");
+  const c = content;
+  const section = (id: string) => c.sections.find((s) => s.id === id);
+  const chart = section("voice-type-chart");
+  const table = chart && Array.isArray((chart as { table?: unknown }).table)
+    ? ((chart as { table: { caption?: string; columns: string[]; rows: Row[] } }).table)
+    : undefined;
 
   return (
-    <>
-      <SiteHeader config={config} />
+    <div className="vt-page">
+      <SiteHeader config={config} currentPath={route?.path} />
       <main id="main">
-        <Container className="home-hero-wrap">
-          <div className="home-hero">
-            <div>
-              <h1>{c.h1}</h1>
-              <p className="home-lede">{heroLede}</p>
-            </div>
-            <figure className="hero-media">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/hero-singer.png"
-                alt="A person singing into a microphone in a warmly lit room"
-                width={640}
-                height={320}
-              />
-            </figure>
+        {/* First screen: title + lede | tool. Nothing else above the fold. */}
+        <div className="vt-stage ss-container">
+          <div className="vt-intro">
+            <h1>{c.h1}</h1>
+            <p className="vt-lede">
+              <Prose text={c.heroText} />
+            </p>
           </div>
-        </Container>
-
-        <Container>
-          <div>
-            {/* The tool's own <section> carries id="range-test" (and data-state);
-                a wrapper with the same id would shadow it for #range-test queries. */}
-            <RangeTestTool strings={strings} />
+          <div className="vt-panel">
+            <RangeTestTool strings={t} />
+            <p className="vt-example">{t.exampleLine}</p>
           </div>
-        </Container>
+        </div>
 
-        {/* Decided mobile order: title → lede → tool card → photo (memory, 2026-12-08). */}
-        <Container className="hero-media-mobile">
-          <figure className="hero-media">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/hero-singer.png"
-              alt="A person singing into a microphone in a warmly lit room"
-              width={640}
-              height={320}
-              loading="lazy"
-            />
-          </figure>
-        </Container>
-
-        {c.sections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-            {section.id === "how-it-works" && <p>{c.heroText}</p>}
-            {section.steps && <Points ordered items={section.steps} />}
-            {section.items && <Points items={section.items} />}
-            {section.table && (
-              <figure className="table-figure">
-                <table className="data-table">
-                  <caption>{section.table.caption}</caption>
-                  <thead>
-                    <tr>
-                      {section.table.columns.map((col) => (
-                        <th key={col} scope="col">{col}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {section.table.rows.map((row, i) => (
-                      <tr key={i}>
-                        {row.cells.map((cell, j) => (
-                          <td key={j}>{cell}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                {section.table.lastCheckedAt && (
-                  <figcaption>
-                    Checked <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time>
-                  </figcaption>
-                )}
-              </figure>
-            )}
-            {section.id === "result-interpretation" &&
-              section.items?.[2] && null /* items render above via Points */}
-          </Section>
-        ))}
-
-        <Section id="faq" title="Vocal range test FAQ" lead="Questions people ask before and after testing.">
-          {c.faq.map((item) => (
-            <div key={item.question} className="faq-item">
-              <h3>{item.question}</h3>
-              <p><Linked text={item.answer} /></p>
-            </div>
-          ))}
-        </Section>
-
-        <Closing
-          id="closing"
-          title="Ready to hear where your voice sits?"
-          line="Two minutes, no sign-up, and your voice never leaves your device."
-          action={
-            <a className="primary" href="#range-test">
-              {c.ctas[0]?.label ?? "Test my voice now"}
-            </a>
+        {c.sections.map((s) => {
+          const sec = s as {
+            id: string; title: string; body?: string;
+            steps?: Step[]; items?: Step[];
+            table?: { caption?: string; columns: string[]; rows: Row[] };
+          };
+          if (sec.id === "voice-type-chart") {
+            return (
+              <Section key={sec.id} id={sec.id} title={sec.title} lead={<Prose text={sec.body} />}>
+                {table ? (
+                  <>
+                    <div className="vt-tablewrap">
+                      <table className="vt-table">
+                        {table.caption ? <caption>{table.caption}</caption> : null}
+                        <thead>
+                          <tr>
+                            {table.columns.map((col) => (
+                              <th key={col} scope="col">{col}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {table.rows.map((row, i) => (
+                            <tr key={i}>
+                              {row.cells.map((cell, j) => (j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <p className="vt-checked">
+                      Typical ranges last checked <time dateTime="2026-12-08">8 December 2026</time>.
+                    </p>
+                  </>
+                ) : null}
+              </Section>
+            );
           }
-        />
+          if (sec.id === "faq") {
+            return (
+              <Section key={sec.id} id={sec.id} title={sec.title} lead={<Prose text={sec.body} />}>
+                <dl className="vt-faq">
+                  {c.faq?.map((q) => (
+                    <div key={q.question} className="vt-faq-item">
+                      <dt>{q.question}</dt>
+                      <dd><Prose text={q.answer} /></dd>
+                    </div>
+                  ))}
+                </dl>
+              </Section>
+            );
+          }
+          if (sec.id === "start-test") {
+            return (
+              <Closing
+                key={sec.id}
+                id={sec.id}
+                title={sec.title}
+                line={<Prose text={sec.body} />}
+                action={<a className="vt-btn-primary" href="#range-test">{t.startMic}</a>}
+              />
+            );
+          }
+          const list = sec.steps ?? sec.items;
+          return (
+            <Section key={sec.id} id={sec.id} title={sec.title} lead={<Prose text={sec.body} />}>
+              {list?.length ? (
+                <ol className="vt-steps">
+                  {list.map((step, i) => (
+                    <li key={step.title ?? i}>
+                      <strong>{step.title}</strong>
+                      <span><Prose text={step.body} /></span>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+            </Section>
+          );
+        })}
       </main>
       <SiteFooter config={config} />
-    </>
+    </div>
   );
 }

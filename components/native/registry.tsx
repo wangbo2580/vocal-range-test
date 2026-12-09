@@ -7,7 +7,9 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import PricingPage from "./PricingPage";
-import LegalPage from "./LegalPage";
+import PrivacyPage from "./PrivacyPage";
+import RefundPolicyPage from "./RefundPolicyPage";
+import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -23,8 +25,8 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
   "/pricing/": PricingPage,
-  "/privacy/": LegalPage,
-  "/refund-policy/": LegalPage,
-  "/terms/": LegalPage,
+  "/privacy/": PrivacyPage,
+  "/refund-policy/": RefundPolicyPage,
+  "/terms/": TermsPage,
 };
 

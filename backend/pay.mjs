@@ -7,10 +7,22 @@
 import { json, err, readJson, nowIso } from "./util.mjs";
 import { userForRequest, entitlementsForUser } from "./auth.mjs";
 
-const TIER_IDS = ["free", "pro", "pro-annual", "pass"];
+const TIER_IDS = ["free", "pro", "pro-annual", "practice-pass"];
+
+// Waffo: one MERCHANT_ID for both modes, one PRIVATE_KEY per mode. The
+// environment decides which set the Worker charges with, never the keys it
+// happens to find: preview charges with the test keys, production with the
+// live ones.
+function payCreds(env) {
+  const test = env.SHIPSITE_ENVIRONMENT === "preview";
+  return test
+    ? { merchantId: env.PAYMENT_TEST_MERCHANT_ID, privateKey: env.PAYMENT_TEST_PRIVATE_KEY }
+    : { merchantId: env.PAYMENT_MERCHANT_ID, privateKey: env.PAYMENT_PRIVATE_KEY };
+}
 
 function credsReady(env) {
-  return Boolean(env.WAFFO_MERCHANT_ID && env.WAFFO_PRIVATE_KEY);
+  const { merchantId, privateKey } = payCreds(env);
+  return Boolean(merchantId && privateKey);
 }
 
 async function tiersFromDb(env) {
@@ -51,17 +63,32 @@ export async function handlePay(request, env, path) {
   if (!credsReady(env)) return err(503, "payments_not_ready");
 
   const { WaffoPancake, verifyWebhook } = await import("@waffo/pancake-ts");
-  const client = new WaffoPancake({ merchantId: env.WAFFO_MERCHANT_ID, privateKey: env.WAFFO_PRIVATE_KEY });
+  const { merchantId, privateKey } = payCreds(env);
+  const client = new WaffoPancake({ merchantId, privateKey });
 
   if (path === "/api/pay/checkout" && request.method === "GET") {
     const url = new URL(request.url);
     const tier = url.searchParams.get("plan");
-    const product = { pro: "PRO_VRT_PRO", "pro-annual": "PRO_VRT_PRO_ANNUAL", pass: "PRO_VRT_PASS" }[tier];
-    if (!product) return err(400, "unknown_tier");
+    if (!TIER_IDS.includes(tier) || tier === "free") return err(400, "unknown_tier");
     const user = await userForRequest(request, env);
     if (!user?.email) return err(401, "auth_unavailable");
+    // Resolve this site's product ids at run time from the store's catalog by
+    // metadata (ids are assigned by the platform, never literals here).
+    const store = env.WAFFO_STORE_ID;
+    if (!store) return err(503, "payments_not_ready");
+    const catalog = await client.graphql.query({
+      query: `query($s:String){ subscriptionProducts(storeId:$s){ id billingPeriod metadata } onetimeProducts(storeId:$s){ id metadata } }`,
+      variables: { s: store },
+    });
+    const all = [...(catalog.data?.subscriptionProducts ?? []), ...(catalog.data?.onetimeProducts ?? [])];
+    const product = all.find((p) => {
+      let meta = p.metadata;
+      if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = {}; } }
+      return meta?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && meta?.shipsite_tier_id === tier;
+    });
+    if (!product) return err(503, "payments_not_ready");
     const result = await client.checkout.authenticated.create({
-      productId: product,
+      productId: product.id,
       currency: "USD",
       buyerIdentity: user.email,
     });

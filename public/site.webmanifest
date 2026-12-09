@@ -1,11 +1,11 @@
 {
   "name": "Vocal Range Test",
   "short_name": "Vocal Range Test",
-  "description": "Free vocal range test in your browser. Sing into your mic to find your lowest and highest notes, voice type and singer comparison. No sign-up; audio stays local.",
+  "description": "Test your vocal range free in your browser — sing into your mic and get your lowest and highest notes, a voice type estimate and a shareable result card.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#171210",
-  "theme_color": "#171210",
+  "background_color": "#14100b",
+  "theme_color": "#14100b",
   "icons": [
     {
       "src": "/favicon.svg",

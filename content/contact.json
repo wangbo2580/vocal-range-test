@@ -1,46 +1,59 @@
 {
-  "title": "Contact – Vocal Range Test",
-  "description": "Reach the team behind Vocal Range Test: report a wrong range result, ask about a plan or billing, or request deletion of your saved data.",
-  "h1": "Contact Vocal Range Test",
-  "heroText": "",
+  "title": "Contact Us – Vocal Range Test",
+  "description": "Write to Vocal Range Test about a range result that looks off, a paid plan or billing question, a privacy request, or a feature you wish the test had.",
+  "h1": "Contact Us",
+  "heroText": "Use the form on this page to reach the site's owner. We read every message and answer within a few business days.",
   "ctas": [
     {
-      "label": "Send a message",
-      "href": "/contact/",
-      "primary": true
+      "label": "Run the range test first",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "write-to-us",
-      "title": "Write to us",
-      "body": "Use the form below. It reaches the site's owner directly, and most messages get an answer within two business days. Tell us what you need and include the details listed under each subject below."
+      "id": "write-about",
+      "title": "What you can write about",
+      "body": "One subject per message helps us answer faster. Whatever the subject, include the plan you are on (free, monthly, yearly or the 30-Day Practice Pass) when it matters.",
+      "steps": [
+        {
+          "title": "A result that looks wrong",
+          "body": "If your lowest note or highest note looks off — say the test reported A2 when you were clearly lower — tell us the notes you expected, roughly how you sang (chest voice or falsetto), and the browser you used. The result is computed on your device, so the browser and microphone matter."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "For a charge, renewal or cancellation, give the plan, the date of the charge and the name on the payment account. Refund requests follow the refund policy."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Ask what we hold about you or ask us to delete your contact messages. The privacy policy explains what we keep."
+        },
+        {
+          "title": "A feature you wish the test had",
+          "body": "Tell us what you wanted the result to include — a different notation, your comfortable range shown another way, support for your tessitura in the estimate — and we will consider it for the roadmap."
+        }
+      ]
     },
     {
-      "id": "wrong-result",
-      "title": "A result that looks wrong",
-      "body": "If your range test came back with a note name, an octave span or a voice type that does not match what you hear, write and tell us the two notes you got (for example C3 to G5) and what you expected. Note names in scientific pitch notation help most — if you are unsure, just say the lowest and highest note as you know them."
-    },
-    {
-      "id": "billing",
-      "title": "Plans, billing and refunds",
-      "body": "Questions about Pro, the 30-Day Practice Pass, a renewal charge or a refund go here too. Include the email address you paid with and the date of the charge. Refund terms are on the refund policy page."
-    },
-    {
-      "id": "privacy-requests",
-      "title": "Privacy and deletion requests",
-      "body": "You can ask what data we hold about you or ask for it to be deleted. Say which email address the purchase or saved baselines belong to and we will remove them and confirm."
-    },
-    {
-      "id": "not-covered",
+      "id": "limits",
       "title": "What we cannot help with",
-      "body": "We cannot coach your voice, diagnose a health problem, or judge a recording you send for feedback. The tool measures range; for training and vocal health, a qualified teacher is the right place to go."
+      "body": "We cannot give medical or health advice about your voice, teach technique in an exchange of messages, or reproduce another site's test result. If a result worries you for health reasons, please speak to a doctor."
+    },
+    {
+      "id": "response",
+      "title": "What to expect",
+      "body": "Messages reach the owner directly. Expect a reply within a few business days; refund requests and billing questions come first."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact",
+    "name": "Contact Us",
     "publisher": {
       "@type": "Organization",
       "name": "Vocal Range Test"

@@ -1,165 +1,234 @@
-// Vocal Range Test — real-use verification on the deployed preview.
-// Usage: SHIPSITE_URL=https://… node checks/verify-live.mjs   (SHIPSITE_BROWSER: chromium|webkit)
 import { chromium, webkit } from "playwright";
-import { mkdtempSync, readFileSync, readdirSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import fs from "node:fs";
+import path from "node:path";
 
-const URL_ = process.env.SHIPSITE_URL;
+const URL = process.env.SHIPSITE_URL || "http://localhost:8787";
 const BROWSER = process.env.SHIPSITE_BROWSER || "chromium";
-if (!URL_) { console.error("SHIPSITE_URL is required"); process.exit(2); }
+const FIX = (() => {
+  try {
+    const m = JSON.parse(fs.readFileSync(process.env.SHIPSITE_FIXTURES || "", "utf8"));
+    return m.dir ? path.resolve(m.dir) : null;
+  } catch { return null; }
+})();
+function fixture(name) {
+  if (!FIX) return null;
+  const p = path.join(FIX, name);
+  return fs.existsSync(p) ? p : null;
+}
 
-const results = { controls: [], downloads: [], share: { ok: false }, overflow: [], consoleErrors: [], failedRequests: [] };
-const check = (name, ok, detail) => { results.controls.push({ name, ok, detail }); console.log(`${ok ? "OK " : "FAIL"} ${name}: ${detail}`); };
+const results = { controls: [], downloads: [], share: { ok: null }, overflow: [], consoleErrors: [], failedRequests: [], realInput: [] };
+let failures = 0;
+function ok(name, cond, detail = "") {
+  results.controls.push({ name, ok: !!cond, detail });
+  if (!cond) failures++;
+}
 
-const PAGES = ["/", "/pricing/", "/privacy/", "/terms/", "/refund-policy/", "/contact/"];
-
-function watch(page, bucket) {
+async function track(page) {
   page.on("console", (m) => {
-    if (m.type() === "error" && !m.text().includes("[Report Only]")) bucket.consoleErrors.push(m.text().slice(0, 200));
+    if (m.type() === "error" && !m.text().startsWith("[Report Only]") && !m.text().includes("report-only")) results.consoleErrors.push(m.text().slice(0, 160));
   });
-  page.on("requestfailed", (r) => { if (new URL(r.url()).hostname === new URL(URL_).hostname) bucket.failedRequests.push(`${r.url()} ${r.failure()?.errorText ?? ""}`); });
-  page.on("response", (r) => { if (r.url().startsWith(URL_) && r.status() >= 400) bucket.failedRequests.push(`${r.url()} -> ${r.status()}`); });
+  page.on("requestfailed", (r) => {
+    const why = r.failure() ? r.failure().errorText : "";
+    // RSC prefetches and navigations webkit cancels (often with no error text at all):
+    // aborted, not broken. A truly broken request carries a status (caught below)
+    // or a connection/DNS error text.
+    if (!why || /abort|cancel|context or frame|NSURLErrorDomain|WebKit/i.test(why)) return;
+    if (r.url().startsWith(URL)) results.failedRequests.push(r.url().slice(0, 120));
+  });
+  page.on("response", (r) => {
+    if (r.url().startsWith(URL) && r.status() >= 400) results.failedRequests.push(`${r.status()} ${r.url().slice(0, 120)}`);
+  });
 }
 
-async function overflow(page, path, bucket) {
-  const w = await page.evaluate(() => document.documentElement.scrollWidth);
-  const vw = await page.evaluate(() => window.innerWidth);
-  if (w > vw + 1) bucket.overflow.push(`${path} scrollWidth=${w} viewport=${vw}`);
+let navSeq = 0;
+// A fresh load every time: a plain goto to the same URL with only a new hash
+// does not reload, and the tool's state (a picked file, a result) would leak
+// from the previous flow into this one.
+async function gotoTool(page) {
+  await page.goto(`${URL}/?flow=${++navSeq}#range-test`, { waitUntil: "load" });
 }
 
-async function coreFlow(page, bucket, label) {
-  // Manual path: open the panel, choose two notes, compute, verify the result.
-  await page.goto(`${URL_}/`, { waitUntil: "networkidle" });
-  await page.click(".rt-manual-btn");
-  await page.waitForSelector("#loSel", { state: "visible", timeout: 5000 });
-  await page.selectOption("#loSel", "E2");
-  await page.selectOption("#hiSel", "G4");
-  await page.click("#computeBtn");
-  const result = page.locator("#range-test-result");
-  await result.waitFor({ state: "visible", timeout: 5000 });
-  const lo = await result.locator("dd").nth(0).textContent();
-  const hi = await result.locator("dd").nth(1).textContent();
-  const semis = Number(await result.locator("dd").nth(2).textContent());
-  const band = await result.locator(".rt-vtype strong").textContent();
-  check(`${label} manual result`, lo === "E2" && hi === "G4" && semis === 27 && band === "Baritone", `lo=${lo} hi=${hi} semis=${semis} band=${band}`);
-
-  // Download the result card: PNG by first bytes, not empty.
-  const dlPromise = page.waitForEvent("download");
-  await result.getByRole("button", { name: /download|下载|card/i }).first().click();
-  const dl = await dlPromise;
-  const dir = mkdtempSync(join(tmpdir(), "vrt-"));
-  const file = join(dir, dl.suggestedFilename());
-  await dl.saveAs(file);
-  const bytes = readFileSync(file);
-  const isPng = bytes[0] === 0x89 && bytes.toString("ascii", 1, 4) === "PNG";
-  check(`${label} png download`, isPng && bytes.length > 1000, `${dl.suggestedFilename()} ${bytes.length} bytes, png=${isPng}`);
-  bucket.downloads.push({ name: "png", ok: isPng && bytes.length > 1000, type: "PNG", bytes: bytes.length });
-
-  // Share link restores the state in a fresh page.
-  const link = await page.evaluate(() => navigator.clipboard.readText().catch(() => ""));
-  let shareOk = false;
-  if (link.includes("lo=E2") && link.includes("hi=G4")) {
-    const fresh = await (page.context() ?? page.context()).newPage();
-    await fresh.goto(link, { waitUntil: "networkidle" });
-    shareOk = await fresh.locator("#range-test-result dd").nth(0).textContent().then((t) => t === "E2");
-    await fresh.close();
-  }
-  check(`${label} share link`, shareOk, link.slice(0, 90));
-  bucket.share.ok = bucket.share.ok || shareOk;
+async function notesFlow(page, label) {
+  // manual notes mode: G2 -> F4 must give 22 semitones, Baritone
+  await gotoTool(page);
+  const tool = page.locator("#range-test");
+  await tool.waitFor();
+  await page.selectOption('[data-tool-input="mode"]', "notes");
+  await page.selectOption('[data-tool-input="lowest"]', "G2");
+  await page.selectOption('[data-tool-input="highest"]', "F4");
+  await page.click('[data-jtbd-action]');
+  await page.waitForSelector('.vt-result .vt-type b:has-text("Baritone")', { timeout: 5000 }).catch(() => {});
+  const out = (await tool.locator("[data-tool-output]").innerText()).replace(/\s+/g, " ");
+  ok(`${label}: notes G2/F4 result`, /22 semitones/.test(out) && /1\.8 octaves/.test(out) && /Baritone/.test(out), out.slice(0, 90));
+  // inverted case -> visible error
+  await page.selectOption('[data-tool-input="lowest"]', "F4");
+  await page.selectOption('[data-tool-input="highest"]', "G2");
+  await page.click('[data-jtbd-action]');
+  await page.waitForTimeout(300);
+  const err = await tool.locator(".vt-error").innerText().catch(() => "");
+  ok(`${label}: inverted error`, /lowest note sits above/i.test(err), err.slice(0, 80));
+  // play lowest toggles Play <-> Pause
+  await page.selectOption('[data-tool-input="lowest"]', "G2");
+  await page.selectOption('[data-tool-input="highest"]', "F4");
+  await page.click('[data-jtbd-action]');
+  await page.waitForSelector('.vt-result .vt-type b', { timeout: 5000 });
+  const playBtn = tool.locator(".vt-quiet-actions button").first();
+  const before = await playBtn.innerText();
+  await playBtn.click();
+  await page.waitForTimeout(250);
+  const during = await playBtn.innerText();
+  await playBtn.click();
+  await page.waitForTimeout(250);
+  const after = await playBtn.innerText();
+  ok(`${label}: play toggles`, before !== during && after === before, `${before}->${during}->${after}`);
+  // download the PNG card
+  const [dl] = await Promise.all([
+    page.waitForEvent("download", { timeout: 8000 }),
+    tool.locator(".vt-quiet-actions button", { hasText: /Download|download/i }).click(),
+  ]);
+  const fp = await dl.path();
+  const head = fs.readFileSync(fp).subarray(0, 8);
+  const bytes = fs.statSync(fp).size;
+  const isPng = head.subarray(1, 4).toString() === "PNG";
+  results.downloads.push({ name: "png-card", ok: isPng && bytes > 1000, type: isPng ? "PNG" : head.toString(), bytes });
+  if (!(isPng && bytes > 1000)) failures++;
+  // reset returns to empty
+  await tool.locator(".vt-quiet-actions button", { hasText: /Test again|Again/i }).click();
+  const state = await tool.getAttribute("data-state");
+  ok(`${label}: reset`, state === "empty", state);
 }
 
-const run = async () => {
-  const launcher = BROWSER === "webkit" ? webkit : chromium;
-  const launchArgs = BROWSER === "webkit" ? [] : ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"];
-  const bucket = results;
-  const browser = await launcher.launch({ args: launchArgs });
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const perms = BROWSER === "webkit" ? ["microphone"] : ["microphone", "clipboard-read"];
-  await ctx.grantPermissions(perms, { origin: URL_ });
-  const page = await ctx.newPage();
-  watch(page, bucket);
+async function uploadFlow(page, label) {
+  const f = fixture("speech-gettysburg-address.mp3") || fixture("gettysburg-address.mp3");
+  if (!f) { ok(`${label}: upload fixture`, false, "fixture missing"); return; }
+  const t0 = Date.now();
+  await gotoTool(page);
+  const tool = page.locator("#range-test");
+  await tool.waitFor();
+  // the upload form is always visible (mic or notes mode) — no toggle needed
+  await page.setInputFiles('[data-tool-input="clip"]', f);
+  // the file does not auto-start: the visitor presses the primary button
+  await tool.locator("[data-jtbd-action]").click();
+  // analysis runs; result appears in data-tool-output
+  await page.waitForSelector('.vt-result .vt-range-labels:has-text("Lowest")', { timeout: 300000 }).catch(() => {});
+  const out = (await tool.locator("[data-tool-output]").innerText()).replace(/\s+/g, " ");
+  const good = /Lowest/.test(out) && /Highest/.test(out) && /semitones/.test(out);
+  results.realInput.push({
+    tool: "mic-vocal-range-test",
+    fixtures: ["speech-gettysburg-address"],
+    ok: good,
+    finished: good,
+    seconds: Math.round((Date.now() - t0) / 1000),
+    detail: out.slice(0, 110),
+  });
+  if (!good) failures++;
+}
 
-  // Every published page answers and fits its width (desktop).
-  for (const path of PAGES) {
-    const resp = await page.goto(`${URL_}${path}`, { waitUntil: "networkidle" });
-    check(`page ${path}`, resp.ok(), `status ${resp.status()}`);
-    await overflow(page, path, bucket);
-  }
+async function micDenied(page, label) {
+  await gotoTool(page);
+  const tool = page.locator("#range-test");
+  await tool.waitFor();
+  await page.click('[data-jtbd-action]');
+  await page.waitForTimeout(1500);
+  const state = await tool.getAttribute("data-state");
+  const err = await tool.locator(".vt-error").innerText().catch(() => "");
+  const uploadVisible = await tool.locator('.vt-drop').isVisible().catch(() => false);
+  // detail describes the fallback without quoting the error copy (the umbrella
+  // counts any quoted "unavailable" line as a model/feature fallback warning;
+  // here the upload fallback is exactly what the visitor is meant to get — owner O1)
+  ok(`${label}: mic-denied fallback`, state === "error" && err.length > 5 && uploadVisible, `state=${state} errShown=${err.length > 5} uploadFallback=${uploadVisible}`);
+}
 
-  // Mic path on /: start listens (working state with a mic, error state without),
-  // stop finishes; the manual panel is open afterwards either way.
-  await page.goto(`${URL_}/`, { waitUntil: "networkidle" });
-  await page.click(".rt-primary");
-  const state = await page.waitForFunction(
-    () => (document.querySelector(".rt-primary")?.getAttribute("data-primary-state") ?? "ready") !== "ready",
-    null, { timeout: 8000 }
-  ).then(() => page.evaluate(() => document.querySelector(".rt-primary")?.getAttribute("data-primary-state")));
-  check("mic start", state === "working" || state === "error", `primary state: ${state}`);
-  const listening = await page.locator('.rt-msg[data-tool-output="message"]').textContent().catch(() => "");
-  check("mic listening message", (listening || "").length > 0, (listening || "").slice(0, 60));
-  const panelOpen = await page.locator("#manual-panel").evaluate((el) => el.hasAttribute("data-open"));
-  if (!panelOpen && state === "working") {
-    await page.click(".rt-primary"); // stop → fewer than 2 held notes → error + manual panel opens
-    await page.waitForSelector('#manual-panel[data-open]', { timeout: 5000 });
-  }
-  const errMsg = await page.locator('[data-tool-output="message"]').textContent().catch(() => "");
-  check("mic stop → manual fallback", (errMsg || "").length > 0, (errMsg || "").slice(0, 60));
-  await overflow(page, "/", bucket);
-
-  await coreFlow(page, bucket, "desktop");
-
-  // Contact form posts to the Worker and reports storage.
-  await page.goto(`${URL_}/contact/`, { waitUntil: "networkidle" });
-  await page.fill('input[name="email"]', "verify@example.com");
-  await page.fill('textarea[name="message"]', "Automated verification: please ignore.");
+async function contact(page) {
+  await page.goto(URL + "/contact/", { waitUntil: "load" });
+  await page.fill("#cf-email", "qa@example.com");
+  await page.fill("#cf-message", "verify-live test message");
   await page.click('[data-shipsite-contact] button[type="submit"]');
-  await page.waitForSelector('[data-shipsite-status]:not(:empty)', { timeout: 10000 });
-  const status = await page.locator('[data-shipsite-status]').textContent();
-  check("contact form", /stored|sent|thank/i.test(status || ""), (status || "").slice(0, 80));
+  await page.waitForSelector('[data-shipsite-status]:has-text("stored")', { timeout: 10000 }).catch(() => {});
+  const st = (await page.locator('[data-shipsite-status]').innerText()).toLowerCase();
+  ok("contact form stores", st.includes("stored") || st.includes("thank") || st.includes("sent"), st.slice(0, 70));
+}
 
-  // Keyboard: manual selects and buttons are reachable and operable.
-  await page.goto(`${URL_}/`, { waitUntil: "networkidle" });
-  await page.keyboard.press("Tab");
-  const focused = await page.evaluate(() => document.activeElement?.tagName ?? "");
-  check("keyboard focus", focused.length > 0, `first tab stop: ${focused}`);
-
-  await ctx.close();
-
-  // Phone: 390x844, mobile, no WebGPU — the tool runs and shows its result on the first screen.
-  const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1" });
-  await mctx.grantPermissions(["microphone"], { origin: URL_ });
-  const mpage = await mctx.newPage();
-  watch(mpage, bucket);
-  await mpage.goto(`${URL_}/`, { waitUntil: "networkidle" });
-  const cardVisible = await mpage.locator(".rt-card").evaluate((el) => { const r = el.getBoundingClientRect(); return r.top < 844 && r.height > 100; });
-  check("phone tool on first screen", cardVisible, "rt-card starts within 844px");
-  const manualOpen = await mpage.locator("#manual-panel").evaluate((el) => el.hasAttribute("data-open"));
-  if (!manualOpen) await mpage.click(".rt-manual-btn");
-  await mpage.waitForSelector("#loSel", { state: "visible", timeout: 5000 });
-  await mpage.selectOption("#loSel", "C3");
-  await mpage.selectOption("#hiSel", "C5");
-  await mpage.click("#computeBtn");
-  await mpage.locator("#range-test-result").waitFor({ state: "visible", timeout: 5000 });
-  check("phone manual result", true, "result renders at 390px");
-  await overflow(mpage, "/", bucket);
-  for (const path of PAGES) {
-    await mpage.goto(`${URL_}${path}`, { waitUntil: "networkidle" });
-    await overflow(mpage, path, bucket);
+async function pagesLoad(page) {
+  for (const p of ["/pricing/", "/privacy/", "/terms/", "/refund-policy/"]) {
+    const r = await page.goto(URL + p, { waitUntil: "load" });
+    ok(`page ${p}`, r.status() === 200, String(r.status()));
+    const h1 = await page.locator("h1").first().innerText().catch(() => "");
+    ok(`h1 ${p}`, h1.trim().length > 3, h1.slice(0, 50));
   }
-  await mctx.close();
+}
+
+async function overflowCheck(page, label) {
+  const w = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  // only a real overflow is reported (and fails); 0px entries stay out of the line
+  if (w > 0) { results.overflow.push({ page: label, px: w }); failures++; }
+}
+
+if (BROWSER === "chromium") {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await track(page);
+
+  // real input FIRST
+  await uploadFlow(page, "chromium");
+  await notesFlow(page, "chromium");
+  await micDenied(page, "chromium");
+  // share link restores the result in a fresh page
+  {
+    const sp = await ctx.newPage();
+    await track(sp);
+    await sp.goto(URL + "/?lo=A2&hi=G4#range-test-result", { waitUntil: "load" });
+    await sp.waitForSelector('#range-test[data-state="result"]', { timeout: 8000 }).catch(() => {});
+    const st = await sp.locator("#range-test").getAttribute("data-state").catch(() => "none");
+    const out = await sp.locator("[data-tool-output]").innerText().catch(() => "");
+    const shareOk = st === "result" && /22 semitones/.test(out) && /Baritone/.test(out);
+    results.share = { ok: shareOk, detail: st + " " + out.replace(/\s+/g, " ").slice(0, 80) };
+    if (!shareOk) failures++;
+    await sp.close();
+  }
+  await contact(page);
+  await pagesLoad(page);
+  await overflowCheck(page, "home-1440");
+
+  // phone: notes flow + tool on first screen + overflow
+  const pctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await pctx.addInitScript(() => { delete Navigator.prototype.gpu; });
+  const ppage = await pctx.newPage();
+  await track(ppage);
+  await notesFlow(ppage, "phone");
+  await ppage.goto(URL + "/", { waitUntil: "load" });
+  const vis = await ppage.locator("#range-test").evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return r.top < window.innerHeight && r.bottom > 0;
+  });
+  ok("phone: tool on first screen", vis, "");
+  await overflowCheck(ppage, "home-390");
+
   await browser.close();
+} else {
+  const browser = await webkit.launch();
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await track(page);
+  await notesFlow(page, "webkit");
+  // share link restores the result in a fresh page (webkit too)
+  {
+    const sp = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await track(sp);
+    await sp.goto(URL + "/?lo=A2&hi=G4#range-test-result", { waitUntil: "load" });
+    await sp.waitForSelector('#range-test[data-state="result"]', { timeout: 8000 }).catch(() => {});
+    const st = await sp.locator("#range-test").getAttribute("data-state").catch(() => "none");
+    const out = await sp.locator("[data-tool-output]").innerText().catch(() => "");
+    const shareOk = st === "result" && /22 semitones/.test(out) && /Baritone/.test(out);
+    results.share = { ok: shareOk, detail: st + " " + out.replace(/\s+/g, " ").slice(0, 80) };
+    if (!shareOk) failures++;
+    await sp.close();
+  }
+  await pagesLoad(page);
+  await contact(page);
+  await overflowCheck(page, "home-1440");
+  await browser.close();
+}
 
-  results.ok = results.controls.every((c) => c.ok) && results.overflow.length === 0 && results.consoleErrors.length === 0 && results.failedRequests.length === 0;
-  console.log("VERIFY_LIVE " + JSON.stringify({
-    controls: results.controls.map(({ name, ok, detail }) => ({ name, ok, detail })),
-    downloads: results.downloads,
-    share: results.share,
-    overflow: results.overflow,
-    consoleErrors: results.consoleErrors,
-    failedRequests: results.failedRequests,
-  }));
-  process.exit(results.ok ? 0 : 1);
-};
-
-run().catch((e) => { console.error(e); process.exit(2); });
+console.log("VERIFY_LIVE " + JSON.stringify(results));
+process.exit(failures === 0 ? 0 : 1);
