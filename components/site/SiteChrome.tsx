@@ -1,54 +1,47 @@
 "use client";
 
+// The site's shared chrome: the header row (brand, nav, phone menu) and the footer
+// (every top-level page, grouped, plus the small print), styled by the site's own CSS.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+import { Header, Footer } from "../Layout";
 import type { SiteConfig } from "@/lib/site-config";
-import { Footer, Header } from "@/components/Layout";
 
-/** The site's brand mark: three piano keys, the middle one brass. */
-function BrandMark({ size = 28 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <rect x="6" y="10" width="12" height="44" rx="4" fill="#F3EAE0" />
-      <rect x="22" y="10" width="12" height="44" rx="4" fill="#E8A23C" />
-      <rect x="38" y="10" width="12" height="44" rx="4" fill="#F3EAE0" />
-      <rect x="15" y="10" width="7" height="26" rx="3" fill="#171210" />
-      <rect x="31" y="10" width="7" height="26" rx="3" fill="#171210" />
-      <rect x="47" y="10" width="7" height="26" rx="3" fill="#171210" />
-    </svg>
-  );
-}
-
-export function SiteHeader({
-  config,
-  currentPath,
-}: {
-  config: SiteConfig;
-  currentPath?: string;
-}) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  // aria-current comes from the router, not from each page passing a path.
   const pathname = usePathname();
-  const path = currentPath ?? pathname ?? "/";
-  const links = config.nav.map((item) => {
-    const current = path === item.href || (item.href !== "/" && path.startsWith(item.href));
-    return (
-      <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined}>
-        {item.label}
-      </Link>
-    );
-  });
+  const here = pathname ?? currentPath;
+  const links = config.nav.map((item) => (
+    <Link
+      key={item.href}
+      href={item.href}
+      aria-current={here === item.href ? "page" : undefined}
+      className="vt-nav-link"
+    >
+      {item.label}
+    </Link>
+  ));
+  // Contact is reachable from the footer; keep the header row short (brand + 2 links + menu).
   return (
     <Header
       brand={
-        <Link className="ss-brand" href="/">
+        <Link href="/" className="vt-brand" aria-label="Vocal Range Test — home">
           {config.brandLogo ? (
-            <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={config.brandLogo} alt="" width={28} height={28} />
           ) : (
-            <BrandMark />
+            <svg width={28} height={28} viewBox="0 0 28 28" aria-hidden="true">
+              <rect width="28" height="28" rx="6" fill="#e2a63d" />
+              <rect x="7" y="16" width="3" height="6" rx="1.5" fill="#171210" />
+              <rect x="12.5" y="9" width="3" height="13" rx="1.5" fill="#171210" />
+              <rect x="18" y="12" width="3" height="10" rx="1.5" fill="#171210" />
+            </svg>
           )}
-          <span>{config.brandName}</span>
+          <span>Vocal Range Test</span>
         </Link>
       }
-      links={<>{links}</>}
+      links={links}
       menuLabel="Menu"
     />
   );
@@ -56,22 +49,25 @@ export function SiteHeader({
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
-    <Footer smallprint={config.footerNote}>
+    <Footer
+      smallprint={
+        <>
+          <span>{config.footerNote}</span>
+        </>
+      }
+    >
       {(config.footerGroups ?? []).map((group) => (
-        <div className="ss-footer-col" key={group.title}>
-          <p className="ss-footer-heading">{group.title}</p>
-          <ul>
-            {group.links.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href}>{link.label}</Link>
-              </li>
-            ))}
-          </ul>
+        <div key={group.title}>
+          <h3>{group.title}</h3>
+          {group.links.map((link) => (
+            <Link key={link.href} href={link.href} className="vt-footer-link">
+              {link.label}
+            </Link>
+          ))}
         </div>
       ))}
     </Footer>
   );
 }
 
-/** The page's shell pieces every route renders: the skip link target sits on the tool. */
-export { BrandMark };
+export type ChromeProps = { config: SiteConfig; children?: ReactNode };

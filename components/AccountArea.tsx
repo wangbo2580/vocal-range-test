@@ -178,7 +178,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const [here, setHere] = useState("/");
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
-  useEffect(() => { const url = new URL(window.location.href); setHere(`${url.pathname}${url.search}`); }, []);
+  useEffect(() => { setHere(`${window.location.pathname}${window.location.search}`); }, []);
   useEffect(() => {
     if (!open) return;
     const away = (event: MouseEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };

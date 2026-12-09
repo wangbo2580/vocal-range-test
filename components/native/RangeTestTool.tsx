@@ -2,16 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
-import { trackEvent, trackTask } from "@/lib/telemetry";
-import "./range-tool.css";
 
 const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-const BLACK_SEMIS = new Set([1, 3, 6, 8, 10]);
-const LOW_MIDI = 36; // C2
-const HIGH_MIDI = 84; // C6
-// A note counts as held after this much accumulated detected time (bursts
-// count, silence never erases progress); once a note is held and nothing new
-// has been held for QUIET_MS, the test finishes itself.
+const BLACK = new Set([1, 3, 6, 8, 10]);
+const RULER_CELLS = 32; // decorative ruler, C2 upward
 const HOLD_MS = 150;
 const QUIET_MS = 1500;
 
@@ -26,16 +20,17 @@ export function nameToMidi(name: string): number {
   return base[match[1]] + (match[2] ? 1 : 0) + (Number(match[3]) + 1) * 12;
 }
 
-const NOTE_OPTIONS = ["E2", "A2", "C3", "E3", "F3", "A3", "C4", "E4", "G4", "C5", "E5", "G5"];
+const LOW_OPTIONS = ["C2", "E2", "G2", "B2", "D3", "G3", "B3", "D4", "F4", "G4"];
+const HIGH_OPTIONS = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5", "E5", "G5", "C6"];
 
 type VoiceBand = { name: string; lo: number; hi: number };
 const VOICE_BANDS: VoiceBand[] = [
-  { name: "Soprano", lo: 60, hi: 81 }, // C4–A5
-  { name: "Mezzo-soprano", lo: 57, hi: 81 }, // A3–A5
-  { name: "Alto", lo: 53, hi: 74 }, // F3–D5
-  { name: "Tenor", lo: 48, hi: 69 }, // C3–A4
-  { name: "Baritone", lo: 45, hi: 65 }, // A2–F4
-  { name: "Bass", lo: 40, hi: 64 }, // E2–E4
+  { name: "Soprano", lo: 60, hi: 81 },
+  { name: "Mezzo-soprano", lo: 57, hi: 81 },
+  { name: "Alto", lo: 53, hi: 74 },
+  { name: "Tenor", lo: 48, hi: 69 },
+  { name: "Baritone", lo: 45, hi: 65 },
+  { name: "Bass", lo: 40, hi: 64 },
 ];
 
 export function closestVoiceType(lo: number, hi: number): VoiceBand {
@@ -43,8 +38,7 @@ export function closestVoiceType(lo: number, hi: number): VoiceBand {
   let bestScore = -1;
   for (const band of VOICE_BANDS) {
     const overlap = Math.min(hi, band.hi) - Math.max(lo, band.lo);
-    const span = band.hi - band.lo;
-    const score = Math.max(0, overlap) / span;
+    const score = Math.max(0, overlap) / (band.hi - band.lo);
     if (score > bestScore) {
       bestScore = score;
       best = band;
@@ -53,62 +47,100 @@ export function closestVoiceType(lo: number, hi: number): VoiceBand {
   return best;
 }
 
-type Phase = "ready" | "working" | "result" | "error";
+type Phase = "empty" | "listening" | "working" | "result" | "error";
+type Mode = "mic" | "notes";
+type Live = { midi: number; hz: number } | null;
+
+// The decorative ruler: one cell per semitone from C2, black keys shorter.
+const RULER: { black: boolean }[] = Array.from({ length: RULER_CELLS }, (_, i) => ({
+  black: BLACK.has((36 + i) % 12),
+}));
+
+function cellIndex(midi: number): number {
+  const raw = Math.round(midi) - 36;
+  const clamped = Math.max(0, Math.min(RULER_CELLS - 1, raw));
+  if (!RULER[clamped].black) return clamped;
+  return clamped > 0 && !RULER[clamped - 1].black ? clamped - 1 : clamped + 1;
+}
 
 export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
-  const [phase, setPhase] = useState<Phase>("ready");
-  const [held, setHeld] = useState<number[]>([]);
-  const [liveMidi, setLiveMidi] = useState<number | null>(null);
+  const [phase, setPhase] = useState<Phase>("empty");
+  const [mode, setMode] = useState<Mode>("mic");
+  const [uploadOpen, setUploadOpen] = useState(true);
+  const [live, setLive] = useState<Live>(null);
   const [result, setResult] = useState<{ lo: number; hi: number } | null>(null);
+  const [held, setHeld] = useState<number[]>([]);
   const [message, setMessage] = useState("");
-  const [manualOpen, setManualOpen] = useState(false);
-  const [loSel, setLoSel] = useState("A2");
-  const [hiSel, setHiSel] = useState("G4");
-  const [swapped, setSwapped] = useState(false);
-  const [manualComputed, setManualComputed] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [progress, setProgress] = useState<number | null>(null);
+  const [loSel, setLoSel] = useState("");
+  const [hiSel, setHiSel] = useState("");
+  const [playing, setPlaying] = useState<"lo" | "hi" | null>(null);
   const [recName, setRecName] = useState("");
 
-  const audioRef = useRef<{ ctx: AudioContext; stream: MediaStream; raf: number } | null>(null);
-  const detectRef = useRef<{ candidate: number; since: number } | null>(null);
+  const audioRef = useRef<{ ctx: AudioContext; stream?: MediaStream; raf: number } | null>(null);
   const heldRef = useRef<Set<number>>(new Set());
   const fileRef = useRef<File | null>(null);
+  const finishRef = useRef<() => void>(() => {});
+  const toneRef = useRef<{ ctx: AudioContext; osc: OscillatorNode } | null>(null);
 
   const stopAudio = useCallback(() => {
     const audio = audioRef.current;
     if (audio) {
       cancelAnimationFrame(audio.raf);
-      audio.stream.getTracks().forEach((track) => track.stop());
+      audio.stream?.getTracks().forEach((track) => track.stop());
       void audio.ctx.close();
       audioRef.current = null;
     }
-    detectRef.current = null;
-    setLiveMidi(null);
+    setLive(null);
   }, []);
 
   useEffect(() => stopAudio, [stopAudio]);
 
-  // A shared result link restores the state: /?lo=A2&hi=G4#range-test-result
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const lo = Number(nameToMidi(params.get("lo") ?? ""));
-    const hi = Number(nameToMidi(params.get("hi") ?? ""));
-    if (Number.isFinite(lo) && Number.isFinite(hi) && hi >= lo) {
-      setResult({ lo, hi });
-      setManualComputed(false);
-      setSwapped(false);
-      setPhase("result");
+  const stopTone = useCallback(() => {
+    const tone = toneRef.current;
+    if (tone) {
+      try {
+        tone.osc.stop();
+        void tone.ctx.close();
+      } catch {
+        /* already stopped */
+      }
+      toneRef.current = null;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    setPlaying(null);
   }, []);
 
+  const playNote = useCallback(
+    (which: "lo" | "hi") => {
+      if (!result) return;
+      if (playing === which) {
+        stopTone();
+        return;
+      }
+      stopTone();
+      const ctx = new AudioContext();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const midi = which === "lo" ? result.lo : result.hi;
+      osc.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+      osc.type = "sine";
+      gain.gain.value = 0.18;
+      osc.connect(gain).connect(ctx.destination);
+      osc.start();
+      toneRef.current = { ctx, osc };
+      setPlaying(which);
+      window.setTimeout(() => {
+        if (toneRef.current?.osc === osc) stopTone();
+      }, 2500);
+    },
+    [playing, result, stopTone],
+  );
+
   const detectPitch = useCallback((buf: Float32Array, sampleRate: number): number => {
-    // RMS gate first: silence has no pitch.
     let rms = 0;
     for (let i = 0; i < buf.length; i += 1) rms += buf[i] * buf[i];
     rms = Math.sqrt(rms / buf.length);
     if (rms < 0.01) return -1;
-    // Autocorrelation (McLeod-style normalised square difference, simplified).
     const size = buf.length;
     const c = new Float32Array(size).fill(0);
     for (let lag = 0; lag < size; lag += 1) {
@@ -117,97 +149,112 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
     let d = 0;
     while (d < size && c[d] > c[0] / 2) d += 1;
     let peak = -1;
-    for (let lag = d; lag < size / 2; lag += 1) {
+    for (let lag = Math.max(1, d); lag < size / 2; lag += 1) {
       if (c[lag] > 0 && c[lag] > c[lag - 1] && c[lag] >= c[lag + 1]) {
         if (peak === -1 || c[lag] > c[peak]) peak = lag;
       }
     }
     if (peak <= 0) return -1;
-    // Parabolic interpolation around the peak for sub-semitone resolution.
     const y1 = c[peak - 1];
     const y2 = c[peak];
     const y3 = c[peak + 1] ?? y2;
-    const shift = (2 * y2 - y3 - y1) !== 0 ? (y3 - y1) / (2 * (2 * y2 - y3 - y1)) : 0;
+    const denom = 2 * (2 * y2 - y3 - y1);
+    const shift = denom !== 0 ? (y3 - y1) / denom : 0;
     const freq = sampleRate / (peak + shift);
     if (freq < 60 || freq > 1600) return -1;
     return 69 + 12 * Math.log2(freq / 440);
   }, []);
 
-  // The no-microphone path: the same detector runs over windows of a decoded
-  // recording, accumulating held time per note exactly as live mic frames do.
-  const analyzeRecording = useCallback(async (file: File) => {
-    setMessage(t.analyzing);
-    setPhase("working");
-    trackTask("task_start", { mode: "recording" });
-    setManualComputed(false);
-    setSwapped(false);
-    heldRef.current = new Set();
-    setHeld([]);
-    let ctx: AudioContext | null = null;
-    try {
-      const bytes = await file.arrayBuffer();
-      ctx = new AudioContext();
-      const decoded = await ctx.decodeAudioData(bytes);
-      const data = decoded.getChannelData(0);
-      const rate = decoded.sampleRate;
-      const win = 2048;
-      const hopMs = 25;
-      // A window needs half its length of audio, so short clips still get
-      // analyzed; on long recordings the hop widens so the pass stays quick
-      // (never more than about 1200 windows).
-      const hop = Math.max(
-        1,
-        Math.round((rate * hopMs) / 1000),
-        Math.ceil((data.length - win / 2) / 1200),
-      );
-      const holdMs = new Map<number, number>();
-      for (let start = 0; start + win / 2 <= data.length; start += hop) {
-        const midi = detectPitch(data.subarray(start, Math.min(start + win, data.length)), rate);
-        if (midi < 0) continue;
-        const rounded = Math.round(midi);
-        setLiveMidi(rounded);
-        const total = (holdMs.get(rounded) ?? 0) + hopMs;
-        holdMs.set(rounded, total);
-        if (total >= HOLD_MS && !heldRef.current.has(rounded)) {
-          heldRef.current.add(rounded);
-          setHeld([...heldRef.current].sort((a, b) => a - b));
-        }
-      }
-      const notes = [...heldRef.current].sort((a, b) => a - b);
+  const finish = useCallback(
+    (auto = false) => {
       stopAudio();
+      const notes = [...heldRef.current].sort((a, b) => a - b);
       if (notes.length < 1) {
-        setPhase("error");
-        setManualOpen(true);
-        setMessage(t.recordingNoNotes);
+        setPhase("empty");
+        setUploadOpen(true);
+        setMessage(`${t.noNoteTitle} ${t.noNote}`);
         return;
       }
       setResult({ lo: notes[0], hi: notes[notes.length - 1] });
-      trackTask("task_complete", {
-        mode: "recording",
-        lowest: midiToName(notes[0]),
-        highest: midiToName(notes[notes.length - 1]),
-        semitones: notes[notes.length - 1] - notes[0],
-      });
-      setManualOpen(false);
       setPhase("result");
+      setMessage(auto && notes.length === 1 ? t.oneNoteHint : "");
+    },
+    [stopAudio, t],
+  );
+  finishRef.current = finish;
+
+  // The no-microphone path: the same detector over windows of a decoded
+  // recording, accumulating held time per note exactly as live frames do.
+  const analyzeRecording = useCallback(
+    async (file: File) => {
       setMessage("");
-    } catch {
-      stopAudio();
-      setPhase("error");
-      setManualOpen(true);
-      setMessage(t.recordingFailed);
-    }
-  }, [detectPitch, stopAudio, t]);
+      setProgress(0);
+      setPhase("working");
+      heldRef.current = new Set();
+      setHeld([]);
+      let ctx: AudioContext | null = null;
+      try {
+        const bytes = await file.arrayBuffer();
+        ctx = new AudioContext();
+        const decoded = await ctx.decodeAudioData(bytes);
+        const data = decoded.getChannelData(0);
+        const rate = decoded.sampleRate;
+        const win = 2048;
+        const hopMs = 25;
+        const hop = Math.max(
+          1,
+          Math.round((rate * hopMs) / 1000),
+          Math.ceil((data.length - win / 2) / 1200),
+        );
+        const holdMs = new Map<number, number>();
+        const windows = Math.max(1, Math.floor((data.length - win / 2) / hop));
+        let done = 0;
+        for (let start = 0; start + win / 2 <= data.length; start += hop) {
+          const midi = detectPitch(data.subarray(start, Math.min(start + win, data.length)), rate);
+          done += 1;
+          if (done % 24 === 0) setProgress(Math.min(96, Math.round((done / windows) * 96)));
+          if (midi < 0) continue;
+          const rounded = Math.round(midi);
+          setLive({ midi: rounded, hz: 440 * Math.pow(2, (rounded - 69) / 12) });
+          const total = (holdMs.get(rounded) ?? 0) + hopMs;
+          holdMs.set(rounded, total);
+          if (total >= HOLD_MS && !heldRef.current.has(rounded)) {
+            heldRef.current.add(rounded);
+            setHeld([...heldRef.current].sort((a, b) => a - b));
+          }
+        }
+        await ctx.close();
+        ctx = null;
+        const notes = [...heldRef.current].sort((a, b) => a - b);
+        setProgress(null);
+        setLive(null);
+        if (notes.length < 1) {
+          setPhase("empty");
+          setUploadOpen(true);
+          setMessage(`${t.noResultUploadTitle} ${t.noResultUpload}`);
+          return;
+        }
+        setResult({ lo: notes[0], hi: notes[notes.length - 1] });
+        setPhase("result");
+        setMessage("");
+      } catch {
+        if (ctx) void ctx.close();
+        setProgress(null);
+        setPhase("error");
+        setUploadOpen(true);
+        setMessage(`${t.badFileTitle} ${t.badFile}`);
+      }
+    },
+    [detectPitch, t],
+  );
 
   const startTest = useCallback(async () => {
     setMessage("");
     setHeld([]);
-    setManualComputed(false);
-    setSwapped(false);
+    setResult(null);
     heldRef.current = new Set();
     const picked = fileRef.current;
     if (picked) {
-      // A recording was chosen in the upload row: analyze it instead of the mic.
       void analyzeRecording(picked);
       return;
     }
@@ -218,21 +265,17 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       });
     } catch {
       setPhase("error");
-      setManualOpen(true);
-      setMessage(t.micDenied);
+      setUploadOpen(true);
+      setMessage(`${t.micDeniedTitle} ${t.micDenied}`);
       return;
     }
     const ctx = new AudioContext();
-    trackTask("task_start", { mode: "mic" });
     const source = ctx.createMediaStreamSource(stream);
     const analyser = ctx.createAnalyser();
     analyser.fftSize = 2048;
     source.connect(analyser);
     const buf = new Float32Array(analyser.fftSize);
     const startedAt = performance.now();
-    // Sustained time accumulates per note across bursty mic frames (a silent
-    // frame never erases progress), and a quiet spell after the first held
-    // note finishes the test on its own.
     const holdMs = new Map<number, number>();
     let lastTick = startedAt;
     let lastNew = startedAt;
@@ -246,7 +289,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       const midi = detectPitch(buf, ctx.sampleRate);
       if (midi >= 0) {
         const rounded = Math.round(midi);
-        setLiveMidi(rounded);
+        setLive({ midi: rounded, hz: 440 * Math.pow(2, (rounded - 69) / 12) });
         const total = (holdMs.get(rounded) ?? 0) + dt;
         holdMs.set(rounded, total);
         if (total >= HOLD_MS && !heldRef.current.has(rounded)) {
@@ -255,79 +298,52 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
           setHeld([...heldRef.current].sort((a, b) => a - b));
         }
       } else {
-        setLiveMidi(null);
+        setLive(null);
       }
       if (heldRef.current.size > 0 && now - lastNew >= QUIET_MS) {
-        finishRef.current(true);
+        finishRef.current();
         return;
       }
-      if (now - startedAt > 180_000) finishRef.current(true);
-      else audioRef.current = { ...audioRef.current!, raf: requestAnimationFrame(tick) };
+      if (now - startedAt > 180_000) {
+        finishRef.current();
+        return;
+      }
+      audioRef.current = { ...audioRef.current!, raf: requestAnimationFrame(tick) };
     };
     audioRef.current = { ctx, stream, raf: requestAnimationFrame(tick) };
-    setPhase("working");
-    setMessage(t.listening);
+    setPhase("listening");
+    setMessage("");
   }, [analyzeRecording, detectPitch, t]);
 
-  const finish = useCallback((auto = false) => {
-    stopAudio();
-    const notes = [...heldRef.current].sort((a, b) => a - b);
-    if (notes.length < 1) {
-      setPhase("error");
-      setManualOpen(true);
-      setMessage(t.tooFewNotes);
-      return;
-    }
-    setResult({ lo: notes[0], hi: notes[notes.length - 1] });
-    trackTask("task_complete", {
-      mode: "mic",
-      lowest: midiToName(notes[0]),
-      highest: midiToName(notes[notes.length - 1]),
-      semitones: notes[notes.length - 1] - notes[0],
-    });
-    setManualComputed(false);
-    setSwapped(false);
-    setPhase("result");
-    // A visitor who pressed Stop needs no explanation; one the test finished
-    // for should know why, and that a single held note is not yet a range.
-    setMessage(auto ? (notes.length === 1 ? `${t.autoStop} ${t.oneNoteHint}` : t.autoStop) : "");
-    setManualOpen(true);
-  }, [stopAudio, t]);
-
-  const finishRef = useRef(finish);
-  finishRef.current = finish;
-
-  const primaryClick = useCallback(() => {
-    if (phase === "working") finish();
-    else void startTest();
-  }, [finish, phase, startTest]);
-
-  const computeManual = useCallback(() => {
-    // Read the selects from the DOM: automated runs (and a visitor who changed
-    // a select in the same tick) hold the truth there.
-    const loRaw = (document.getElementById("loSel") as HTMLSelectElement | null)?.value ?? loSel;
-    const hiRaw = (document.getElementById("hiSel") as HTMLSelectElement | null)?.value ?? hiSel;
-    let lo = nameToMidi(loRaw);
-    let hi = nameToMidi(hiRaw);
+  const computeNotes = useCallback(() => {
+    let lo = nameToMidi(loSel);
+    let hi = nameToMidi(hiSel);
     if (!Number.isFinite(lo) || !Number.isFinite(hi)) return;
     if (hi < lo) {
-      [lo, hi] = [hi, lo];
-      setSwapped(true);
-    } else {
-      setSwapped(false);
+      setPhase("error");
+      setResult(null);
+      setMessage(`${t.invertedTitle} ${t.inverted}`);
+      return;
     }
     setResult({ lo, hi });
-    trackTask("task_start", { mode: "manual" });
-    trackTask("task_complete", {
-      mode: "manual",
-      lowest: midiToName(lo),
-      highest: midiToName(hi),
-      semitones: hi - lo,
-    });
-    setManualComputed(true);
     setPhase("result");
     setMessage("");
-  }, [hiSel, loSel]);
+  }, [hiSel, loSel, t]);
+
+  const primaryClick = useCallback(() => {
+    if (phase === "listening") finishRef.current();
+    else if (phase !== "working") {
+      if (mode === "notes") {
+        if (!loSel || !hiSel) {
+          setMessage(t.pickBothNotes);
+          return;
+        }
+        computeNotes();
+        return;
+      }
+      void startTest();
+    }
+  }, [computeNotes, hiSel, loSel, mode, phase, startTest, t]);
 
   const onRecordingChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null;
@@ -335,26 +351,8 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
     setRecName(file ? file.name : "");
   }, []);
 
-  const analyzeClick = useCallback(() => {
-    const file = fileRef.current;
-    if (file) void analyzeRecording(file);
-  }, [analyzeRecording]);
-
-  const copyLink = useCallback(() => {
-    if (!result) return;
-    const url = new URL(window.location.href);
-    url.searchParams.set("lo", midiToName(result.lo));
-    url.searchParams.set("hi", midiToName(result.hi));
-    url.hash = "range-test-result";
-    void navigator.clipboard.writeText(url.toString()).then(() => {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
-    });
-  }, [result]);
-
   const downloadCard = useCallback(() => {
     if (!result) return;
-    trackEvent("export", { format: "png", mode: manualComputed ? "manual" : "test" });
     const lo = midiToName(result.lo);
     const hi = midiToName(result.hi);
     const semis = result.hi - result.lo;
@@ -367,183 +365,298 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
     if (!g) return;
     g.fillStyle = "#171210";
     g.fillRect(0, 0, 1200, 630);
-    g.fillStyle = "#E8A23C";
+    g.fillStyle = "#e2a63d";
     g.fillRect(60, 60, 8, 120);
-    g.fillStyle = "#F3EAE0";
+    g.fillStyle = "#f4eee3";
     g.font = "600 64px Georgia, serif";
-    g.fillText(t.cardTitle, 96, 150);
-    g.font = "400 40px Georgia, serif";
-    g.fillText(`${t.resultLowest}: ${lo}`, 96, 250);
-    g.fillText(`${t.resultHighest}: ${hi}`, 96, 320);
-    g.fillText(`${t.resultSemitones}: ${semis}  ·  ${t.resultOctaves}: ${octaves}`, 96, 390);
-    g.fillText(`${t.vtypeLead}: ${band.name}`, 96, 460);
-    g.fillStyle = "#9b8f83";
-    g.font = "400 28px Georgia, serif";
-    g.fillText(t.cardFooter, 96, 560);
-    canvas.toBlob((blob) => {
-      if (!blob) return;
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "vocal-range.png";
-      a.click();
-      URL.revokeObjectURL(url);
-    }, "image/png");
-  }, [result, t]);
+    g.fillText("My vocal range", 96, 150);
+    g.font = "400 44px Georgia, serif";
+    g.fillText(`${lo} – ${hi}`, 96, 250);
+    g.font = "400 34px Georgia, serif";
+    g.fillStyle = "#b3a893";
+    g.fillText(`${semis} semitones · ${octaves} octaves`, 96, 320);
+    g.fillStyle = "#e2a63d";
+    g.fillText(`Closest voice type: ${band.name}`, 96, 390);
+    g.fillStyle = "#b3a893";
+    g.font = "400 26px Georgia, serif";
+    g.fillText("vocalrangetest — measured in the browser", 96, 540);
+    const a = document.createElement("a");
+    a.href = canvas.toDataURL("image/png");
+    a.download = `vocal-range-${lo}-${hi}.png`;
+    a.click();
+  }, [result]);
 
-  // ---- keyboard geometry ----
-  const keys = useMemo(() => {
-    const whites: number[] = [];
-    for (let m = LOW_MIDI; m <= HIGH_MIDI; m += 1) if (!BLACK_SEMIS.has(m % 12)) whites.push(m);
-    const whiteW = 1000 / whites.length;
-    const whiteIndex = new Map<number, number>(whites.map((m, i) => [m, i]));
-    const blacks: { m: number; x: number }[] = [];
-    for (let m = LOW_MIDI; m <= HIGH_MIDI; m += 1) {
-      if (BLACK_SEMIS.has(m % 12)) {
-        const leftWhite = m - 1;
-        const idx = whiteIndex.get(leftWhite);
-        if (idx !== undefined) blacks.push({ m, x: (idx + 1) * whiteW });
-      }
+  const reset = useCallback(() => {
+    stopAudio();
+    stopTone();
+    heldRef.current = new Set();
+    fileRef.current = null;
+    setRecName("");
+    setHeld([]);
+    setLive(null);
+    setResult(null);
+    setMessage("");
+    setPhase("empty");
+  }, [stopAudio, stopTone]);
+
+  // Share links restore the result: /?lo=A2&hi=G4#range-test-result
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const lo = nameToMidi(params.get("lo") ?? "");
+    const hi = nameToMidi(params.get("hi") ?? "");
+    if (Number.isFinite(lo) && Number.isFinite(hi) && hi >= lo) {
+      setResult({ lo, hi });
+      setPhase("result");
     }
-    return { whites, whiteW, blackW: whiteW * 0.62, blackH: 66, blacks };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const litSet = useMemo(() => {
-    const set = new Set<number>(held);
-    if (liveMidi !== null) set.add(liveMidi);
-    return set;
-  }, [held, liveMidi]);
+  const primaryLabel = useMemo(() => {
+    if (phase === "listening") return t.stopListening;
+    if (phase === "working") return t.analyzing;
+    if (mode === "notes") {
+      if (!loSel || !hiSel) return t.pickBothNotes;
+      return t.computeNotes;
+    }
+    return t.startMic;
+  }, [hiSel, loSel, mode, phase, t]);
 
-  const primaryLabel = phase === "working" ? t.startStop : phase === "error" ? t.startReady : t.startReady;
-  const notReady = phase === "ready" && false; // the mic path is always offered; the manual path needs no mic
+  const notesReady = mode === "notes" && loSel !== "" && hiSel !== "";
+  const primaryDisabled = phase === "working" || (mode === "notes" && !notesReady);
 
-  const resultLo = result ? midiToName(result.lo) : "";
-  const resultHi = result ? midiToName(result.hi) : "";
-  const resultSemis = result ? result.hi - result.lo : 0;
-  const resultOctaves = result ? (resultSemis / 12).toFixed(1) : "";
-  const resultBand = result ? closestVoiceType(result.lo, result.hi).name : "";
+  // Leaving hand-entry clears the stale note picks, so the selects always
+  // read what the visitor actually chose last.
+  const handleModeChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    const next = event.target.value as Mode;
+    setMode(next);
+    if (next !== "notes") {
+      setLoSel("");
+      setHiSel("");
+    }
+  };
+
+  const runExample = () => {
+    setMode("notes");
+    setLoSel("G2");
+    setHiSel("F4");
+    setResult({ lo: nameToMidi("G2"), hi: nameToMidi("F4") });
+    setPhase("result");
+    setMessage(t.exampleRest);
+  };
+
+  const epLow = result ? cellIndex(result.lo) : -1;
+  const epHigh = result ? cellIndex(result.hi) : -1;
+  const liveCell = live ? cellIndex(live.midi) : -1;
 
   return (
-    <section className="rt-card" id="range-test" aria-label={t.toolAriaLabel} data-tool="mic-range-test" data-capability="mic-range-test" data-operation="pitch-detect" data-state={phase === "result" ? "result" : phase}>
-      <div className="rt-kbdwrap">
-        <svg className="kbd" viewBox="0 0 1000 110" role="img" aria-label={t.keyboardAria}>
-          {keys.whites.map((m) => (
-            <rect key={m} className={`w${litSet.has(m) ? " live" : ""}`} x={keys.whiteW * keys.whites.indexOf(m)} y={0} width={keys.whiteW - 1.5} height={110} rx={3} />
-          ))}
-          {keys.blacks.map(({ m, x }) => (
-            <rect key={m} className={`b${litSet.has(m) ? " live" : ""}`} x={x - keys.blackW / 2} y={0} width={keys.blackW} height={keys.blackH} rx={2} />
-          ))}
-          {[36, 48, 60, 72, 84].map((m, i) => (
-            <text key={m} className="kl" x={keys.whiteW * (keys.whites.indexOf(m) + 0.5)} y={102} textAnchor="middle">{midiToName(m)}</text>
-          ))}
-        </svg>
+    <section
+      className="vt-tool"
+      id="range-test"
+      data-tool
+      data-capability="mic-vocal-range-test"
+      data-operation="tool-spec"
+      data-state={phase}
+      data-mode={mode}
+      data-upload={uploadOpen ? "open" : "closed"}
+      aria-label={t.toolLabel}
+    >
+      <p className="vt-tool-label" id="howto">
+        <strong>{t.howTo}</strong> {t.howToRest}
+      </p>
+
+      <div className="vt-ruler" aria-hidden="true">
+        <div className="vt-keys">
+          {RULER.map((cell, i) => {
+            const cls = ["vt-key", cell.black ? "black" : ""].filter(Boolean).join(" ");
+            const state =
+              phase === "result" && i >= epLow && i <= epHigh
+                ? i === epLow
+                  ? `${cls} in ep ep-low`
+                  : i === epHigh
+                    ? `${cls} in ep ep-high`
+                    : `${cls} in`
+                : phase !== "empty" && i === liveCell
+                  ? `${cls} live`
+                  : cls;
+            return <div key={i} className={state} />;
+          })}
+        </div>
+        <div className="vt-octaves">
+          <span>C2</span>
+          <span>C3</span>
+          <span>C4 · middle C</span>
+          <span>C5</span>
+          <span>C6</span>
+        </div>
       </div>
 
-      <p className="rt-hint">{t.toolHint}</p>
-
-      <div className="rt-actions">
-        <button
-          type="button"
-          className="rt-primary"
-          data-jtbd-action="pitch-detect"
-          data-primary-state={phase === "working" ? "working" : phase === "error" ? "error" : notReady ? "not-ready" : "ready"}
-          aria-disabled={notReady || undefined}
-          aria-busy={phase === "working" || undefined}
-          onClick={primaryClick}
-        >
-          {primaryLabel}
-        </button>
-        <button type="button" className="rt-manual-btn" onClick={() => setManualOpen((open) => !open)} aria-expanded={manualOpen} aria-controls="manual-panel">
-          {t.manualLink}
-        </button>
-      </div>
-
-      <div className="rt-upload" data-upload-state={phase === "error" ? "attention" : phase === "working" ? "working" : "idle"}>
-        <label className="rt-upload-label" htmlFor="recordingInput">{t.uploadLabel}</label>
-        <input
-          type="file"
-          id="recordingInput"
-          className="rt-upload-input"
-          accept="audio/*"
-          data-tool-input="recording"
-          onChange={onRecordingChange}
-        />
-        <button type="button" className="rt-secondary" onClick={analyzeClick} disabled={!recName || phase === "working"}>
-          {t.analyzeRecording}
-        </button>
-      </div>
-
-      {message ? (
-        <p className="rt-msg" role="status" aria-live="polite" data-tool-output="message">
-          {message}
+      {message !== "" && (
+        <p className="vt-error" role="status">
+          <b>{message}</b>
         </p>
-      ) : null}
+      )}
 
-      <div className="manual" id="manual-panel" data-open={manualOpen || phase === "error" ? "" : undefined} data-tool="manual-range-test" data-capability="manual-range-test" data-operation="pitch-detect" data-state={manualComputed && phase === "result" ? "result" : undefined}>
-        <div className="rt-field">
-          <label htmlFor="loSel">{t.lowestNoteLabel}</label>
-          <select id="loSel" data-tool-input="lowest-note" value={loSel} onChange={(event) => setLoSel(event.target.value)}>
-            {NOTE_OPTIONS.map((option) => (
-              <option key={option} value={option}>{option}</option>
-            ))}
-          </select>
-        </div>
-        <div className="rt-field">
-          <label htmlFor="hiSel">{t.highestNoteLabel}</label>
-          <select id="hiSel" data-tool-input="highest-note" value={hiSel} onChange={(event) => setHiSel(event.target.value)}>
-            {NOTE_OPTIONS.map((option) => (
-              <option key={option} value={option}>{option}</option>
-            ))}
-          </select>
-        </div>
-        <button type="button" className="rt-secondary" id="computeBtn" data-jtbd-action="pitch-detect" onClick={computeManual}>
-          {t.computeRange}
-        </button>
-        {manualComputed && phase === "result" && result ? (
-          <p className="rt-manual-out" role="status" aria-live="polite" data-tool-output="manual-result">
-            {swapped ? `${t.swapped} ` : ""}
-            {t.resultLowest}: {resultLo} · {t.resultHighest}: {resultHi} · {t.resultSemitones}: {resultSemis} · {t.resultOctaves}: {resultOctaves}
-          </p>
-        ) : null}
+      <div className="vt-readout" aria-live="polite">
+        <span className="vt-note">{live ? midiToName(live.midi) : "—"}</span>
+        <span className="vt-hz">
+          {live ? `${Math.round(live.hz)} Hz` : t.listeningForNote}
+        </span>
       </div>
 
-      {phase === "result" && result ? (
-        <div className="rt-result" id="range-test-result" data-state="result" data-tool-output="result">
-          <dl className="rt-facts">
-            <div>
-              <dt>{t.resultLowest}</dt>
-              <dd>{resultLo}</dd>
-            </div>
-            <div>
-              <dt>{t.resultHighest}</dt>
-              <dd>{resultHi}</dd>
-            </div>
-            <div>
-              <dt>{t.resultSemitones}</dt>
-              <dd>{resultSemis}</dd>
-            </div>
-            <div>
-              <dt>{t.resultOctaves}</dt>
-              <dd>{resultOctaves}</dd>
-            </div>
-          </dl>
-          <p className="rt-vtype">
-            {t.vtypeLead}: <strong>{resultBand}</strong>
-            <span>{t.vtypeNote}</span>
-          </p>
-          <div className="rt-result-actions">
-            <button type="button" className="rt-secondary" onClick={downloadCard}>
-              {t.downloadCard}
-            </button>
-            <button type="button" className="rt-secondary" onClick={copyLink}>
-              {t.copyLink}
-            </button>
-          </div>
-          {copied ? <p className="rt-copied" role="status">{t.copied}</p> : null}
+      <div className="vt-result" data-tool-output>
+        <p className="vt-range">
+          {result ? `${midiToName(result.lo)} – ${midiToName(result.hi)}` : ""}
+        </p>
+        <p className="vt-range-labels">
+          {result ? `${t.lowest} ${midiToName(result.lo)} · ${t.highest} ${midiToName(result.hi)}` : ""}
+        </p>
+        <p className="vt-meta">
+          {result
+            ? `${result.hi - result.lo} ${t.semitones} · ${((result.hi - result.lo) / 12).toFixed(1)} ${t.octaves}`
+            : ""}
+        </p>
+        <p className="vt-type">
+          {result ? (
+            <>
+              {t.closestType} <b>{closestVoiceType(result.lo, result.hi).name}</b>
+            </>
+          ) : null}
+        </p>
+        <div className="vt-quiet-actions">
+          <button type="button" onClick={() => playNote("lo")}>
+            {playing === "lo" ? t.pause : t.playLowest}
+          </button>
+          <button type="button" onClick={() => playNote("hi")}>
+            {playing === "hi" ? t.pause : t.playHighest}
+          </button>
+          <button type="button" onClick={downloadCard}>
+            {t.downloadCard}
+          </button>
+          <button type="button" onClick={reset}>
+            {t.testAgain}
+          </button>
         </div>
-      ) : null}
+      </div>
 
-      <p className="rt-trust">{t.trustLine}</p>
+      {progress !== null && (
+        <div className="vt-progress">
+          <div
+            role="progressbar"
+            aria-valuenow={progress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={t.analyzing}
+          >
+            <div style={{ width: `${progress}%` }} />
+          </div>
+        </div>
+      )}
+
+      <div className="vt-controls capability-actions">
+        <button
+          className="vt-btn-primary primary"
+          type="button"
+          data-jtbd-action={t.startMic}
+          onClick={primaryClick}
+          data-stop={phase === "listening" ? "" : undefined}
+          aria-disabled={primaryDisabled || undefined}
+        >
+          <span className="when-empty">{primaryLabel}</span>
+          <span className="when-listening">{t.stopListening}</span>
+          <span className="when-working">{t.analyzing}</span>
+        </button>
+
+        {mode === "mic" ? (
+          <button
+            className="vt-quiet"
+            type="button"
+            aria-expanded={uploadOpen}
+            aria-controls="uploadForm"
+            onClick={() => setUploadOpen((open) => !open)}
+          >
+            {uploadOpen ? t.singInstead : t.analyzeRecording}
+          </button>
+        ) : (
+          <button
+            className="vt-quiet"
+            type="button"
+            onClick={() => setMode("mic")}
+          >
+            {t.singInstead}
+          </button>
+        )}
+
+        <div className="vt-mode-row">
+          <label className="vt-mode">
+            <span>{t.modeLabel}</span>
+            <select
+              data-tool-input="mode"
+              aria-label={t.modeLabel}
+              value={mode}
+              onChange={(event) => setMode(event.target.value as "mic" | "notes")}
+            >
+              <option value="mic">{t.modeMic}</option>
+              <option value="notes">{t.modeNotes}</option>
+            </select>
+          </label>
+        </div>
+
+        <div className="vt-upload-form" id="uploadForm">
+          <label className="vt-drop" data-drop>
+            <span>{recName || t.dropHint}</span>
+            <span className="vt-choose">{t.chooseFile}</span>
+            <input
+              type="file"
+              data-tool-input="clip"
+              accept="audio/*,.mp3,.wav,.ogg,.webm"
+              aria-label={t.analyzeRecording}
+              onChange={onRecordingChange}
+            />
+          </label>
+        </div>
+
+        <p className="vt-example-row">
+          <button type="button" className="vt-quiet" data-shipsite-example onClick={runExample}>
+            {t.tryExample}
+          </button>
+        </p>
+        <p className="vt-credit" data-shipsite-example-credit>
+          {t.exampleCredit}
+        </p>
+
+        <div className="vt-notes-form">
+          <select
+            data-tool-input="lowest"
+            aria-label={t.lowestNote}
+            value={loSel}
+            onChange={(event) => { setLoSel(event.target.value); if (result) { setResult(null); setPhase("empty"); } }}
+          >
+            <option value="">{t.lowestNote}</option>
+            {[...new Set(LOW_OPTIONS)].map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+          <select
+            data-tool-input="highest"
+            aria-label={t.highestNote}
+            value={hiSel}
+            onChange={(event) => { setHiSel(event.target.value); if (result) { setResult(null); setPhase("empty"); } }}
+          >
+            <option value="">{t.highestNote}</option>
+            {[...new Set(HIGH_OPTIONS)].map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <p className="vt-privacy">
+          {t.privacyLine} <a href="/privacy/">{t.details}</a>
+        </p>
+      </div>
     </section>
   );
 }

@@ -27,14 +27,18 @@ export async function entitlementsForUser(env, userId) {
   ).bind(userId).all();
   const now = nowIso();
   let pro = false;
+  let proAnnual = false;
   let passDays = null;
   for (const o of orders.results ?? []) {
-    if ((o.product === "pro_monthly" || o.product === "pro_annual") && (!o.period_end || o.period_end > now)) pro = true;
-    if (o.product === "pass_30d" && o.period_end && o.period_end > now) {
+    if ((o.product === "pro" || o.product === "pro-annual") && (!o.period_end || o.period_end > now)) {
+      pro = true;
+      if (o.product === "pro-annual") proAnnual = true;
+    }
+    if (o.product === "practice-pass" && o.period_end && o.period_end > now) {
       passDays = Math.max(0, Math.ceil((new Date(o.period_end) - new Date(now)) / 86400000));
     }
   }
-  const tier = pro ? "pro" : passDays !== null ? "pass" : "free";
+  const tier = pro ? (proAnnual ? "pro-annual" : "pro") : passDays !== null ? "practice-pass" : "free";
   return {
     tier,
     entitlements: { practice_plan: pro || passDays !== null, retest_tracking: pro, pass_days_remaining: pro ? null : passDays },

@@ -1,0 +1,61 @@
+{
+  "title": "Refund & Cancellation Policy – Vocal Range Test",
+  "description": "How cancelling and refunds work on Vocal Range Test: cancel anytime, keep access to the end of the paid period, and how to request a refund.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "You can cancel a Vocal Range Test subscription at any time from your account. This page explains what cancelling does and how refunds are handled.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "Cancel anytime. When you cancel, the next charge stops immediately and your plan stays active to the end of the period you already paid for, so a monthly plan runs out its month and a yearly plan its year.",
+      "items": [
+        {
+          "title": "What you keep",
+          "body": "Practice days, retest recalibrations and saved baselines tied to your plan remain available until the paid period ends, then revert to the free tier."
+        }
+      ]
+    },
+    {
+      "id": "one-time-pass",
+      "title": "The 30-Day Practice Pass",
+      "body": "The 30-Day Practice Pass is a one-time purchase that lasts 30 days from the day you buy it. It does not renew and needs no cancelling. If you bought it by mistake, contact us within 14 days and we will review a refund."
+    },
+    {
+      "id": "refunds",
+      "title": "When we refund",
+      "body": "Refunds are handled case by case through the contact form. As a rule, we refund a duplicate or mistaken charge and a charge for a service that did not work as described. A subscription used through most of its period is not refunded for the time used.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "Send the plan you bought, the date of the charge, and what went wrong. We answer refund requests within a few business days."
+        }
+      ]
+    },
+    {
+      "id": "where-it-fits",
+      "title": "Before you buy",
+      "body": "The pricing page lists what each plan includes and renews when. The Terms of Service cover billing generally, and this page covers cancellation and refunds. If either page leaves a question open, ask us through the contact form."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund & Cancellation Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Range Test"
+    }
+  }
+}
