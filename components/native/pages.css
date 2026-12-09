@@ -111,6 +111,58 @@
   cursor: not-allowed;
 }
 
+/* Comparison table wrapper: scrolls inside its own box on narrow screens
+   instead of escaping the page's container and gutter. */
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 12px;
+  border: 1px solid var(--line, rgba(243, 234, 224, 0.14));
+  background: var(--surface-2, rgba(255, 255, 255, 0.04));
+}
+
+/* Data tables (pricing comparison, home's quick facts): one style, tabular
+   figures, real rules only where a table needs them. */
+.data-table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table caption {
+  text-align: left;
+  padding: 12px 16px 4px;
+  color: var(--text-muted, #b8aa9c);
+  font-size: 0.875rem;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line, rgba(243, 234, 224, 0.14));
+}
+
+.data-table thead th {
+  font-weight: 700;
+  color: var(--text, #f3eae0);
+  border-bottom: 2px solid var(--line, rgba(243, 234, 224, 0.24));
+}
+
+.data-table tbody th[scope="row"] {
+  font-weight: 600;
+  color: var(--text-muted, #b8aa9c);
+}
+
+.table-note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted, #b8aa9c);
+}
+
 .compare {
   width: 100%;
   border-collapse: collapse;

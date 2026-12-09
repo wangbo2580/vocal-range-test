@@ -101,6 +101,7 @@ export default function HomePage({ config, content }: Props) {
             {section.items && <Points items={section.items} />}
             {section.table && (
               <figure className="table-figure">
+                <div className="table-scroll">
                 <table className="data-table">
                   <caption>{section.table.caption}</caption>
                   <thead>
@@ -120,6 +121,7 @@ export default function HomePage({ config, content }: Props) {
                     ))}
                   </tbody>
                 </table>
+                </div>
                 {section.table.lastCheckedAt && (
                   <figcaption>
                     Checked <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time>

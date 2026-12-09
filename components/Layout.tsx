@@ -31,6 +31,7 @@
 // readable), and the rules sit in the components layer, so the site's own classes and utilities win.
 
 import { Children, isValidElement } from "react";
+import "./native/pages.css";
 import type { ReactNode } from "react";
 import { PageIndex } from "./PageIndex";
 
