@@ -7,7 +7,7 @@
 import { json, err, readJson, nowIso } from "./util.mjs";
 import { userForRequest, entitlementsForUser } from "./auth.mjs";
 
-const TIER_IDS = ["free", "pro", "pro-annual", "pass"];
+const TIER_IDS = ["free", "pro", "pro-annual", "practice-pass"];
 
 function credsReady(env) {
   return Boolean(env.WAFFO_MERCHANT_ID && env.WAFFO_PRIVATE_KEY);
@@ -56,7 +56,7 @@ export async function handlePay(request, env, path) {
   if (path === "/api/pay/checkout" && request.method === "GET") {
     const url = new URL(request.url);
     const tier = url.searchParams.get("plan");
-    const product = { pro: "PRO_VRT_PRO", "pro-annual": "PRO_VRT_PRO_ANNUAL", pass: "PRO_VRT_PASS" }[tier];
+    const product = { pro: "PRO_VRT_PRO", "pro-annual": "PRO_VRT_PRO_ANNUAL", "practice-pass": "PRO_VRT_PRACTICE_PASS" }[tier];
     if (!product) return err(400, "unknown_tier");
     const user = await userForRequest(request, env);
     if (!user?.email) return err(401, "auth_unavailable");
