@@ -1,0 +1,106 @@
+{
+  "title": "Your Plan – Vocal Range Test",
+  "description": "What your plan keeps: saved range baselines with your lowest and highest notes, your voice type estimate, and the practice days each plan allows.",
+  "h1": "Your plan and saved results",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Compare plans",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Run the test",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-your-plan-keeps",
+      "title": "What a baseline keeps",
+      "body": "Every saved baseline is a snapshot of one run of the vocal range test. It records more than two notes, so you can compare takes months apart and see the change, not just the last number.",
+      "items": [
+        {
+          "title": "Your two extreme notes",
+          "body": "The lowest note and the highest note you sustained in that run, each written in scientific pitch notation, so C4 always means middle C on a piano."
+        },
+        {
+          "title": "The span between them",
+          "body": "The octave span and the exact semitone count between your extremes. A range from C3 to G5, for example, is 31 semitones, a little over two and a half octaves."
+        },
+        {
+          "title": "Your voice type estimate",
+          "body": "Where your range sits on the standard chart: bass at the bottom, then tenor, alto, mezzo-soprano and soprano. It is an estimate from the notes you sustained, not a verdict."
+        },
+        {
+          "title": "The date of the run",
+          "body": "When you took it, so a warm evening and a cold morning never get compared as if they were the same."
+        }
+      ]
+    },
+    {
+      "id": "plans-and-baselines",
+      "title": "How many baselines each plan holds",
+      "body": "The free run gives you the range itself on screen. Keeping a history of baselines is what the paid plans add, and the plans differ only in how many each holds and how long.",
+      "table": {
+        "caption": "Plan entitlements as of 2026-12-08",
+        "columns": [
+          "Plan",
+          "Price",
+          "Practice days per month",
+          "Retest recalibrations per month",
+          "Saved baselines"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro monthly",
+              "$5.99 a month",
+              "31",
+              "31",
+              "12"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro-monthly",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Pro yearly",
+              "$59.99 a year",
+              "31",
+              "31",
+              "36"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro-yearly",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "30-Day Practice Pass",
+              "$4.99 once",
+              "30 (pass lasts 30 days)",
+              "—",
+              "2"
+            ],
+            "status": "working",
+            "recordKey": "plan-pass-30d",
+            "observedAt": "2026-12-08"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
+    },
+    {
+      "id": "when-to-retest",
+      "title": "When a retest is worth it",
+      "body": "A retest recalibrates your saved baseline instead of replacing it, so you keep the older take for comparison. Retest after a proper warm-up: notes reached in falsetto sit above your full-voice highest note, and a chart that mixes the two tells you less about which songs you can actually sing."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

@@ -1,49 +1,48 @@
 {
-  "title": "Contact – Vocal Range Test",
-  "description": "Reach the team behind Vocal Range Test: report a wrong range result, ask about a plan or billing, or request deletion of your saved data.",
+  "title": "Contact Vocal Range Test",
+  "description": "Write to Vocal Range Test about a result that looks wrong, a plan or billing question, or a privacy request, through the message form on this page.",
   "h1": "Contact Vocal Range Test",
   "heroText": "",
   "ctas": [
     {
-      "label": "Send a message",
-      "href": "/contact/",
-      "primary": true
+      "label": "See pricing",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Back to the test",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "write-to-us",
-      "title": "Write to us",
-      "body": "Use the form below. It reaches the site's owner directly, and most messages get an answer within two business days. Tell us what you need and include the details listed under each subject below."
+      "id": "write-through-the-form",
+      "title": "Write through the form",
+      "body": "This is an independent site run by its owner, and the message form below is the way in. Messages reach the site's own mailbox; you will normally hear back within a few business days.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the two note names you saw (your lowest and highest) and what you expected instead. Say whether the notes felt comfortable or you were straining, and whether any top notes were in falsetto. That is enough to check the run."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Include which plan you bought (Pro, Pro yearly or the 30-Day Practice Pass) and the date of the charge. Questions about what each plan includes are answered on the pricing page."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed. If your request concerns a saved baseline, include the date of the run so the right record is found."
+        }
+      ]
     },
     {
-      "id": "wrong-result",
-      "title": "A result that looks wrong",
-      "body": "If your range test came back with a note name, an octave span or a voice type that does not match what you hear, write and tell us the two notes you got (for example C3 to G5) and what you expected. Note names in scientific pitch notation help most — if you are unsure, just say the lowest and highest note as you know them."
-    },
-    {
-      "id": "billing",
-      "title": "Plans, billing and refunds",
-      "body": "Questions about Pro, the 30-Day Practice Pass, a renewal charge or a refund go here too. Include the email address you paid with and the date of the charge. Refund terms are on the refund policy page."
-    },
-    {
-      "id": "privacy-requests",
-      "title": "Privacy and deletion requests",
-      "body": "You can ask what data we hold about you or ask for it to be deleted. Say which email address the purchase or saved baselines belong to and we will remove them and confirm."
-    },
-    {
-      "id": "not-covered",
-      "title": "What we cannot help with",
-      "body": "We cannot coach your voice, diagnose a health problem, or judge a recording you send for feedback. The tool measures range; for training and vocal health, a qualified teacher is the right place to go."
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "The tool measures a range; it does not teach singing. Technique coaching, medical questions about your voice, and requests concerning music you do not hold the rights to are outside what the owner can handle here."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Vocal Range Test"
-    }
+    "@type": "WebPage"
   }
 }

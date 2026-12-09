@@ -1,163 +1,205 @@
 {
   "title": "Pricing – Vocal Range Test",
-  "description": "The vocal range test stays free. Pro ($5.99/mo or $59.99/yr) adds a daily practice plan built from your range and retest tracking; the 30-Day Practice Pass is $4.99 once.",
+  "description": "The vocal range test stays free. Pro adds daily practice and more saved baselines; a 30-Day Practice Pass covers one focused month. Clear prices, cancel anytime.",
   "h1": "Pricing",
-  "heroText": "The test stays free for everyone, forever. These plans are for singers who retest and want a daily practice plan built from their own range, plus progress tracking that shows the range moving.",
+  "heroText": "Every plan exists for the same visitor: someone who has measured their vocal range and wants to keep working with it. The test stays free for everyone. Pro is for the singer who practises daily and retests to track progress, and the Practice Pass covers one focused month without a subscription.",
   "ctas": [
     {
-      "label": "Start Pro at $5.99/mo",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "coming-soon",
-      "product": "pro"
+      "label": "Start with the free test",
+      "href": "/",
+      "primary": true
     },
     {
-      "label": "Buy the 30-Day Pass for $4.99",
+      "label": "Subscribe to Pro",
       "href": "/pricing/",
       "primary": false,
-      "action": "coming-soon",
-      "product": "practice-pass"
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Subscribe to Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy the 30-Day Practice Pass",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "practice-pass",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Choose the commitment that fits: a monthly plan that recalibrates on every retest, the same plan billed yearly for less, or one fixed 30 days.",
+      "body": "One subscription, one pass, and the free test. Pick by how often you will practise.",
       "items": [
         {
-          "title": "Free - $0",
-          "body": "The complete vocal range test with no sign-up: your range in notes, semitones and octaves, a voice-type estimate, a downloadable result card and one saved baseline on your own device."
+          "title": "Free",
+          "body": "The full vocal range test in your browser: lowest and highest notes, semitone span, voice-type estimate and result card. No account needed, audio never uploaded. $0."
         },
         {
-          "title": "Pro - $5.99 per month",
-          "body": "Recommended. A daily practice plan built from your range and recalibrated on every retest, progress tracking across retests, song keys that fit your range, and up to 12 saved baselines. Cancel anytime."
+          "title": "Pro",
+          "body": "For singers who practise most days. Daily practice built around your measured range: 31 practice days per month, 31 retest recalibrations per month, 12 saved baselines. $5.99 billed monthly, cancel anytime."
         },
         {
-          "title": "Pro yearly - $59.99 per year",
-          "body": "Everything in Pro, billed $59.99 once a year, about 17% less than paying monthly, and 36 saved baselines for a full year of progress."
+          "title": "Pro, billed yearly",
+          "body": "The same practice days and recalibrations as monthly Pro, with 36 saved baselines so several years of progress stay in view. The equivalent of $5.00 a month, saving 16% against the monthly plan, billed $59.99 a year."
         },
         {
-          "title": "30-Day Practice Pass - $4.99 once",
-          "body": "The full Pro practice program for a fixed 30 days, built from your range on day one and recalibrated on every retest inside those 30 days. 2 saved baselines. No renewal."
+          "title": "30-Day Practice Pass",
+          "body": "One month of practice with no subscription and no renewal: 30 practice days and 2 saved baselines, then it simply ends. $4.99 once."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What differs between the plans",
-      "body": "Only what changes between tiers is listed here.",
+      "body": "Every number that separates the four plans, in one table.",
       "table": {
         "caption": "Plan comparison",
         "columns": [
+          "What you get",
           "Free",
           "Pro",
           "Pro yearly",
-          "30-Day Pass"
+          "Practice Pass"
         ],
         "rows": [
           {
             "cells": [
               "Price",
               "$0",
-              "$5.99/mo",
-              "$59.99/yr",
+              "$5.99 /month",
+              "$59.99 /year",
               "$4.99 once"
             ],
-            "status": "working",
-            "recordKey": "cmp-price",
-            "observedAt": "2026-12-08"
+            "status": "working"
           },
           {
             "cells": [
-              "Daily practice plan from your range",
-              "None",
-              "Yes, recalibrated on every retest",
+              "Full range test and result card",
               "Yes",
-              "Yes, inside your 30 days"
-            ],
-            "status": "working",
-            "recordKey": "cmp-plan",
-            "observedAt": "2026-12-08"
-          },
-          {
-            "cells": [
-              "Progress tracking across retests",
-              "None",
               "Yes",
               "Yes",
               "Yes"
             ],
-            "status": "working",
-            "recordKey": "cmp-tracking",
-            "observedAt": "2026-12-08"
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Practice days",
+              "None",
+              "31 per month",
+              "31 per month",
+              "30 total"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Retest recalibrations",
+              "None",
+              "31 per month",
+              "31 per month",
+              "30-day window"
+            ],
+            "status": "working"
           },
           {
             "cells": [
               "Saved baselines",
-              "1",
+              "Latest result only",
               "12",
               "36",
               "2"
             ],
-            "status": "working",
-            "recordKey": "cmp-baselines",
-            "observedAt": "2026-12-08"
+            "status": "working"
           },
           {
             "cells": [
               "Renews",
               "Never",
-              "Monthly",
-              "Yearly",
+              "Monthly until cancelled",
+              "Yearly until cancelled",
               "Never"
             ],
-            "status": "working",
-            "recordKey": "cmp-renew",
-            "observedAt": "2026-12-08"
+            "status": "working"
           }
         ],
         "lastCheckedAt": "2026-12-08"
       }
     },
     {
+      "id": "plans-cta",
+      "title": "Get started",
+      "body": "Secure checkout through a payment provider, cancel anytime. The refund terms live in our [refund and cancellation policy](/refund-policy/)."
+    },
+    {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Short answers on paying, cancelling and refunds."
+      "body": "Checkout is handled by a payment provider, so your card details never reach this site. The refund terms are set out in our [refund and cancellation policy](/refund-policy/)."
     }
   ],
   "faq": [
     {
-      "question": "How does the 30-Day Practice Pass differ from Pro?",
-      "answer": "It is the same practice program for one fixed 30 days, at $4.99 with no renewal. It fits one audition, season or performance. Pro renews monthly and keeps recalibrating and tracking for as long as you stay."
+      "question": "Can I cancel Pro?",
+      "answer": "Yes, anytime. Your plan and its practice days stay active until the end of the period you have already paid for, and your saved baselines remain on your device."
     },
     {
-      "question": "Can I cancel Pro anytime?",
-      "answer": "Yes. Cancelling stops the next charge, and you keep Pro until the end of the period you have already paid for."
+      "question": "Do you refund?",
+      "answer": "Yes, under the terms in our [refund and cancellation policy](/refund-policy/), which spells out the window and conditions for subscriptions and one-time passes."
     },
     {
-      "question": "What is the refund policy?",
-      "answer": "Refunds and cancellations are set out in full on the refund policy page, linked in the site footer. If a purchase went wrong, contact us through the contact page and include the email you paid with."
+      "question": "Pro monthly or the Practice Pass?",
+      "answer": "The Pass suits one focused month, for example preparing for an audition, at $4.99 with no renewal. Pro suits ongoing practice and keeps up to 12 baselines a month; yearly drops the price to about $5.00 a month."
     },
     {
-      "question": "What happens to my results if I stop paying?",
-      "answer": "Your test results and the baseline saved in your browser stay yours. The test remains free and complete. You only lose the practice plan, the tracking history and the extra saved baselines."
-    },
-    {
-      "question": "Which payment methods do you take?",
-      "answer": "Checkout is handled by Waffo, so the cards and local payment methods it supports in your region are available at checkout."
+      "question": "Do I need a plan to test my vocal range?",
+      "answer": "No. The test is free and complete for everyone. Questions about a charge you did not expect go through the form on the contact page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Vocal Range Test Pro",
-    "description": "Daily practice plan built from your vocal range, recalibrated on every retest, with progress tracking across retests.",
-    "offers": {
-      "@type": "AggregateOffer",
-      "lowPrice": "4.99",
-      "highPrice": "59.99",
-      "priceCurrency": "USD"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Pricing – Vocal Range Test",
+        "url": "https://site.example/pricing/"
+      },
+      {
+        "@type": "Product",
+        "name": "Pro",
+        "offers": {
+          "@type": "Offer",
+          "price": "5.99",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "Pro yearly",
+        "offers": {
+          "@type": "Offer",
+          "price": "59.99",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "30-Day Practice Pass",
+        "offers": {
+          "@type": "Offer",
+          "price": "4.99",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
   }
 }

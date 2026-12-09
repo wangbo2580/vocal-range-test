@@ -1,38 +1,34 @@
 {
-  "title": "Refund Policy – Vocal Range Test",
-  "description": "Refund terms for Vocal Range Test Pro and the 30-Day Practice Pass: how to cancel, what happens to saved baselines, and how to ask for a refund.",
-  "h1": "Refund Policy",
+  "title": "Refund & Cancellation Policy – Vocal Range Test",
+  "description": "How to cancel a Vocal Range Test plan and how refunds work: cancel anytime, access runs to the end of the paid period, refunds go through the contact form.",
+  "h1": "Refunds and Cancellations",
   "heroText": "",
-  "ctas": [],
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "subscriptions",
-      "title": "Subscriptions: Pro monthly and yearly",
-      "body": "Pro costs $5.99 a month or $59.99 a year and renews until you cancel. You can cancel any time; cancelling stops future charges and keeps your access to the end of the period you paid for. No charge happens after cancellation."
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel Pro at any time, from your account page. Cancelling stops the next charge; your plan stays active until the end of the period you already paid for, and the baselines saved under it remain until it ends."
     },
     {
-      "id": "pass",
-      "title": "30-Day Practice Pass",
-      "body": "The pass is a single payment of $4.99, lasts 30 days from purchase and does not renew. Because it is consumed over its 30 days, it is refundable only if you ask within 7 days of buying and have not started a practice day."
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "If a purchase did not work as described on the pricing page, write through the contact form with the plan and the date of the charge. Approved refunds go back to the original payment method. The 30-Day Practice Pass is a one-time purchase and is refunded on the same terms."
     },
     {
-      "id": "how-to-request",
-      "title": "How to ask for a refund",
-      "body": "Send your request through the contact form. Include the email address you paid with and the date of the charge. Approved refunds go back to the original payment method, usually within a few business days."
-    },
-    {
-      "id": "edge-cases",
-      "title": "Double charges and errors",
-      "body": "If you were charged twice, or charged after cancelling, tell us through the form and we will refund the extra charge in full — that one is our error to fix, not yours to argue."
+      "id": "questions",
+      "title": "Before you write",
+      "body": "What each plan includes, and what a retest or a saved baseline gives you, is described on the pricing page and the account page. Most billing questions are answered there faster than a message can be."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Vocal Range Test"
-    }
+    "@type": "WebPage"
   }
 }

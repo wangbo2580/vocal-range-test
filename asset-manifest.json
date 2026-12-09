@@ -7,15 +7,19 @@
     "/images/voice-type-choir.png",
     "/images/entities/vt-soprano.svg",
     "/images/entities/vt-mezzo.svg",
-    "/images/entities/vt-alto.svg",
+    "/images/entities/vt-contralto.svg",
     "/images/entities/vt-tenor.svg",
     "/images/entities/vt-baritone.svg",
     "/images/entities/vt-bass.svg",
-    "/images/entities/cmp-price.svg",
-    "/images/entities/cmp-plan.svg",
-    "/images/entities/cmp-tracking.svg",
-    "/images/entities/cmp-baselines.svg",
-    "/images/entities/cmp-renew.svg"
+    "/images/entities/price.svg",
+    "/images/entities/full-range-test-and-result-card.svg",
+    "/images/entities/practice-days.svg",
+    "/images/entities/retest-recalibrations.svg",
+    "/images/entities/saved-baselines.svg",
+    "/images/entities/renews.svg",
+    "/images/entities/plan-pro-monthly.svg",
+    "/images/entities/plan-pro-yearly.svg",
+    "/images/entities/plan-pass-30d.svg"
   ],
   "missing": []
 }

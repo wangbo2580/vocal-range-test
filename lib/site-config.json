@@ -1,286 +1,573 @@
 {
-  "title": "Vocal Range Test – Find Your Lowest & Highest Note in Your Browser",
-  "description": "Free vocal range test in your browser. Sing into your mic to find your lowest and highest notes, voice type and singer comparison. No sign-up; audio stays local.",
+  "title": "Vocal Range Test – Find Your Vocal Range in Your Browser",
+  "description": "Test your vocal range free in your browser — no sign-up, audio never leaves your device. Get your lowest and highest notes and a voice-type estimate.",
   "brandName": "Vocal Range Test",
   "domain": "vocal-range-test.shipsite-preview.dev",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Vocal Range Test – Find Your Lowest & Highest Note in Your Browser",
-      "description": "Free vocal range test in your browser. Sing to find your lowest and highest note, get your range in semitones, a voice-type estimate and a pitch chart. No sign-up.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Vocal Range Test",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "c7679fa7c57e66a9101300d57c562e8555ae4467ad6e7555aae471b80c7f19c5",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:5954e5ddd059dc8f6e82a24f30bdc2536febf1f5949950c4f9c97cf8c5168fa6",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Pricing – Vocal Range Test",
-      "description": "The vocal range test stays free. Pro ($5.99/mo or $59.99/yr) adds a daily practice plan built from your range and retest tracking; the 30-Day Practice Pass is $4.99 once.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "4b6d95d730c00443f09d160dc83933f4c9b265067d4113ce45abc1af1cef33f3",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:23b1d7d3faef857d1ca1678ca8f4906d3ddbbfca8fff889a984b1c33fb167eb5",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy – Vocal Range Test",
-      "description": "How Vocal Range Test handles data: pitch analysis runs in your browser, no microphone audio is uploaded, and no account is required.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy Policy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "221ec05345be80b142a737f4b65d292d0876526addca9b3c5b0667e24ecba4e2",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:67612ec560572e220677fa26ac61595720dba1660b96cf6356d098b8dbb7d5e8",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Service – Vocal Range Test",
-      "description": "The terms for using Vocal Range Test: what the tool provides, what its voice-type estimate means, and the rules for paid plans.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "c5efcc1ede55c6b1c95c76eef1215ed46d4c6a6e08592129e9be730cfdc0b5e7",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:fecfcc53baf11bba11c067aa535342b55c8bc70ad3156c43aa7cb4acf74b2505",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/refund-policy/",
-      "contentKey": "refund-policy",
-      "title": "Refund Policy – Vocal Range Test",
-      "description": "Refund terms for Vocal Range Test Pro and the 30-Day Practice Pass: how to cancel, what happens to saved baselines, and how to ask for a refund.",
-      "index": false,
-      "canonical": "/refund-policy/",
-      "navLabel": "Refund Policy",
-      "role": "legal",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund-policy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "b7d28ea6e4ec699176735a5bf01946cf01a4ebd877a9af4be0c75b759d7c6217",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:c1a0558c102723d5854981ad0f8a2bb7489fbc081b037755ac6af08cee1d2f8e",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact – Vocal Range Test",
-      "description": "Reach the team behind Vocal Range Test: report a wrong range result, ask about a plan or billing, or request deletion of your saved data.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "e3d026e7c97195fc827d0f1789d900cedc7c274918cc229ebb6b9b5839a82a0f",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:64010ce842052a6f4a018f1c3173899de587b8905332ee12962c81dd6065b5e8",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Vocal Range Test – Find Your Vocal Range in Your Browser",
+    "description": "Test your vocal range free in your browser. Sing into your microphone, get your lowest and highest notes, semitone span and a voice-type estimate. No sign-up, no upload.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Test",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "74ea2d2783b377a462850579bfa04e29db3a9636e998af2035a24819baa54e40",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:94b85233761411aad475211588fa446b6ac3f90e4cd400ae6758f9f9b0c967fa",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing – Vocal Range Test",
+    "description": "The vocal range test stays free. Pro adds daily practice and more saved baselines; a 30-Day Practice Pass covers one focused month. Clear prices, cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "0211e05069bb1f938dcaff9c67b4d4463d59cf8b32573e24d6a13c80941708bf",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:a4178cef8671ef193e1128d78429e834e7d47b5562fa5d53a3dfe928999f4b90",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Vocal Range Test",
+    "description": "How Vocal Range Test handles your data: microphone audio is analysed in your browser and never uploaded, and account data is kept only to run your plan.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "61962811fd1a97856e23b3b2b48af014037751c44bd863e20a5026ea72afb125",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:55ca5a3b6da938a6a27c50f8b6c3a8db9c8a868b395ecd92a17bcd9b14e3c699",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service – Vocal Range Test",
+    "description": "The terms of using Vocal Range Test: an independent site, paid plans as described on its pricing page, and the service provided as is.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "ed9cb63355a451c67ceaf4b571d509e8a66878f161f1e666e1c08d7dbb56caf0",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:c1d804acc95cc1784eda631f56e79e6308e6411ab55c2a0430f673cb7a959403",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/refund-policy/",
+    "contentKey": "refund-policy",
+    "title": "Refund & Cancellation Policy – Vocal Range Test",
+    "description": "How to cancel a Vocal Range Test plan and how refunds work: cancel anytime, access runs to the end of the paid period, refunds go through the contact form.",
+    "index": true,
+    "canonical": "/refund-policy/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund-policy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c5d889a7ec70bf4f87e7c1db6f59ee7ae515092dc5043ecbfcd784a8c0d0fd5c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:1292ba3b76c524cd6f7409776ea368201cf2b15eb43eea29836c42cc2b854f8d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Vocal Range Test",
+    "description": "Write to Vocal Range Test about a result that looks wrong, a plan or billing question, or a privacy request, through the message form on this page.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "502f8dd5ac3e7c39ff4f31d608e92183f894cad8d63716a8d828fec115b05cac",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:f064a745bde4d9600baabe55668ae40bc183f79b9635b80386c420063c29ee99",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  }
+],
   "nav": [
-    {
-      "label": "Vocal Range Test",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    }
-  ],
+  {
+    "label": "Test",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
   "navGroups": [],
   "navMore": [],
   "design": {
+  "background": "#171210",
+  "surface": "#211a15",
+  "text": "#f3eae0",
+  "accent": "#e8a23c",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "A stage and a console: a dark ground, one bounded console ca",
+  "navigationModel": "Quiet header: brass keyboard-strip mark plus wordmark left,",
+  "heroComposition": "Headline and one lede line left over a dimmed stage photogra",
+  "radiusFamily": "14px cards, 10px controls; an inner corner equals the outer",
+  "buttonGeometry": "Flat filled rectangles, 48px minimum height; one brass-fille",
+  "surfaceTreatment": "Panels are fill-only, one tone step up from the ground; bord",
+  "backgroundTexture": "None drawn — the warm black ground stays clean; the dimmed s",
+  "dataDisplay": "Tables with tabular numerals and surface-tone header rows; r",
+  "iconLanguage": "2px single-stroke line icons in ivory; the only filled glyph",
+  "sectionSequence": [
+    "tool-first-screen",
+    "how-the-test-works",
+    "voice-types-and-ranges",
+    "reading-your-result",
+    "before-you-push",
+    "faq",
+    "closing-back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "Keyboard keys light under the live pitch and rest lit at the",
+    "Result figures rise in once, then hold",
+    "Buttons answer with a deepened fill on press"
+  ],
+  "typeScale": 1.3,
+  "headingWeight": 400,
+  "headingCase": "none",
+  "contentMeasure": 78,
+  "maxWidth": 1120,
+  "colors": {
     "background": "#171210",
-    "surface": "#231b16",
+    "surface": "#211a15",
     "text": "#f3eae0",
     "accent": "#e8a23c",
-    "font": "system-ui, sans-serif"
+    "secondary": "#9c8f82",
+    "gradient": {
+      "angle": 150,
+      "from": "#302315",
+      "to": "#563d1d"
+    },
+    "font": "'Public Sans',system-ui,sans-serif",
+    "headingFont": "'Instrument Serif',Georgia,serif"
   },
-  "visual": {
-    "layoutArchetype": "One container, warm-black stage: a headline row, then full-w",
-    "navigationModel": "Quiet header: mark and wordmark left, three links grouped cl",
-    "heroComposition": "",
-    "radiusFamily": "14px on cards and the tool stage, 8px on controls; nested co",
-    "buttonGeometry": "Flat filled rectangles, 48px minimum height, one brass-fille",
-    "surfaceTreatment": "Panels are fill-only, one tone step up from the warm-black g",
-    "backgroundTexture": "None drawn — the warm-black ground stays clean; the keyboard",
-    "dataDisplay": "Everything measurable sits on the keyboard axis: voice-type",
-    "iconLanguage": "None as a system: marks are drawn keyboard glyphs only, sing",
-    "sectionSequence": [
-      "headline-photo",
-      "tool-card",
-      "how-it-works",
-      "voice-types-on-the-keyboard",
-      "what-your-result-means",
-      "faq",
-      "closing-action-back-to-the-tool"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "",
-      "",
-      ""
-    ],
-    "typeScale": 1.35,
-    "headingWeight": 400,
-    "headingCase": "none",
-    "contentMeasure": 78,
-    "maxWidth": 1120,
-    "colors": {
-      "background": "#171210",
-      "surface": "#231b16",
-      "text": "#f3eae0",
-      "accent": "#e8a23c",
-      "secondary": "#9fc0b2",
-      "gradient": {
-        "angle": 150,
-        "from": "#302315",
-        "to": "#563d1d"
-      },
-      "font": "'Atkinson Hyperlegible', 'Segoe UI', sans-serif",
-      "headingFont": "'Young Serif', Georgia, serif"
-    },
-    "variantDefaults": {
-      "hero": "",
-      "tool": "",
-      "result": "",
-      "media": ""
-    },
-    "aestheticDirection": "range on the keys",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.1,
-        "section": 1.1
-      },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.15,
-      "textureOpacity": 0.06,
-      "motion": {
-        "duration": 0.9,
-        "distance": 1,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Find the notes you can hold.",
-      "lede": "Sing a few sustained notes and get your range, voice-type estimate and a result card — free, with no sign-up."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+  "variantDefaults": {
+    "hero": "Serif display, at most two lines, one lede sentence, no badg",
+    "cards": "Surface-fill cards one tone above the ground, heading inside",
+    "table": "Surface header row, tabular numerals, hairline only between"
   },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1,
+      "section": 1
+    },
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Two notes tell your range.",
+    "lede": "Sing into your browser and get your lowest and highest notes plus a voice-type estimate — no sign-up, audio never leaves your device."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "Two-line serif display headline with the one-sentence lede u",
+                "emphasis": "lead",
+                "motion": "Headline and lede settle in with one short rise and rest"
+              },
+              {
+                "type": "actions",
+                "variant": "One quiet underlined link 'No microphone? Enter two notes by"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "One bounded stage card whose top edge is the C2–C6 keyboard",
+                "capability": "mic-range-test",
+                "motion": "Keys light under the live pitch; result figures rise in once"
+              },
+              {
+                "type": "tool",
+                "variant": "The manual swap state of the same card: two note selects and",
+                "capability": "range-from-notes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "stack",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-it-works",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "Plain numbered steps at text size, no icons",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "Tall framed photograph with the credit in the caption"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "table",
+                "variant": "Three-column table, tabular numerals, header row in surface",
+                "source": "voice-type-chart",
+                "mobilePresentation": "cards"
+              },
+              {
+                "type": "prose",
+                "source": "voice-type-chart",
+                "emphasis": "quiet"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "media",
+                "variant": "Choir photograph framed like the others, captioned"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "Four equal tone-step cards, heading inside, no icons",
+                "source": "result-interpretation",
+                "mobilePresentation": "cards"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "Practice photograph with caption"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "prose",
+                "source": "result-note",
+                "emphasis": "quiet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "faq",
+                "variant": "Collapsed questions, answer-first, one column",
+                "source": "faq"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "actions",
+                "variant": "One closing action back to the tool: a brass link-button 'St"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "The 'Pricing' h1 with the one-sentence framing under it",
+                  "emphasis": "lead"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "Four plan cards side by side at 1440 so every price sits on",
+                  "source": "plans",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "Five-column comparison table, the Pro column tinted",
+                  "source": "comparison",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "Trust line with the refund-policy link",
+                  "source": "plans-cta"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "faq",
+                  "variant": "Collapsed billing questions, one column",
+                  "source": "faq"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/account/": {
     "root": {
       "type": "shell",
       "children": [
@@ -296,7 +583,7 @@
               "children": [
                 {
                   "type": "hero",
-                  "variant": "two-line serif headline on the warm-black ground, one lede s",
+                  "variant": "The 'Your plan and saved results' h1 with the sign-in state",
                   "emphasis": "lead"
                 }
               ]
@@ -306,23 +593,11 @@
               "span": 5,
               "children": [
                 {
-                  "type": "media",
-                  "variant": "one warm-lit singing photo, dimmed under a warm-black scrim"
+                  "type": "alert",
+                  "variant": "info",
+                  "label": "Sign in to keep baselines across devices — the test itself never needs an accoun"
                 }
               ]
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "span": 12,
-          "children": [
-            {
-              "type": "tool",
-              "variant": "one bounded stage card: a drawn piano-keyboard strip C2–C6 a",
-              "source": "how-it-works",
-              "capability": "mic-range-test",
-              "motion": "keys light as pitch lands; the result figures enter with a s"
             }
           ]
         },
@@ -334,9 +609,301 @@
               "span": 7,
               "children": [
                 {
-                  "type": "steps",
-                  "variant": "four plainly numbered steps in a reading column, no icons",
-                  "source": "how-it-works"
+                  "type": "cards",
+                  "variant": "Four cards, one per thing a baseline keeps, heading inside",
+                  "source": "what-your-plan-keeps"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "Reading column",
+                  "source": "when-to-retest"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "Five-column entitlement table",
+                  "source": "plans-and-baselines",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "actions",
+                  "variant": "Primary link 'Compare plans' to /pricing/ and a quiet 'Run t"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "The three what-to-include items as labelled notes",
+                  "source": "write-through-the-form"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-we-cannot-help-with",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-we-collect"
+                },
+                {
+                  "type": "prose",
+                  "source": "your-choices"
+                },
+                {
+                  "type": "actions",
+                  "variant": "One quiet link 'Contact us' to /contact/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "source": "the-service"
+                },
+                {
+                  "type": "prose",
+                  "source": "paid-plans"
+                },
+                {
+                  "type": "prose",
+                  "source": "acceptable-use"
+                },
+                {
+                  "type": "prose",
+                  "source": "liability"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund-policy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "source": "cancelling"
+                },
+                {
+                  "type": "prose",
+                  "source": "refunds"
+                },
+                {
+                  "type": "prose",
+                  "source": "questions"
+                },
+                {
+                  "type": "actions",
+                  "variant": "Primary link 'Request a refund' to /contact/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "Two-line serif display headline with the one-sentence lede u",
+                  "emphasis": "lead",
+                  "motion": "Headline and lede settle in with one short rise and rest"
+                },
+                {
+                  "type": "actions",
+                  "variant": "One quiet underlined link 'No microphone? Enter two notes by"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "One bounded stage card whose top edge is the C2–C6 keyboard",
+                  "capability": "mic-range-test",
+                  "motion": "Keys light under the live pitch; result figures rise in once"
+                },
+                {
+                  "type": "tool",
+                  "variant": "The manual swap state of the same card: two note selects and",
+                  "capability": "range-from-notes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "stack",
+                  "children": [
+                    {
+                      "type": "prose",
+                      "source": "how-it-works",
+                      "emphasis": "lead"
+                    },
+                    {
+                      "type": "steps",
+                      "variant": "Plain numbered steps at text size, no icons",
+                      "source": "how-it-works"
+                    }
+                  ]
                 }
               ]
             },
@@ -346,8 +913,7 @@
               "children": [
                 {
                   "type": "media",
-                  "variant": "one photo of a person mid-song at home, warm light, framed w",
-                  "source": "how-it-works"
+                  "variant": "Tall framed photograph with the credit in the caption"
                 }
               ]
             }
@@ -362,8 +928,14 @@
               "children": [
                 {
                   "type": "table",
-                  "variant": "the six voice types as range bands on a shared keyboard-octa",
-                  "source": "voice-type-chart"
+                  "variant": "Three-column table, tabular numerals, header row in surface",
+                  "source": "voice-type-chart",
+                  "mobilePresentation": "cards"
+                },
+                {
+                  "type": "prose",
+                  "source": "voice-type-chart",
+                  "emphasis": "quiet"
                 }
               ]
             },
@@ -373,8 +945,7 @@
               "children": [
                 {
                   "type": "media",
-                  "variant": "choir rehearsal photo, captioned",
-                  "source": "voice-type-chart"
+                  "variant": "Choir photograph framed like the others, captioned"
                 }
               ]
             }
@@ -388,8 +959,10 @@
               "span": 7,
               "children": [
                 {
-                  "type": "prose",
-                  "source": "result-interpretation"
+                  "type": "cards",
+                  "variant": "Four equal tone-step cards, heading inside, no icons",
+                  "source": "result-interpretation",
+                  "mobilePresentation": "cards"
                 }
               ]
             },
@@ -399,32 +972,56 @@
               "children": [
                 {
                   "type": "media",
-                  "variant": "practice-at-the-piano photo, captioned",
-                  "source": "result-interpretation"
+                  "variant": "Practice photograph with caption"
                 }
               ]
             }
           ]
         },
         {
-          "type": "group",
-          "span": 12,
+          "type": "row",
           "children": [
             {
-              "type": "faq",
-              "variant": "six questions, answer-first, one column",
-              "source": "faq"
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "result-note",
+                  "emphasis": "quiet"
+                }
+              ]
             }
           ]
         },
         {
-          "type": "group",
-          "span": 12,
+          "type": "row",
           "children": [
             {
-              "type": "actions",
-              "variant": "one closing action in the tool's own verb, linked back to th",
-              "source": "faq"
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "faq",
+                  "variant": "Collapsed questions, answer-first, one column",
+                  "source": "faq"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "actions",
+                  "variant": "One closing action back to the tool: a brass link-button 'St"
+                }
+              ]
             }
           ]
         },
@@ -433,1055 +1030,711 @@
         }
       ]
     }
-  },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "short headline and one line: the test stays free; the plans",
-                "emphasis": "lead"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 3,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "Free column, quiet, outline call to action",
-                    "source": "plans"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "table",
-                "variant": "only the rows that differ, tabular",
-                "source": "comparison"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "faq",
-                "variant": "billing questions, answer-first, one column",
-                "source": "faq"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "headline Contact Vocal Range Test and one line",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "form",
-                    "capability": "contact-message",
-                    "children": [
-                      {
-                        "type": "input",
-                        "label": "Your email",
-                        "name": "email",
-                        "required": true,
-                        "inputType": "email"
-                      },
-                      {
-                        "type": "select",
-                        "label": "Subject",
-                        "name": "subject",
-                        "required": true,
-                        "options": [
-                          "A result that looks wrong",
-                          "Plans, billing and refunds",
-                          "Privacy and deletion requests",
-                          "Something else"
-                        ]
-                      },
-                      {
-                        "type": "textarea",
-                        "label": "Your message",
-                        "name": "message",
-                        "required": true
-                      },
-                      {
-                        "type": "input",
-                        "label": "Email you paid with (billing only)",
-                        "name": "paid-email",
-                        "inputType": "email"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "wrong-result"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "billing"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "privacy-requests"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "not-covered"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "prose",
-                "source": "what-we-collect"
-              },
-              {
-                "type": "prose",
-                "source": "browser-storage"
-              },
-              {
-                "type": "prose",
-                "source": "contact-data"
-              },
-              {
-                "type": "prose",
-                "source": "changes"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "prose",
-                "source": "using-the-tool"
-              },
-              {
-                "type": "prose",
-                "source": "estimates-not-advice"
-              },
-              {
-                "type": "prose",
-                "source": "acceptable-use"
-              },
-              {
-                "type": "prose",
-                "source": "paid-plans"
-              },
-              {
-                "type": "prose",
-                "source": "liability"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund-policy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "prose",
-                "source": "subscriptions"
-              },
-              {
-                "type": "prose",
-                "source": "pass"
-              },
-              {
-                "type": "prose",
-                "source": "how-to-request"
-              },
-              {
-                "type": "prose",
-                "source": "edge-cases"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "two-line serif headline on the warm-black ground, one lede s",
-                    "emphasis": "lead"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "one warm-lit singing photo, dimmed under a warm-black scrim"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "tool",
-                "variant": "one bounded stage card: a drawn piano-keyboard strip C2–C6 a",
-                "source": "how-it-works",
-                "capability": "mic-range-test",
-                "motion": "keys light as pitch lands; the result figures enter with a s"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "steps",
-                    "variant": "four plainly numbered steps in a reading column, no icons",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "one photo of a person mid-song at home, warm light, framed w",
-                    "source": "how-it-works"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "table",
-                    "variant": "the six voice types as range bands on a shared keyboard-octa",
-                    "source": "voice-type-chart"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "choir rehearsal photo, captioned",
-                    "source": "voice-type-chart"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "result-interpretation"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "practice-at-the-piano photo, captioned",
-                    "source": "result-interpretation"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "faq",
-                "variant": "six questions, answer-first, one column",
-                "source": "faq"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "actions",
-                "variant": "one closing action in the tool's own verb, linked back to th",
-                "source": "faq"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    }
-  },
-  "capabilities": [
-    {
-      "id": "contact-message",
-      "title": "Send a contact message",
-      "summary": "The contact form posts a message to the site owner and confirms it was sent.",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "trim",
-          "collapse-whitespace"
-        ],
-        "sourceInput": "message"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Messages are kept only to reply, never used for marketing.",
-      "inputs": [
-        {
-          "id": "email",
-          "kind": "text",
-          "label": "Your email",
-          "required": true
-        },
-        {
-          "id": "message",
-          "kind": "text",
-          "label": "Your message",
-          "required": true
-        },
-        {
-          "id": "paid-email",
-          "kind": "text",
-          "label": "Email you paid with (billing only)"
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "text",
-          "label": "Confirmation"
-        }
-      ],
-      "states": {
-        "idle": "form ready",
-        "working": "sending",
-        "success": "message sent confirmation inline",
-        "error": "inline error naming what to fix",
-        "empty": "required fields marked"
-      },
-      "validation": [
-        {
-          "id": "email-format",
-          "rule": "email must contain @",
-          "message": "Enter the email we should reply to."
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 20000,
-        "notes": "one message per submission"
-      },
-      "telemetry": [
-        "contact-submit"
-      ]
-    }
-  ],
+  }
+},
+  "capabilities": [],
   "toolSpecs": [
-    {
-      "id": "mic-range-test",
-      "title": "Vocal range test (microphone)",
-      "jtbd": "Detects the lowest and highest sustained pitches of the visitor's microphone singing in the browser (no upload) and returns the range in note names with semitone and octave spans, a voice-type estimate and a pitch chart.",
-      "inputs": [
-        {
-          "id": "recording",
-          "kind": "file",
-          "label": "A recording of you singing"
+  {
+    "id": "mic-range-test",
+    "title": "Vocal range microphone test",
+    "jtbd": "Detects the lowest and highest sustained pitches of the visitor's microphone singing in the browser (no upload) and returns the range in note names with semitone and octave spans, a voice-type estimate and a pitch chart.",
+    "inputs": [
+      {
+        "id": "recording",
+        "kind": "file",
+        "label": "Or upload a recording instead",
+        "required": true,
+        "typical": {
+          "kind": "speech",
+          "profile": "a 30–90 second phone voice memo of the visitor singing, 1–10 MB"
         }
-      ],
-      "output": {
-        "label": "Your range",
-        "description": "Lowest and highest note names, semitone and octave span, closest voice type with an honest 'closest by range' wording, and a pitch chart drawn on the keyboard strip; a result card is downloadable as P"
-      },
-      "acceptance": [
-        {
-          "id": "mic-success",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "lowest note"
-            },
-            {
-              "kind": "contains",
-              "value": "highest note"
-            },
-            {
-              "kind": "contains",
-              "value": "semitones"
-            },
-            {
-              "kind": "contains",
-              "value": "closest by range"
-            },
-            {
-              "kind": "non-empty"
-            }
-          ],
-          "files": {
-            "recording": {
-              "name": "singing-sample.wav",
-              "mimeType": "audio/wav",
-              "base64": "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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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"
-            }
-          }
-        },
-        {
-          "id": "mic-denied",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "lowest note"
-            },
-            {
-              "kind": "contains",
-              "value": "highest note"
-            },
-            {
-              "kind": "contains",
-              "value": "semitones"
-            },
-            {
-              "kind": "contains",
-              "value": "closest by range"
-            },
-            {
-              "kind": "non-empty"
-            }
-          ],
-          "files": {
-            "recording": {
-              "name": "singing-sample.wav",
-              "mimeType": "audio/wav",
-              "base64": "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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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"
-            }
-          }
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The one-line trust claim sits beside the mic step: your voice never leaves your device."
-    },
-    {
-      "id": "manual-range-test",
-      "title": "Range from two notes (no microphone)",
-      "jtbd": "Computes the same range, voice-type estimate and result card from two note names the visitor enters by hand, without a microphone.",
-      "inputs": [
-        {
-          "id": "lowest-note",
-          "kind": "select",
-          "label": "Lowest note",
-          "required": true,
-          "options": [
-            {
-              "value": "A2",
-              "label": "A2"
-            },
-            {
-              "value": "G4",
-              "label": "G4"
-            },
-            {
-              "value": "C3",
-              "label": "C3"
-            },
-            {
-              "value": "E5",
-              "label": "E5"
-            },
-            {
-              "value": "F3",
-              "label": "F3"
-            },
-            {
-              "value": "C4",
-              "label": "C4"
-            }
-          ]
-        },
-        {
-          "id": "highest-note",
-          "kind": "select",
-          "label": "Highest note",
-          "required": true,
-          "options": [
-            {
-              "value": "A2",
-              "label": "A2"
-            },
-            {
-              "value": "G4",
-              "label": "G4"
-            },
-            {
-              "value": "C3",
-              "label": "C3"
-            },
-            {
-              "value": "E5",
-              "label": "E5"
-            },
-            {
-              "value": "F3",
-              "label": "F3"
-            },
-            {
-              "value": "C4",
-              "label": "C4"
-            }
-          ]
-        }
-      ],
-      "output": {
-        "label": "Your range",
-        "description": "Identical result panel to the mic path: note names, semitone and octave span, voice-type estimate and the same keyboard-span chart and result card."
-      },
-      "acceptance": [
-        {
-          "id": "manual-success",
-          "given": {
-            "highest-note": "G4",
-            "lowest-note": "A2"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "A2"
-            },
-            {
-              "kind": "contains",
-              "value": "G4"
-            },
-            {
-              "kind": "contains",
-              "value": "22"
-            },
-            {
-              "kind": "non-empty"
-            }
-          ]
-        },
-        {
-          "id": "manual-inverted",
-          "given": {
-            "highest-note": "A2",
-            "lowest-note": "G4"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "swap"
-            },
-            {
-              "kind": "non-empty"
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The mic-free path is the standing fallback when a microphone is unavailable."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Detects the lowest and highest sustained pitches of the visitor's microphone singing in the browser (no upload) and returns the range in note names with semitone and octave spans, a voice-type estimate and a pitch chart.",
-      "Computes the same range, voice-type estimate and result card from two note names the visitor enters by hand, without a microphone."
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": false
+    "output": {
+      "label": "Your range",
+      "description": "A result card: lowest note, highest note, semitone and octave span, hedged voice-type estimate with comfortable zone, pitch chart; PNG result-card download and share link under it."
+    },
+    "acceptance": [
+      {
+        "id": "recording-upload",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Lowest note"
+          },
+          {
+            "kind": "contains",
+            "value": "Highest note"
+          },
+          {
+            "kind": "contains",
+            "value": "C"
+          }
+        ],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "recording",
+            "fixture": "music-wav"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait",
+            "ms": 500
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "Lowest"
+          }
+        ],
+        "files": {
+          "recording": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      },
+      {
+        "id": "mic-denied-into-manual",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "No microphone"
+          },
+          {
+            "kind": "contains",
+            "value": "Enter two notes"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait",
+            "ms": 800
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "microphone"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Pitch analysis runs in the visitor's browser with an autocorrelation detector; audio never leaves the device. The optional recording upload is analysed the same way, in-browser."
   },
+  {
+    "id": "range-from-notes",
+    "title": "Manual two-note range calculator",
+    "jtbd": "Computes the same range, voice-type estimate and result card from two note names the visitor enters by hand, without a microphone.",
+    "inputs": [
+      {
+        "id": "lowest",
+        "kind": "select",
+        "label": "Lowest sustained note",
+        "required": true,
+        "options": [
+          {
+            "value": "C2",
+            "label": "C2"
+          },
+          {
+            "value": "C#2",
+            "label": "C#2"
+          },
+          {
+            "value": "D2",
+            "label": "D2"
+          },
+          {
+            "value": "D#2",
+            "label": "D#2"
+          },
+          {
+            "value": "E2",
+            "label": "E2"
+          },
+          {
+            "value": "F2",
+            "label": "F2"
+          },
+          {
+            "value": "F#2",
+            "label": "F#2"
+          },
+          {
+            "value": "G2",
+            "label": "G2"
+          },
+          {
+            "value": "G#2",
+            "label": "G#2"
+          },
+          {
+            "value": "A2",
+            "label": "A2"
+          },
+          {
+            "value": "A#2",
+            "label": "A#2"
+          },
+          {
+            "value": "B2",
+            "label": "B2"
+          }
+        ]
+      },
+      {
+        "id": "highest",
+        "kind": "select",
+        "label": "Highest sustained note",
+        "required": true,
+        "options": [
+          {
+            "value": "C3",
+            "label": "C3"
+          },
+          {
+            "value": "C#3",
+            "label": "C#3"
+          },
+          {
+            "value": "D3",
+            "label": "D3"
+          },
+          {
+            "value": "D#3",
+            "label": "D#3"
+          },
+          {
+            "value": "E3",
+            "label": "E3"
+          },
+          {
+            "value": "F3",
+            "label": "F3"
+          },
+          {
+            "value": "F#3",
+            "label": "F#3"
+          },
+          {
+            "value": "G3",
+            "label": "G3"
+          },
+          {
+            "value": "G#3",
+            "label": "G#3"
+          },
+          {
+            "value": "A3",
+            "label": "A3"
+          },
+          {
+            "value": "A#3",
+            "label": "A#3"
+          },
+          {
+            "value": "B3",
+            "label": "B3"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Your range",
+      "description": "The identical result card as the microphone path."
+    },
+    "acceptance": [
+      {
+        "id": "baritone-example",
+        "given": {
+          "lowest": "A2",
+          "highest": "G4"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "22 semitones"
+          },
+          {
+            "kind": "contains",
+            "value": "1.8 octaves"
+          },
+          {
+            "kind": "contains",
+            "value": "Baritone"
+          }
+        ]
+      },
+      {
+        "id": "soprano-example",
+        "given": {
+          "lowest": "C4",
+          "highest": "C6"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "24 semitones"
+          },
+          {
+            "kind": "contains",
+            "value": "2 octaves"
+          },
+          {
+            "kind": "contains",
+            "value": "Soprano"
+          }
+        ]
+      },
+      {
+        "id": "inverted-notes",
+        "given": {
+          "lowest": "A4",
+          "highest": "A2"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "highest note must be above the lowest"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Two note names typed in the page; computed locally."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Detects the lowest and highest sustained pitches of the visitor's microphone singing in the browser (no upload) and returns the range in note names with semitone and octave spans, a voice-type estimate and a pitch chart.","Computes the same range, voice-type estimate and result card from two note names the visitor enters by hand, without a microphone."],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "ac6ee48c02d91fe8f4221cc11648b5d23e41592f12addb82566bd8de42662940",
   "assetPlan": [
-    {
-      "path": "/images/hero-singer.png",
-      "subject": "A person singing into a microphone at home in warm evening light",
-      "purpose": "",
-      "alt": "A person singing into a microphone in a warmly lit room",
-      "source": "https://images.pexels.com/photos/7086729/pexels-photo-7086729.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/side-view-of-a-woman-in-a-music-studio-7086729/",
-      "license": "pexels-license",
-      "attribution": "cottonbro studio via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Cut as a tall rounded-corner panel at the headline's right, dimmed to about 35% under a warm-black scrim so the tool card stays the brightest object on the scre",
-      "shape": "tall rounded panel"
-    },
-    {
-      "path": "/images/how-it-works-singing.png",
-      "subject": "A person mid-song practising at home, seen from the side",
-      "purpose": "",
-      "alt": "A person singing while practising at home in the evening",
-      "source": "https://images.pexels.com/photos/23225007/pexels-photo-23225007.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/woman-in-blue-shirt-and-headphones-singing-with-microphone-23225007/",
-      "license": "pexels-license",
-      "attribution": "Vitaly Gariev via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "how-it-works",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Framed figure with a caption under it, warm-toned to match the ground"
-    },
-    {
-      "path": "/images/voice-type-choir.png",
-      "subject": "A choir singing in rehearsal, mixed voice parts",
-      "purpose": "",
-      "alt": "A choir of mixed voices rehearsing together",
-      "source": "https://images.pexels.com/photos/6193846/pexels-photo-6193846.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-choir-singing-while-holding-music-sheets-6193846/",
-      "license": "pexels-license",
-      "attribution": "Thirdman via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "voice-type-chart",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Framed figure with a caption, dimmed one step so the table leads"
-    },
-    {
-      "path": "/images/result-practice.png",
-      "subject": "A singer practising at a piano with sheet music",
-      "purpose": "",
-      "alt": "A singer practising at a piano with sheet music open",
-      "source": "https://images.pexels.com/photos/19262080/pexels-photo-19262080.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/woman-playing-a-musical-keyboard-and-singing-19262080/",
-      "license": "pexels-license",
-      "attribution": "Rajesh Syangtan via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "result-interpretation",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Framed figure with a caption about retesting after practice"
-    },
-    {
-      "path": "/images/entities/vt-soprano.svg",
-      "subject": "Soprano",
-      "purpose": "",
-      "alt": "Soprano",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "vt-soprano",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/vt-mezzo.svg",
-      "subject": "Mezzo-soprano",
-      "purpose": "",
-      "alt": "Mezzo-soprano",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "vt-mezzo",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/vt-alto.svg",
-      "subject": "Alto",
-      "purpose": "",
-      "alt": "Alto",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "vt-alto",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/vt-tenor.svg",
-      "subject": "Tenor",
-      "purpose": "",
-      "alt": "Tenor",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "vt-tenor",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/vt-baritone.svg",
-      "subject": "Baritone",
-      "purpose": "",
-      "alt": "Baritone",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "vt-baritone",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/vt-bass.svg",
-      "subject": "Bass",
-      "purpose": "",
-      "alt": "Bass",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "vt-bass",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-price.svg",
-      "subject": "Price",
-      "purpose": "",
-      "alt": "Price",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-price",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-plan.svg",
-      "subject": "Daily practice plan from your range",
-      "purpose": "",
-      "alt": "Daily practice plan from your range",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-plan",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-tracking.svg",
-      "subject": "Progress tracking across retests",
-      "purpose": "",
-      "alt": "Progress tracking across retests",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-tracking",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-baselines.svg",
-      "subject": "Saved baselines",
-      "purpose": "",
-      "alt": "Saved baselines",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-baselines",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-renew.svg",
-      "subject": "Renews",
-      "purpose": "",
-      "alt": "Renews",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-renew",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#171210;--surface:#231B16;--text:#F3EAE0;--accent:#E8A23C;--secondary:#9FC0B2;} html,body{background:var(--background);color:var(--text);font-family:'Atkinson Hyperlegible','Segoe UI',sans-serif;font-size:18px;line-height:1.6;} h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;letter-spacing:-0.01em;} @keyframes result-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}} [data-state=\"result\"] .result-card{animation:result-in 200ms cubic-bezier(0.3,0,0.2,1);} @media (prefers-reduced-motion: reduce){[data-state=\"result\"] .result-card{animation:none;opacity:1;transform:none;}} button,select,a{transition:background 150ms ease,border-color 150ms ease,color 150ms ease;} .btn-primary{background:var(--accent);color:#241703;min-height:48px;border-radius:8px;padding:12px 28px;} .btn-primary:hover{background:#F0B155;} .btn-primary:focus-visible{outline:2px solid var(--text);outline-offset:2px;} .btn-primary:active{transform:translateY(2px);background:#D18F2B;} .btn-primary:disabled,.btn-primary[aria-disabled=\"true\"]{background:#5A4A36;color:#B9AA97;cursor:not-allowed;transform:none;} select{background:var(--surface);color:var(--text);border:1.5px solid #6B5A48;border-radius:8px;min-height:44px;padding:0 12px;appearance:none;} select:hover{border-color:var(--accent);} select:focus-visible{outline:2px solid var(--accent);outline-offset:1px;} select:disabled{opacity:0.5;cursor:not-allowed;} .link-quiet{text-decoration:underline;text-underline-offset:3px;min-height:24px;} .link-quiet:active{transform:translateY(2px);} @media (prefers-reduced-motion: reduce){*{transition-duration:0ms;animation-duration:0ms;}}",
+  {
+    "path": "/images/hero-singer.png",
+    "subject": "A woman with dark curly hair sings into a studio condenser microphone in a dim studio",
+    "purpose": "",
+    "alt": "A singer standing at a microphone in a studio",
+    "source": "https://images.pexels.com/photos/7086729/pexels-photo-7086729.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/side-view-of-a-woman-in-a-music-studio-7086729/",
+    "license": "pexels-license",
+    "attribution": "cottonbro studio via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Dimmed to about half exposure behind the headline column, cropped tall, clear of the tool card",
+    "shape": "Tall portrait crop bleeding to the page's left edge",
+    "caption": "A singer mid-take at a studio condenser microphone."
+  },
+  {
+    "path": "/images/how-it-works-singing.png",
+    "subject": "A woman in headphones sings into a handheld microphone while practising",
+    "purpose": "",
+    "alt": "A singer in headphones performing into a studio microphone",
+    "source": "https://images.pexels.com/photos/23225007/pexels-photo-23225007.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-in-blue-shirt-and-headphones-singing-with-microphone-23225007/",
+    "license": "pexels-license",
+    "attribution": "Vitaly Gariev via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Framed tall beside the four steps, ivory hairline frame, credit in the caption",
+    "shape": "Portrait crop keeping the gesturing hand",
+    "caption": "Practice is where a range is found — headphones help you hear the note you are holding."
+  },
+  {
+    "path": "/images/voice-type-choir.png",
+    "subject": "A mixed choir in dark clothing sings from folders while a conductor leads",
+    "purpose": "",
+    "alt": "A choir singing while holding music sheets",
+    "source": "https://images.pexels.com/photos/6193846/pexels-photo-6193846.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-choir-singing-while-holding-music-sheets-6193846/",
+    "license": "pexels-license",
+    "attribution": "Thirdman via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "voice-type-chart",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Framed beside the range table, slightly dimmed, captioned",
+    "shape": "Landscape crop",
+    "caption": "Six voice types, one choir — real voices cross the boundaries all the time."
+  },
+  {
+    "path": "/images/result-practice.png",
+    "subject": "A woman in a patterned shawl plays an electronic keyboard beside a microphone while working through a song",
+    "purpose": "",
+    "alt": "A singer at a keyboard working through a song",
+    "source": "https://images.pexels.com/photos/19262080/pexels-photo-19262080.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-playing-a-musical-keyboard-and-singing-19262080/",
+    "license": "pexels-license",
+    "attribution": "Rajesh Syangtan via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "result-interpretation",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Framed beside the four result cards, dimmed to sit under the tool's brightness, captioned",
+    "shape": "Landscape crop",
+    "caption": "Tessitura is the number to use when picking music — try the song at the keyboard before you commit."
+  },
+  {
+    "path": "/images/entities/vt-soprano.svg",
+    "subject": "Soprano",
+    "purpose": "",
+    "alt": "Soprano",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "vt-soprano",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/vt-mezzo.svg",
+    "subject": "Mezzo-soprano",
+    "purpose": "",
+    "alt": "Mezzo-soprano",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "vt-mezzo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/vt-contralto.svg",
+    "subject": "Contralto",
+    "purpose": "",
+    "alt": "Contralto",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "vt-contralto",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/vt-tenor.svg",
+    "subject": "Tenor",
+    "purpose": "",
+    "alt": "Tenor",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "vt-tenor",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/vt-baritone.svg",
+    "subject": "Baritone",
+    "purpose": "",
+    "alt": "Baritone",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "vt-baritone",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/vt-bass.svg",
+    "subject": "Bass",
+    "purpose": "",
+    "alt": "Bass",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "vt-bass",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/full-range-test-and-result-card.svg",
+    "subject": "Full range test and result card",
+    "purpose": "",
+    "alt": "Full range test and result card",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Full range test and result card",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/practice-days.svg",
+    "subject": "Practice days",
+    "purpose": "",
+    "alt": "Practice days",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Practice days",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/retest-recalibrations.svg",
+    "subject": "Retest recalibrations",
+    "purpose": "",
+    "alt": "Retest recalibrations",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Retest recalibrations",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/saved-baselines.svg",
+    "subject": "Saved baselines",
+    "purpose": "",
+    "alt": "Saved baselines",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Saved baselines",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/renews.svg",
+    "subject": "Renews",
+    "purpose": "",
+    "alt": "Renews",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Renews",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-pro-monthly.svg",
+    "subject": "Pro monthly",
+    "purpose": "",
+    "alt": "Pro monthly",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-pro-monthly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-pro-yearly.svg",
+    "subject": "Pro yearly",
+    "purpose": "",
+    "alt": "Pro yearly",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-pro-yearly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-pass-30d.svg",
+    "subject": "30-Day Practice Pass",
+    "purpose": "",
+    "alt": "30-Day Practice Pass",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-pass-30d",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#171210;--surface:#211a15;--surface-2:#241c16;--text:#f3eae0;--text-muted:#9c8f82;--accent:#e8a23c;--accent-strong:#d3922f;--accent-deep:#bd842a;--ink-on-accent:#171210;--border:rgba(243,234,224,0.28);--radius-card:14px;--radius-control:10px;--container:1120px}html{background:var(--background);color:var(--text);font-family:'Public Sans',system-ui,sans-serif;font-size:17px;line-height:1.6}h1,h2,h3,.lead{text-wrap:balance;font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.15}h1{font-size:clamp(2.6rem,5vw,4.2rem)}h2{font-size:clamp(1.9rem,3vw,2.6rem)}p{max-width:78ch;text-wrap:pretty}.btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 28px;border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--ink-on-accent);font:600 17px 'Public Sans',sans-serif;cursor:pointer;transition:background .2s ease}.btn-primary:hover{background:var(--accent-strong)}.btn-primary:active{background:var(--accent-deep)}.btn-primary[aria-disabled=true]{background:#6b5a34;color:#cbb98f;cursor:not-allowed}.btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:var(--radius-control);background:transparent;border:1.5px solid var(--border);color:var(--text);font:600 17px 'Public Sans',sans-serif;cursor:pointer;transition:background .2s ease}.btn-secondary:hover{background:var(--surface-2)}.quiet-link{color:var(--text);text-decoration:underline;text-underline-offset:3px;min-height:24px}.quiet-link:hover{color:var(--accent)}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.tool-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden}.kbd-strip{display:flex;height:34px;width:100%}.kbd-strip .key{flex:1;border-right:1px solid rgba(243,234,224,0.14);background:#1d1611;transition:background .12s ease}.kbd-strip .key.lit{background:var(--accent)}.kbd-strip .key.endpoint{background:var(--accent-strong)}.field{width:100%;min-height:48px;padding:12px 14px;background:#1d1611;border:1px solid var(--border);border-radius:var(--radius-control);color:var(--text);font-size:16px}.field:hover{border-color:rgba(243,234,224,0.45)}.select-wrap{position:relative;display:inline-flex;min-width:0}.select-wrap::after{content:'';position:absolute;right:14px;top:50%;width:10px;height:10px;margin-top:-7px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);pointer-events:none}.select-wrap select.field{appearance:none;padding-right:38px}.dropzone{border:1.5px dashed var(--border);border-radius:var(--radius-card);padding:40px;text-align:center}.dropzone.dragover{border:2px solid var(--accent);background:var(--surface-2)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{background:var(--surface-2);text-align:left;font:600 15px 'Public Sans',sans-serif}th,td{padding:12px 14px;border-bottom:1px solid var(--border)}[data-state='listening'] .rec-btn{background:var(--accent-deep)}@media (prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}@media (max-width:900px){h1{font-size:2.4rem}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "contact-message",
-      "mic-range-test",
-      "manual-range-test"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Young+Serif:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "mic-range-test",
+    "range-from-notes"
   ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap"],
   "ogImage": "/images/hero-singer.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Product",
-      "links": [
-        {
-          "label": "Vocal range test",
-          "href": "/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        }
-      ]
-    },
-    {
-      "title": "Help",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Refund policy",
-          "href": "/refund-policy/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of service",
-          "href": "/terms/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Vocal Range Test is an independent site and is not affiliated with any singer, choir or training platform named or compared here. Results are estimates from a short browser test, not voice training or medical advice.",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Free vocal range test",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
     ]
   },
-  "analyticsTags": {
-    "ga4": "G-GLSGNPKPX1"
+  {
+    "title": "Help",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Refunds & cancellation",
+        "href": "/refund-policy/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of service",
+        "href": "/terms/"
+      }
+    ]
   }
+],
+  "footerNote": "Vocal Range Test is an independent site run by its owner, not affiliated with any school, app or brand named on these pages. Range results are estimates for choosing music, not medical or professional voice assessments."
 }
