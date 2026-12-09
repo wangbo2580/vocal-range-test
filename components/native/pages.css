@@ -1,5 +1,67 @@
 /* Shared styles for the pricing, legal and contact pages, on the site's tokens. */
 
+/* ---- home hero: headline + lede beside a small photo, so the tool card
+   (the real subject) sits on the first screen at 1440x900 ---- */
+.home-hero-wrap {
+  padding-top: clamp(16px, 3vw, 28px);
+  padding-bottom: clamp(12px, 2vw, 20px);
+}
+
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-hero h1 {
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.home-lede {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--text-muted, #b8aa9c);
+  text-wrap: pretty;
+}
+
+.hero-media {
+  margin: 0;
+}
+
+.hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.hero-media-mobile { display: block; margin-top: 20px; }
+
+@media (min-width: 900px) {
+  .home-hero {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .home-hero .hero-media img {
+    max-height: 200px;
+    width: auto;
+    max-width: 100%;
+    margin-left: auto;
+  }
+  .hero-media-mobile { display: none; }
+}
+
+@media (max-width: 899px) {
+  .home-hero .hero-media { display: none; }
+}
+
 /* One content edge across the whole pricing page: prose sections keep the
    container's left edge like the plan grid and the comparison table do, and
    read at 80ch from there instead of sitting in a centred narrower column. */

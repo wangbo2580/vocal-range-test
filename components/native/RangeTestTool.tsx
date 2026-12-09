@@ -501,6 +501,42 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         </button>
       </div>
 
+      {phase === "result" && result ? (
+        <div className="rt-result" id="range-test-result" data-state="result" data-tool-output="result">
+          <dl className="rt-facts">
+            <div>
+              <dt>{t.resultLowest}</dt>
+              <dd>{resultLo}</dd>
+            </div>
+            <div>
+              <dt>{t.resultHighest}</dt>
+              <dd>{resultHi}</dd>
+            </div>
+            <div>
+              <dt>{t.resultSemitones}</dt>
+              <dd>{resultSemis}</dd>
+            </div>
+            <div>
+              <dt>{t.resultOctaves}</dt>
+              <dd>{resultOctaves}</dd>
+            </div>
+          </dl>
+          <p className="rt-vtype">
+            {t.vtypeLead}: <strong>{resultBand}</strong>
+            <span>{t.vtypeNote}</span>
+          </p>
+          <div className="rt-result-actions">
+            <button type="button" className="rt-secondary" onClick={downloadCard}>
+              {t.downloadCard}
+            </button>
+            <button type="button" className="rt-secondary" onClick={copyLink}>
+              {t.copyLink}
+            </button>
+          </div>
+          {copied ? <p className="rt-copied" role="status">{t.copied}</p> : null}
+        </div>
+      ) : null}
+
       <div className="rt-upload" data-upload-state={phase === "error" ? "attention" : phase === "working" ? "working" : "idle"}>
         <label className="rt-upload-label" htmlFor="recordingInput">{t.uploadLabel}</label>
         <input
@@ -535,7 +571,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       <div className="manual" id="manual-panel" data-open="" data-tool="range-from-notes" data-capability="range-from-notes" data-operation="pitch-detect" data-state={manualError ? "error" : manualComputed && phase === "result" ? "result" : undefined}>
         <div className="rt-field">
           <label htmlFor="loSel">{t.lowestNoteLabel}</label>
-          <select id="loSel" data-tool-input="lowest-note" value={loSel} onChange={(event) => setLoSel(event.target.value)}>
+          <select id="loSel" data-tool-input="lowest" value={loSel} onChange={(event) => setLoSel(event.target.value)}>
             {NOTE_OPTIONS.map((option) => (
               <option key={option} value={option}>{option}</option>
             ))}
@@ -543,7 +579,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         </div>
         <div className="rt-field">
           <label htmlFor="hiSel">{t.highestNoteLabel}</label>
-          <select id="hiSel" data-tool-input="highest-note" value={hiSel} onChange={(event) => setHiSel(event.target.value)}>
+          <select id="hiSel" data-tool-input="highest" value={hiSel} onChange={(event) => setHiSel(event.target.value)}>
             {NOTE_OPTIONS.map((option) => (
               <option key={option} value={option}>{option}</option>
             ))}
