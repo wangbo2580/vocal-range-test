@@ -38,6 +38,11 @@
       "id": "your-choices",
       "title": "Your choices",
       "body": "You can delete a saved baseline from your account, and you can ask for your whole account to be removed by writing through the contact page. Deletion requests are acted on, not filed away."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

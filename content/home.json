@@ -1,21 +1,13 @@
 {
   "title": "Vocal Range Test – Find Your Vocal Range in Your Browser",
   "description": "Test your vocal range free in your browser. Sing into your microphone, get your lowest and highest notes, semitone span and a voice-type estimate. No sign-up, no upload.",
-  "h1": "Find your vocal range in your browser",
+  "h1": "Vocal range test: find your range in your browser",
   "heroText": "Sing a few notes into your microphone and this vocal range test returns the lowest and highest pitches you can hold, measured in note names with the semitone span between them, plus a voice-type estimate and a pitch chart. Everything runs in your browser: your audio never leaves your device, the full result is free, and no account is needed.",
   "ctas": [
     {
       "label": "Start the free test",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
     }
   ],
   "sections": [

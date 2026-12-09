@@ -2,6 +2,7 @@
 // touches the static assets. Each module owns its own path family and answers
 // its own 404.
 import { handleAuth } from "./auth.mjs";
+import { handleBaselines } from "./baselines.mjs";
 import { handleContact } from "./contact.mjs";
 import { handleEvents } from "./events.mjs";
 import { handlePay } from "./pay.mjs";
@@ -22,6 +23,10 @@ export async function handleApi(request, env) {
   if (path.startsWith("/api/auth/")) return handleAuth(request, env, path);
   if (path.startsWith("/api/pay/")) return handlePay(request, env, path);
   if (path === "/api/results") return handleResults(request, env);
+  if (path === "/api/baselines" || path.startsWith("/api/baselines/")) {
+    const r = await handleBaselines(request, env, path);
+    if (r) return r;
+  }
   if (path.startsWith("/api/plan")) return handlePlan(request, env, path);
   return err(404, "not_found");
 }

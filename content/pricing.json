@@ -8,30 +8,6 @@
       "label": "Start with the free test",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Subscribe to Pro",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Subscribe to Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy the 30-Day Practice Pass",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "practice-pass",
-      "provider": "stripe"
     }
   ],
   "sections": [

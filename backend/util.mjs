@@ -60,13 +60,13 @@ export function nowIso() {
 }
 
 // Scientific pitch notation: A2, C#4, Fb3 …
-const NOTE_RE = /^([A-G])(#|b)(-?\d)$/;
+const NOTE_RE = /^([A-G])(#|b)?(-?\d)$/;
 
 export function noteToSemitone(note) {
   const m = NOTE_RE.exec(String(note ?? "").trim());
   if (!m) return null;
   const base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]];
-  const alter = m[2] === "#" ? 1 : -1;
+  const alter = m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0;
   return (Number(m[3]) + 1) * 12 + base + alter;
 }
 

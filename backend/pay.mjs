@@ -7,10 +7,20 @@
 import { json, err, readJson, nowIso } from "./util.mjs";
 import { userForRequest, entitlementsForUser } from "./auth.mjs";
 
-const TIER_IDS = ["free", "pro", "pro-annual", "pass"];
+const TIER_IDS = ["free", "pro", "pro-annual", "practice-pass"];
+
+// The environment picks the key set: [env.preview.vars] PAYMENT_MODE="test"
+// reads the PAYMENT_TEST_* pair, [env.production.vars] PAYMENT_MODE="live"
+// reads the live PAYMENT_* pair — never by which keys happen to be present.
+function creds(env) {
+  const live = env.PAYMENT_MODE === "live";
+  const merchantId = live ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
+  const privateKey = live ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
+  return { merchantId, privateKey, live, ready: Boolean(merchantId && privateKey) };
+}
 
 function credsReady(env) {
-  return Boolean(env.WAFFO_MERCHANT_ID && env.WAFFO_PRIVATE_KEY);
+  return creds(env).ready;
 }
 
 async function tiersFromDb(env) {
@@ -51,12 +61,13 @@ export async function handlePay(request, env, path) {
   if (!credsReady(env)) return err(503, "payments_not_ready");
 
   const { WaffoPancake, verifyWebhook } = await import("@waffo/pancake-ts");
-  const client = new WaffoPancake({ merchantId: env.WAFFO_MERCHANT_ID, privateKey: env.WAFFO_PRIVATE_KEY });
+  const { merchantId, privateKey } = creds(env);
+  const client = new WaffoPancake({ merchantId, privateKey });
 
   if (path === "/api/pay/checkout" && request.method === "GET") {
     const url = new URL(request.url);
     const tier = url.searchParams.get("plan");
-    const product = { pro: "PRO_VRT_PRO", "pro-annual": "PRO_VRT_PRO_ANNUAL", pass: "PRO_VRT_PASS" }[tier];
+    const product = { pro: "PRO_VRT_PRO", "pro-annual": "PRO_VRT_PRO_ANNUAL", "practice-pass": "PRO_VRT_PASS" }[tier];
     if (!product) return err(400, "unknown_tier");
     const user = await userForRequest(request, env);
     if (!user?.email) return err(401, "auth_unavailable");
