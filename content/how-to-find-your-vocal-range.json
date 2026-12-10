@@ -1,0 +1,129 @@
+{
+  "title": "How to Find Your Vocal Range: Step-by-Step Guide",
+  "description": "Find your vocal range in minutes: a step-by-step guide to testing your lowest and highest notes with your browser microphone and reading your result.",
+  "h1": "How to Find Your Vocal Range",
+  "heroText": "No piano, no teacher, no account — you can find your vocal range in your browser in a few minutes with the free vocal range test on this site. This guide walks you through the test and shows you how to read what it tells you.",
+  "ctas": [
+    {
+      "label": "Take the free vocal range test",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Browse voice types",
+      "href": "/#voice-type-chart"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-are-measuring",
+      "title": "What you are actually looking for",
+      "body": "Before you sing a note, it helps to know what the test is hunting for. \"Vocal range\" sounds like one number, but it is really four things:",
+      "items": [
+        {
+          "title": "Your lowest sustainable note",
+          "body": "Not the deepest croak you can summon for a fraction of a second, but the lowest pitch you can hold steadily."
+        },
+        {
+          "title": "Your highest sustainable note",
+          "body": "Same rule at the top: the highest pitch you can sustain, not a squeak you slide past."
+        },
+        {
+          "title": "The span between them",
+          "body": "Counted in notes and octaves, this is the headline figure — the size of the territory your voice covers."
+        },
+        {
+          "title": "Your comfortable range (tessitura)",
+          "body": "A narrower zone inside your extremes where your voice sits easily and you could sing for a whole song without strain. Singers choose keys by tessitura, not by extremes."
+        }
+      ]
+    },
+    {
+      "id": "how-to-test",
+      "title": "How to test, step by step",
+      "body": "The whole walkthrough takes a few minutes. Do it in order and the tool does the measuring for you.",
+      "items": [
+        {
+          "title": "Find a quiet room",
+          "body": "Background noise confuses pitch detection. A closed door and a quiet corner are enough; you do not need studio silence."
+        },
+        {
+          "title": "Allow microphone access",
+          "body": "The test needs your mic to hear you. Audio is processed locally in your browser and never uploaded — nothing you sing leaves your device."
+        },
+        {
+          "title": "Glide down to find your lowest note",
+          "body": "Start from a comfortable pitch and slide downward, slowly, like a sigh. Keep going until the note no longer holds a steady pitch — that is your floor."
+        },
+        {
+          "title": "Glide up and sustain for your highest note",
+          "body": "Slide upward from the same comfortable pitch, then hold the top note you reach. If it wavers or cuts out, come down a step and try that one."
+        },
+        {
+          "title": "Take the full test and save your result",
+          "body": "Once you have explored your edges, run the full vocal range test on the homepage. It measures your extremes, your comfortable zone and your span, and saves a baseline so future retests can be compared against it."
+        }
+      ]
+    },
+    {
+      "id": "reading-your-result",
+      "title": "How to read your result",
+      "body": "The result card gives you your range in musical notation, plus the numbers behind it.",
+      "items": [
+        {
+          "title": "Note names in scientific pitch notation",
+          "body": "Notes are written with a letter and an octave number, and middle C is C4. So a result like G3–E5 reads as G in the octave below middle C up to E two octaves above it — every A-to-G run of letters starts a new octave number."
+        },
+        {
+          "title": "Semitones and octave span",
+          "body": "Alongside the note names you get the distance between your extremes in semitones, and how many octaves that amounts to. This is the number to quote when someone asks how wide your range is."
+        },
+        {
+          "title": "Range versus comfortable zone",
+          "body": "The tool shows your full span from lowest to highest sustainable note, and marks your tessitura inside it — the band where singing actually feels easy. Treat the comfortable zone as the honest answer to \"what can I sing?\"."
+        },
+        {
+          "title": "When a result may be uncertain",
+          "body": "Take the number with a grain of salt if you tested cold with no warm-up, if your microphone is a laptop's built-in one struggling at the edges of your range, or if a note was reached but not really sustained. Re-testing after warming up usually settles it."
+        }
+      ]
+    },
+    {
+      "id": "without-a-piano",
+      "title": "Finding your range without a piano",
+      "body": "The old way to measure a range was to sit at a keyboard, pick out notes and match them by ear — slow, and unreliable if your ear is still developing. The browser test replaces all of that: it detects the pitch you sing directly from the microphone, so you never need to know which note you are aiming for. If you want a sanity check anyway, hum along to a note you know well — a dial tone, a tuned guitar string, a recording — and notice roughly where in your voice it sits. Then let the test put exact names on what you felt."
+    },
+    {
+      "id": "range-to-voice-type",
+      "title": "From range to voice type",
+      "body": "A measured range is the first clue toward a voice-type label: where your extremes and comfortable zone fall maps toward the familiar chorus categories — soprano and mezzo-soprano for higher voices, tenor and bass for lower ones. The test gives you a hedged estimate based on your own numbers. Keep in mind that range alone is not a full classification: timbre, where your voice switches registers, and how it carries all matter too, which is why the estimate is a starting point rather than a verdict. Our voice-type pages break down each category and where a typical range falls within it."
+    },
+    {
+      "id": "next-step",
+      "title": "The next step",
+      "body": "A range is not a fixed fact — it moves as you sing more and warm up better. Retake the test every so often and compare against your saved baseline to watch your range change over time. That baseline was stored the first time you tested, so a retest on the homepage shows you the difference, not just a new number."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long does a test take?",
+      "answer": "A few minutes end to end: finding a quiet spot, gliding down and up to your extremes, and running the full test on the homepage."
+    },
+    {
+      "question": "Does it work on my phone?",
+      "answer": "Yes. The test runs in your phone's browser with the same microphone access and local processing as on a computer — no app to install."
+    },
+    {
+      "question": "Is it accurate if I sing quietly or without warm-up?",
+      "answer": "Quiet singing and cold vocal cords both make the edges of your range harder to detect cleanly, and an unsustained note can read as a note you cannot really hold. Test at a normal singing volume and, if you can, after warming up — and treat a surprising result as a reason to retest rather than a final word."
+    },
+    {
+      "question": "Do I need to create an account or pay to see my result?",
+      "answer": "No. You see the complete result immediately after testing, and your baseline for retest comparison is stored in your own browser — there is no login anywhere in the flow."
+    },
+    {
+      "question": "Is this a professional or medical assessment?",
+      "answer": "No. It is a measurement tool for curious singers choosing keys and choir parts — not a substitute for a vocal teacher's assessment or a medical evaluation. If singing hurts, see a professional."
+    }
+  ]
+}
