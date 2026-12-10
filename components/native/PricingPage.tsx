@@ -93,6 +93,11 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
             {pro ? planCard(pro.title, pro.body, "$5.99", "pro", !yearly, yearly ? undefined : "Most popular", yearly, pro.refundCancel) : null}
             {proYear ? planCard(proYear.title, proYear.body, "$59.99/year", "pro-annual", yearly, "$5.00/month, billed yearly — about 17% less than monthly", !yearly, proYear.refundCancel) : null}
           </div>
+          <p className="ss-manage-plan">
+            Already subscribed?{" "}
+            <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel your plan</a>{" "}
+            — billing portal; sign in first if asked. Also in your account menu once signed in.
+          </p>
         </Section>
         {table ? (
           <Section id="comparison" title={content.sections?.find((s) => s.id === "comparison")?.title} lead={content.sections?.find((s) => s.id === "comparison")?.body}>

@@ -109,7 +109,7 @@
   "faq": [
     {
       "question": "Can I cancel Pro?",
-      "answer": "Yes, anytime, from your account in a couple of clicks. You keep full access until the end of the period you have already paid for, and no further charge is made. Details are on our [refund and cancellation policy](/refund-policy/)."
+          "answer": "Yes, anytime, from the billing portal: the “Manage or cancel your plan” link on this page, also in your account menu once signed in. You keep full access until the end of the period you have already paid for, and no further charge is made. Details are on our [refund and cancellation policy](/refund-policy/)."
     },
     {
       "question": "How do refunds work?",
@@ -194,7 +194,7 @@
             "name": "Can I cancel Pro?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, anytime. You keep full access until the end of the period you have already paid for, and no further charge is made."
+              "text": "Yes, anytime, from the billing portal — the Manage-or-cancel link on the pricing page or in your account menu. You keep full access until the end of the period you have already paid for, and no further charge is made."
             }
           },
           {

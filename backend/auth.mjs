@@ -7,24 +7,77 @@ function credsReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
-async function userForRequest(request, env) {
-  const sid = cookieValue(request, SESSION_COOKIE);
-  if (!sid) return null;
-  const row = await env.DB.prepare(
-    "SELECT u.id, u.google_sub, u.email, u.name, u.picture, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?"
-  ).bind(sid).first();
-  if (!row) return null;
-  if (row.expires_at < nowIso()) {
-    await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(sid).run();
-    return null;
-  }
-  return row;
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export async function entitlementsForUser(env, userId) {
+// A users row for the signed-in identity: the session carries the Google sub
+// and email, the entitlements and orders tables key on the users row id.
+async function userForIdentity(env, sub, email) {
+  const row = await env.DB.prepare(
+    "SELECT id, google_sub, email, name, picture FROM users WHERE google_sub = ? OR (email IS NOT NULL AND email = ?) LIMIT 1"
+  ).bind(sub ?? "\u0000none", email ?? "\u0000none").first();
+  return {
+    id: row?.id ?? null,
+    sub: sub ?? row?.google_sub ?? null,
+    email: email ?? row?.email ?? null,
+    name: row?.name ?? null,
+    picture: row?.picture ?? null,
+  };
+}
+
+// The shipsite_session cookie (token_hash = hex SHA-256 of the token) is the
+// session shape the platform's real-use checks sign in through; the site's own
+// Google sign-in writes it too. The legacy vrt_session table keeps working.
+async function userForRequest(request, env) {
+  const platformToken = cookieValue(request, "shipsite_session");
+  const legacyToken = cookieValue(request, SESSION_COOKIE);
+  const token = platformToken || legacyToken;
+  if (!token) return null;
+  const now = nowIso();
+  if (platformToken) {
+    const row = await env.DB.prepare(
+      "SELECT user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ?"
+    ).bind(await sha256Hex(platformToken)).first();
+    if (row) {
+      if (row.expires_at < now) return null;
+      return await userForIdentity(env, row.user_sub, row.user_email);
+    }
+  }
+  const legacy = await env.DB.prepare(
+    "SELECT u.id, u.google_sub, u.email, u.name, u.picture, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?"
+  ).bind(token).first();
+  if (!legacy) return null;
+  if (legacy.expires_at < now) {
+    await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(token).run();
+    return null;
+  }
+  return {
+    id: legacy.id,
+    sub: legacy.google_sub,
+    email: legacy.email,
+    name: legacy.name,
+    picture: legacy.picture,
+    expires_at: legacy.expires_at,
+  };
+}
+
+// Accepts a users row (with id or at least email) or a numeric users.id.
+export async function entitlementsForUser(env, userOrId) {
+  let user = userOrId;
+  if (typeof userOrId === "number") {
+    user = await env.DB.prepare("SELECT id, email FROM users WHERE id = ?").bind(userOrId).first();
+  }
+  if (!user?.id) {
+    return {
+      tier: "free",
+      entitlements: { practice_plan: false, retest_tracking: false, pass_days_remaining: null },
+    };
+  }
   const orders = await env.DB.prepare(
     "SELECT product, status, period_end FROM orders WHERE user_id = ? AND status = 'active'"
-  ).bind(userId).all();
+  ).bind(user.id).all();
   const now = nowIso();
   let pro = false;
   let proAnnual = false;
