@@ -145,10 +145,10 @@
 .vt-tool[data-state="empty"] .vt-readout{display:none}
 .vt-btn-primary[aria-disabled="true"]{background:#6b5a38;color:#d8cfba;cursor:not-allowed}
 .vt-btn-primary[aria-disabled="true"]:hover{background:#6b5a38}
-.vt-notes-form select{appearance:none;flex:1;min-width:8rem;background:#2a2219;color:#f4eee3;border:1px solid #51452e;border-radius:10px;height:48px;padding:0 40px 0 14px;font-size:16px;font-family:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b3a893' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
-.vt-notes-form select:hover{border-color:#6b5a38}
-.vt-notes-form select:focus{outline:2px solid #e2a63d;outline-offset:2px}
-.vt-notes-form select:focus-visible{outline:2px solid #e2a63d;outline-offset:2px}
+.vt-notes-form select,.vt-mode select{appearance:none;flex:1;min-width:8rem;background:#2a2219;color:#f4eee3;border:1px solid #7a6a44;border-radius:10px;height:48px;padding:0 40px 0 14px;font-size:16px;font-family:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b3a893' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.vt-notes-form select:hover,.vt-mode select:hover{border-color:#8f7a4e}
+.vt-notes-form select:focus,.vt-mode select:focus{outline:2px solid #e2a63d;outline-offset:2px}
+.vt-notes-form select:focus-visible,.vt-mode select:focus-visible{outline:2px solid #e2a63d;outline-offset:2px}
 .vt-drop{flex:1;min-width:14rem;display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px dashed #51452e;border-radius:10px;padding:14px 16px;color:#b3a893;font-size:15px;cursor:pointer;background:#2a2219}
 .vt-drop:hover,.vt-drop.over{border-color:#e2a63d;color:#f4eee3}
 .vt-drop{position:relative}
@@ -191,3 +191,19 @@
 .vt-footer-col a{color:#f4eee3;text-decoration:none;font-size:15px;padding:4px 0}
 .vt-footer-col a:hover{color:#e2a63d;text-decoration:underline}
 .vt-footer-small{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px;color:#b3a893;margin-top:32px}
+
+/* Pricing trust line: the real last-7-days result count, measured live by
+   /api/_site/stats from completed tests. Never a static or invented number. */
+.ss-trust-count{font-size:14px;color:#b3a893;margin:0 0 6px}
+.ss-trust-count b{color:#e2a63d;font-weight:700}
+/* Refund & cancel small print beside each paid offer. */
+.ss-plan-refund{font-size:13px;color:#b3a893;line-height:1.5;margin:10px 0 0}
+/* Plan comparison table: cells separated by hairlines and padding, zebra
+   rows, horizontal scroll on narrow screens — not a solid block of text. */
+.ss-table-wrap{overflow-x:auto}
+.ss-table{width:100%;border-collapse:collapse;font-size:15px}
+.ss-table caption{text-align:left;color:#b3a893;font-size:14px;padding:0 0 10px}
+.ss-table th,.ss-table td{border:1px solid #51452e;padding:10px 14px;text-align:left;vertical-align:top}
+.ss-table thead th{color:#e2a63d}
+.ss-table tbody th{color:#f4eee3;font-weight:600}
+.ss-table tbody tr:nth-child(even){background:#1d1813}

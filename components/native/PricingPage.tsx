@@ -2,13 +2,13 @@
 
 import { RichText } from "./Prose";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Closing, Container, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Prose } from "./Prose";
 import type { NativeRouteProps } from "./registry";
 
-type PlanItem = { title: string; body: string };
+type PlanItem = { title: string; body: string; refundCancel?: string };
 
 export default function PricingPage({ content, config, route }: NativeRouteProps) {
   const [yearly, setYearly] = useState(false);
@@ -20,11 +20,31 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
   const proYear = plans.find((p) => p.title.startsWith("Pro yearly"));
   const pass = plans.find((p) => p.title.startsWith("30-Day"));
 
-  const planCard = (title: string, body: string, offer: string, tier?: string, featured?: boolean, note?: string, hide?: boolean) => (
+  // The trust line beside the offer: how many real range results were
+  // completed here in the last 7 days, counted live from the site's own
+  // event record. Hidden until the Worker answers — no number is invented.
+  const [results7d, setResults7d] = useState<number | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/_site/stats")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { results7d?: unknown } | null) => {
+        if (alive && data && typeof data.results7d === "number" && Number.isFinite(data.results7d)) {
+          setResults7d(data.results7d as number);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const planCard = (title: string, body: string, offer: string, tier?: string, featured?: boolean, note?: string, hide?: boolean, refund?: string) => (
     <div key={title} className="ss-plan-card" data-featured={featured ? "" : undefined} hidden={hide || undefined}>
       <h3>{title}</h3>
       <p className="ss-plan-price">{offer}</p>
       {note ? <p className="ss-plan-note">{note}</p> : null}
+      {refund ? <p className="ss-plan-refund">{refund}</p> : null}
       <p className="ss-plan-body">
         <Prose text={body} />
       </p>
@@ -49,11 +69,18 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
             <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Monthly</button>
             <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Yearly</button>
           </div>
+          {results7d !== null && (
+            <p className="ss-trust-count" data-results-7d={results7d}>
+              <b>{results7d}</b>{" "}
+              {results7d === 1 ? "real range result" : "real range results"}{" "}
+              completed here in the last 7 days — counted live from completed tests, never estimated.
+            </p>
+          )}
           <div className="ss-plan-grid">
             {free ? planCard(free.title, free.body, "$0", undefined) : null}
-            {pro ? planCard(pro.title, pro.body, "$5.99", "pro", !yearly, yearly ? undefined : "Most popular", yearly) : null}
-            {proYear ? planCard(proYear.title, proYear.body, "$59.99/year", "pro-annual", yearly, "$5.00/month, billed yearly — about 17% less than monthly", !yearly) : null}
-            {pass ? planCard(pass.title, pass.body, "$4.99 once", "practice-pass", false, "No renewal") : null}
+            {pro ? planCard(pro.title, pro.body, "$5.99", "pro", !yearly, yearly ? undefined : "Most popular", yearly, pro.refundCancel) : null}
+            {proYear ? planCard(proYear.title, proYear.body, "$59.99/year", "pro-annual", yearly, "$5.00/month, billed yearly — about 17% less than monthly", !yearly, proYear.refundCancel) : null}
+            {pass ? planCard(pass.title, pass.body, "$4.99 once", "practice-pass", false, "No renewal", undefined, pass.refundCancel) : null}
           </div>
         </Section>
         {table ? (

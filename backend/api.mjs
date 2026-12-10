@@ -7,6 +7,7 @@ import { handleEvents } from "./events.mjs";
 import { handlePay } from "./pay.mjs";
 import { handlePlan } from "./plan.mjs";
 import { handleResults } from "./results.mjs";
+import { handleStats } from "./stats.mjs";
 import { err, json } from "./util.mjs";
 
 export async function handleApi(request, env) {
@@ -19,6 +20,7 @@ export async function handleApi(request, env) {
   if (path === "/api/health") return json({ ok: true, service: "vocal-range-test" });
   if (path === "/api/_site/contact") return handleContact(request, env);
   if (path === "/api/_site/events") return handleEvents(request, env);
+  if (path === "/api/_site/stats") return handleStats(request, env);
   if (path.startsWith("/api/auth/")) return handleAuth(request, env, path);
   if (path.startsWith("/api/pay/")) return handlePay(request, env, path);
   if (path === "/api/results") return handleResults(request, env);

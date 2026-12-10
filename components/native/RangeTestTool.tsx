@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
+import { track } from "@/lib/telemetry";
 import type { UiStrings } from "@/lib/ui-strings";
 
 const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
@@ -173,6 +174,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
         setMessage(`${t.noNoteTitle} ${t.noNote}`);
         return;
       }
+      track("task_complete", { mode: "mic" });
       setResult({ lo: notes[0], hi: notes[notes.length - 1] });
       setPhase("result");
       setMessage(auto && notes.length === 1 ? t.oneNoteHint : "");
@@ -251,6 +253,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
           setMessage(`${t.noResultUploadTitle} ${t.noResultUpload}`);
           return;
         }
+        track("task_complete", { mode: "file" });
         setResult({ lo: notes[0], hi: notes[notes.length - 1] });
         setPhase("result");
         setMessage("");
@@ -271,6 +274,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
     heldRef.current = new Set();
     const picked = fileRef.current;
     if (picked) {
+      track("task_start", { mode: "file" });
       void analyzeRecording(picked);
       return;
     }
@@ -326,6 +330,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       audioRef.current = { ...audioRef.current!, raf: requestAnimationFrame(tick) };
     };
     audioRef.current = { ctx, stream, raf: requestAnimationFrame(tick) };
+    track("task_start", { mode: "mic" });
     setPhase("listening");
     setMessage("");
   }, [analyzeRecording, detectPitch, t]);
@@ -340,6 +345,7 @@ export default function RangeTestTool({ strings: t }: { strings: UiStrings }) {
       setMessage(`${t.invertedTitle} ${t.inverted}`);
       return;
     }
+    track("task_complete", { mode: "notes" });
     setResult({ lo, hi });
     setPhase("result");
     setMessage("");

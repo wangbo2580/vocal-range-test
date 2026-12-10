@@ -1,6 +1,6 @@
 {
   "title": "Pricing – Vocal Range Test",
-  "description": "The vocal range test is free and always will be. Pro adds a daily practice plan built from your own range with progress tracking: $5.99 a month, $59.99 a year, or a $4.99 30-day pass.",
+  "description": "The vocal range test is free and always will be. Pro adds a practice plan built from your range with progress tracking: $5.99 a month, $59.99 a year.",
   "h1": "Pricing",
   "heroText": "Every plan here exists for the same visitor: a singer who has measured a range and wants to keep working on it. The test itself stays free; the plans below add the practice program that comes after measuring.",
   "ctas": [
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Checkout is encrypted card payment. Subscriptions cancel anytime.",
+      "body": "Checkout is encrypted card payment. Subscriptions cancel anytime, and a double or mistaken charge is refunded in full; a mistaken pass is refundable for 14 days.",
       "items": [
         {
           "title": "Free — for measuring your range",
@@ -22,15 +22,18 @@
         },
         {
           "title": "Pro — for the singer who retests weekly",
-          "body": "$5.99 a month. Most popular. A daily practice plan built from your range and recalibrated on every retest, progress tracking across retests on one chart, song keys that fit your range, and 12 saved baselines."
+          "body": "$5.99 a month. Most popular. A daily practice plan built from your range and recalibrated on every retest, progress tracking across retests on one chart, song keys that fit your range, and 12 saved baselines.",
+          "refundCancel": "Refund & cancel: cancel anytime, access runs to the end of the paid month; a double or mistaken charge is refunded in full."
         },
         {
           "title": "Pro yearly — committing to a year",
-          "body": "$5.00 a month, billed $59.99 yearly (about 17% less than monthly). Everything in Pro, with 36 saved baselines for a full year of progress."
+          "body": "$5.00 a month, billed $59.99 yearly (about 17% less than monthly). Everything in Pro, with 36 saved baselines for a full year of progress.",
+          "refundCancel": "Refund & cancel: cancel anytime, access runs to the end of the paid year; a double or mistaken charge is refunded in full."
         },
         {
           "title": "30-Day Practice Pass — one audition, one season",
-          "body": "$4.99 once, no renewal. The full Pro practice program for 30 days, built from your range on day one and recalibrated on every retest inside the window, with 2 saved baselines."
+          "body": "$4.99 once, no renewal. The full Pro practice program for 30 days, built from your range on day one and recalibrated on every retest inside the window, with 2 saved baselines.",
+          "refundCancel": "Refund & cancel: nothing renews and nothing needs cancelling; bought it by mistake? Write within 14 days for a full refund."
         }
       ]
     },
@@ -94,8 +97,7 @@
             ],
             "status": "working"
           }
-        ],
-        "lastCheckedAt": "2026-12-08"
+        ]
       }
     },
     {

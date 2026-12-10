@@ -48,7 +48,11 @@ export async function handleEvents(request, env) {
   const visitor = request.headers.get("x-shipsite-qa-visit") ?? request.headers.get("CF-Connecting-IP") ?? "unknown";
   if (!rateLimit(`events:${visitor}`, 60, 60)) return err(429, "rate_limited");
   const path = typeof body.path === "string" && body.path.length <= 300 ? body.path : "/";
-  const props = JSON.stringify(cleanProps(body.props));
+  const propsJson = cleanProps(body.props);
+  // QA identifies its visits with x-shipsite-qa-visit (above); flag the row
+  // itself so aggregate counts (GET /api/_site/stats) can exclude automation.
+  if (request.headers.has("x-shipsite-qa-visit")) propsJson.qa = 1;
+  const props = JSON.stringify(propsJson);
   const id = eventId();
   const occurredAt = nowIso();
   await env.DB.prepare(
