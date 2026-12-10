@@ -1,25 +1,25 @@
 {
-  "title": "Cookies | Vocal Range Test",
-  "description": "The cookies Vocal Range Test uses: what the site needs to work, privacy-respecting usage counts, and how to control cookies in your browser.",
-  "h1": "Cookies",
-  "heroText": "Vocal Range Test uses as few cookies as the site can run on. This page lists what they do and how to control them.",
+  "title": "Cookie Policy — Vocal Range Test",
+  "description": "Cookie Policy for Vocal Range Test: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Vocal Range Test. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-use",
-      "title": "What this site stores in your browser",
-      "body": "Two kinds. Strictly necessary storage keeps the site working, such as remembering that you have dismissed a notice. Usage counting stores a privacy-respecting, non-identifying tally of visits so the owner can see which pages are used. No advertising or cross-site tracking cookies are set."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "controlling",
-      "title": "How to control them",
-      "body": "Every browser lets you block or delete cookies in its settings; the tools on this site keep working without them. Deleting storage may clear preferences such as a dismissed notice. Questions go through the contact form."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookies",
-    "url": "https://vocalrangetest.tools/cookies/"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-10"
   }
 }

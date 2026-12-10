@@ -35,9 +35,9 @@ CREATE TABLE IF NOT EXISTS plans (
 );
 INSERT OR IGNORE INTO plans (tier, price, practice_plan, retest_tracking, pass_days) VALUES
   ('free', '$0', 0, 0, NULL),
-  ('pro', '$5.99/mo', 1, 1, NULL),
-  ('pro-annual', '$59.99/yr', 1, 1, NULL),
-  ('pass', '$4.99 once', 1, 0, 30);
+  ('pro', '$9/mo', 1, 1, NULL),
+  ('pro-annual', '$89/yr', 1, 1, NULL),
+  ('pass-30', '$19.99 once', 1, 0, 30);
 CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   created_at TEXT NOT NULL,

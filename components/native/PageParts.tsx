@@ -1,0 +1,128 @@
+import { Points, Section } from "@/components/Layout";
+import type { PageContent } from "@/lib/content";
+import { Rich } from "./richtext";
+
+export type PageSection = PageContent["sections"][number];
+type AnyTable = NonNullable<PageSection["table"]>;
+
+function formatDate(iso: string): string {
+  const date = new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+/** A numbered how-to sequence: plain counters at text size, one step per row. */
+export function Steps({ steps }: { steps: readonly { title: string; body: string }[] }) {
+  return (
+    <ol className="pg-steps">
+      {steps.map((s) => (
+        <li key={s.title}>
+          <strong>{s.title}</strong>
+          <Rich text={s.body} />
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** The page's questions and answers: one openable row each, told apart by space, not rules. */
+export function Faq({ faq }: { faq: readonly { question: string; answer: string }[] }) {
+  return (
+    <div className="pg-faq">
+      {faq.map((q) => (
+        <details key={q.question}>
+          <summary>{q.question}</summary>
+          <Rich text={q.answer} />
+        </details>
+      ))}
+    </div>
+  );
+}
+
+/** A frozen copy table, scrolling inside its own frame on a phone; the checked date stated once beside it. */
+export function ContentTable({ table }: { table: AnyTable }) {
+  return (
+    <figure className="pg-table">
+      <div className="ss-scroll">
+        <table>
+          {table.caption ? <caption>{table.caption}</caption> : null}
+          <thead>
+            <tr>
+              {table.columns.map((c, i) => (
+                <th key={i} scope="col">
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((r, ri) => (
+              <tr key={ri}>
+                {r.cells.map((cell, ci) =>
+                  ci === 0 ? (
+                    <th key={ci} scope="row">
+                      {cell}
+                    </th>
+                  ) : (
+                    <td key={ci}>{cell}</td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {table.lastCheckedAt ? (
+        <figcaption className="pg-table-note">
+          Checked against the linked source,{" "}
+          <time dateTime={table.lastCheckedAt}>{formatDate(table.lastCheckedAt)}</time>.
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
+/** A frozen copy section: prose lead, then its steps, table or items in the system's own carriers. */
+export function SectionList({ sections }: { sections: readonly PageSection[] }) {
+  return (
+    <>
+      {sections.map((s) => (
+        <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <Rich inline text={s.body} /> : undefined}>
+          {s.steps ? <Steps steps={s.steps} /> : null}
+          {s.table ? <ContentTable table={s.table} /> : null}
+          {s.items ? (
+            <ul className="points">
+              {s.items.map((i) => (
+                <li key={i.title}>
+                  <div>
+                    <strong>{i.title}</strong>
+                    {i.body ? <Rich text={i.body} /> : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </Section>
+      ))}
+    </>
+  );
+}
+
+/** The section whose id marks the page's end renders as the Closing, not as a plain section. */
+export function takeClosing(sections: readonly PageSection[]): { closing?: PageSection; body: PageSection[] } {
+  const closing = sections.find((s) => s.id === "get-started" || s.id === "closing" || s.id === "next-steps");
+  return { closing, body: closing ? sections.filter((s) => s !== closing) : [...sections] };
+}
+
+/** The page's FAQ section: its approved title when the sections carry one, the shared label when not. */
+export function takeFaq(
+  sections: readonly PageSection[],
+  faq?: readonly { question: string; answer: string }[],
+): { faqSection?: PageSection; faq: { question: string; answer: string }[]; body: PageSection[] } {
+  const faqSection = sections.find((s) => s.id === "faq");
+  return {
+    faqSection,
+    faq: [...(faq ?? [])],
+    body: faqSection ? sections.filter((s) => s !== faqSection) : [...sections],
+  };
+}

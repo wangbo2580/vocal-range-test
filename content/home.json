@@ -1,7 +1,7 @@
 {
   "title": "Vocal Range Test – Find Your Vocal Range & Voice Type",
   "description": "Take a free vocal range test in your browser. Sing a few notes, get your lowest and highest note, semitones, octaves, a voice-type estimate and your comfortable zone.",
-  "h1": "Find Your Vocal Range",
+  "h1": "Vocal Range Test – Find Your Range & Voice Type",
   "heroText": "Sing a few notes into your microphone and this free vocal range test shows your lowest and highest sustained note, the semitones and octaves between them, a voice-type estimate and the comfortable zone where your voice sits best. Everything runs in your browser, so nothing is uploaded and there is no sign-up.",
   "ctas": [
     {
@@ -115,7 +115,7 @@
           {
             "cells": [
               "Baritone",
-              "G2–F4",
+              "G2–G4",
               "Between tenor and bass"
             ],
             "status": "working",

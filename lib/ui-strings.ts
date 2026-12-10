@@ -10,15 +10,115 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // -- shared chrome ---------------------------------------------------------
+  skipToContent: "Skip to content",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  navContact: "Contact",
+
+  // -- vocal range test (mic / upload / manual) ------------------------------
+  testWithLabel: "Test with",
+  modeMic: "Microphone",
+  modeUpload: "A recording file",
+  modeManual: "Two note names",
+  toolPrivacyLine: "Everything runs in this browser tab — audio and files never leave your device.",
+  toolAriaLabel: "Vocal range test",
+
+  micInstruct: "Sing your lowest note, then your highest — hold each note steady for about two seconds.",
+  startMic: "Start microphone test",
+  stopMic: "Stop listening",
+  testAgain: "Test again",
+  listeningLine: "Listening… hold each note steady; press again to stop.",
+  liveNow: "Now singing {note} ({hz} Hz)",
+  liveNothingYet: "Sing any note to begin",
+  liveLowest: "Lowest so far: {note}",
+  liveHighest: "Highest so far: {note}",
+  micUnsupported: "Microphone access is not available in this browser.",
+  micDenied: "Microphone permission was denied or unavailable.",
+  micDeniedFallback: "Mic unavailable. Upload a recording of you singing, or enter two notes below — the test finishes either way.",
+  noNotesHeld: "No steady notes came through — hold each note for about two seconds, then try again.",
+
+  uploadHeading: "Upload a recording instead",
+  uploadHint: "WAV, MP3, M4A, OGG or FLAC, up to {limit} — analysed on your device, never uploaded.",
+  chooseRecording: "Choose audio file",
+  analyseRecording: "Analyse recording",
+  analyseNotReady: "Choose a recording first",
+  analysing: "Analysing {name}…",
+  stageRead: "Reading audio",
+  stageTrack: "Tracking sustained notes",
+  uploadCapped: "The recording is long — the first {analysed} are analysed.",
+  uploadTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  uploadUndecodable: "This file's audio could not be decoded in the browser. Try WAV or MP3.",
+
+  manualHeading: "No mic handy? Enter two notes by hand.",
+  lowestNoteLabel: "Lowest note",
+  highestNoteLabel: "Highest note",
+  placeholderLow: "e.g. C3",
+  placeholderHigh: "e.g. G4",
+  computeRange: "Compute range",
+  enterBothNotes: "Enter both notes",
+  errorNotANote: "“{raw}” is not a note name — try C3, F#4 or Bb2.",
+  errorInverted: "The highest note must be above the lowest note.",
+
+  resultHeading: "Your vocal range",
+  spanLabel: "Total range",
+  voiceTypeLabel: "Voice type",
+  voiceTypeLine: "Closest by range: {type} — a guide, not a teacher’s verdict.",
+  comfortLabel: "Comfortable zone",
+  comfortSuffix: "tessitura",
+  notesSungLine: "Notes sung: {low} → {high} ({count} notes)",
+  downloadCard: "Download result card",
+  compareSingers: "Compare with famous singers",
+  compareIntro: "Documented spans from published profiles; an individual voice moves day to day.",
+  moreOptions: "More options",
+  tuningLabel: "Tuning reference",
+  tuning440: "A4 = 440 Hz (standard)",
+  tuning432: "A4 = 432 Hz",
+  tuning442: "A4 = 442 Hz",
+
+  // -- vocal range calculator ------------------------------------------------
+  calcInstruct: "Enter the two notes — from a piano, a tuner or an earlier test result.",
+  calcCompute: "Work out my range",
+  calcAria: "Vocal range calculator",
+  calcPrivacyLine: "The two notes are computed entirely in your browser — nothing is sent anywhere.",
+
+  // -- contact form ------------------------------------------------------------
+  contactEmailLabel: "Your email",
+  contactMessageLabel: "Message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactStored: "Thanks — your message arrived. We usually reply within two business days.",
+  contactError: "That didn’t go through. Please try again in a moment.",
+  contactEmailInvalid: "Enter an email address we can reply to.",
+
+  // -- paywall moments (the result moment; the test is instant for everyone,
+  //    so there is no wait offer and no free limit inside the tools) ---------
+  paywallTitle: "Want notes past this range?",
+  paywallBullet1: "Exercises tuned to the range you just measured",
+  paywallBullet2: "Live pitch feedback while you sing them",
+  paywallBullet3: "Progress charts, fresh exercise sets weekly",
+  paywallSecondary: "Prefer one payment? The 30-Day Range Program, $19.99 — compare plans",
+  compareColSinger: "Singer",
+  compareColSpan: "Documented span",
+  compareColFit: "Against yours",
+  compareCovers: "covers your range",
+  compareOverlaps: "overlaps your range",
+  compareOutside: "sits outside your range",
+  analysingButton: "Analysing…",
+
+  // -- page labels ----------------------------------------------------------
+  faqTitle: "Frequently asked questions",
+  billingMonthly: "Monthly",
+  billingAnnual: "Annual",
+  billingSave: "save 18%",
+  billingLegend: "Billing period",
+  plansAria: "Plans and prices",
+  planBadge: "Recommended",
+  refundNote: "Subscriptions cancel anytime — [refund & cancellation policy](/refund-policy/).",
+  pricingClosingTitle: "Start with the free test",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -28,8 +128,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
@@ -38,7 +137,7 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots: formatMessage(t.errorNotANote, { raw: "Q7" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }

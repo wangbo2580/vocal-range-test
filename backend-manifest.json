@@ -30,7 +30,7 @@
     { "method": "GET", "path": "/api/pay/plan", "implementation": "handler",
       "responseKeys": ["tier", "tiers", "entitlements", "error", "price", "practice_plan", "retest_tracking", "pass_days"],
       "samples": [
-        { "request": { "query": { "tier": "pass" } } },
+        { "request": { "query": { "tier": "pass-30" } } },
         { "request": { "query": { "tier": "platinum" } } }
       ] },
     { "method": "GET", "path": "/api/pay/checkout", "implementation": "handler",

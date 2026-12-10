@@ -7,7 +7,7 @@
 import { json, err, readJson, nowIso } from "./util.mjs";
 import { userForRequest, entitlementsForUser } from "./auth.mjs";
 
-const TIER_IDS = ["free", "pro", "pro-annual", "practice-pass"];
+const TIER_IDS = ["free", "pro", "pro-annual", "pass-30"];
 
 // Waffo: one MERCHANT_ID for both modes, one PRIVATE_KEY per mode. The
 // environment decides which set the Worker charges with, never the keys it

@@ -94,11 +94,14 @@ export async function signOut(): Promise<void> {
 }
 
 /** The visitor's account, read once per page load and shared by every caller (the header, the phone menu, a paywall). */
+// Cached: getServerSnapshot must return the same value each call or React loops (dev warning, hydration risk).
+const SERVER_ACCOUNT: Account = { status: "loading" } as Account;
+
 export function useAccount(): Account {
   const account = useSyncExternalStore(
     (listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; },
     () => current,
-    () => ({ status: "loading" }) as Account,
+    () => SERVER_ACCOUNT,
   );
   useEffect(() => {
     if (current.status === "loading") void refreshAccount();

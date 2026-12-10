@@ -34,11 +34,11 @@ export async function entitlementsForUser(env, userId) {
       pro = true;
       if (o.product === "pro-annual") proAnnual = true;
     }
-    if (o.product === "practice-pass" && o.period_end && o.period_end > now) {
+    if ((o.product === "practice-pass" || o.product === "pass-30") && o.period_end && o.period_end > now) {
       passDays = Math.max(0, Math.ceil((new Date(o.period_end) - new Date(now)) / 86400000));
     }
   }
-  const tier = pro ? (proAnnual ? "pro-annual" : "pro") : passDays !== null ? "practice-pass" : "free";
+  const tier = pro ? (proAnnual ? "pro-annual" : "pro") : passDays !== null ? "pass-30" : "free";
   return {
     tier,
     entitlements: { practice_plan: pro || passDays !== null, retest_tracking: pro, pass_days_remaining: pro ? null : passDays },
