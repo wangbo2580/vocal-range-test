@@ -1,83 +1,35 @@
 {
-  "title": "Privacy Policy – Vocal Range Test",
-  "description": "How Vocal Range Test handles your data: microphone audio is analyzed in your browser and never uploaded, and we keep only what the site needs to run.",
+  "title": "Privacy Policy | Vocal Range Test",
+  "description": "How Vocal Range Test handles data: the range test runs in your browser, microphone audio never leaves your device, and purchases are handled by a payment provider.",
   "h1": "Privacy Policy",
-  "heroText": "This page explains what data Vocal Range Test collects, what stays on your device, and how to reach us about it. The short version: your microphone audio is analyzed in your browser and never uploaded.",
-  "ctas": [
-    {
-      "label": "Back to the vocal range test",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "Contact us",
-      "href": "/contact/",
-      "primary": false
-    }
-  ],
+  "heroText": "This policy explains what Vocal Range Test collects, what it never collects, and who handles payments. It applies to vocalrangetest.tools.",
+  "ctas": [],
   "sections": [
     {
-      "id": "audio",
-      "title": "Your microphone audio",
-      "body": "The range test listens through your browser so it can detect the lowest and highest sustained pitches you sing. The audio is processed on your own device in real time.",
-      "items": [
-        {
-          "title": "No upload",
-          "body": "Your voice never leaves your device. The pitch analysis runs in the browser; no audio recording is sent to us or to any third party."
-        },
-        {
-          "title": "No recordings kept",
-          "body": "Because nothing is uploaded, we hold no audio files and cannot listen back to your session. Closing the tab ends it."
-        },
-        {
-          "title": "Your result",
-          "body": "The result — your range in scientific pitch notation, the semitone and octave span, and the voice-type estimate — is created on your device. Save it yourself if you want to keep it."
-        }
-      ]
-    },
-    {
-      "id": "data-we-collect",
+      "id": "what-we-collect",
       "title": "What we collect",
-      "body": "The site collects only what it needs to run, secure the service and answer you.",
-      "items": [
-        {
-          "title": "Messages you send",
-          "body": "If you write to us through the contact form, we keep your message and the reply address you give, so we can answer."
-        },
-        {
-          "title": "Account data",
-          "body": "If you buy a plan, our payment processor handles the payment; we keep the order records tied to your account, such as the plan and the date."
-        },
-        {
-          "title": "Basic usage data",
-          "body": "We keep ordinary server logs (pages requested, approximate region, time) to keep the site working and to spot abuse."
-        }
-      ]
+      "body": "The site collects no account data unless you buy a plan, and no advertising profiles. The microphone range test runs entirely in your browser: the audio it hears is analysed on your device and is never uploaded, stored or sent anywhere. Your results stay on your screen."
     },
     {
-      "id": "sharing",
-      "title": "Sharing and retention",
-      "body": "We do not sell your data. Contact messages are kept until your question is resolved and for a reasonable period after. Server logs are kept for a short security window. Payment records are kept as long as accounting rules require.",
-      "image": {
-        "src": "/images/how-it-works-singing.png",
-        "alt": "A singer recording a vocal range session with headphones and a microphone",
-        "credit": "Vitaly Gariev via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/woman-in-blue-shirt-and-headphones-singing-with-microphone-23225007/"
-      }
+      "id": "purchases",
+      "title": "Purchases",
+      "body": "Plans are sold through a third-party payment provider. It processes your payment details under its own privacy terms; this site receives only the records needed to confirm your purchase and support you, such as the plan, the date and the amount. We never see or store your card number."
     },
     {
-      "id": "rights",
-      "title": "Your choices",
-      "body": "You can use the range test without an account and without giving us a name. To ask what we hold about you, or to have your contact messages deleted, write to us through the form on the contact page and we will act on it. The Terms of Service cover the rest of how the site works."
+      "id": "cookies-and-analytics",
+      "title": "Cookies and analytics",
+      "body": "Details of the cookies the site uses and how to control them are on the cookies page. In short: what is needed for the site to work, plus privacy-respecting usage counts."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and requests",
+      "body": "You can ask what purchase records exist for you, or ask for them to be deleted. Write through the contact form and include the date and plan name from your receipt. Requests are answered within a few business days."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Vocal Range Test"
-    }
+    "url": "https://vocalrangetest.tools/privacy/"
   }
 }

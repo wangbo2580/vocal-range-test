@@ -1,0 +1,25 @@
+{
+  "title": "Cookies | Vocal Range Test",
+  "description": "The cookies Vocal Range Test uses: what the site needs to work, privacy-respecting usage counts, and how to control cookies in your browser.",
+  "h1": "Cookies",
+  "heroText": "Vocal Range Test uses as few cookies as the site can run on. This page lists what they do and how to control them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-use",
+      "title": "What this site stores in your browser",
+      "body": "Two kinds. Strictly necessary storage keeps the site working, such as remembering that you have dismissed a notice. Usage counting stores a privacy-respecting, non-identifying tally of visits so the owner can see which pages are used. No advertising or cross-site tracking cookies are set."
+    },
+    {
+      "id": "controlling",
+      "title": "How to control them",
+      "body": "Every browser lets you block or delete cookies in its settings; the tools on this site keep working without them. Deleting storage may clear preferences such as a dismissed notice. Questions go through the contact form."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookies",
+    "url": "https://vocalrangetest.tools/cookies/"
+  }
+}

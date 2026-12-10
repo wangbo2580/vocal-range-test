@@ -1,211 +1,177 @@
 {
-  "title": "Pricing – Vocal Range Test",
-  "description": "The vocal range test is free and always will be. Pro adds a practice plan built from your range with progress tracking: $5.99 a month, $59.99 a year.",
-  "h1": "Pricing",
-  "heroText": "Every plan here exists for the same visitor: a singer who has measured a range and wants to keep working on it. The test itself stays free; the plans below add the practice program that comes after measuring.",
+  "title": "Pricing – Vocal Range Training Programs | Vocal Range Test",
+  "description": "Free vocal range test, or a paid practice plan: Range Builder at $9 a month or $89 a year, and a 30-Day Range Program at $19.99 once. Cancel anytime.",
+  "h1": "Vocal Range Training Program Pricing",
+  "heroText": "These plans are for singers who want more than a one-off test: a number to track between sessions, guided practice sets that push the top and bottom of your range, and a 30-day program with a fixed goal. The free vocal range test and the range calculator stay free, with no account. The paid plans are for the practice that comes after the test.",
   "ctas": [
     {
-      "label": "Test my range first",
+      "label": "Take the free test",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "See what a session measures",
+      "href": "/how-to-find-your-vocal-range/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Checkout is encrypted card payment. Subscriptions cancel anytime, and a double or mistaken charge is refunded in full; a mistaken pass is refundable for 14 days.",
+      "title": "The plans",
+      "body": "One free tool, one subscription, one fixed-length program. Every paid plan buys practice sessions, saved baselines and new exercises to sing against.",
       "items": [
         {
-          "title": "Free — for measuring your range",
-          "body": "$0. The complete mic test with no sign-up: your range in notes, semitones and octaves, a hedged voice-type estimate, a comfortable zone, a downloadable result card, sourced singer comparison, and one saved baseline so a retest shows your change."
+          "title": "Free",
+          "body": "The vocal range test with your microphone and the two-note calculator, no sign-up and nothing to install. Your result stays on your device."
         },
         {
-          "title": "Pro — for the singer who retests weekly",
-          "body": "$5.99 a month. Most popular. A daily practice plan built from your range and recalibrated on every retest, progress tracking across retests on one chart, song keys that fit your range, and 12 saved baselines.",
-          "refundCancel": "Refund & cancel: cancel anytime, access runs to the end of the paid month; a double or mistaken charge is refunded in full."
+          "title": "Range Builder monthly",
+          "body": "For singers practising weekly who want to see the range move month over month. 100 practice sessions a month, 12 saved baselines, and 4 new exercise sets a month. Cancel anytime."
         },
         {
-          "title": "Pro yearly — committing to a year",
-          "body": "$5.00 a month, billed $59.99 yearly (about 17% less than monthly). Everything in Pro, with 36 saved baselines for a full year of progress.",
-          "refundCancel": "Refund & cancel: cancel anytime, access runs to the end of the paid year; a double or mistaken charge is refunded in full."
+          "title": "Range Builder yearly",
+          "body": "Same sessions, baselines and exercise sets, billed once a year."
         },
         {
-          "title": "30-Day Practice Pass — one audition, one season",
-          "body": "$4.99 once, no renewal. The full Pro practice program for 30 days, built from your range on day one and recalibrated on every retest inside the window, with 2 saved baselines.",
-          "refundCancel": "Refund & cancel: nothing renews and nothing needs cancelling; bought it by mistake? Write within 14 days for a full refund."
+          "title": "30-Day Range Program",
+          "body": "A fixed 30-day program for one focused push: 120 practice sessions a month while it runs, 4 saved baselines to log where you started and where you land. One payment, no renewal."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What separates the plans",
-      "body": "One look at the rows that actually differ.",
+      "title": "What differs between the plans",
+      "body": "One row per thing that actually separates them.",
       "table": {
-        "caption": "Plan differences",
+        "caption": "Plan limits at a glance",
         "columns": [
-          "Free",
-          "Pro",
-          "30-Day Pass"
+          "Plan",
+          "Billing",
+          "Practice sessions",
+          "Saved baselines",
+          "New exercise sets",
+          "How long it lasts"
         ],
         "rows": [
           {
             "cells": [
-              "Price",
-              "$0",
-              "$5.99/month (or $59.99/year)"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Daily practice plan",
+              "Free",
               "—",
-              "Yes, recalibrated on every retest"
+              "The test and calculator",
+              "None",
+              "None",
+              "Forever"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "pricing-free",
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://vocalrangetest.tools/"
           },
           {
             "cells": [
-              "Progress chart across retests",
-              "—",
-              "Yes"
+              "Range Builder monthly",
+              "$9 a month",
+              "100 a month",
+              "12",
+              "4 a month",
+              "While subscribed"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "pricing-range-builder-monthly",
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://vocalrangetest.tools/pricing/"
           },
           {
             "cells": [
-              "Saved baselines",
-              "1",
-              "12 monthly / 36 yearly"
+              "Range Builder yearly",
+              "$89 a year ($7.42 a month)",
+              "100 a month",
+              "12",
+              "4 a month",
+              "While subscribed"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "pricing-range-builder-yearly",
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://vocalrangetest.tools/pricing/"
           },
           {
             "cells": [
-              "Renews",
-              "Never",
-              "Monthly or yearly, cancel anytime"
+              "30-Day Range Program",
+              "$19.99 once",
+              "120 a month",
+              "4",
+              "Within the program's sets",
+              "30 days"
             ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Range test, result card, singer comparison",
-              "Yes",
-              "Yes"
-            ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "pricing-30-day-range-program",
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://vocalrangetest.tools/pricing/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-08"
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "How the money side works."
+      "body": "A short set of questions about paying, cancelling and refunds."
     }
   ],
   "faq": [
     {
-      "question": "Can I cancel Pro?",
-      "answer": "Yes, anytime, from your account in a couple of clicks. You keep full access until the end of the period you have already paid for, and no further charge is made. Details are on our [refund and cancellation policy](/refund-policy/)."
+      "question": "How do I cancel Range Builder?",
+      "answer": "You cancel Range Builder at any time from your account, and the subscription stops at the end of the period you have already paid for. There is no minimum term: the monthly plan can be cancelled after the first month, and the yearly plan runs to the end of its year."
     },
     {
-      "question": "How do refunds work?",
-      "answer": "Subscriptions can be cancelled at any time and simply stop renewing; passes are one-time and non-renewing by design. Where a refund is fair — a double charge or a technical fault — write to us and we will make it right. The full terms live on the [refund policy](/refund-policy/) page."
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow the [refund policy](/refund-policy/). One-time purchases such as the 30-Day Range Program and recurring Range Builder payments are handled differently, so read that page before you buy if a refund matters to your decision."
     },
     {
-      "question": "How do I pay?",
-      "answer": "Card payment through an encrypted checkout. You never enter payment details on this site itself: the checkout shows the Vocal Range Test brand and the exact price and renewal terms before you confirm anything."
+      "question": "What happens when the 30-Day Range Program ends?",
+      "answer": "It is a one-time purchase, so nothing renews and no further charge is made. The program covers 30 days of practice at 120 sessions a month, and the 4 saved baselines you logged stay so you can compare your range against the day you started."
     },
     {
-      "question": "What happens when my 30-Day Pass ends?",
-      "answer": "The practice program closes and your account stops at the 2 baselines the pass keeps. Nothing renews and nothing is charged. If you want to continue, the monthly Pro plan picks up the same kind of program from your latest range."
+      "question": "Do I need an account to use the free test?",
+      "answer": "No. The microphone test and the two-note calculator run in your browser without a sign-up, an app or a payment. Accounts exist only for the paid plans, which keep your saved baselines between sessions."
     },
     {
-      "question": "A charge looks wrong — what do I include when I write in?",
-      "answer": "Tell us through the [contact form](/contact/) with the date and amount of the charge and the email you paid with, plus what you expected. We answer billing queries about our own plans directly."
+      "question": "Which plan suits a beginner?",
+      "answer": "Start with the free test and the how-to guide to learn what your range is. If you then want weekly practice with tracked progress, the monthly Range Builder is the lowest-commitment way in; the 30-Day Range Program suits a singer who prefers one defined block with a finish line."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "Product",
+    "name": "Vocal Range Test training programs",
+    "url": "https://vocalrangetest.tools/pricing/",
+    "brand": {
+      "@type": "Organization",
+      "name": "Vocal Range Test"
+    },
+    "offers": [
       {
-        "@type": "Product",
-        "name": "Vocal Range Test Pro practice plans",
-        "description": "Practice plans that follow the free vocal range test: a daily practice plan built from the singer's own measured range, recalibrated on every retest, with progress tracking and saved baselines.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Vocal Range Test"
-        },
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD",
-            "category": "Free plan"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "5.99",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "5.99",
-              "priceCurrency": "USD",
-              "billingDuration": 1,
-              "billingIncrement": 1,
-              "unitCode": "MON"
-            },
-            "category": "Subscription"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "59.99",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "59.99",
-              "priceCurrency": "USD",
-              "billingDuration": 1,
-              "billingIncrement": 1,
-              "unitCode": "ANN"
-            },
-            "category": "Subscription"
-          },
-          {
-            "@type": "Offer",
-            "name": "30-Day Practice Pass",
-            "price": "4.99",
-            "priceCurrency": "USD",
-            "category": "One-time pass"
-          }
-        ]
+        "@type": "Offer",
+        "name": "Range Builder monthly",
+        "price": "9.00",
+        "priceCurrency": "USD",
+        "category": "subscription"
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I cancel Pro?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, anytime. You keep full access until the end of the period you have already paid for, and no further charge is made."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do refunds work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Subscriptions can be cancelled at any time and stop renewing; passes are one-time and non-renewing by design. Where a refund is fair — a double charge or a technical fault — contact us and we will make it right."
-            }
-          }
-        ]
+        "@type": "Offer",
+        "name": "Range Builder yearly",
+        "price": "89.00",
+        "priceCurrency": "USD",
+        "category": "subscription"
+      },
+      {
+        "@type": "Offer",
+        "name": "30-Day Range Program",
+        "price": "19.99",
+        "priceCurrency": "USD",
+        "category": "one-time"
       }
     ]
   }

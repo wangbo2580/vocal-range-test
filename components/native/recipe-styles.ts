@@ -1,6 +1,6 @@
 // The site's own visual recipe, written by the design stage and owned by the
-// site's engineer from then on. PageRenderer links it in every page's <head>;
-// the platform ships no stylesheet of its own, so the site's look is this
-// recipe and the styles its engineer writes. Rules that fetch, execute or
-// cover the page are not allowed in it.
-export const recipeStyles: string = ".notes-form select:hover{border-color:#7a6a44}\n.notes-form select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n.quiet:active{color:var(--accent-deep);transform:translateY(1px)}\n.btn-primary:disabled,.btn-primary[aria-disabled=\"true\"]{background:#4a3d24;color:#8f8371;cursor:not-allowed;transform:none}\n \n.tool .error{display:none;background:#3a2418;border-radius:10px;padding:14px 16px;font-size:16px;color:var(--text)}\n.tool .error a{color:var(--accent)}\n[data-state=\"error\"] .error{display:block}\n[data-state=\"error\"] .readout{display:none}\n \n@media (max-width:900px){\n  [data-state=\"ready\"] .readout{display:none}\n  .lede{font-size:17px}\n  .below figure{display:block}\n  .below figcaption{max-width:100%;overflow-wrap:anywhere}\n}\n \n.privacy-line,.example,.octaves,.tool-label{font-size:15px}\n@media (min-width:901px){.privacy-line,.example{font-size:16px}}\n@media (prefers-reduced-motion:reduce){.quiet:active{transform:none}}";
+// site's engineer from then on. PageRenderer links it in every page's <head>.
+// The page's geometry is the platform's layout kit (app/frame.css); the site's
+// look is this recipe and the styles its engineer writes. Rules that fetch,
+// execute or cover the page are not allowed in it.
+export const recipeStyles: string = "";

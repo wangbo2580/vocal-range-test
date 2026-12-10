@@ -1,0 +1,36 @@
+{
+  "title": "Refund & Cancellation Policy | Vocal Range Test",
+  "description": "Refund and cancellation terms for Vocal Range Test plans: cancel a subscription anytime, one-time programs refundable within 14 days of purchase.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "How cancellations and refunds work for each plan sold on Vocal Range Test. To request any of these, use the contact form.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions: Range Builder",
+      "body": "Range Builder costs $9 a month, or $89 a year, and renews until you cancel. You can cancel anytime; cancelling stops the next charge and keeps your access until the end of the period you paid for. Already-billed periods are not refunded, because the practice sessions and exercise sets are usable for the whole period. If a charge was made in error, or you were charged after cancelling, write to us and it will be refunded."
+    },
+    {
+      "id": "one-time-program",
+      "title": "One-time program: 30-Day Range Program",
+      "body": "The 30-Day Range Program is a single payment of $19.99 and does not renew. It can be refunded within 14 days of purchase, for any reason. After 14 days the purchase is final, since the program's sessions are available for its full 30 days."
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund or cancellation",
+      "body": "Write through the contact form with the date of the charge and the plan name from your receipt. Cancellations take effect from your request; refunds are returned to your original payment method by the payment provider, usually within a few business days of approval."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund & Cancellation Policy",
+    "url": "https://vocalrangetest.tools/refund-policy/"
+  }
+}

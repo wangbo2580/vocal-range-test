@@ -20,6 +20,7 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-10 · check_design 的 prose 参数会连同契约一起替换整个文档——正文里绝不能带围栏 JSON，否则契约键全部丢失，需要用 changes 一次性补回 design_system、prompts、asset_plan、brand_assets、information_architecture、route_tasks、tool_specs 等全部字段。 — why: run 进行中：带部分 JSON 的 prose 触发 contract_violation（9 个契约键缺失），改用 changes 全量补回后才通过。 (from run_d9af4740-258-design)
 - 2026-12-10 · On this workspace the todo tool wants plain newline-separated lines ("[x] text"), not a JSON array, and finish's todo parameter adds a new open item instead of closing the list — pass only summary+self_review on the fina — why: Two tool rounds in run_3e4e1a21-506 were lost to todo/finish format errors ("1 item open" on an already-done list) before plain newline lines worked. (from run_3e4e1a21-506)
 - 2026-12-09 · 首页首屏渲染必须画出 mic 拒绝的 error 时刻（一条人话 + 旁边的手工输入兜底），且手机 ready 态隐藏空读数，否则主按钮被推到首屏下半区、控件缺 hover/pressed 态会被渲染测量点名。 — why: run 2 的首屏渲染实测：ready/listening/result 三时刻缺 error 时刻、手机首屏按钮位于 597px、14px 正文与 select 无 hover 均为必修项。 (from run_5db58fe1-15e-design)
 - 2026-12-09 · 首页草稿渲染（run 2 渲染 1）实测四项必修：①Start/Stop 必须由 data-state 用 CSS 双标签切换，不能只靠 JS 点击（否则 listening 时刻按钮仍写 Start listening，违反 P9）；②键盘条端点键在空状态不预点亮，只在 listening/结果时刻点亮，否则读作"结果已在"；③EXAMPLE 示例卡放工具卡外部下方，不进结果区；④手机 390px 顺序 标题→lede→工具卡→照片， — why: 首屏渲染的 ready/listening 两时刻与手机 390 截图暴露：listening 时按钮与读数无变化、端点键预亮像预填结果、照片把工具推到手机首屏下半区。 (from run_b6841ec6-d74-design)

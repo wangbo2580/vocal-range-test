@@ -1,62 +1,54 @@
 {
-  "title": "Contact Us – Vocal Range Test",
-  "description": "Write to Vocal Range Test about a range result that looks off, a paid plan or billing question, a privacy request, or a feature you wish the test had.",
-  "h1": "Contact Us",
-  "heroText": "Use the form on this page to reach the site's owner. We read every message and answer within a few business days.",
+  "title": "Contact Vocal Range Test",
+  "description": "Write to Vocal Range Test through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request. Say what to include.",
+  "h1": "Contact Vocal Range Test",
+  "heroText": "Vocal Range Test has a message form below. Every message reaches the site's owner directly, and most get a reply within a few business days. Tell us what you need and include the details listed under each topic so we can act on the first message.",
   "ctas": [
     {
-      "label": "Run the range test first",
-      "href": "/",
-      "primary": false
-    },
-    {
-      "label": "See plans and prices",
-      "href": "/pricing/",
-      "primary": false
+      "label": "Open the contact form",
+      "href": "/contact/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "write-about",
+      "id": "what-to-write-about",
       "title": "What you can write about",
-      "body": "One subject per message helps us answer faster. Whatever the subject, include the plan you are on (free, monthly, yearly or the 30-Day Practice Pass) when it matters.",
-      "steps": [
+      "body": "Pick the topic that fits, and the details listed beside it. A message with its details can be answered on the first reply.",
+      "items": [
         {
           "title": "A result that looks wrong",
-          "body": "If your lowest note or highest note looks off — say the test reported A2 when you were clearly lower — tell us the notes you expected, roughly how you sang (chest voice or falsetto), and the browser you used. The result is computed on your device, so the browser and microphone matter."
+          "body": "If the tool calls you a soprano when you sing bass, or reports an octave span that seems impossible, we want to know. Include the lowest and highest notes you sang, whether you sang near middle C when the test asked, and what result you expected."
         },
         {
-          "title": "A paid plan or billing question",
-          "body": "For a charge, renewal or cancellation, give the plan, the date of the charge and the name on the payment account. Refund requests follow the refund policy."
+          "title": "A missing feature",
+          "body": "Tell us what you tried to do and where the tool stopped. Say which device and browser you used, so the right change can be planned."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Ask what we hold about you or ask us to delete your contact messages. The privacy policy explains what we keep."
+          "title": "A billing or plan question",
+          "body": "For a charge, a cancellation or a refund, include the date of the charge and the plan name shown on your receipt. Refund terms live on the refund policy page."
         },
         {
-          "title": "A feature you wish the test had",
-          "body": "Tell us what you wanted the result to include — a different notation, your comfortable range shown another way, support for your tessitura in the estimate — and we will consider it for the roadmap."
+          "title": "Privacy and deletion",
+          "body": "Ask for your purchase records to be deleted, or read the privacy policy first. If your question is only about the microphone test, note that your audio never leaves your device, so there is nothing stored to delete on our side."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "What we cannot help with",
-      "body": "We cannot give medical or health advice about your voice, teach technique in an exchange of messages, or reproduce another site's test result. If a result worries you for health reasons, please speak to a doctor."
+      "id": "what-to-include",
+      "title": "What to include in any message",
+      "body": "A short message is fine. Three details make it actionable: what you were doing, what the site showed, and what you expected instead. For a paid-plan question, the receipt's date and plan name replace the second detail."
     },
     {
-      "id": "response",
-      "title": "What to expect",
-      "body": "Messages reach the owner directly. Expect a reply within a few business days; refund requests and billing questions come first."
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "Vocal Range Test is a measurement tool, not a substitute for a teacher or a doctor. We cannot diagnose why your voice feels strained, give personalised training plans by message, or settle disputes between buyers and sellers elsewhere. For health concerns about your voice, speak with a qualified medical professional."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact Us",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Vocal Range Test"
-    }
+    "name": "Contact Vocal Range Test",
+    "url": "https://vocalrangetest.tools/contact/"
   }
 }

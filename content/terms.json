@@ -1,74 +1,40 @@
 {
-  "title": "Terms of Service – Vocal Range Test",
-  "description": "The terms for using Vocal Range Test: how the browser-based range test works, what paid plans include, and the limits of the voice-type estimate.",
+  "title": "Terms of Service | Vocal Range Test",
+  "description": "The terms that apply when you use Vocal Range Test: the free tools, paid plans, renewals, and what the site is and is not.",
   "h1": "Terms of Service",
-  "heroText": "These terms govern your use of Vocal Range Test, including the free browser test and any paid plan you buy. By using the site you agree to them.",
-  "ctas": [
-    {
-      "label": "See plans and prices",
-      "href": "/pricing/",
-      "primary": true
-    },
-    {
-      "label": "Read the refund policy",
-      "href": "/refund-policy/",
-      "primary": false
-    }
-  ],
+  "heroText": "These terms govern your use of vocalrangetest.tools, its free range tools and its paid plans. By using the site you accept them.",
+  "ctas": [],
   "sections": [
     {
-      "id": "service",
-      "title": "What the service does",
-      "body": "Vocal Range Test detects the lowest and highest sustained pitches you sing into your microphone and reports your range in scientific pitch notation, with a semitone and octave count and a voice-type estimate.",
-      "items": [
-        {
-          "title": "A guide, not a verdict",
-          "body": "The voice-type estimate (soprano, mezzo-soprano, tenor, bass and so on) is a hedged estimate from one session. Warm-up, technique and a falsetto attempt at the top all change the measured result."
-        },
-        {
-          "title": "Not professional advice",
-          "body": "The result is for singers' self-understanding. It is not a medical or clinical assessment, and it is not a substitute for a qualified teacher or doctor."
-        }
-      ]
+      "id": "free-tools",
+      "title": "Free tools",
+      "body": "The microphone range test and the note-based calculator are free and run without an account. They are provided as-is, with no guarantee of a specific result: pitch detection depends on your microphone, your room and how you sing."
     },
     {
-      "id": "free-and-paid",
-      "title": "Free use and paid plans",
-      "body": "The range test in your browser is free. Paid plans add practice days, retest recalibrations and saved baselines; the plans and their limits are listed on the pricing page.",
-      "items": [
-        {
-          "title": "Billing",
-          "body": "Subscriptions renew per the billing period shown at checkout until you cancel. Cancelling stops the next charge and keeps access to the end of the paid period. One-time passes last the period stated on their card."
-        },
-        {
-          "title": "No resale",
-          "body": "A plan is for your own use. Do not resell access, share accounts or automate the service in ways that degrade it for others."
-        }
-      ]
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "Paid plans, their prices and what each includes are listed on the pricing page. Monthly and yearly plans renew automatically until cancelled, and cancelling stops the next charge. One-time programs last the period stated on their card and do not renew. Refund terms are on the refund policy page."
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the site lawfully and as intended: point the microphone at your own voice, don't attempt to disrupt the service, and don't use automated tools to scrape or overload it."
+      "id": "not-medical-or-teaching",
+      "title": "Not medical or teaching advice",
+      "body": "The site measures the notes your voice can sustain. It does not diagnose any condition, judge vocal health or replace a qualified teacher or doctor. If singing hurts, stop and seek professional advice."
+    },
+    {
+      "id": "no-affiliation",
+      "title": "Independent site",
+      "body": "Vocal Range Test is an independent site run by its owner. It is not affiliated with, endorsed by or sponsored by any music school, app or brand it may mention in comparisons."
     },
     {
       "id": "liability",
-      "title": "Disclaimers and liability",
-      "body": "The service is provided as is, without warranties of any kind. To the fullest extent the law allows, Vocal Range Test is not liable for indirect or consequential loss arising from your use of the site or your reliance on a result. Nothing here limits liability that cannot be limited by law."
-    },
-    {
-      "id": "changes",
-      "title": "Changes and contact",
-      "body": "We may update these terms as the service changes; the current version on this page applies. Questions about the terms go through the contact form. Our Privacy Policy explains how your data is handled."
+      "title": "Liability",
+      "body": "To the extent the law allows, the site is not liable for indirect or consequential loss arising from use of the tools or plans. Where the law grants you rights that these terms cannot limit, those rights still apply."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Terms of Service",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Vocal Range Test"
-    }
+    "url": "https://vocalrangetest.tools/terms/"
   }
 }
