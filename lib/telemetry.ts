@@ -6,8 +6,18 @@
 // touches the tool that reported the event.
 type EventProps = Record<string, string | number | boolean>;
 
+declare global {
+  interface Window {
+    clarity?: (...args: unknown[]) => void;
+  }
+}
+
 export function track(name: string, props?: EventProps): void {
   try {
+    // Mirror every recorded moment into Clarity so its recordings can be
+    // opened filtered on the step (owner-accounts.md "Events", item 2).
+    window.clarity?.("event", name);
+    window.clarity?.("set", "funnel_step", name);
     const body = JSON.stringify({
       name,
       path: window.location.pathname,

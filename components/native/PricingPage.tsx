@@ -10,6 +10,15 @@ import type { NativeRouteProps } from "./registry";
 
 type PlanItem = { title: string; body: string; refundCancel?: string };
 
+// The paid plans' call to action: each one leads with its entry price and
+// goes straight to the site's own checkout (backend/pay.mjs, Waffo hosted
+// page). The free plan has nothing to buy — it links back to the test.
+const CHECKOUT: Record<string, { href: string; label: string }> = {
+  "practice-pass": { href: "/api/pay/checkout?plan=practice-pass", label: "Get 30-Day Practice Pass — $4.99 once" },
+  "pro": { href: "/api/pay/checkout?plan=pro", label: "Get Pro — $5.99/month" },
+  "pro-annual": { href: "/api/pay/checkout?plan=pro-annual", label: "Get Pro yearly — $59.99/year" },
+};
+
 export default function PricingPage({ content, config, route }: NativeRouteProps) {
   const [yearly, setYearly] = useState(false);
   const plans = (content.sections?.find((s) => s.id === "plans")?.items ?? []) as PlanItem[];
@@ -48,10 +57,10 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
       <p className="ss-plan-body">
         <Prose text={body} />
       </p>
-      {tier ? (
-        <p className="ss-plan-note" data-plan-soon>
-          Coming soon — nothing to buy today.
-        </p>
+      {tier && CHECKOUT[tier] ? (
+        <a className="ss-btn ss-btn-primary" href={CHECKOUT[tier].href} data-shipsite-checkout data-product={tier}>
+          {CHECKOUT[tier].label}
+        </a>
       ) : (
         <a className="ss-btn" href="/">Test my range first</a>
       )}

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Header, Footer } from "../Layout";
+import { AccountArea } from "../AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
 
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
@@ -43,6 +44,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         </Link>
       }
       links={links}
+      actions={<AccountArea />}
       menuLabel="Menu"
     />
   );

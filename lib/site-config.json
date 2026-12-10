@@ -1370,9 +1370,9 @@
       "Detects the lowest and highest sustained pitches of the visitor's live microphone singing in the browser (no upload) and returns the range in note names with semitone and octave counts, a hedged voice-type estimate and a comfortable zone."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1735,13 +1735,5 @@
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "vocalrangetest.tools"
     }
-  },
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
-    ]
   }
 }
