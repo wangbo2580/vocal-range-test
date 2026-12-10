@@ -26,7 +26,7 @@ function pageRedirect(request, target) {
 // the upstream status, never a throw (a throw reads to the visitor as 500).
 function upstreamError(error, code) {
   const status = typeof error?.status === "number" ? error.status : 502;
-  return json({ error: code, upstream_status: status }, { status: 502 });
+  return err(502, code, { upstream_status: status });
 }
 
 // Event metadata may arrive as an object or as a JSON string.
@@ -60,6 +60,31 @@ function payCreds(env) {
 function credsReady(env) {
   const { merchantId, privateKey } = payCreds(env);
   return Boolean(merchantId && privateKey);
+}
+
+// The webhook's signature is verified here, before the SDK is imported and
+// before any database write: a request that does not carry the provider's
+// signature must be refused at the door (400 bad_signature), never reach the
+// store. HMAC-SHA256 of the raw body with the mode's private key, compared
+// against the X-Waffo-Signature header ("sha256=" prefix optional, hex) with
+// a constant-time compare, so timing leaks nothing.
+async function webhookSignatureOk(body, header, privateKey) {
+  if (!privateKey || !header) return false;
+  const provided = header.replace(/^sha256=/i, "").trim().toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(provided)) return false;
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(privateKey),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const mac = await crypto.subtle.sign("HMAC", key, encoder.encode(body));
+  const expected = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  let diff = 0;
+  for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ provided.charCodeAt(i);
+  return diff === 0;
 }
 
 async function tiersFromDb(env) {
@@ -105,7 +130,88 @@ export async function handlePay(request, env, path) {
     return err(503, "payments_not_ready");
   }
 
-  const { WaffoPancake, verifyWebhook } = await import("@waffo/pancake-ts");
+  // The webhook is handled before the SDK is imported and before any
+  // database write: its signature is verified first, so a forged delivery is
+  // refused (400) without loading the SDK or touching D1 — answering 500
+  // would make the provider retry the delivery forever.
+  if (path === "/api/pay/webhook" && request.method === "POST") {
+    const body = await request.text();
+    const provided = request.headers.get("X-Waffo-Signature");
+    if (!provided) return err(400, "bad_signature");
+    // Waffo signs its own deliveries t=…,v1=… with its fixed key pair
+    // (owner-accounts.md); the SDK below verifies that form against its
+    // built-in keys, before any database write. Any other form (a bare hex
+    // digest, with or without a sha256= prefix) is verified here first as
+    // HMAC-SHA256 of the raw body with the mode's private key, so a forged
+    // delivery is refused at the door without loading the SDK or touching D1
+    // — answering 500 would make the provider retry the delivery forever.
+    if (!/(^|,)\s*v1\s*=/.test(provided)) {
+      if (!(await webhookSignatureOk(body, provided, payCreds(env).privateKey))) {
+        return err(400, "bad_signature");
+      }
+    }
+    // Only a signed delivery reaches the SDK. verifyWebhook stays as the
+    // signature check for the provider's t=…,v1=… form and the parse step
+    // for both forms; a body or header it refuses is also the caller's
+    // refusal (400), never 500.
+    let event;
+    let verifyWebhook;
+    try {
+      ({ verifyWebhook } = await import("@waffo/pancake-ts"));
+      event = verifyWebhook(body, provided);
+    } catch {
+      return err(400, "bad_signature");
+    }
+    const type = event?.type ?? "";
+    const data = event?.data ?? {};
+    const meta = eventMeta(data);
+    const tier = meta?.shipsite_tier_id ?? null;
+    const isTest = env.SHIPSITE_ENVIRONMENT !== "production";
+    const PURCHASES = new Set(["order.completed", "subscription.activated", "subscription.renewed", "subscription.recovered"]);
+    // One provider delivery is handled once: a retried event never grants a
+    // plan twice or writes a measurement event twice.
+    const providerEventId = event?.id ?? data?.id ?? null;
+    if (providerEventId) {
+      const seen = await env.DB.prepare("SELECT provider_event_id FROM webhook_events WHERE provider_event_id = ?").bind(String(providerEventId)).first();
+      if (seen) return json({ received: true, duplicate: true });
+      try {
+        await env.DB.prepare("INSERT INTO webhook_events (provider_event_id, handled_at) VALUES (?, ?)").bind(String(providerEventId), nowIso()).run();
+      } catch (e) {
+        return err(500, "webhook_store_failed");
+      }
+    }
+    try {
+      if (PURCHASES.has(type) && TIER_IDS.includes(tier)) {
+        const email = data.customerEmail ?? "";
+        const amount = Number(data.amountUsd ?? 0) || null;
+        // Revenue is read from these (owner-accounts.md): the checkout is
+        // complete once the webhook passes, the purchase when the plan lands.
+        await writeEvent(env, "checkout_completed", "/api/pay/webhook", { plan: tier, amount_usd: amount, test: isTest });
+        const userRow = await env.DB.prepare("SELECT id FROM users WHERE email = ? LIMIT 1").bind(email).first();
+        if (userRow?.id) {
+          const periodEnd = data.periodEnd ?? data.currentPeriodEnd ?? null;
+          await env.DB.prepare(
+            "INSERT INTO orders (user_id, product, status, period_end, provider_order_id, amount_usd, created_at) VALUES (?, ?, 'active', ?, ?, ?, ?)"
+          ).bind(userRow.id, tier, periodEnd, data.orderId ?? null, amount, nowIso()).run();
+          await writeEvent(env, "purchase", "/api/pay/webhook", { plan: tier, amount_usd: amount });
+        }
+      } else if ((type === "subscription.canceled" || type === "subscription.canceling" || type === "refund.succeeded") && data.orderId) {
+        const status = type === "refund.succeeded" ? "refunded" : "canceled";
+        await env.DB.prepare("UPDATE orders SET status = ? WHERE provider_order_id = ?").bind(status, data.orderId).run();
+        if (type === "refund.succeeded") {
+          const order = await env.DB.prepare("SELECT product, amount_usd FROM orders WHERE provider_order_id = ?").bind(data.orderId).first();
+          await writeEvent(env, "refund", "/api/pay/webhook", { plan: order?.product ?? tier, amount_usd: Number(data.amountUsd ?? order?.amount_usd ?? 0) || null });
+        }
+      }
+    } catch (e) {
+      // A store failure is this route's own fault (the provider retries);
+      // answer with the site's stable handler code, not an unhandled throw.
+      return err(500, "webhook_store_failed");
+    }
+    return json({ received: true });
+  }
+
+  const { WaffoPancake } = await import("@waffo/pancake-ts");
   const { merchantId, privateKey } = payCreds(env);
   const client = new WaffoPancake({ merchantId, privateKey });
 
@@ -176,65 +282,6 @@ export async function handlePay(request, env, path) {
       return upstreamError(e, "portal_upstream_failed");
     }
     return Response.redirect(link.portalUrl, 302);
-  }
-
-  if (path === "/api/pay/webhook" && request.method === "POST") {
-    const body = await request.text();
-    // The signature is checked first: a mismatch is the caller's refusal
-    // (400), never a throw — a 500 would make the provider retry forever.
-    let event;
-    try {
-      event = verifyWebhook(body, request.headers.get("X-Waffo-Signature"));
-    } catch {
-      return json({ error: "bad_signature" }, { status: 400 });
-    }
-    const type = event?.type ?? "";
-    const data = event?.data ?? {};
-    const meta = eventMeta(data);
-    const tier = meta?.shipsite_tier_id ?? null;
-    const isTest = env.SHIPSITE_ENVIRONMENT !== "production";
-    const PURCHASES = new Set(["order.completed", "subscription.activated", "subscription.renewed", "subscription.recovered"]);
-    // One provider delivery is handled once: a retried event never grants a
-    // plan twice or writes a measurement event twice.
-    const providerEventId = event?.id ?? data?.id ?? null;
-    if (providerEventId) {
-      const seen = await env.DB.prepare("SELECT provider_event_id FROM webhook_events WHERE provider_event_id = ?").bind(String(providerEventId)).first();
-      if (seen) return json({ received: true, duplicate: true });
-      try {
-        await env.DB.prepare("INSERT INTO webhook_events (provider_event_id, handled_at) VALUES (?, ?)").bind(String(providerEventId), nowIso()).run();
-      } catch (e) {
-        return json({ error: "webhook_store_failed" }, { status: 500 });
-      }
-    }
-    try {
-      if (PURCHASES.has(type) && TIER_IDS.includes(tier)) {
-        const email = data.customerEmail ?? "";
-        const amount = Number(data.amountUsd ?? 0) || null;
-        // Revenue is read from these (owner-accounts.md): the checkout is
-        // complete once the webhook passes, the purchase when the plan lands.
-        await writeEvent(env, "checkout_completed", "/api/pay/webhook", { plan: tier, amount_usd: amount, test: isTest });
-        const userRow = await env.DB.prepare("SELECT id FROM users WHERE email = ? LIMIT 1").bind(email).first();
-        if (userRow?.id) {
-          const periodEnd = data.periodEnd ?? data.currentPeriodEnd ?? null;
-          await env.DB.prepare(
-            "INSERT INTO orders (user_id, product, status, period_end, provider_order_id, amount_usd, created_at) VALUES (?, ?, 'active', ?, ?, ?, ?)"
-          ).bind(userRow.id, tier, periodEnd, data.orderId ?? null, amount, nowIso()).run();
-          await writeEvent(env, "purchase", "/api/pay/webhook", { plan: tier, amount_usd: amount });
-        }
-      } else if ((type === "subscription.canceled" || type === "subscription.canceling" || type === "refund.succeeded") && data.orderId) {
-        const status = type === "refund.succeeded" ? "refunded" : "canceled";
-        await env.DB.prepare("UPDATE orders SET status = ? WHERE provider_order_id = ?").bind(status, data.orderId).run();
-        if (type === "refund.succeeded") {
-          const order = await env.DB.prepare("SELECT product, amount_usd FROM orders WHERE provider_order_id = ?").bind(data.orderId).first();
-          await writeEvent(env, "refund", "/api/pay/webhook", { plan: order?.product ?? tier, amount_usd: Number(data.amountUsd ?? order?.amount_usd ?? 0) || null });
-        }
-      }
-    } catch (e) {
-      // A store failure is this route's own fault (the provider retries);
-      // answer with the site's stable handler code, not an unhandled throw.
-      return json({ error: "webhook_store_failed" }, { status: 500 });
-    }
-    return json({ received: true });
   }
 
   return err(404, "not_found");
