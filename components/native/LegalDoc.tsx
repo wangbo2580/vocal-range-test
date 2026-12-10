@@ -13,7 +13,7 @@ export function LegalDoc({ content, config }: Props) {
   const { faqSection, faq, body } = takeFaq(content.sections, content.faq);
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="main">
         <div className="ss-container pg-page-head">
           <h1>{content.h1}</h1>
@@ -35,7 +35,7 @@ export function LegalDoc({ content, config }: Props) {
           </Section>
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

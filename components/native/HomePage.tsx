@@ -19,7 +19,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="main">
         <HeroTool title={content.h1} lead={firstSentence(content.heroText)}>
           <RangeTestTool t={t} offer={ENTRY_OFFER} />
@@ -55,7 +55,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
           </Section>
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

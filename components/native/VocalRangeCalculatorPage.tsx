@@ -17,7 +17,7 @@ export function VocalRangeCalculatorPage({ content, config }: NativeRouteProps) 
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="main">
         <HeroTool title={content.h1} lead={firstSentence(content.heroText)}>
           <CalculatorTool t={t} offer={ENTRY_OFFER} id="calc-tool" />
@@ -42,7 +42,7 @@ export function VocalRangeCalculatorPage({ content, config }: NativeRouteProps) 
           </Section>
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

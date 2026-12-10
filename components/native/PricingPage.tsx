@@ -16,7 +16,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="main">
         <div className="ss-container pg-page-head">
           <h1>{content.h1}</h1>
@@ -131,7 +131,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
           </Section>
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

@@ -46,7 +46,7 @@
 }
 
 /* ---------- pages: guide, pricing, contact, legal, calculator ---------- */
-.pg-page-head { max-width: 60rem; }
+.pg-page-head { max-width: 60rem; margin-inline: 0; align-self: flex-start; }
 .pg-page-head .lede { max-width: 46rem; }
 
 .pg-steps { list-style: none; counter-reset: step; margin: 18px 0 0; padding: 0; display: grid; gap: 18px; }
@@ -94,6 +94,8 @@ textarea.field-input { resize: vertical; min-height: 9rem; }
 
 .quiet-actions { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin: 16px 0 0; }
 
+/* The closing section spans the container so its left edge is the site's one content edge. */
+section.ss-closing-band { width: 100%; }
 .closing-inner { display: grid; gap: 8px; justify-items: start; }
 .closing-inner h2 { margin: 0; }
 

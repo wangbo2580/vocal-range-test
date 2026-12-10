@@ -127,7 +127,9 @@ small, .small { font-size: 0.9375rem; color: var(--text-muted); }
 .phone-menu a[aria-current="page"] { color: var(--accent); }
 .phone-menu .phone-cta { color: var(--accent); font-weight: 700; }
 @media (max-width: 860px) {
-  .site-nav, .header-actions .header-cta { display: none; }
+  .site-nav { display: none; }
+  /* On a phone the bar keeps brand + menu only; links, CTA and account live in the drawer. */
+  .header-actions > :not(.menu-button) { display: none; }
   .menu-button { display: inline-flex; }
 }
 
