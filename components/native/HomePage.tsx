@@ -84,7 +84,8 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                       </table>
                     </div>
                     <p className="vt-checked">
-                      Typical ranges last checked <time dateTime="2026-12-08">8 December 2026</time>.
+                      Typical ranges last checked <time dateTime="2026-12-08">8 December 2026</time>. Not sure how to measure yours? Follow{" "}
+                      <Link href="/how-to-find-your-vocal-range/">how to find your vocal range</Link>, step by step.
                     </p>
                   </>
                 ) : null}

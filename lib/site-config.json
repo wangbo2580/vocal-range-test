@@ -184,12 +184,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/how-to-find-your-vocal-range/",
+      "contentKey": "how-to-find-your-vocal-range",
+      "role": "guide",
+      "title": "How to Find Your Vocal Range: Step-by-Step Guide",
+      "description": "Find your vocal range in minutes: a step-by-step guide to testing your lowest and highest notes with your browser microphone and reading your result.",
+      "index": true,
+      "navLabel": "Find Your Range",
+      "lastModified": "2026-12-10",
+      "canonical": "/how-to-find-your-vocal-range/"
     }
   ],
   "nav": [
     {
       "label": "Vocal range test",
       "href": "/"
+    },
+    {
+      "label": "Find Your Range",
+      "href": "/how-to-find-your-vocal-range/"
     },
     {
       "label": "Pricing",
@@ -1699,6 +1714,10 @@
           "href": "/"
         },
         {
+          "label": "How to find your vocal range",
+          "href": "/how-to-find-your-vocal-range/"
+        },
+        {
           "label": "Pricing",
           "href": "/pricing/"
         },
@@ -1727,6 +1746,14 @@
     }
   ],
   "footerNote": "Vocal Range Test is an independent site, not affiliated with any singer, competitor or platform named on it. Results are estimates from one session — not medical advice or a teacher's verdict.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-GLSGNPKPX1",
     "clarity": "zqoebn38ed",
@@ -1735,13 +1762,5 @@
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "vocalrangetest.tools"
     }
-  },
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
-    ]
   }
 }
