@@ -118,6 +118,7 @@ const primary = {
   plansAria: "Plans and prices",
   planBadge: "Recommended",
   refundNote: "Subscriptions cancel anytime — [refund & cancellation policy](/refund-policy/).",
+  manageBilling: "Manage or cancel your subscription (billing portal)",
   pricingClosingTitle: "Start with the free test",
 } satisfies Record<string, string>;
 

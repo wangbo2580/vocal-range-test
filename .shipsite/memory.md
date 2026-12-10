@@ -17,7 +17,9 @@ _(none yet)_
 - 2026-12-08 · mic-range-test's "mic-denied" acceptance case is a successful file-only upload task (same recording file and same successful-result expects as "mic-success"), not a mic-failure-state test: QA reworked it because a denied — why: A task named "mic-denied" with no input could never succeed; keeping the id preserves history while the case now exercises the shipped upload fallback end to end (lowest note, highest note, voice type). (from run_e9a3bceb-239)
 
 ## Open issues
-_(none yet)_
+- 2026-12-10 · QA keeps finding: semantic:backend:visitor-link:/api/pay/checkout?plan=practice-pass:the link "Get 30-Day Practice Pass — $4.99 once" to /api/pay/checkout?plan=practice-pass on /pricing/ answers HTTP 401 application/json — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_770c6c0d-c8f-infra-qa)
+- 2026-12-10 · QA keeps finding: site-outcome:payment-webhook: POST /api/pay/webhook answered 500 to a order.completed event with a wrong signature: that is the route failing, not a refusal (the provider would retry it). Check the sign — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_770c6c0d-c8f-infra-qa)
+- 2026-12-10 · QA keeps finding: site-outcome:checkout-manage-missing: the site sells a subscription and its pricing page offers no way to manage or cancel it, on the page or in its menus (a control marked data-shipsite-billing-portal  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_770c6c0d-c8f-infra-qa)
 
 ## Lessons
 - 2026-12-10 · check_design 的 prose 参数会连同契约一起替换整个文档——正文里绝不能带围栏 JSON，否则契约键全部丢失，需要用 changes 一次性补回 design_system、prompts、asset_plan、brand_assets、information_architecture、route_tasks、tool_specs 等全部字段。 — why: run 进行中：带部分 JSON 的 prose 触发 contract_violation（9 个契约键缺失），改用 changes 全量补回后才通过。 (from run_d9af4740-258-design)

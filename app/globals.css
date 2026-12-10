@@ -158,6 +158,7 @@ section.ss-closing-band { width: 100%; }
 .plan ul { margin: 16px 0 20px; padding: 0 0 0 1.1rem; display: grid; gap: 8px; }
 .plan-cta { margin-top: auto; display: grid; gap: 6px; }
 .plan-refund { margin: 10px 0 0; font-size: 0.875rem; color: var(--text-muted); }
+.plan-manage { margin: 28px auto 0; max-width: 736px; font-size: 0.9375rem; text-align: center; }
 #billing-annual:checked ~ .ss-container .price-monthly,
 #billing-annual:checked ~ .ss-container .buy-monthly { display: none; }
 #billing-monthly:checked ~ .ss-container .price-annual,

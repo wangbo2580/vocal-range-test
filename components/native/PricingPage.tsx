@@ -109,9 +109,11 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                 </div>
               </article>
             </div>
+            <p className="plan-manage">
+              <a href="/api/pay/portal" data-shipsite-billing-portal>{t.manageBilling}</a>
+            </p>
           </div>
         </section>
-        <SectionList sections={bodyNoFaq} />
         {faq.length || faqSection ? (
           <Section id="faq" title={faqSection?.title ?? t.faqTitle} lead={faqSection?.body ? <Rich inline text={faqSection.body} /> : undefined}>
             <Faq faq={faq} />

@@ -25,6 +25,23 @@ function credsReady(env) {
   return Boolean(merchantId && privateKey);
 }
 
+// A browser navigation (link click, address bar) must never meet a raw JSON
+// error: it is redirected to the next step instead. The pages' own fetch
+// calls keep the JSON answers.
+function isBrowserNav(request) {
+  return (
+    (request.headers.get("Accept") ?? "").includes("text/html") ||
+    request.headers.get("Sec-Fetch-Mode") === "navigate"
+  );
+}
+
+// An upstream (Waffo) failure is reported with its own status and a stable
+// error code, never as a thrown handler error.
+function upstreamStatus(e) {
+  const s = e?.status ?? e?.response?.status ?? e?.statusCode;
+  return typeof s === "number" && s >= 400 && s < 600 ? s : 502;
+}
+
 async function tiersFromDb(env) {
   const rows = await env.DB.prepare("SELECT tier, price, practice_plan, retest_tracking, pass_days FROM plans ORDER BY rowid").all();
   const out = {};
@@ -60,7 +77,10 @@ export async function handlePay(request, env, path) {
 
   // Selling routes: the Waffo checkout, return landing, portal and webhook.
   // Without the owner's credentials nothing is sold and nothing is charged.
-  if (!credsReady(env)) return err(503, "payments_not_ready");
+  if (!credsReady(env)) {
+    if (isBrowserNav(request)) return Response.redirect(`${new URL(request.url).origin}/pricing/`, 302);
+    return err(503, "payments_not_ready");
+  }
 
   const { WaffoPancake, verifyWebhook } = await import("@waffo/pancake-ts");
   const { merchantId, privateKey } = payCreds(env);
@@ -70,28 +90,51 @@ export async function handlePay(request, env, path) {
     const url = new URL(request.url);
     const tier = url.searchParams.get("plan");
     if (!TIER_IDS.includes(tier) || tier === "free") return err(400, "unknown_tier");
+    // A signed-out visitor who presses buy signs in first, then lands back on
+    // this same checkout for the same plan (auth.mjs carries ?return=).
     const user = await userForRequest(request, env);
-    if (!user?.email) return err(401, "auth_unavailable");
+    if (!user?.email) {
+      if (isBrowserNav(request)) {
+        return Response.redirect(
+          `${url.origin}/api/auth/google/start?return=${encodeURIComponent(`/api/pay/checkout?plan=${tier}`)}`,
+          302,
+        );
+      }
+      return err(401, "auth_unavailable");
+    }
     // Resolve this site's product ids at run time from the store's catalog by
     // metadata (ids are assigned by the platform, never literals here).
     const store = env.WAFFO_STORE_ID;
     if (!store) return err(503, "payments_not_ready");
-    const catalog = await client.graphql.query({
-      query: `query($s:String){ subscriptionProducts(storeId:$s){ id billingPeriod metadata } onetimeProducts(storeId:$s){ id metadata } }`,
-      variables: { s: store },
-    });
-    const all = [...(catalog.data?.subscriptionProducts ?? []), ...(catalog.data?.onetimeProducts ?? [])];
-    const product = all.find((p) => {
-      let meta = p.metadata;
-      if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = {}; } }
-      return meta?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && meta?.shipsite_tier_id === tier;
-    });
+    let product;
+    try {
+      const catalog = await client.graphql.query({
+        query: `query($s:String){ subscriptionProducts(storeId:$s){ id billingPeriod metadata } onetimeProducts(storeId:$s){ id metadata } }`,
+        variables: { s: store },
+      });
+      const all = [...(catalog.data?.subscriptionProducts ?? []), ...(catalog.data?.onetimeProducts ?? [])];
+      product = all.find((p) => {
+        let meta = p.metadata;
+        if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = {}; } }
+        return meta?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && meta?.shipsite_tier_id === tier;
+      });
+    } catch (e) {
+      return err(upstreamStatus(e), "payment_upstream_error", { detail: "catalog_lookup_failed" });
+    }
     if (!product) return err(503, "payments_not_ready");
-    const result = await client.checkout.authenticated.create({
-      productId: product.id,
-      currency: "USD",
-      buyerIdentity: user.email,
-    });
+    let result;
+    try {
+      result = await client.checkout.authenticated.create({
+        productId: product.id,
+        currency: "USD",
+        buyerIdentity: user.email,
+        buyerEmail: user.email,
+        metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "", shipsite_tier_id: tier },
+        successUrl: `${url.origin}/api/pay/return`,
+      });
+    } catch (e) {
+      return err(upstreamStatus(e), "payment_upstream_error", { detail: "checkout_session_failed" });
+    }
     return Response.redirect(result.checkoutUrl, 302);
   }
 
@@ -100,25 +143,71 @@ export async function handlePay(request, env, path) {
   }
 
   if (path === "/api/pay/portal" && request.method === "GET") {
+    const url = new URL(request.url);
     const user = await userForRequest(request, env);
-    if (!user?.email) return err(401, "auth_unavailable");
-    const token = await client.sessions.create({ buyerIdentity: user.email });
-    const link = await client.customerPortalLink({ sessionToken: token.sessionToken });
-    return Response.redirect(link.url, 302);
+    if (!user?.email) {
+      if (isBrowserNav(request)) {
+        return Response.redirect(
+          `${url.origin}/api/auth/google/start?return=${encodeURIComponent("/api/pay/portal")}`,
+          302,
+        );
+      }
+      return err(401, "auth_unavailable");
+    }
+    let link;
+    try {
+      const { portalUrl } = await client.auth.createCustomerPortalLink({
+        storeId: env.WAFFO_STORE_ID,
+        buyerIdentity: user.email,
+      });
+      link = portalUrl;
+    } catch (e) {
+      return err(upstreamStatus(e), "payment_upstream_error", { detail: "portal_link_failed" });
+    }
+    return new Response(null, {
+      status: 302,
+      headers: { Location: link, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" },
+    });
   }
 
   if (path === "/api/pay/webhook" && request.method === "POST") {
+    // The signature is checked before anything else: a wrong signature is a
+    // refusal (400 JSON, no retry storm), never a thrown handler error.
     const body = await request.text();
-    const event = verifyWebhook(body, request.headers.get("X-Waffo-Signature"));
-    if (event?.type === "checkout.completed") {
-      const data = event.data ?? {};
-      const tier = data.metadata?.shipsite_tier_id;
-      if (TIER_IDS.includes(tier)) {
-        const periodEnd = data.periodEnd ?? null;
+    let event;
+    try {
+      event = verifyWebhook(body, request.headers.get("X-Waffo-Signature"));
+    } catch {
+      return err(400, "invalid_signature");
+    }
+    if (!event) return err(400, "invalid_signature");
+    const type = event.eventType ?? event.type;
+    const data = event.data ?? {};
+    const tier = data.orderMetadata?.shipsite_tier_id ?? data.productMetadata?.shipsite_tier_id ?? null;
+    try {
+      if ((type === "order.completed" || type === "checkout.completed") && tier && TIER_IDS.includes(tier)) {
+        // The 30-day pass is a one-time purchase with fixed access; the
+        // subscriptions are active until the platform says otherwise.
+        let periodEnd = null;
+        if (tier === "pass-30" || tier === "practice-pass") {
+          const row = await env.DB.prepare("SELECT pass_days FROM plans WHERE tier = ?").bind(tier).first();
+          const days = Number(row?.pass_days ?? 30) || 30;
+          periodEnd = new Date(Date.now() + days * 86400000).toISOString();
+        }
         await env.DB.prepare(
           "INSERT INTO orders (user_id, product, status, period_end, provider_order_id, amount_usd, created_at) VALUES ((SELECT id FROM users WHERE email = ? LIMIT 1), ?, 'active', ?, ?, ?, ?)"
-        ).bind(data.customerEmail ?? "", tier, periodEnd, data.orderId ?? null, Number(data.amountUsd ?? 0) || null, nowIso()).run();
+        ).bind(data.buyerEmail ?? "", tier, periodEnd, data.orderId ?? null, Number(data.chargedAmount ?? data.amount ?? 0) || null, nowIso()).run();
+      } else if (type === "subscription.canceled" && data.orderId) {
+        await env.DB.prepare("UPDATE orders SET status = 'canceled', period_end = ? WHERE provider_order_id = ?")
+          .bind(nowIso(), data.orderId).run();
+      } else if (type === "refund.succeeded" && data.orderId) {
+        await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE provider_order_id = ?")
+          .bind(data.orderId).run();
       }
+    } catch {
+      // Real processing failure: answer 500 JSON so the provider retries,
+      // instead of dying on a bare throw.
+      return err(500, "webhook_error");
     }
     return json({ received: true });
   }
