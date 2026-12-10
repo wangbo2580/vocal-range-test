@@ -36,6 +36,16 @@ function eventMeta(data) {
   return meta ?? {};
 }
 
+// The site's own measurement record (owner-accounts.md, "Events"): aggregate
+// only, no visitor identifier, id = "evs_" + 16 lowercase hex characters.
+async function writeEvent(env, name, path, props) {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const id = "evs_" + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  await env.DB.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, '')"
+  ).bind(id, name, path, JSON.stringify(props ?? {}), nowIso()).run();
+}
+
 // Waffo: one MERCHANT_ID for both modes, one PRIVATE_KEY per mode. The
 // environment decides which set the Worker charges with, never the keys it
 // happens to find: preview charges with the test keys, production with the
@@ -54,16 +64,18 @@ function credsReady(env) {
 
 async function tiersFromDb(env) {
   const rows = await env.DB.prepare("SELECT tier, price, practice_plan, retest_tracking, pass_days FROM plans ORDER BY rowid").all();
-  const out = {};
+  const plans = {};
   for (const r of rows.results ?? []) {
-    out[r.tier] = {
+    plans[r.tier] = {
       price: r.price,
-      practice_plan: Boolean(r.practice_plan),
-      retest_tracking: Boolean(r.retest_tracking),
-      pass_days: r.pass_days ?? null,
+      limits: {
+        practice_plan: Boolean(r.practice_plan),
+        retest_tracking: Boolean(r.retest_tracking),
+        pass_days: r.pass_days ?? null,
+      },
     };
   }
-  return out;
+  return plans;
 }
 
 export async function handlePay(request, env, path) {
@@ -74,15 +86,15 @@ export async function handlePay(request, env, path) {
   if (path === "/api/pay/plan" && request.method === "GET") {
     const url = new URL(request.url);
     const asked = url.searchParams.get("tier");
-    const tiers = await tiersFromDb(env);
+    const plans = await tiersFromDb(env);
     if (asked) {
       if (!TIER_IDS.includes(asked)) return err(404, "unknown_tier");
-      return json({ tier: asked, ...tiers[asked] });
+      return json({ tier: asked, ...plans[asked] });
     }
     const user = await userForRequest(request, env);
-    if (!user) return json({ tier: "free", tiers });
+    if (!user) return json({ tier: "free", plans });
     const ent = await entitlementsForUser(env, user.id);
-    return json({ tier: ent.tier, entitlements: ent.entitlements, tiers });
+    return json({ tier: ent.tier, entitlements: ent.entitlements, plans });
   }
 
   // Selling routes: the Waffo checkout, return landing, portal and webhook.
@@ -127,6 +139,11 @@ export async function handlePay(request, env, path) {
         return meta?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && meta?.shipsite_tier_id === tier;
       });
       if (!product) return err(503, "payments_not_ready");
+      // Measurement only (owner-accounts.md): the buy press is recorded even
+      // when the upstream call below fails, never blocks the sale itself.
+      try {
+        await writeEvent(env, "checkout_started", url.pathname, { plan: tier });
+      } catch {}
       result = await client.checkout.authenticated.create({
         productId: product.id,
         currency: "USD",
@@ -174,21 +191,43 @@ export async function handlePay(request, env, path) {
     const type = event?.type ?? "";
     const data = event?.data ?? {};
     const meta = eventMeta(data);
-    const tier = meta?.shipsite_tier_id;
+    const tier = meta?.shipsite_tier_id ?? null;
+    const isTest = env.SHIPSITE_ENVIRONMENT !== "production";
     const PURCHASES = new Set(["order.completed", "subscription.activated", "subscription.renewed", "subscription.recovered"]);
+    // One provider delivery is handled once: a retried event never grants a
+    // plan twice or writes a measurement event twice.
+    const providerEventId = event?.id ?? data?.id ?? null;
+    if (providerEventId) {
+      const seen = await env.DB.prepare("SELECT provider_event_id FROM webhook_events WHERE provider_event_id = ?").bind(String(providerEventId)).first();
+      if (seen) return json({ received: true, duplicate: true });
+      try {
+        await env.DB.prepare("INSERT INTO webhook_events (provider_event_id, handled_at) VALUES (?, ?)").bind(String(providerEventId), nowIso()).run();
+      } catch (e) {
+        return json({ error: "webhook_store_failed" }, { status: 500 });
+      }
+    }
     try {
       if (PURCHASES.has(type) && TIER_IDS.includes(tier)) {
         const email = data.customerEmail ?? "";
+        const amount = Number(data.amountUsd ?? 0) || null;
+        // Revenue is read from these (owner-accounts.md): the checkout is
+        // complete once the webhook passes, the purchase when the plan lands.
+        await writeEvent(env, "checkout_completed", "/api/pay/webhook", { plan: tier, amount_usd: amount, test: isTest });
         const userRow = await env.DB.prepare("SELECT id FROM users WHERE email = ? LIMIT 1").bind(email).first();
         if (userRow?.id) {
           const periodEnd = data.periodEnd ?? data.currentPeriodEnd ?? null;
           await env.DB.prepare(
             "INSERT INTO orders (user_id, product, status, period_end, provider_order_id, amount_usd, created_at) VALUES (?, ?, 'active', ?, ?, ?, ?)"
-          ).bind(userRow.id, tier, periodEnd, data.orderId ?? null, Number(data.amountUsd ?? 0) || null, nowIso()).run();
+          ).bind(userRow.id, tier, periodEnd, data.orderId ?? null, amount, nowIso()).run();
+          await writeEvent(env, "purchase", "/api/pay/webhook", { plan: tier, amount_usd: amount });
         }
       } else if ((type === "subscription.canceled" || type === "subscription.canceling" || type === "refund.succeeded") && data.orderId) {
         const status = type === "refund.succeeded" ? "refunded" : "canceled";
         await env.DB.prepare("UPDATE orders SET status = ? WHERE provider_order_id = ?").bind(status, data.orderId).run();
+        if (type === "refund.succeeded") {
+          const order = await env.DB.prepare("SELECT product, amount_usd FROM orders WHERE provider_order_id = ?").bind(data.orderId).first();
+          await writeEvent(env, "refund", "/api/pay/webhook", { plan: order?.product ?? tier, amount_usd: Number(data.amountUsd ?? order?.amount_usd ?? 0) || null });
+        }
       }
     } catch (e) {
       // A store failure is this route's own fault (the provider retries);
