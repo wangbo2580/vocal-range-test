@@ -27,7 +27,7 @@ export function HowToFindYourVocalRangePage({ content, config }: NativeRouteProp
         ) : null}
         {closing ? (
           <Section id={closing.id} className="ss-closing-band">
-            <div className="ss-container closing-inner">
+            <div className="closing-inner">
               <h2>{closing.title}</h2>
               {closing.body ? <Rich className="lede" text={closing.body} /> : null}
               {firstCta ? (
