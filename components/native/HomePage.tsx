@@ -117,17 +117,20 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             );
           }
           const list = sec.steps ?? sec.items;
+          // how-it-works renders as numbered cards; result-interpretation as meaning cards.
+          const cardClass = sec.id === "how-it-works" ? "vt-cards" : "vt-meaning";
+          const ListTag = (sec.id === "how-it-works" ? "ol" : "ul") as "ol" | "ul";
           return (
             <Section key={sec.id} id={sec.id} title={sec.title} lead={<Prose text={sec.body} />}>
               {list?.length ? (
-                <ol className="vt-steps">
+                <ListTag className={cardClass}>
                   {list.map((step, i) => (
                     <li key={step.title ?? i}>
                       <strong>{step.title}</strong>
                       <span><Prose text={step.body} /></span>
                     </li>
                   ))}
-                </ol>
+                </ListTag>
               ) : null}
             </Section>
           );

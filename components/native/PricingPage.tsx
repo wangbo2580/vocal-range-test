@@ -49,7 +49,9 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
         <Prose text={body} />
       </p>
       {tier ? (
-        <p className="ss-plan-note" data-plan-soon={tier}>Paid plans open soon — nothing to buy today.</p>
+        <p className="ss-plan-note" data-plan-soon>
+          Coming soon — nothing to buy today.
+        </p>
       ) : (
         <a className="ss-btn" href="/">Test my range first</a>
       )}
@@ -78,9 +80,9 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
           )}
           <div className="ss-plan-grid">
             {free ? planCard(free.title, free.body, "$0", undefined) : null}
+            {pass ? planCard(pass.title, pass.body, "$4.99 once", "practice-pass", false, "No renewal", undefined, pass.refundCancel) : null}
             {pro ? planCard(pro.title, pro.body, "$5.99", "pro", !yearly, yearly ? undefined : "Most popular", yearly, pro.refundCancel) : null}
             {proYear ? planCard(proYear.title, proYear.body, "$59.99/year", "pro-annual", yearly, "$5.00/month, billed yearly — about 17% less than monthly", !yearly, proYear.refundCancel) : null}
-            {pass ? planCard(pass.title, pass.body, "$4.99 once", "practice-pass", false, "No renewal", undefined, pass.refundCancel) : null}
           </div>
         </Section>
         {table ? (

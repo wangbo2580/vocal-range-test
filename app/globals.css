@@ -207,3 +207,42 @@
 .ss-table thead th{color:#e2a63d}
 .ss-table tbody th{color:#f4eee3;font-weight:600}
 .ss-table tbody tr:nth-child(even){background:#1d1813}
+
+/* ------------------------------------------------------------------
+   Homepage layout polish (owner request: 首页布局改好看).
+   Scoped under .vt-page so only the home page's own classes change:
+   one spacing token between sections, eyebrow-styled headings,
+   numbered step cards, meaning cards, a panelled tool region and a
+   divided FAQ list. Copy, routes and functionality unchanged.
+   ------------------------------------------------------------------ */
+.vt-page .ss-section{padding-block:clamp(56px,8vw,96px);margin-top:0}
+.vt-page .ss-section .ss-head{margin-bottom:clamp(28px,4vw,44px)}
+/* Eyebrow styling: a brass rule above every section heading. */
+.vt-page .ss-section h2{font-size:clamp(30px,3.2vw,42px);line-height:1.15;letter-spacing:-0.01em;margin:0 0 16px}
+.vt-page .ss-section h2::before{content:"";display:block;width:56px;height:5px;border-radius:3px;background:#e2a63d;margin-bottom:16px}
+.vt-page .ss-lead{font-size:19px;line-height:1.65;max-width:68ch;color:#cfc4ae;margin:0}
+.vt-page .ss-flow p{line-height:1.7;max-width:80ch}
+/* Numbered step cards: 3 columns desktop, 1 column mobile. */
+.vt-page .vt-cards{list-style:none;counter-reset:vtcard;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vt-page .vt-cards li{counter-increment:vtcard;background:#1d1813;border:1px solid #3a3122;border-radius:14px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:10px}
+.vt-page .vt-cards li::before{content:counter(vtcard,decimal-leading-zero);font-family:'Instrument Serif',Georgia,serif;font-size:36px;line-height:1;color:#e2a63d}
+.vt-page .vt-cards strong{font-size:19px;line-height:1.3;color:#f4eee3}
+.vt-page .vt-cards span{font-size:16px;line-height:1.65;color:#b3a893}
+@media (max-width:900px){.vt-page .vt-cards{grid-template-columns:1fr}}
+/* "What your result means" cards. */
+.vt-page .vt-meaning{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.vt-page .vt-meaning li{background:#1d1813;border:1px solid #3a3122;border-left:4px solid #e2a63d;border-radius:12px;padding:22px 24px}
+.vt-page .vt-meaning strong{display:block;font-size:18px;line-height:1.3;margin-bottom:8px;color:#f4eee3}
+.vt-page .vt-meaning span{font-size:16px;line-height:1.65;color:#b3a893}
+@media (max-width:900px){.vt-page .vt-meaning{grid-template-columns:1fr}}
+/* Tool region: a distinct card with border and soft shadow; larger primary button. */
+.vt-page .vt-panel{background:#1d1813;border:1px solid #3a3122;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.45);padding:clamp(20px,2.4vw,32px)}
+.vt-page .vt-panel .vt-btn-primary{height:62px;font-size:21px;border-radius:12px}
+/* Range chart: same card treatment. */
+.vt-page .vt-tablewrap{background:#1d1813;border:1px solid #3a3122;border-radius:14px;padding:6px 16px;overflow-x:auto}
+/* FAQ: a clean divided list. */
+.vt-page .vt-faq{margin:0}
+.vt-page .vt-faq-item{padding:20px 0;border-top:1px solid #3a3122;margin:0}
+.vt-page .vt-faq-item:first-child{border-top:0;padding-top:0}
+.vt-page .vt-faq dt{font-weight:700;font-size:18px;line-height:1.4;margin-bottom:10px;color:#f4eee3}
+.vt-page .vt-faq dd{margin:0;font-size:16px;line-height:1.7;color:#b3a893;max-width:80ch}
