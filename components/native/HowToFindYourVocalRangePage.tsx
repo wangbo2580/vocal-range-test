@@ -30,6 +30,10 @@ export function HowToFindYourVocalRangePage({ content, config }: NativeRouteProp
             <div className="closing-inner">
               <h2>{closing.title}</h2>
               {closing.body ? <Rich className="lede" text={closing.body} /> : null}
+              <p className="pg-related">
+                Already have a reading and wonder whether to trust it? See{" "}
+                <a href="/methodology/">how accurate vocal range tests are</a> and how to re-check one.
+              </p>
               {firstCta ? (
                 <div className="cta-row">
                   <a className="btn btn-primary" href={firstCta.href}>

@@ -294,6 +294,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "role": "guide",
+      "title": "How Accurate Are Vocal Range Tests? Errors & Fixes",
+      "description": "Why vocal range test readings go wrong — octave jumps, microphones, room noise — and how to test so your result is trustworthy. Verify your own reading in minutes.",
+      "index": true,
+      "navLabel": "Test Accuracy",
+      "lastModified": "2026-12-11",
+      "canonical": "/methodology/"
     }
   ],
   "nav": [
@@ -317,6 +328,10 @@
         {
           "label": "Find Your Range",
           "href": "/how-to-find-your-vocal-range/"
+        },
+        {
+          "label": "Test Accuracy",
+          "href": "/methodology/"
         }
       ]
     }
