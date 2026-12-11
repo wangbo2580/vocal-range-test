@@ -1,40 +1,46 @@
 {
-  "title": "Privacy Policy | Vocal Range Test",
-  "description": "How Vocal Range Test handles data: the range test runs in your browser, microphone audio never leaves your device, and purchases are handled by a payment provider.",
+  "title": "Privacy Policy – Vocal Range Test",
+  "description": "How Vocal Range Test handles your data: the microphone test runs in your browser, audio is never uploaded, and paid accounts are processed by Stripe.",
   "h1": "Privacy Policy",
-  "heroText": "This policy explains what Vocal Range Test collects, what it never collects, and who handles payments. It applies to vocalrangetest.tools.",
-  "ctas": [],
+  "heroText": "This policy covers Vocal Range Test at vocalrangetest.tools. The short version: the range test listens in your browser, your audio never leaves your device, and the only data the site itself holds is what a paid account needs to exist.",
+  "ctas": [
+    {
+      "label": "Back to the vocal range test",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-we-collect",
-      "title": "What we collect",
-      "body": "The site collects no account data unless you buy a plan, and no advertising profiles. The microphone range test runs entirely in your browser: the audio it hears is analysed on your device and is never uploaded, stored or sent anywhere. Your results stay on your screen."
-    },
-    {
-      "id": "purchases",
-      "title": "Purchases",
-      "body": "Plans are sold through a third-party payment provider. It processes your payment details under its own privacy terms; this site receives only the records needed to confirm your purchase and support you, such as the plan, the date and the amount. We never see or store your card number."
-    },
-    {
-      "id": "cookies-and-analytics",
-      "title": "Cookies and analytics",
-      "body": "Details of the cookies the site uses and how to control them are on the cookies page. In short: what is needed for the site to work, plus privacy-respecting usage counts."
-    },
-    {
-      "id": "your-rights",
-      "title": "Your rights and requests",
-      "body": "You can ask what purchase records exist for you, or ask for them to be deleted. Write through the contact form and include the date and plan name from your receipt. Requests are answered within a few business days."
+      "id": "microphone-test",
+      "title": "The microphone test",
+      "body": "The test needs your microphone to find your lowest note and highest note, and that is all it does with the signal. Pitch detection runs on your device, in the browser; the audio is not recorded to a file, not uploaded, and not kept anywhere. Closing or refreshing the page ends it."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as the detected range, rounded to the nearest semitone) so the results page and its share card can be rebuilt on later visits. A recording you drop into the upload path is decoded and analysed in your browser the same way the microphone signal is; it never leaves your device and is gone when you close the page."
+    },
+    {
+      "id": "what-the-site-stores",
+      "title": "What the site stores",
+      "body": "The free test needs no account and stores nothing about you on the server. If you buy a paid plan, the site keeps the account record needed to recognise your subscription: the email address you paid with and the plan's status. Card numbers never reach this site; payment runs on Stripe, which handles your card details under its own privacy policy."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices and requests",
+      "body": "You can cancel a subscription at any time from your payment confirmation email or by writing through the contact page. To have an account record deleted, send the deletion request described on the contact page and it will be carried out. Questions about this policy go through the contact form too."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If how the site handles data ever changes materially, this page will say so with the date of the change at the top. The terms of use on the terms page describe what the service promises contractually."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy",
+    "name": "Privacy Policy – Vocal Range Test",
     "url": "https://vocalrangetest.tools/privacy/"
   }
 }

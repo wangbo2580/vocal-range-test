@@ -1,40 +1,46 @@
 {
-  "title": "Terms of Service | Vocal Range Test",
-  "description": "The terms that apply when you use Vocal Range Test: the free tools, paid plans, renewals, and what the site is and is not.",
+  "title": "Terms of Service – Vocal Range Test",
+  "description": "The terms of use for Vocal Range Test: what the free tool provides, how voice-type estimates should be read, and what paid plans include.",
   "h1": "Terms of Service",
-  "heroText": "These terms govern your use of vocalrangetest.tools, its free range tools and its paid plans. By using the site you accept them.",
-  "ctas": [],
+  "heroText": "These terms govern your use of Vocal Range Test at vocalrangetest.tools. By using the site you agree to them. They are written plainly on purpose: if any clause is unclear, the contact form is the place to ask.",
+  "ctas": [
+    {
+      "label": "Back to the vocal range test",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "free-tools",
-      "title": "Free tools",
-      "body": "The microphone range test and the note-based calculator are free and run without an account. They are provided as-is, with no guarantee of a specific result: pitch detection depends on your microphone, your room and how you sing."
+      "id": "the-service",
+      "title": "What the service provides",
+      "body": "Vocal Range Test measures the pitches you sing into your microphone, or the two note names you enter by hand, and reports them as a range: for example G2 to E4, an octave span of about two and a third, counted in semitones from one note to the other. It also gives a hedged voice-type estimate and a comfortable zone. The estimate compares your span against the usual bands, from soprano at the top to bass at the bottom, and is a starting point, not a verdict."
+    },
+    {
+      "id": "not-instruction",
+      "title": "What the results are not",
+      "body": "The tool is a measurement aid. Its results are not singing instruction, not a professional vocal assessment, and not medical advice. Middle C, written C4 in scientific pitch notation, sits in the middle of the standard reference the tool uses; where your voice sits relative to it is a fact about pitch, nothing more."
     },
     {
       "id": "paid-plans",
       "title": "Paid plans",
-      "body": "Paid plans, their prices and what each includes are listed on the pricing page. Monthly and yearly plans renew automatically until cancelled, and cancelling stops the next charge: you cancel in the billing portal, which the pricing page links under the plans as “Manage or cancel your subscription”. One-time programs last the period stated on their card and do not renew. Refund terms are on the refund policy page."
+      "body": "Some features are sold under the plans described on the pricing page, with their prices and limits stated there. Subscriptions renew until cancelled, and cancelling stops future charges; refunds follow the refund policy. Buying a plan does not change these terms otherwise."
     },
     {
-      "id": "not-medical-or-teaching",
-      "title": "Not medical or teaching advice",
-      "body": "The site measures the notes your voice can sustain. It does not diagnose any condition, judge vocal health or replace a qualified teacher or doctor. If singing hurts, stop and seek professional advice."
-    },
-    {
-      "id": "no-affiliation",
-      "title": "Independent site",
-      "body": "Vocal Range Test is an independent site run by its owner. It is not affiliated with, endorsed by or sponsored by any music school, app or brand it may mention in comparisons."
+      "id": "acceptable-use",
+      "title": "Fair use",
+      "body": "Use the site as it is offered. Do not attempt to break its limits, resell its output as your own service, or use automated means to hammer the site. Your results are yours to use; the site itself, its name, and its copy are not yours to republish."
     },
     {
       "id": "liability",
-      "title": "Liability",
-      "body": "To the extent the law allows, the site is not liable for indirect or consequential loss arising from use of the tools or plans. Where the law grants you rights that these terms cannot limit, those rights still apply."
+      "title": "No warranty",
+      "body": "The free tool is provided as is, without a warranty of fitness for any particular purpose. Pitch detection depends on your microphone and room, so measured results can vary between devices. To the extent the law allows, the owner is not liable for decisions made on the basis of a result."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Service",
+    "name": "Terms of Service – Vocal Range Test",
     "url": "https://vocalrangetest.tools/terms/"
   }
 }

@@ -11,16 +11,13 @@
     "/images/entities/vt-tenor.svg",
     "/images/entities/vt-baritone.svg",
     "/images/entities/vt-bass.svg",
-    "/images/entities/pricing-free.svg",
-    "/images/entities/pricing-range-builder-monthly.svg",
-    "/images/entities/pricing-range-builder-yearly.svg",
-    "/images/entities/pricing-30-day-range-program.svg",
-    "/images/entities/voice-type-soprano.svg",
-    "/images/entities/voice-type-mezzo-soprano.svg",
-    "/images/entities/voice-type-alto.svg",
-    "/images/entities/voice-type-tenor.svg",
-    "/images/entities/voice-type-baritone.svg",
-    "/images/entities/voice-type-bass.svg"
+    "/images/entities/pricing-prices.svg",
+    "/images/entities/pricing-periods.svg",
+    "/images/entities/pricing-sessions.svg",
+    "/images/entities/pricing-programs.svg",
+    "/images/entities/plan-pro-monthly.svg",
+    "/images/entities/plan-pro-yearly.svg",
+    "/images/entities/plan-30day-pass.svg"
   ],
   "missing": []
 }

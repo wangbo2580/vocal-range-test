@@ -1,0 +1,93 @@
+{
+  "title": "Vocal Range Calculator – Turn Two Notes Into Your Range",
+  "description": "Enter your lowest and highest note and this vocal range calculator gives the span in semitones, a voice-type estimate and your comfortable zone. Free, no sign-up.",
+  "h1": "Vocal Range Calculator – Turn Two Notes Into Your Range",
+  "heroText": "Already know your lowest and highest note from a piano app or a teacher? Enter the two notes here and the calculator does the counting: the exact span in semitones and octaves, where your voice sits among the six voice types, and the comfortable zone you should aim song keys at. Free, no sign-up, nothing leaves your browser.",
+  "ctas": [
+    {
+      "label": "Calculate my range",
+      "href": "/vocal-range-calculator/",
+      "primary": true
+    },
+    {
+      "label": "Prefer the microphone test?",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to use the calculator",
+      "body": "Enter the two note names in scientific pitch notation, where middle C is C4 and each octave starts at C. If your notes come from a piano app, the octave number it shows is the one to enter.",
+      "steps": [
+        {
+          "title": "1. Enter your lowest note",
+          "body": "Pick a letter, an accidental if you need one, and the octave. E flat in the third octave is entered as Eb3."
+        },
+        {
+          "title": "2. Enter your highest note",
+          "body": "Same three choices for the top of your voice. If you are unsure of an octave, play the note on a piano app and match the number it shows."
+        },
+        {
+          "title": "3. Read the result",
+          "body": "You get the span counted in semitones and octaves, a hedged voice-type estimate, and the comfortable zone inside your range where long phrases feel easiest."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "Say your notes are G3 at the bottom and C6 at the top. From G3 to G4 is 12 semitones, from G4 to G5 another 12, and G5 up to C6 adds 5 more, for 29 semitones in total — about 2.4 octaves. That span reaches past the mezzo-soprano approximation (A3 to G5), so the estimate would lean toward a wide-range soprano or mezzo, with the comfortable zone telling you which side of it you actually live on. Try your own two notes above and see the same arithmetic run on them."
+    },
+    {
+      "id": "comfortable-zone",
+      "title": "Why the comfortable zone matters more than the extremes",
+      "body": "Two singers with the same outer notes can need different song keys, because what matters in a full set is where the melody sits for minutes at a time — the tessitura — not the highest note you can touch once. The calculator marks the middle portion of your range as the comfortable zone. When you choose or transpose a song, keep most of its melody inside that zone and save the extremes for brief moments."
+    },
+    {
+      "id": "when-to-retest",
+      "title": "Two notes change as you train",
+      "body": "A range measured today is a snapshot. Warm-ups stretch the reliable top and bottom within weeks, so re-enter your notes after a few weeks of practice and watch the semitone count move. The same two notes also read differently when one was a driven, strained note; entering notes you can sustain cleanly gives an honest picture."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where do I find my lowest and highest note first?",
+      "answer": "Use a piano app and match pitches down and up until a note stops sounding clean, or run the microphone test on this site's [home page](/), which detects the two notes for you and hands you their names to enter here. The step-by-step version is in the [guide to finding your vocal range](/how-to-find-your-vocal-range/)."
+    },
+    {
+      "question": "Does an octave span of exactly 12 semitones mean one octave?",
+      "answer": "Yes. The calculator counts every half step between your two notes, so C4 to C5 is 12 semitones, C4 to G5 is 19, and a two-octave span is 24. Untrained singers usually measure somewhere between 20 and 30, and the count is what the voice-type estimate reads."
+    },
+    {
+      "question": "Why is my estimate a hedge instead of one voice type?",
+      "answer": "Because range alone cannot settle it. A soprano and a mezzo-soprano can share outer notes and differ in where the voice is comfortable and how it sounds. The calculator tells you which type your two notes match and marks your comfortable zone, so you can bring both facts to a teacher for a real classification."
+    },
+    {
+      "question": "What does the paid plan add after I have my numbers?",
+      "answer": "Practice: guided programs with feedback that work the notes at the edge of your range, and a 30-day option if you do not want a subscription. Prices and what each tier includes are on the [pricing page](/pricing/). The calculator itself stays free."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Vocal Range Calculator",
+    "url": "https://vocalrangetest.tools/vocal-range-calculator/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Enter two note names and get a vocal range in semitones and octaves, a voice-type estimate and a comfortable zone."
+  },
+  "hero": {
+    "src": "/images/how-it-works-singing.png",
+    "alt": "Singer with headphones at a microphone",
+    "caption": "Two notes in, a full range readout out.",
+    "credit": "Vitaly Gariev via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/woman-in-blue-shirt-and-headphones-singing-with-microphone-23225007/"
+  }
+}

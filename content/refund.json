@@ -1,25 +1,54 @@
 {
-  "title": "Refund Policy — Vocal Range Test",
-  "description": "Refund Policy for Vocal Range Test: data practices, commitments, and how to reach the operator.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Vocal Range Test. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Request a Refund – Vocal Range Test",
+  "description": "Ask for a refund of a Vocal Range Test purchase: what to include in the form, how the request is decided, and how cancelling differs from a refund.",
+  "h1": "Request a Refund",
+  "heroText": "Use this page to ask for a refund of a purchase from Vocal Range Test. The full rules are on the refund policy page; this form collects what the owner needs to find your payment and decide the request.",
+  "ctas": [
+    {
+      "label": "Read the refund policy",
+      "href": "/refund-policy/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "A request can be decided on the first read only if it carries four things. Missing any of them means a second round of questions before the decision.",
+      "steps": [
+        {
+          "title": "The email address on the receipt",
+          "body": "The payment processor finds your charge by this address. If you paid with a different email than the one you usually use, use the receipt one."
+        },
+        {
+          "title": "The plan and the amount",
+          "body": "Name the plan (Pro monthly, Pro yearly, or the 30-Day Pass) and the amount charged, so the request can be matched to the exact payment."
+        },
+        {
+          "title": "The date of the charge",
+          "body": "The date on your receipt, which separates a renewal from the first payment if you have paid more than once."
+        },
+        {
+          "title": "The reason",
+          "body": "One or two honest sentences. Whether the plan did not work on your device, the charge surprised you, or the pass did not fit your schedule, the reason is what the decision turns on."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "what-happens-next",
+      "title": "What happens next",
+      "body": "The owner reads each request personally and replies with the decision. Approved refunds go back to the original card through the payment processor; the time a card issuer takes to post the money is outside this site's control. If you also want the subscription to stop renewing, say so in the same message and it will be cancelled with the refund."
+    },
+    {
+      "id": "not-a-refund",
+      "title": "What is not a refund request",
+      "body": "Questions about what a plan includes, how the test works, or a range result that looked odd belong on the contact page instead. This form is only for money already charged."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-10"
+    "name": "Request a Refund – Vocal Range Test",
+    "url": "https://vocalrangetest.tools/refund/"
   }
 }
