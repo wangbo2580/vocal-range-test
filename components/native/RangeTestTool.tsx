@@ -155,9 +155,13 @@ export function RangeTestTool({ t, offer }: Props) {
 
   useEffect(() => stopEverything, [stopEverything]);
 
+  // Mode switches only set state. The teardown (stop the mic, reset the
+  // sustain tracker) runs in the effect below, after commit — never inside
+  // the event that changed the mode, so it cannot tear the tree down while
+  // a file-input change on the same event turn is still in flight (a
+  // remount mid-event clears input.files and loses the chosen recording).
   const switchMode = (next: Mode) => {
     if (next === mode) return;
-    stopEverything();
     setMode(next);
     setPhase("ready");
     setError(null);
@@ -165,8 +169,18 @@ export function RangeTestTool({ t, offer }: Props) {
     setHeldCount(null);
     setLive({ midi: null, hz: null, lowestMidi: null, highestMidi: null });
     setProgress(0);
-    if (trackerRef.current) resetSustain(trackerRef.current);
   };
+
+  useEffect(() => {
+    stopEverything();
+    if (trackerRef.current) resetSustain(trackerRef.current);
+  }, [mode, stopEverything]);
+
+  // A recording accepted while another mode is active moves the tool to
+  // upload mode after commit, so the chosen file is analysed, not dropped.
+  useEffect(() => {
+    if (file && mode !== "upload") setMode("upload");
+  }, [file, mode]);
 
   const acceptFile = (candidate: File | null | undefined) => {
     setError(null);
@@ -356,14 +370,6 @@ export function RangeTestTool({ t, offer }: Props) {
                     acceptFile(event.dataTransfer.files?.[0]);
                   }}
                 >
-                  <input
-                    ref={fileInputRef}
-                    id="recording"
-                    type="file"
-                    accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.webm"
-                    className="visually-hidden"
-                    onChange={(event) => acceptFile(event.target.files?.[0])}
-                  />
                   <p className="drop-file">{file ? file.name : t.uploadHeading}</p>
                   <p className="drop-hint">
                     {formatMessage(t.uploadHint, { limit: MAX_UPLOAD_MB })}
@@ -434,6 +440,17 @@ export function RangeTestTool({ t, offer }: Props) {
               </fieldset>
             ) : null}
 
+            {/* One file input for the tool's whole life: never unmounted or
+                reset by a mode change, so a chosen recording survives in
+                input.files and in state (setFile) until analysis reads it. */}
+            <input
+              ref={fileInputRef}
+              id="recording"
+              type="file"
+              accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.webm"
+              className="visually-hidden"
+              onChange={(event) => acceptFile(event.target.files?.[0])}
+            />
             <div className="capability-actions">
               <button
                 type="button"
