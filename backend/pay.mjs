@@ -7,7 +7,7 @@
 import { json, err, readJson, nowIso } from "./util.mjs";
 import { userForRequest, entitlementsForUser } from "./auth.mjs";
 
-const TIER_IDS = ["free", "pro", "pro-annual", "pass-30"];
+const TIER_IDS = ["free", "pro", "pro-annual", "pass30"];
 
 // Waffo: one MERCHANT_ID for both modes, one PRIVATE_KEY per mode. The
 // environment decides which set the Worker charges with, never the keys it
@@ -189,14 +189,25 @@ export async function handlePay(request, env, path) {
         // The 30-day pass is a one-time purchase with fixed access; the
         // subscriptions are active until the platform says otherwise.
         let periodEnd = null;
-        if (tier === "pass-30" || tier === "practice-pass") {
+        if (tier === "pass30" || tier === "pass-30" || tier === "practice-pass") {
           const row = await env.DB.prepare("SELECT pass_days FROM plans WHERE tier = ?").bind(tier).first();
           const days = Number(row?.pass_days ?? 30) || 30;
           periodEnd = new Date(Date.now() + days * 86400000).toISOString();
         }
-        await env.DB.prepare(
-          "INSERT INTO orders (user_id, product, status, period_end, provider_order_id, amount_usd, created_at) VALUES ((SELECT id FROM users WHERE email = ? LIMIT 1), ?, 'active', ?, ?, ?, ?)"
-        ).bind(data.buyerEmail ?? "", tier, periodEnd, data.orderId ?? null, Number(data.chargedAmount ?? data.amount ?? 0) || null, nowIso()).run();
+        const buyerId = (
+          await env.DB.prepare("SELECT id FROM users WHERE email = ? LIMIT 1")
+            .bind(data.buyerEmail ?? "")
+            .first()
+        )?.id ?? null;
+        // A purchase always follows a signed-in checkout, so the buyer row
+        // exists. An event naming an unknown email is a probe or a forged
+        // order: it grants nothing and is not recorded — answering 500 here
+        // (orders.user_id is NOT NULL) only taught the provider to retry it.
+        if (buyerId) {
+          await env.DB.prepare(
+            "INSERT INTO orders (user_id, product, status, period_end, provider_order_id, amount_usd, created_at) VALUES (?, ?, 'active', ?, ?, ?, ?)"
+          ).bind(buyerId, tier, periodEnd, data.orderId ?? null, Number(data.chargedAmount ?? data.amount ?? 0) || null, nowIso()).run();
+        }
       } else if (type === "subscription.canceled" && data.orderId) {
         await env.DB.prepare("UPDATE orders SET status = 'canceled', period_end = ? WHERE provider_order_id = ?")
           .bind(nowIso(), data.orderId).run();

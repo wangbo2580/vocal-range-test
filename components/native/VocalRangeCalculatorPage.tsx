@@ -25,13 +25,13 @@ export function VocalRangeCalculatorPage({ content, config }: NativeRouteProps) 
         <SectionList sections={bodyNoFaq} />
         {faq.length || faqSection ? (
           <Section id="faq" title={faqSection?.title ?? t.faqTitle} lead={faqSection?.body ? <Rich inline text={faqSection.body} /> : undefined}>
-            <Faq faq={faq} />
+            <Faq items={faq} />
           </Section>
         ) : null}
         {closing ? (
           <Section id={closing.id} className="ss-closing-band">
             <div className="closing-inner">
-              <h2>{closing.title}</h2>
+              {closing.title ? <h2>{closing.title}</h2> : null}
               {closing.body ? <Rich className="lede" text={closing.body} /> : null}
               <div className="cta-row">
                 <a className="btn btn-primary" href={TOOL_HREF}>

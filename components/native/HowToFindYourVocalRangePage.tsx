@@ -22,13 +22,13 @@ export function HowToFindYourVocalRangePage({ content, config }: NativeRouteProp
         <SectionList sections={bodyNoFaq} />
         {faq.length || faqSection ? (
           <Section id="faq" title={faqTitle} lead={faqSection?.body ? <Rich inline text={faqSection.body} /> : undefined}>
-            {faq.length ? <Faq faq={faq} /> : null}
+            {faq.length ? <Faq items={faq} /> : null}
           </Section>
         ) : null}
         {closing ? (
           <Section id={closing.id} className="ss-closing-band">
             <div className="closing-inner">
-              <h2>{closing.title}</h2>
+              {closing.title ? <h2>{closing.title}</h2> : null}
               {closing.body ? <Rich className="lede" text={closing.body} /> : null}
               {firstCta ? (
                 <div className="cta-row">

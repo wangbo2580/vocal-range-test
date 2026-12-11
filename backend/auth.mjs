@@ -38,7 +38,7 @@ export async function entitlementsForUser(env, userId) {
       passDays = Math.max(0, Math.ceil((new Date(o.period_end) - new Date(now)) / 86400000));
     }
   }
-  const tier = pro ? (proAnnual ? "pro-annual" : "pro") : passDays !== null ? "pass-30" : "free";
+  const tier = pro ? (proAnnual ? "pro-annual" : "pro") : passDays !== null ? "pass30" : "free";
   return {
     tier,
     entitlements: { practice_plan: pro || passDays !== null, retest_tracking: pro, pass_days_remaining: pro ? null : passDays },

@@ -51,7 +51,7 @@
             "cells": [
               "Soprano",
               "C4 to G6",
-              "about 22 semitones"
+              "about 31 semitones"
             ],
             "status": "working",
             "recordKey": "vt-soprano",
@@ -64,7 +64,7 @@
             "cells": [
               "Mezzo-soprano",
               "A3 to G5",
-              "about 19 semitones"
+              "about 22 semitones"
             ],
             "status": "working",
             "recordKey": "vt-mezzo-soprano",
@@ -77,7 +77,7 @@
             "cells": [
               "Contralto",
               "F3 to C5",
-              "about 17 semitones"
+              "about 19 semitones"
             ],
             "status": "working",
             "recordKey": "vt-contralto",
@@ -103,7 +103,7 @@
             "cells": [
               "Baritone",
               "B2 to F4",
-              "about 18 semitones"
+              "about 19 semitones"
             ],
             "status": "working",
             "recordKey": "vt-baritone",
@@ -116,7 +116,7 @@
             "cells": [
               "Bass",
               "G2 to C4",
-              "about 17 semitones"
+              "about 19 semitones"
             ],
             "status": "working",
             "recordKey": "vt-bass",

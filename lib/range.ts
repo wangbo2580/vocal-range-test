@@ -4,10 +4,10 @@
 // no DOM, so the browser tools and the node checks import the same code and
 // QA's acceptance answers and the site's checks can never drift apart.
 //
-// Voice-type windows are the site's canonical reference table (shown on the
-// home and guide pages, from Wikipedia's vocal range overview): soprano
-// C4–C6, mezzo-soprano A3–A5, contralto F3–F5, tenor C3–A4, baritone
-// G2–G4, bass E2–E4. The classifier picks the type whose window the singer's
+// Voice-type windows are the classifier's conservative bands (NOT the home
+// chart's figures, which quote Wikipedia's wider operatic approximations:
+// soprano C4–G6, mezzo A3–G5, contralto F3–C5, tenor D3–A4, baritone B2–F4,
+// bass G2–C4). The classifier picks the type whose window the singer's range
 // one window it names the closest fit, and it is always presented as a hedge
 // ("a guide, not a teacher's verdict"), never as a verdict.
 
