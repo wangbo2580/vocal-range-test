@@ -354,6 +354,7 @@ export function RangeTestTool({ t, offer, initialMode = "mic", id = "tool" }: Pr
               ref={fileInputRef}
               id="recording"
               type="file"
+              data-tool-input="recording"
               accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.webm"
               className="visually-hidden"
               onChange={(event) => {
