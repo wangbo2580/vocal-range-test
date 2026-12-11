@@ -64,7 +64,11 @@ export function ContentTable({ table }: { table: AnyTable }) {
                       {cell}
                     </th>
                   ) : (
-                    <td key={ci}>{cell}</td>
+                    // A cell may carry a markdown link (a row's source citation);
+                    // inline Rich keeps plain cells byte-identical to before.
+                    <td key={ci}>
+                      <Rich inline text={cell} />
+                    </td>
                   ),
                 )}
               </tr>

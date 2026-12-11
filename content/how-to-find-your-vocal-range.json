@@ -1,6 +1,6 @@
 {
-  "title": "How to Find Your Vocal Range (With or Without a Piano)",
-  "description": "Find your vocal range in about ten minutes: sing from your lowest note to your highest, note both in scientific pitch notation, and read your voice type from the result.",
+  "title": "Vocal Range Chart: How to Find Your Vocal Range (With or Without a Piano)",
+  "description": "Find your vocal range in about ten minutes: read a vocal range chart of the six voice types and real singer vocal ranges, sing from your lowest note to your highest, note both in scientific pitch notation, and read your voice type from the result.",
   "h1": "How to Find Your Vocal Range",
   "heroText": "Finding your vocal range means finding the lowest and highest notes you can actually sing, not just croak or squeak, and writing them in scientific pitch notation such as G2 or E4. With a piano or keyboard app you match each note by ear; without one, the vocal range test on this site plays the notes for you and listens back through your microphone. Either way the whole thing takes about ten minutes, and your comfortable range — the middle of your range where songs actually sit — is the number you will use most.",
   "ctas": [
@@ -79,8 +79,42 @@
           "body": "A voice type is more than a range: teachers also weigh tessitura (where the voice is most comfortable), timbre and weight. Ranges overlap — a tenor and a baritone share every note between C3 and C5 — so two singers with the same notes can sit in different categories."
         }
       ],
+      "image": {
+        "src": "/images/voice-type-choir.png",
+        "alt": "A choir singing from sheet music",
+        "credit": "Thirdman via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-choir-singing-while-holding-music-sheets-6193846/"
+      }
+    },
+    {
+      "id": "read-the-chart",
+      "title": "How to read the chart: note names and octaves",
+      "body": "Every range on this page — the chart just below and each singer row after it — is written in scientific pitch notation. It looks technical, but it is only two things: a note name and an octave number. Read those two and the whole vocal range chart becomes a map you can place yourself on.",
+      "items": [
+        {
+          "title": "Letters and accidentals",
+          "body": "Pitch runs through the seven letter names A to G, with sharps and flats in between — A♯ sounds the same key as B♭. Moving to the neighbouring letter name is normally two semitones."
+        },
+        {
+          "title": "The octave number",
+          "body": "The number says which copy of the letter you are on. Middle C is C4; C5 is one octave above it, C3 one below. The higher the number, the higher the pitch."
+        },
+        {
+          "title": "Low note first, high note last",
+          "body": "A range is written from the lowest note to the highest with a dash between: E2 – E4 reads “from E2 up to E4”. Every table on this page uses that order."
+        },
+        {
+          "title": "Semitones and octaves",
+          "body": "A semitone is the smallest step on a piano and an octave is 12 of them, so a two-octave range like E2 – E4 is 24 semitones wide. The [range calculator](/vocal-range-calculator/) counts this for any two notes."
+        }
+      ]
+    },
+    {
+      "id": "voice-type-chart",
+      "title": "Typical ranges of the six main voice types",
+      "body": "The vocal range chart below is the map's legend: the typical modal-voice ranges of the six main voice types as they are commonly taught. Find your own two notes first, then see which band they land in — and note how most bands overlap their neighbours, which is why a chart is a first guess, not a verdict.",
       "table": {
-        "caption": "Typical ranges of the six main voice types (modal voice)",
+        "caption": "Ranges in scientific pitch notation, low note first",
         "columns": [
           "Voice type",
           "Typical range in scientific pitch notation"
@@ -166,13 +200,173 @@
           }
         ],
         "lastCheckedAt": "2026-12-08"
-      },
-      "image": {
-        "src": "/images/voice-type-choir.png",
-        "alt": "A choir singing from sheet music",
-        "credit": "Thirdman via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/a-choir-singing-while-holding-music-sheets-6193846/"
       }
+    },
+    {
+      "id": "female-singer-ranges",
+      "title": "Female singers' measured vocal ranges",
+      "body": "Singer vocal ranges stretch far beyond the teaching chart above, and the widest of them rely on the whistle register — the fluty register above full voice — rather than on a longer modal range. Each row carries its source and its check date, and states only what its source states.",
+      "table": {
+        "caption": "Reported ranges, each with its source and check date",
+        "columns": [
+          "Singer",
+          "Vocal range as reported",
+          "Source",
+          "Checked"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Mariah Carey",
+              "Five octaves, with famous use of the whistle register",
+              "[Wikipedia: Mariah Carey](https://en.wikipedia.org/wiki/Mariah_Carey)",
+              "12 Dec 2026"
+            ],
+            "recordKey": "singer-mariah-carey",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Mariah_Carey"
+          },
+          {
+            "cells": [
+              "Minnie Riperton",
+              "Five octaves, with prominent whistle-register singing",
+              "[Wikipedia: Minnie Riperton](https://en.wikipedia.org/wiki/Minnie_Riperton)",
+              "12 Dec 2026"
+            ],
+            "recordKey": "singer-minnie-riperton",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Minnie_Riperton"
+          },
+          {
+            "cells": [
+              "Ariana Grande",
+              "Four octaves, with whistle-register notes above full voice",
+              "[Wikipedia: Ariana Grande](https://en.wikipedia.org/wiki/Ariana_Grande)",
+              "12 Dec 2026"
+            ],
+            "recordKey": "singer-ariana-grande",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Ariana_Grande"
+          },
+          {
+            "cells": [
+              "Christina Aguilera",
+              "Four octaves, with whistle-register notes",
+              "[Wikipedia: Christina Aguilera](https://en.wikipedia.org/wiki/Christina_Aguilera)",
+              "12 Dec 2026"
+            ],
+            "recordKey": "singer-christina-aguilera",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Christina_Aguilera"
+          },
+          {
+            "cells": [
+              "Adele",
+              "Described as a mezzo-soprano; no note span published",
+              "[Wikipedia: Adele](https://en.wikipedia.org/wiki/Adele)",
+              "12 Dec 2026"
+            ],
+            "recordKey": "singer-adele",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Adele"
+          }
+        ],
+        "lastCheckedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "male-singer-ranges",
+      "title": "Male singers' measured vocal ranges",
+      "body": "The same honesty applies to every singer vocal range on the male side: where a source gives an octave span the row prints it, and where it only calls a voice wide-ranging the row says that, without inventing note names to fill the gap.",
+      "table": {
+        "caption": "Reported ranges, each with its source and check date",
+        "columns": [
+          "Singer",
+          "Vocal range as reported",
+          "Source",
+          "Checked"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Freddie Mercury",
+              "Four octaves",
+              "[Wikipedia: Freddie Mercury](https://en.wikipedia.org/wiki/Freddie_Mercury)",
+              "12 Dec 2026"
+            ],
+            "recordKey": "singer-freddie-mercury",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Freddie_Mercury"
+          },
+          {
+            "cells": [
+              "Tim Storms",
+              "Guinness World Record holder for the widest vocal range and the lowest note produced by a human",
+              "[Wikipedia: Tim Storms](https://en.wikipedia.org/wiki/Tim_Storms)",
+              "12 Dec 2026"
+            ],
+            "recordKey": "singer-tim-storms",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Tim_Storms"
+          },
+          {
+            "cells": [
+              "Dimash Qudaibergen",
+              "Described as exceptionally wide; no note span published",
+              "[Wikipedia: Dimash Qudaibergen](https://en.wikipedia.org/wiki/Dimash_Qudaibergen)",
+              "12 Dec 2026"
+            ],
+            "recordKey": "singer-dimash-qudaibergen",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Dimash_Qudaibergen"
+          },
+          {
+            "cells": [
+              "Axl Rose",
+              "Renowned for a wide-ranging, powerful voice; no note span published",
+              "[Wikipedia: Axl Rose](https://en.wikipedia.org/wiki/Axl_Rose)",
+              "12 Dec 2026"
+            ],
+            "recordKey": "singer-axl-rose",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Axl_Rose"
+          }
+        ],
+        "lastCheckedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "why-two-voice-types",
+      "title": "Why many singers span two voice types",
+      "body": "Put the singer rows next to the voice-type chart and something stands out: the widest singer vocal ranges cross several bands at once. That is not a flaw in the chart — it is how voices work.",
+      "items": [
+        {
+          "title": "Extremes are not the voice type",
+          "body": "A range measures floor to ceiling; a voice type weighs where the voice lives most comfortably (its tessitura), its timbre and its weight. A mezzo who can touch C6 is still a mezzo if her comfortable middle sits with the altos."
+        },
+        {
+          "title": "The bands overlap by design",
+          "body": "Neighbouring types share their overlap notes — the chart's tenor and baritone both cover C3 to C5 — so a measured range that ends inside a shared band cannot name a single type on its own."
+        },
+        {
+          "title": "The whistle register stretches the top",
+          "body": "The five- and four-octave singer rows above lean on notes above full voice — the whistle register. Count them in or out and the same singer lands in different bands, which is exactly why one singer can seem to span two types."
+        },
+        {
+          "title": "Labels differ between systems",
+          "body": "Classical, choral and pop teaching use different band names and assumptions; the same voice can honestly be called an alto in one choir and a mezzo-soprano in another."
+        }
+      ]
+    },
+    {
+      "id": "sources-checked",
+      "title": "Every entry's source and check date",
+      "body": "Every singer entry above names its source in the row itself and was checked on 12 December 2026 against that source. Where the source gives an octave span the row prints the span; where it names only a voice type or calls a voice wide-ranging, the row reports exactly that. The six voice-type ranges come from the standard teaching bands and were last checked on 8 December 2026. If you believe a row is out of date, write to us through the [contact page](/contact/) and we will re-check it."
+    },
+    {
+      "id": "get-started",
+      "title": "Test your own vocal range with this site's tool",
+      "body": "Finished with the chart? Come back and test on this site: measure your lowest and highest notes, the semitone count and a voice-type estimate with your microphone or a recording file — the whole test runs locally in your browser and nothing is uploaded."
     },
     {
       "id": "faq",
@@ -214,7 +408,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "How to Find Your Vocal Range (With or Without a Piano)",
+    "headline": "Vocal Range Chart: How to Find Your Vocal Range (With or Without a Piano)",
     "url": "https://vocalrangetest.tools/how-to-find-your-vocal-range/",
     "author": {
       "@type": "Organization",
@@ -229,7 +423,9 @@
     "about": [
       "vocal range",
       "voice type",
-      "scientific pitch notation"
+      "scientific pitch notation",
+      "vocal range chart",
+      "singer vocal ranges"
     ]
   }
 }
