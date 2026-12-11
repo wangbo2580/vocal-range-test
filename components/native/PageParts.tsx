@@ -5,7 +5,7 @@ import { Rich } from "./richtext";
 export type PageSection = PageContent["sections"][number];
 type AnyTable = NonNullable<PageSection["table"]>;
 
-function formatDate(iso: string): string {
+export function formatDate(iso: string): string {
   const date = new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso);
   if (Number.isNaN(date.getTime())) return iso;
   return date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
