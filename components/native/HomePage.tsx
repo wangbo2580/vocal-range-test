@@ -3,6 +3,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { ENTRY_OFFER } from "@/lib/offer";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { RangeTestTool } from "./RangeTestTool";
+import { CalculatorTool } from "./CalculatorTool";
 import { VoiceTypeBands } from "./VoiceTypeBands";
 import { Rich, firstSentence } from "./richtext";
 import { Faq, SectionList, Steps, takeClosing, takeFaq } from "./PageParts";
@@ -69,6 +70,10 @@ export function HomePage({ content, config }: NativeRouteProps) {
             </div>
           </Section>
         ) : null}
+
+        <Section id="hand-calculator" title={t.manualHeading}>
+          <CalculatorTool t={t} offer={ENTRY_OFFER} />
+        </Section>
 
         <SectionList sections={rest} />
 

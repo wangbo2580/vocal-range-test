@@ -480,6 +480,11 @@ section.ss-closing-band { width: 100%; }
 
 /* ===== Repairs: page heads, pricing cards, billing toggle, phone chrome ===== */
 
+/* A bare .ss-container as a direct child of main keeps the standalone centred sizing (frame.css resets it only
+   for .ss-lines > .ss-container), so the page head and the pricing toggle sat 36px in from the feature line the
+   sections share. Children of main sit on the feature line; let them fill it. */
+main > .ss-container { inline-size: auto; margin-inline: 0; }
+
 /* Inner-page heads: the h1 is the page's display line. */
 .pg-page-head h1 { font-size: clamp(2.15rem, 3.8vw, 2.8rem); line-height: 1.05; margin: 0 0 14px; max-width: 24ch; }
 
@@ -550,3 +555,37 @@ section.ss-closing-band { width: 100%; }
 .vt-band-lit { position: absolute; top: 5px; bottom: 5px; background: var(--secondary); border-radius: 5px; }
 .vt-band-scale { display: flex; justify-content: space-between; margin-top: 6px; color: var(--text-dim); font-size: 0.78rem; }
 .vt-band-note { color: var(--text-dim); font-size: 0.875rem; margin: 10px 0 0; }
+
+/* ---------- guide & contact page heads (inner-page rework) ---------- */
+.pg-head-cta { margin-top: 18px; }
+
+.contact-head { padding-bottom: 0; }
+
+/* The working form beside the "what to write about" guidance; phone stacks the form first. */
+.contact-row {
+  display: grid;
+  gap: 26px;
+  align-items: start;
+  padding-bottom: clamp(28px, 5vw, 56px);
+}
+@media (min-width: 920px) {
+  .contact-row {
+    grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+    column-gap: clamp(28px, 4vw, 48px);
+  }
+}
+.contact-guidance h2 { margin: 0 0 8px; }
+.contact-guidance .lede { margin-top: 0; }
+.contact-guidance .points { margin-top: 14px; }
+.contact-media { margin: 18px 0 0; }
+.contact-media img { width: 100%; height: auto; display: block; }
+.contact-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(18px, 2.4vw, 26px);
+}
+.contact-panel .pg-form { max-width: none; }
+
+/* upload fallback line under the tool's actions (always-reachable alternative input) */
+.alt-input-line { margin: 2px 0 0; color: var(--text-dim); font-size: 0.86rem; }

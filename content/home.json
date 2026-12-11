@@ -165,7 +165,7 @@
     },
     {
       "question": "Will it work on my phone?",
-      "answer": "Yes, in any current browser that lets a page use the microphone — Chrome or Safari on a recent phone both work. Use headphones or speakers away from the mic so the reference tone does not confuse the reading, and hold the phone at singing distance rather than at your mouth."
+      "answer": "Yes, in any current browser that lets a page use the microphone — Chrome or Safari on a recent phone both work. Hold the phone at singing distance rather than at your mouth so hard consonants do not overload the mic, and keep loud background music off while you sing. If the permission is refused, switch to the tool's upload tab: a recording of you singing works just as well."
     },
     {
       "question": "My result looks wrong. What should I do?",

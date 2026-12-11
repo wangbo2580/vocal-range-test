@@ -88,7 +88,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
           <Rich className="lede" text={content.heroText} />
         </div>
 
-        <section id="plans" aria-label={t.plansAria}>
+        <section id="plans" aria-label={t.plansAria} className="ss-lines">
           <input type="radio" id="billing-monthly" name="billing" className="billing-radio" defaultChecked />
           <input type="radio" id="billing-annual" name="billing" className="billing-radio" />
           <div className="ss-container">

@@ -22,7 +22,7 @@
         },
         {
           "title": "2. Name the two notes",
-          "body": "Find the lowest and highest notes on a piano, keyboard app, or with the tones the test plays for you. Write them in scientific pitch notation, the standard where middle C is C4, each octave above adds one, and each octave below subtracts one: a low note under middle C might be G2, a high one above it A4. That pair of names is your vocal range on paper."
+          "body": "Find the lowest and highest notes on a piano or keyboard app, or sing into the free microphone test and read the two note names off its live keyboard. Write them in scientific pitch notation, the standard where middle C is C4, each octave above adds one, and each octave below subtracts one: a low note under middle C might be G2, a high one above it A4. That pair of names is your vocal range on paper."
         },
         {
           "title": "3. Count the distance and read the type",
@@ -41,7 +41,7 @@
         },
         {
           "title": "Let the microphone listen instead",
-          "body": "The [free test on the home page](/) plays reference tones, listens through your microphone as you sing, and detects the lowest and highest sustained pitches itself. Nothing is uploaded; the listening runs in your browser. Skip your falsetto when you climb - it is a separate, airy register, and counting it flatters the number without helping you choose songs in your true voice."
+          "body": "The [free test on the home page](/) listens through your microphone as you sing and detects the lowest and highest sustained pitches itself, naming each note on a live keyboard as you hold it. Nothing is uploaded; the listening runs in your browser. And if the microphone is denied or missing, the same tool takes an uploaded recording or two typed notes, so you still finish with a result. Skip your falsetto when you climb - it is a separate, airy register, and counting it flatters the number without helping you choose songs in your true voice."
         }
       ]
     },

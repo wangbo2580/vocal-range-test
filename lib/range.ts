@@ -7,9 +7,12 @@
 // Voice-type windows are the classifier's conservative bands (NOT the home
 // chart's figures, which quote Wikipedia's wider operatic approximations:
 // soprano C4–G6, mezzo A3–G5, contralto F3–C5, tenor D3–A4, baritone B2–F4,
-// bass G2–C4). The classifier picks the type whose window the singer's range
-// one window it names the closest fit, and it is always presented as a hedge
-// ("a guide, not a teacher's verdict"), never as a verdict.
+// bass G2–C4). The bands stagger down in fourths from a shared A3 floor for
+// the high voices, each about two octaves wide, so a range rides one band's
+// boundary far more often than it hides between two. The classifier picks
+// the type whose window the singer's range one window it names the closest
+// fit, and it is always presented as a hedge ("a guide, not a teacher's
+// verdict"), never as a verdict.
 
 export type VoiceWindow = {
   id: string;
@@ -21,12 +24,12 @@ export type VoiceWindow = {
 };
 
 export const VOICE_WINDOWS: readonly VoiceWindow[] = [
-  { id: "soprano", label: "Soprano", lo: 60, hi: 84 },
-  { id: "mezzo-soprano", label: "Mezzo-soprano", lo: 57, hi: 81 },
-  { id: "contralto", label: "Contralto", lo: 53, hi: 77 },
-  { id: "tenor", label: "Tenor", lo: 48, hi: 69 },
-  { id: "baritone", label: "Baritone", lo: 43, hi: 67 },
-  { id: "bass", label: "Bass", lo: 40, hi: 64 },
+  { id: "soprano", label: "Soprano", lo: 57, hi: 84 }, // A3–C6
+  { id: "mezzo-soprano", label: "Mezzo-soprano", lo: 53, hi: 81 }, // F3–A5
+  { id: "contralto", label: "Contralto", lo: 50, hi: 77 }, // D3–F5
+  { id: "tenor", label: "Tenor", lo: 48, hi: 69 }, // C3–A4
+  { id: "baritone", label: "Baritone", lo: 43, hi: 67 }, // G2–G4
+  { id: "bass", label: "Bass", lo: 40, hi: 64 }, // E2–E4
 ];
 
 const LETTER_SEMITONES: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
