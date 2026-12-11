@@ -19,9 +19,16 @@ export async function handleContact(request, env) {
   if (!message) return err(400, "message_required");
   if (message.length > 5000) return err(400, "message_too_long");
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err(400, "invalid_email");
+  const payload = JSON.stringify({
+    name: String(body.name ?? "").trim(),
+    email,
+    message,
+  });
+  // shipsite_contact_messages uses the platform starter schema:
+  // (id TEXT PRIMARY KEY, path, payload JSON, created_at)
+  const id = "msg_" + crypto.randomUUID().replaceAll("-", "").slice(0, 16);
   await env.DB.prepare(
-    "INSERT INTO shipsite_contact_messages (created_at, email, name, message, path, user_agent) VALUES (?, ?, ?, ?, ?, ?)"
-  ).bind(nowIso(), email || null, String(body.name ?? "").trim() || null, message,
-    String(body.path ?? "").slice(0, 200) || null, (request.headers.get("User-Agent") ?? "").slice(0, 300)).run();
-  return json({ ok: true, stored: true });
+    "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
+  ).bind(id, String(body.path ?? "").slice(0, 200) || null, payload, nowIso()).run();
+  return json({ ok: true, stored: true, id });
 }

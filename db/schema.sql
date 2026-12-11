@@ -39,13 +39,10 @@ INSERT OR IGNORE INTO plans (tier, price, practice_plan, retest_tracking, pass_d
   ('pro-annual', '$89/yr', 1, 1, NULL),
   ('pass-30', '$19.99 once', 1, 0, 30);
 CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  created_at TEXT NOT NULL,
-  email TEXT,
-  name TEXT,
-  message TEXT NOT NULL,
+  id TEXT PRIMARY KEY,
   path TEXT,
-  user_agent TEXT
+  payload TEXT,
+  created_at TEXT
 );
 CREATE TABLE IF NOT EXISTS test_results (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
