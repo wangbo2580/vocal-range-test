@@ -8,46 +8,51 @@ import { RangeResult } from "./RangeResult";
 
 type Props = { t: ReturnType<typeof uiStringsFor>; offer: PaywallOffer; id?: string };
 
-/** The two-note calculator: type the lowest and highest note, read the same range card the mic test gives. */
-export function CalculatorTool({ t, offer, id }: Props) {
-  const [low, setLow] = useState("C3");
-  const [high, setHigh] = useState("G4");
+const NOTE_LETTERS = ["C", "D", "E", "F", "G", "A", "B"];
+/** Every natural note from C2 to C7, low to high: the two lists the visitor picks from. */
+const NOTE_OPTIONS: string[] = [];
+for (let octave = 2; octave <= 7; octave += 1) {
+  for (const letter of NOTE_LETTERS) NOTE_OPTIONS.push(`${letter}${octave}`);
+}
+const DEFAULT_LOW = "A2";
+const DEFAULT_HIGH = "D4";
+
+/** The two-note calculator: pick your lowest and highest note, read the same range card the mic test gives. No microphone needed. */
+export function CalculatorTool({ t, offer, id = "hand-calculator" }: Props) {
+  const [low, setLow] = useState(DEFAULT_LOW);
+  const [high, setHigh] = useState(DEFAULT_HIGH);
   const [answer, setAnswer] = useState<RangeAnswer | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
 
-  const ready = low.trim().length > 0 && high.trim().length > 0;
-
-  function onChangeLow(e: ChangeEvent<HTMLInputElement>) {
-    setLow(e.target.value);
-    setError(null);
-  }
-  function onChangeHigh(e: ChangeEvent<HTMLInputElement>) {
-    setHigh(e.target.value);
-    setError(null);
-  }
-
-  function compute() {
-    if (!ready) {
-      if (!low.trim()) document.getElementById("calc-lowest-note")?.focus();
-      else document.getElementById("calc-highest-note")?.focus();
-      return;
-    }
-    const out = computeFromNotes(low, high);
+  function run(lowNote: string, highNote: string) {
+    const out = computeFromNotes(lowNote, highNote);
     if (out.ok) {
       setAnswer(out.answer);
       setError(null);
+      setErrorCode(null);
     } else {
       setAnswer(null);
+      setErrorCode(out.error === "inverted" ? "inverted" : "not-a-note");
       setError(out.error === "inverted" ? t.errorInverted : formatMessage(t.errorNotANote, { raw: out.badRaw ?? "" }));
     }
+  }
+
+  function pick(which: "low" | "high", event: ChangeEvent<HTMLSelectElement>) {
+    const next = event.target.value;
+    const lowNote = which === "low" ? next : low;
+    const highNote = which === "high" ? next : high;
+    if (which === "low") setLow(next);
+    else setHigh(next);
+    run(lowNote, highNote);
   }
 
   return (
     <section
       className="calc-tool"
       id={id}
-      data-capability="vocal-range-calculator"
-      data-operation="vocal-range-calculator"
+      data-capability="manual-range-calculator"
+      data-operation="manual-range-calculator"
       data-state={answer ? "result" : error ? "error" : "idle"}
       aria-label={t.calcAria}
     >
@@ -57,46 +62,45 @@ export function CalculatorTool({ t, offer, id }: Props) {
           <div className="note-row">
             <div className="note-field">
               <label htmlFor="calc-lowest-note">{t.lowestNoteLabel}</label>
-              <input
+              <select
                 id="calc-lowest-note"
-                className="field-input"
+                className="field-select"
                 data-tool-input="lowest-note"
-                type="text"
-                inputMode="text"
-                autoComplete="off"
-                placeholder={t.placeholderLow}
                 value={low}
-                onChange={onChangeLow}
-              />
+                onChange={(event) => pick("low", event)}
+              >
+                {NOTE_OPTIONS.map((note) => (
+                  <option key={note} value={note}>
+                    {note}
+                  </option>
+                ))}
+              </select>
             </div>
             <div className="note-field">
               <label htmlFor="calc-highest-note">{t.highestNoteLabel}</label>
-              <input
+              <select
                 id="calc-highest-note"
-                className="field-input"
+                className="field-select"
                 data-tool-input="highest-note"
-                type="text"
-                inputMode="text"
-                autoComplete="off"
-                placeholder={t.placeholderHigh}
                 value={high}
-                onChange={onChangeHigh}
-              />
+                onChange={(event) => pick("high", event)}
+              >
+                {NOTE_OPTIONS.map((note) => (
+                  <option key={note} value={note}>
+                    {note}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
           {error ? (
-            <p className="error" role="alert">
+            <p className="error" role="alert" data-error-code={errorCode}>
               {error}
             </p>
           ) : null}
           <div className="ss-action capability-actions">
-            <button
-              type="button"
-              className="btn btn-primary primary"
-              aria-disabled={!ready}
-              onClick={compute}
-            >
-              {ready ? t.calcCompute : t.enterBothNotes}
+            <button type="button" className="btn btn-primary primary" onClick={() => run(low, high)}>
+              {t.calcCompute}
             </button>
           </div>
           <p className="privacy-line">{t.calcPrivacyLine}</p>

@@ -1,48 +1,68 @@
 {
   "title": "Contact Vocal Range Test",
-  "description": "Write to Vocal Range Test through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request. Say what to include.",
+  "description": "Write to the person who runs Vocal Range Test: a result that looks wrong, a billing question, a privacy request, or a feature you wish the tool had.",
   "h1": "Contact Vocal Range Test",
-  "heroText": "Vocal Range Test has a message form below. Every message reaches the site's owner directly, and most get a reply within a few business days. Tell us what you need and include the details listed under each topic so we can act on the first message.",
+  "heroText": "Vocal Range Test is an independent site run by its owner, not a company with a support desk. Every message goes to the owner, who reads each one and replies in the order it arrives. Write through the form on this page and include the details listed for your kind of message so it can be acted on without a second round of questions.",
   "ctas": [
     {
-      "label": "Open the contact form",
-      "href": "/contact/",
+      "label": "Back to the vocal range test",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
       "id": "what-to-write-about",
-      "title": "What you can write about",
-      "body": "Pick the topic that fits, and the details listed beside it. A message with its details can be answered on the first reply.",
+      "title": "What to write about",
+      "body": "Pick the kind of message closest to yours and include what it asks for. One message per topic keeps the answer fast.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "If the tool calls you a soprano when you sing bass, or reports an octave span that seems impossible, we want to know. Include the lowest and highest notes you sang, whether you sang near middle C when the test asked, and what result you expected."
+          "body": "Say whether you used the microphone test or the calculator, name the two notes or the notes you sang, and give the range the tool returned plus the range you expected. A specific pair like lowest note C3 and highest note F4 is enough to reproduce the case."
         },
         {
-          "title": "A missing feature",
-          "body": "Tell us what you tried to do and where the tool stopped. Say which device and browser you used, so the right change can be planned."
+          "title": "A paid plan or billing question",
+          "body": "Name the plan (Pro, Pro yearly, or 30-Day Pass), the date you paid, and the email address the receipt came to. Questions about a charge, a renewal, or cancelling are answered here; refund requests have their own form."
         },
         {
-          "title": "A billing or plan question",
-          "body": "For a charge, a cancellation or a refund, include the date of the charge and the plan name shown on your receipt. Refund terms live on the refund policy page."
+          "title": "A privacy or deletion request",
+          "body": "Say what you want deleted and the email address the purchase was made with. The microphone test keeps nothing on the server, so most requests concern a paid account."
         },
         {
-          "title": "Privacy and deletion",
-          "body": "Ask for your purchase records to be deleted, or read the privacy policy first. If your question is only about the microphone test, note that your audio never leaves your device, so there is nothing stored to delete on our side."
+          "title": "A missing feature or a bug",
+          "body": "Describe what you tried to do, on what device and browser, and what happened instead. Screenshots described in words are fine."
+        }
+      ],
+      "image": {
+        "src": "/images/how-it-works-singing.png",
+        "alt": "A singer wearing headphones recording a take in a studio",
+        "credit": "Vitaly Gariev via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/woman-in-blue-shirt-and-headphones-singing-with-microphone-23225007/"
+      }
+    },
+    {
+      "id": "cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Three kinds of messages fall outside what the owner can answer, and asking through another form will not change that.",
+      "items": [
+        {
+          "title": "Vocal health and medical advice",
+          "body": "A sore throat, hoarseness, or pain while singing needs a doctor or a qualified teacher. The tool measures pitch, and pitch alone says nothing about the health of a voice."
+        },
+        {
+          "title": "Results from other sites",
+          "body": "If another range tester or a choir director gave you a different answer, this owner cannot see their method. Compare the note names both tools returned and write about this site's result only."
+        },
+        {
+          "title": "Song and sheet-music requests",
+          "body": "The owner does not provide songs, transpositions, or arrangements. The tool analyses notes you sing or enter; it does not produce music."
         }
       ]
     },
     {
-      "id": "what-to-include",
-      "title": "What to include in any message",
-      "body": "A short message is fine. Three details make it actionable: what you were doing, what the site showed, and what you expected instead. For a paid-plan question, the receipt's date and plan name replace the second detail."
-    },
-    {
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "Vocal Range Test is a measurement tool, not a substitute for a teacher or a doctor. We cannot diagnose why your voice feels strained, give personalised training plans by message, or settle disputes between buyers and sellers elsewhere. For health concerns about your voice, speak with a qualified medical professional."
+      "id": "before-you-write",
+      "title": "Before you write",
+      "body": "Most questions are already answered on the site: the free test and how it works live on the [home page](/), and the paid plans with their limits are on the [pricing page](/pricing/). Checking there first may save the round trip."
     }
   ],
   "schema": {

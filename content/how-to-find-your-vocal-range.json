@@ -1,235 +1,106 @@
 {
-  "title": "How to Find Your Vocal Range (With or Without a Piano)",
-  "description": "Find your vocal range in about ten minutes: sing from your lowest note to your highest, note both in scientific pitch notation, and read your voice type from the result.",
-  "h1": "How to Find Your Vocal Range",
-  "heroText": "Finding your vocal range means finding the lowest and highest notes you can actually sing, not just croak or squeak, and writing them in scientific pitch notation such as G2 or E4. With a piano or keyboard app you match each note by ear; without one, the vocal range test on this site plays the notes for you and listens back through your microphone. Either way the whole thing takes about ten minutes, and your comfortable range — the middle of your range where songs actually sit — is the number you will use most.",
+  "title": "How to Find Your Vocal Range - 3 Free Ways | Vocal Range Test",
+  "description": "Find your vocal range in about 5 minutes: sing along a piano, use two notes you already know, or let the free microphone test detect your lowest and highest notes.",
+  "h1": "How to find your vocal range",
+  "heroText": "Your vocal range is the distance between the lowest note you can hold and the highest note you can hold in a full, steady voice. You can find it three ways: with a piano or keyboard app, by typing in two notes you already know, or with a free microphone test that listens and detects the notes for you. All three take about five minutes and need no account.",
   "ctas": [
     {
-      "label": "Find my range now",
+      "label": "Test my range now",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Count the gap between two notes",
-      "href": "/vocal-range-calculator/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "steps",
-      "title": "Find your range step by step",
-      "body": "Do this once warmed up and once cold if you want to see the difference; the warmed-up numbers are the ones singers and teachers use.",
+      "title": "Find it in three steps",
+      "body": "Warm up for two or three minutes first: hum gently, then sing a few easy notes. A cold voice reads one or two notes lower than your true range, so warm up before you measure.",
       "steps": [
         {
-          "title": "Warm up for five minutes",
-          "body": "Hum, lip-trill or sing a few easy scales. Cold vocal folds give you a shorter range at both ends, so an unwarmed test under-reports what you can really sing."
+          "title": "1. Warm up, then sing down and up",
+          "body": "Start from a note in the middle of your voice, such as the C you would sing to make a small child stop crying, and slide down note by note until the tone stops holding. Then return to the middle and climb until the tone turns thin. The two notes where singing still feels full and controlled mark the edges of your comfortable range."
         },
         {
-          "title": "Find your lowest usable note",
-          "body": "Play a note you are sure you can sing, then walk down one note at a time in your normal chest voice. Stop when the tone stops being a sustained pitch and becomes a croak. The last note you held cleanly is your lowest. Ignore the vocal fry below it."
+          "title": "2. Name the two notes",
+          "body": "Find the lowest and highest notes on a piano or keyboard app, or sing into the free microphone test and read the two note names off its live keyboard. Write them in scientific pitch notation, the standard where middle C is C4, each octave above adds one, and each octave below subtracts one: a low note under middle C might be G2, a high one above it A4. That pair of names is your vocal range on paper."
         },
         {
-          "title": "Find your highest usable note in full voice",
-          "body": "From a comfortable mid note, walk up one note at a time, keeping the same tone. Stop when you can no longer sustain the note cleanly. Note it in scientific pitch notation, for example F4."
-        },
-        {
-          "title": "Note where falsetto begins",
-          "body": "Above your full-voice ceiling there is usually a flip into a lighter, breathier sound: falsetto. Sing up in falsetto and write down where it starts and where it tops out. Most singers keep these numbers separate, because a falsetto note behaves differently in songs. Classical countertenors are the exception; their falsetto range is their working range."
-        },
-        {
-          "title": "Write both notes in scientific pitch notation",
-          "body": "Scientific pitch notation names every note with a letter and an octave number, where middle C is always C4. So a low male range might be E2 to E4 and a high female range A3 to A5. The notation matters because note names repeat every octave: F4 and F5 are a whole octave apart."
-        },
-        {
-          "title": "Count the span in semitones and octaves",
-          "body": "An octave is 12 semitones. From E2 to E4 is two octaves, 24 semitones. If your two notes do not share a letter, the range calculator counts the semitones and octaves between them for you, and gives a voice-type estimate."
-        },
-        {
-          "title": "Re-test in a few weeks",
-          "body": "Your range moves with practice, fatigue and even time of day. Re-test under the same conditions — warmed up, same time of day — and compare the two results. A baseline you re-measure the same way is what makes progress visible, and one of the [practice plans](/pricing/) stores your baselines so the comparison is automatic."
+          "title": "3. Count the distance and read the type",
+          "body": "From G2 to A4 is 26 semitones, a little over two octaves. Enter the two names into the [vocal range calculator](/vocal-range-calculator/) and it counts the semitones and octaves for you, estimates your voice type and marks the zone where your voice sits. The estimate stays a hedge, not a verdict: bass, baritone, tenor, alto, mezzo-soprano and soprano labels also depend on tone color, which no note count can measure."
         }
-      ],
-      "image": {
-        "src": "/images/how-it-works-singing.png",
-        "alt": "A singer at a microphone with headphones, mid-session",
-        "credit": "Vitaly Gariev via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/woman-in-blue-shirt-and-headphones-singing-with-microphone-23225007/"
-      }
+      ]
     },
     {
       "id": "without-a-piano",
-      "title": "Without a piano: four ways that work",
-      "body": "No keyboard at hand? Each way below needs nothing but your voice and this site, and each ends with the same result: your lowest and highest notes in scientific pitch notation.",
+      "title": "Without a piano",
+      "body": "No keyboard nearby? Two honest substitutes still get you a usable result.",
       "items": [
         {
-          "title": "Use the microphone test",
-          "body": "The [free vocal range test](/) plays notes and listens back through your microphone, so you sing to a target instead of guessing by ear. Nothing is uploaded; the listening runs in your browser."
+          "title": "Use songs you already sing",
+          "body": "Pick a recorded song you sing confidently, find its original key online, and note the lowest and highest notes the melody actually asks of you. That gives a working range, not the full one - a song never visits your extreme notes."
         },
         {
-          "title": "Enter two notes by hand",
-          "body": "If you already know your low and high notes from a choir director or a lesson, type them into the [range calculator](/vocal-range-calculator/) and get the span, the octave count and a voice-type estimate instantly."
-        },
-        {
-          "title": "Use a tuning app as your reference",
-          "body": "Any free tuner tells you which note you are singing. Slide down from a comfortable note until the tuner reports a stable low pitch, then up for your top. Write both down and check the numbers with the calculator."
-        },
-        {
-          "title": "Read the voice type as a first guess",
-          "body": "A voice type is more than a range: teachers also weigh tessitura (where the voice is most comfortable), timbre and weight. Ranges overlap — a tenor and a baritone share every note between C3 and C5 — so two singers with the same notes can sit in different categories."
+          "title": "Let the microphone listen instead",
+          "body": "The [free test on the home page](/) listens through your microphone as you sing and detects the lowest and highest sustained pitches itself, naming each note on a live keyboard as you hold it. Nothing is uploaded; the listening runs in your browser. And if the microphone is denied or missing, the same tool takes an uploaded recording or two typed notes, so you still finish with a result. Skip your falsetto when you climb - it is a separate, airy register, and counting it flatters the number without helping you choose songs in your true voice."
         }
-      ],
-      "table": {
-        "caption": "Typical ranges of the six main voice types (modal voice)",
-        "columns": [
-          "Voice type",
-          "Typical range in scientific pitch notation"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Soprano",
-              "C4 – C6"
-            ],
-            "status": "working",
-            "recordKey": "voice-type-soprano",
-            "evidenceRefs": [
-              "ev_077"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
-          },
-          {
-            "cells": [
-              "Mezzo-soprano",
-              "A3 – A5"
-            ],
-            "status": "working",
-            "recordKey": "voice-type-mezzo-soprano",
-            "evidenceRefs": [
-              "ev_077"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
-          },
-          {
-            "cells": [
-              "Alto (contralto)",
-              "E3 – E5"
-            ],
-            "status": "working",
-            "recordKey": "voice-type-alto",
-            "evidenceRefs": [
-              "ev_077"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
-          },
-          {
-            "cells": [
-              "Tenor",
-              "C3 – C5"
-            ],
-            "status": "working",
-            "recordKey": "voice-type-tenor",
-            "evidenceRefs": [
-              "ev_077"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
-          },
-          {
-            "cells": [
-              "Baritone",
-              "G2 – G4"
-            ],
-            "status": "working",
-            "recordKey": "voice-type-baritone",
-            "evidenceRefs": [
-              "ev_077"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
-          },
-          {
-            "cells": [
-              "Bass",
-              "E2 – E4"
-            ],
-            "status": "working",
-            "recordKey": "voice-type-bass",
-            "evidenceRefs": [
-              "ev_077"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
-          }
-        ],
-        "lastCheckedAt": "2026-12-08"
-      },
-      "image": {
-        "src": "/images/voice-type-choir.png",
-        "alt": "A choir singing from sheet music",
-        "credit": "Thirdman via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/a-choir-singing-while-holding-music-sheets-6193846/"
-      }
+      ]
+    },
+    {
+      "id": "reading",
+      "title": "Reading the result",
+      "body": "A result card gives you three things: the range in note names, the count in semitones and octaves, and the voice-type estimate.",
+      "items": [
+        {
+          "title": "What the numbers mean",
+          "body": "Most untrained voices cover 1.5 to 2 octaves; a trained singer adds more. If your count is well under that, warm up again before you accept it - the limit was the warm-up, not the voice."
+        },
+        {
+          "title": "What the type is for",
+          "body": "The estimate tells you which song keys and choir parts usually fit. A measured tenor shops for tenor arrangements; an alto does not fight keys written for sopranos. Re-test every few months as training moves the edges."
+        }
+      ]
     },
     {
       "id": "faq",
       "title": "Questions singers ask",
-      "body": "Answers to what the steps above leave open."
-    },
-    {
-      "id": "start-now",
-      "title": "Find your range today",
-      "body": "Ten minutes, one warmed-up voice and the microphone test on the home page are all it takes: [find your vocal range now](/)."
+      "body": "The questions this guide did not already answer, from how long the test takes to whether your falsetto counts."
     }
   ],
   "faq": [
     {
-      "question": "Do falsetto notes count in my vocal range?",
-      "answer": "Usually they are recorded separately. Teachers normally count the modal register — the full, speech-like voice — and add falsetto as its own set of notes, because a falsetto note is harder to blend into a song. Record both; your full-voice range is the headline, the falsetto range is the extension."
+      "question": "How long does finding my vocal range take?",
+      "answer": "About five minutes with a warm-up. The microphone test is faster: sing down and up once while it listens, and the detection returns your range in note names on the spot. The manual calculator route takes about the same time if you already know your two extreme notes."
     },
     {
-      "question": "Is my vocal range the same thing as my voice type?",
-      "answer": "No. Range is only one factor a voice teacher uses, alongside where the voice is most comfortable, its timbre and its weight. Your range may even span two voice types. Use the estimate as a starting point, and a teacher's ear for the rest."
+      "question": "Does the microphone test record or upload my voice?",
+      "answer": "No. The listening runs inside your browser tab, and no audio leaves your device. The [privacy policy](/privacy/) states in full what the site does and does not store."
     },
     {
-      "question": "What is a comfortable range, and why does it matter more than the extremes?",
-      "answer": "Your comfortable range is the narrower band inside your full range where you can sing for a whole song without strain — roughly the middle of your voice. Songs are chosen and transposed around it, so for repertoire and keys, your comfortable range matters more than your one-note record at the top."
+      "question": "My result looks wrong. What now?",
+      "answer": "Re-test after a proper warm-up, and sing sustained notes rather than sliding. If the detection still returns something you can clearly sing beyond, tell us through the [contact page form](/contact/) with the two notes you entered and the result you expected, and we will check it."
     },
     {
-      "question": "How many notes is a normal range?",
-      "answer": "Most trained singers manage about two octaves, roughly 24 semitones; many untrained singers already have one and a half. Wider exists, but two octaves of usable, sustained notes is a solid, ordinary range — the extremes at either end rarely appear in real songs."
+      "question": "Should I count the notes I can hit only in falsetto?",
+      "answer": "For a working range, no. Falsetto is a light, separate register most pop singing uses sparingly, and choirs and song keys are chosen from your full voice. Note the falsetto ceiling separately if you like it, but keep your main result to sustained, full-voice notes."
     },
     {
-      "question": "My result looks wrong. What should I check?",
-      "answer": "Re-test warmed up, in a quiet room, with your mouth close to the microphone, and sing sustained vowels rather than short notes — short notes are hard to measure. If a result still looks wrong, write through the [contact page](/contact/) with the notes you sang and what you expected."
-    },
-    {
-      "question": "Does the test work on a phone?",
-      "answer": "Yes, in any modern browser with microphone access, and the audio never leaves your device. Grant the microphone permission when the browser asks; the [privacy policy](/privacy/) explains what is and is not collected."
+      "question": "What can I do to extend my range?",
+      "answer": "Regular, gentle practice at the edges: short slides toward your lowest and highest full-voice notes, never forcing. The guided practice sessions in the [paid plans](/pricing/) are built around exactly that, starting from the range your test measured."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "How to Find Your Vocal Range (With or Without a Piano)",
-    "url": "https://vocalrangetest.tools/how-to-find-your-vocal-range/",
+    "headline": "How to Find Your Vocal Range - 3 Free Ways",
+    "description": "Three free ways to find your vocal range: the piano method, the two-note calculator, and the microphone test.",
     "author": {
       "@type": "Organization",
-      "name": "Vocal Range Test",
-      "url": "https://vocalrangetest.tools/"
+      "name": "Vocal Range Test"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Vocal Range Test",
-      "url": "https://vocalrangetest.tools/"
+      "name": "Vocal Range Test"
     },
-    "about": [
-      "vocal range",
-      "voice type",
-      "scientific pitch notation"
-    ]
+    "url": "https://vocalrangetest.tools/how-to-find-your-vocal-range/"
   }
 }

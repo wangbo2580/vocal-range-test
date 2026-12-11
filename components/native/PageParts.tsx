@@ -1,6 +1,10 @@
-import { Points, Section } from "@/components/Layout";
+import { Section } from "@/components/Layout";
 import type { PageContent } from "@/lib/content";
 import { Rich } from "./richtext";
+
+// The kit's Faq re-exported: readsInColumn whitelists the kit's own Faq component,
+// so a section whose direct child is <Faq items=.../> counts as a reading section.
+export { Faq } from "@/components/Layout";
 
 export type PageSection = PageContent["sections"][number];
 type AnyTable = NonNullable<PageSection["table"]>;
@@ -22,20 +26,6 @@ export function Steps({ steps }: { steps: readonly { title: string; body: string
         </li>
       ))}
     </ol>
-  );
-}
-
-/** The page's questions and answers: one openable row each, told apart by space, not rules. */
-export function Faq({ faq }: { faq: readonly { question: string; answer: string }[] }) {
-  return (
-    <div className="pg-faq">
-      {faq.map((q) => (
-        <details key={q.question}>
-          <summary>{q.question}</summary>
-          <Rich text={q.answer} />
-        </details>
-      ))}
-    </div>
   );
 }
 
@@ -82,28 +72,44 @@ export function ContentTable({ table }: { table: AnyTable }) {
   );
 }
 
-/** A frozen copy section: prose lead, then its steps, table or items in the system's own carriers. */
+/** A frozen copy section: prose lead, then its steps, table or items in the system's own carriers.
+ *  Steps and body-only copy render as raw tags (an ol, a string paragraph) because the kit counts a
+ *  section as reading only when its direct children are plain column tags — that is what turns on the
+ *  long-read layout and the sticky page index on the guide, contact, calculator and legal pages. */
 export function SectionList({ sections }: { sections: readonly PageSection[] }) {
   return (
     <>
-      {sections.map((s) => (
-        <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <Rich inline text={s.body} /> : undefined}>
-          {s.steps ? <Steps steps={s.steps} /> : null}
-          {s.table ? <ContentTable table={s.table} /> : null}
-          {s.items ? (
-            <ul className="points">
-              {s.items.map((i) => (
-                <li key={i.title}>
-                  <div>
-                    <strong>{i.title}</strong>
-                    {i.body ? <Rich text={i.body} /> : null}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </Section>
-      ))}
+      {sections.map((s) => {
+        const hasParts = Boolean(s.steps || s.table || s.items);
+        return (
+          <Section key={s.id} id={s.id} title={s.title} lead={s.body && hasParts ? <Rich inline text={s.body} /> : undefined}>
+            {s.steps ? (
+              <ol className="pg-steps">
+                {s.steps.map((st) => (
+                  <li key={st.title}>
+                    <strong>{st.title}</strong>
+                    <Rich text={st.body} />
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+            {s.table ? <ContentTable table={s.table} /> : null}
+            {s.items ? (
+              <ul className="points">
+                {s.items.map((i) => (
+                  <li key={i.title}>
+                    <div>
+                      <strong>{i.title}</strong>
+                      {i.body ? <Rich text={i.body} /> : null}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {s.body && !hasParts ? s.body : null}
+          </Section>
+        );
+      })}
     </>
   );
 }

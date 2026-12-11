@@ -1,25 +1,36 @@
 {
-  "title": "Cookie Policy — Vocal Range Test",
-  "description": "Cookie Policy for Vocal Range Test: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Vocal Range Test. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Cookie & Tracking Policy – Vocal Range Test",
+  "description": "What Vocal Range Test sets and does not set in your browser: no advertising or tracking cookies, a locally-run test, and payments handled by Stripe.",
+  "h1": "Cookie & Tracking Policy",
+  "heroText": "This page lists what Vocal Range Test places in your browser and what it deliberately does not. The headline: the site itself sets no advertising or cross-site tracking cookies, and the free test works with cookies blocked entirely.",
+  "ctas": [
+    {
+      "label": "Back to the vocal range test",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-set",
+      "title": "What this site sets",
+      "body": "The free test keeps no cookies at all: your notes are measured in the page you have open and nothing follows you between visits. When you buy a paid plan, a session cookie keeps you signed in to that plan during your visit. That cookie belongs to this site only and is not shared."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "what-others-set",
+      "title": "What other parties may set",
+      "body": "Payments run on Stripe, and a payment window can set its own cookies to process the transaction securely and detect fraud. Those cookies are governed by Stripe's own policies, not this one, and they apply only while you are paying."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Any browser can block or delete cookies from its settings. Blocking them does not limit the free test: you can still sing into the microphone or enter two note names by hand and get the full range result. The privacy page describes the data side in full."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-10"
+    "name": "Cookie & Tracking Policy – Vocal Range Test",
+    "url": "https://vocalrangetest.tools/cookies/"
   }
 }

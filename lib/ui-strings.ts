@@ -44,6 +44,7 @@ const primary = {
   uploadHeading: "Upload a recording instead",
   uploadHint: "WAV, MP3, M4A, OGG or FLAC, up to {limit} — analysed on your device, never uploaded.",
   chooseRecording: "Choose audio file",
+  uploadFallbackQuestion: "No microphone, or permission refused?",
   analyseRecording: "Analyse recording",
   analyseNotReady: "Choose a recording first",
   analysing: "Analysing {name}…",
@@ -61,7 +62,7 @@ const primary = {
   computeRange: "Compute range",
   enterBothNotes: "Enter both notes",
   errorNotANote: "“{raw}” is not a note name — try C3, F#4 or Bb2.",
-  errorInverted: "The highest note must be above the lowest note.",
+  errorInverted: "Your highest note is below your lowest note — swap them and compute again.",
 
   resultHeading: "Your vocal range",
   spanLabel: "Total range",
@@ -80,7 +81,7 @@ const primary = {
   tuning442: "A4 = 442 Hz",
 
   // -- vocal range calculator ------------------------------------------------
-  calcInstruct: "Enter the two notes — from a piano, a tuner or an earlier test result.",
+  calcInstruct: "Pick your lowest and highest note — from a piano, a tuner or an earlier test result.",
   calcCompute: "Work out my range",
   calcAria: "Vocal range calculator",
   calcPrivacyLine: "The two notes are computed entirely in your browser — nothing is sent anywhere.",
@@ -113,7 +114,7 @@ const primary = {
   faqTitle: "Frequently asked questions",
   billingMonthly: "Monthly",
   billingAnnual: "Annual",
-  billingSave: "save 18%",
+  billingSave: "save 17%",
   billingLegend: "Billing period",
   plansAria: "Plans and prices",
   planBadge: "Recommended",

@@ -1,36 +1,91 @@
 {
-  "title": "Refund & Cancellation Policy | Vocal Range Test",
-  "description": "Refund and cancellation terms for Vocal Range Test plans: cancel a subscription anytime, one-time programs refundable within 14 days of purchase.",
-  "h1": "Refund & Cancellation Policy",
-  "heroText": "How cancellations and refunds work for each plan sold on Vocal Range Test. To request any of these, use the contact form.",
+  "title": "Refund Policy – Vocal Range Test",
+  "description": "How refunds work on Vocal Range Test: how to ask for one through the refund form, when a subscription cancels, and what happens to access.",
+  "h1": "Refund Policy",
+  "heroText": "This policy explains how to ask for a refund from Vocal Range Test and what happens to your access. Refund requests are made through the refund form, and each one is read and answered by the owner.",
   "ctas": [
     {
       "label": "Request a refund",
-      "href": "/contact/",
+      "href": "/refund/",
       "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "subscriptions",
-      "title": "Subscriptions: Range Builder",
-      "body": "Range Builder costs $9 a month, or $89 a year, and renews until you cancel. You can cancel anytime; cancelling stops the next charge and keeps your access until the end of the period you paid for. Already-billed periods are not refunded, because the practice sessions and exercise sets are usable for the whole period. If a charge was made in error, or you were charged after cancelling, write to us and it will be refunded."
+      "id": "plans-covered",
+      "title": "The plans this policy covers",
+      "body": "Three paid plans exist, and the same rules apply to each: a monthly subscription, a yearly subscription, and a one-time pass.",
+      "table": {
+        "caption": "Paid plans and their billing basis",
+        "columns": [
+          "Plan",
+          "Price",
+          "Billing basis",
+          "What you buy"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro",
+              "$9.99 / month",
+              "Renews monthly until cancelled",
+              "100 practice sessions per month and 3 active programs"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro-monthly",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Pro (yearly)",
+              "$99 / year",
+              "Renews yearly until cancelled",
+              "100 practice sessions per month and 3 active programs"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro-yearly",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "30-Day Pass",
+              "$19.99 once",
+              "One-time payment, no renewal",
+              "30 course days and 100 practice sessions per month while it lasts"
+            ],
+            "status": "working",
+            "recordKey": "plan-30day-pass",
+            "observedAt": "2026-12-08"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
     },
     {
-      "id": "one-time-program",
-      "title": "One-time program: 30-Day Range Program",
-      "body": "The 30-Day Range Program is a single payment of $19.99 and does not renew. It can be refunded within 14 days of purchase, for any reason. After 14 days the purchase is final, since the program's sessions are available for its full 30 days."
+      "id": "how-to-ask",
+      "title": "How to ask for a refund",
+      "body": "Use the refund form and include the email address the receipt came to, the plan, the date of the charge, and the reason. The owner reads every request personally and replies with the decision; approved refunds go back to the original card through the payment processor."
     },
     {
-      "id": "how-to-request",
-      "title": "How to request a refund or cancellation",
-      "body": "Write through the contact form with the date of the charge and the plan name from your receipt. Cancellations take effect from your request; refunds are returned to your original payment method by the payment provider, usually within a few business days of approval."
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel a subscription at any time. Cancelling stops every future charge; the plan stays active until the end of the period you already paid for, and no credit is issued for the unused remainder. A refund is a separate request: cancel first if you do not want the next charge, then ask for the refund of a charge you did not want."
+    },
+    {
+      "id": "one-time-pass",
+      "title": "The 30-Day Pass",
+      "body": "The pass is a one-time purchase and never renews, so there is no recurring charge to cancel. If the pass is not working for you, say so through the refund form with the date you bought it and what went wrong; each case is decided on its own facts."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund & Cancellation Policy",
+    "name": "Refund Policy – Vocal Range Test",
     "url": "https://vocalrangetest.tools/refund-policy/"
   }
 }

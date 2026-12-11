@@ -46,12 +46,14 @@ type Live = { midi: number | null; hz: number | null; lowestMidi: number | null;
 type Props = {
   t: UiStrings;
   offer: PaywallOffer;
+  initialMode?: Mode;
+  id?: string;
 };
 
 const A4_OPTIONS = [440, 432, 442];
 
-export function RangeTestTool({ t, offer }: Props) {
-  const [mode, setMode] = useState<Mode>("mic");
+export function RangeTestTool({ t, offer, initialMode = "mic", id = "tool" }: Props) {
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [phase, setPhase] = useState<Phase>("ready");
   const [error, setError] = useState<{ code: ErrorCode; msg: string; fix?: string } | null>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -177,6 +179,15 @@ export function RangeTestTool({ t, offer }: Props) {
       return;
     }
     setFile(candidate);
+    if (mode !== "upload") {
+      stopEverything();
+      setMode("upload");
+      setPhase("ready");
+      setAnswer(null);
+      setHeldCount(null);
+      setProgress(0);
+      if (trackerRef.current) resetSustain(trackerRef.current);
+    }
   };
 
   const runUpload = useCallback(() => {
@@ -296,12 +307,12 @@ export function RangeTestTool({ t, offer }: Props) {
   return (
     <PaywallMoments>
           <section
-        id="tool"
+        id={id}
         className="vt-stage"
-        data-capability="vocal-range-test"
-        data-operation="vocal-range-test"
+        data-capability="mic-range-test"
+        data-operation="mic-range-test"
         data-mode={mode}
-        data-state={phase}
+        data-state={phase === "ready" ? "idle" : phase === "listening" || phase === "analysing" ? "working" : phase}
         data-hasfile={file ? "yes" : "no"}
         data-notes={mode === "manual" ? notesState : undefined}
         data-error-code={error?.code}
@@ -336,6 +347,21 @@ export function RangeTestTool({ t, offer }: Props) {
               </select>
             </div>
 
+            {/* One native file input for the whole tool, mounted in every mode
+                so the upload fallback is always reachable; the visible
+                "Upload a recording" line below opens its picker. */}
+            <input
+              ref={fileInputRef}
+              id="recording"
+              type="file"
+              accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.webm"
+              className="visually-hidden"
+              onChange={(event) => {
+                acceptFile(event.target.files?.[0]);
+                event.target.value = "";
+              }}
+            />
+
             {mode === "mic" ? (
               <p className="mic-instruct">{phase === "listening" ? t.listeningLine : t.micInstruct}</p>
             ) : null}
@@ -356,14 +382,6 @@ export function RangeTestTool({ t, offer }: Props) {
                     acceptFile(event.dataTransfer.files?.[0]);
                   }}
                 >
-                  <input
-                    ref={fileInputRef}
-                    id="recording"
-                    type="file"
-                    accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.webm"
-                    className="visually-hidden"
-                    onChange={(event) => acceptFile(event.target.files?.[0])}
-                  />
                   <p className="drop-file">{file ? file.name : t.uploadHeading}</p>
                   <p className="drop-hint">
                     {formatMessage(t.uploadHint, { limit: MAX_UPLOAD_MB })}
@@ -371,6 +389,7 @@ export function RangeTestTool({ t, offer }: Props) {
                   <button
                     type="button"
                     className="btn-secondary"
+                    aria-controls="recording"
                     onClick={(event) => {
                       event.stopPropagation();
                       fileInputRef.current?.click();
@@ -434,10 +453,25 @@ export function RangeTestTool({ t, offer }: Props) {
               </fieldset>
             ) : null}
 
+            {mode !== "upload" ? (
+              <p className="alt-input-line">
+                {t.uploadFallbackQuestion}{" "}
+                <button
+                  type="button"
+                  className="quiet-link"
+                  aria-controls="recording"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  {t.uploadHeading}
+                </button>
+              </p>
+            ) : null}
+
             <div className="capability-actions">
               <button
                 type="button"
                 className="tool-primary primary"
+                data-tool-primary
                 aria-disabled={notReady || busy || undefined}
                 onClick={primaryPressed}
               >

@@ -31,7 +31,7 @@ export function LegalDoc({ content, config }: Props) {
         <SectionList sections={body} />
         {faq.length || faqSection ? (
           <Section id="faq" title={faqSection?.title ?? t.faqTitle} lead={faqSection?.body ? <Rich inline text={faqSection.body} /> : undefined}>
-            {faq.length ? <Faq faq={faq} /> : null}
+            {faq.length ? <Faq items={faq} /> : null}
           </Section>
         ) : null}
       </main>

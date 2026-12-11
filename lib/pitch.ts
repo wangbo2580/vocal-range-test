@@ -152,17 +152,214 @@ export type FileAnalysis = {
 
 export class DecodeError extends Error {}
 
+// ---- The lead-voice tracker: what the recording analysis listens for ----
+//
+// A recording a visitor uploads usually carries accompaniment: chords whose
+// partials form one harmonic stack rooted on the bass note, plus the sung
+// line on top. A period-based detector (the YIN the microphone path uses)
+// hears that stack as one deep bass note — the chord's common period — and
+// never the melody. The upload path therefore works from the spectrum: it
+// reads the frame's partial peaks and keeps the one line that clearly stands
+// out from every unrelated partial (DOMINANCE_RATIO louder). Chords alone
+// have partials of near-equal strength, so they read as unvoiced and are
+// skipped; the singing line, 4-10x any single accompaniment partial, reads
+// cleanly. For a solo voice every detected partial is a harmonic of the
+// fundamental, so the lowest dominant peak is the voice itself — the same
+// answer the period detector gives, without the octave errors.
+
+const FFT_SIZE = WINDOW;
+const DOMINANCE_RATIO = 2.5;
+const HARMONIC_EPSILON = 0.02;
+
+let hannCache: Float32Array | null = null;
+function hannWindow(n: number): Float32Array {
+  if (hannCache === null || hannCache.length !== n) {
+    const win = new Float32Array(n);
+    for (let i = 0; i < n; i++) win[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / n);
+    hannCache = win;
+  }
+  return hannCache;
+}
+
+/** One windowed frame → the magnitude spectrum (radix-2 FFT, Hann window). */
+function fftMagnitude(frame: Float32Array): Float32Array {
+  const n = frame.length;
+  const re = new Float32Array(n);
+  const im = new Float32Array(n);
+  const win = hannWindow(n);
+  for (let i = 0; i < n; i++) re[i] = frame[i] * win[i];
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) {
+      const tr = re[i];
+      re[i] = re[j];
+      re[j] = tr;
+      const ti = im[i];
+      im[i] = im[j];
+      im[j] = ti;
+    }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = (-2 * Math.PI) / len;
+    const wr = Math.cos(ang);
+    const wi = Math.sin(ang);
+    const half = len >> 1;
+    for (let i = 0; i < n; i += len) {
+      let cr = 1;
+      let ci = 0;
+      for (let k = 0; k < half; k++) {
+        const ur = re[i + k];
+        const ui = im[i + k];
+        const xr = re[i + k + half];
+        const xi = im[i + k + half];
+        const vr = xr * cr - xi * ci;
+        const vi = xr * ci + xi * cr;
+        re[i + k] = ur + vr;
+        im[i + k] = ui + vi;
+        re[i + k + half] = ur - vr;
+        im[i + k + half] = ui - vi;
+        const ncr = cr * wr - ci * wi;
+        ci = cr * wi + ci * wr;
+        cr = ncr;
+      }
+    }
+  }
+  const mags = new Float32Array(n / 2 + 1);
+  for (let k = 0; k <= n / 2; k++) mags[k] = Math.hypot(re[k], im[k]);
+  return mags;
+}
+
+/** True when the two pitches sit within epsilon of an integer ratio (either
+ * way, up to the 8th harmonic): partials of one voice, not competitors. */
+function related(a: number, b: number): boolean {
+  const ratio = b / a;
+  const up = Math.round(ratio);
+  if (up >= 1 && up <= 8 && Math.abs(ratio - up) < HARMONIC_EPSILON * up) return true;
+  const down = Math.round(1 / ratio);
+  return down >= 1 && down <= 8 && Math.abs(1 / ratio - down) < HARMONIC_EPSILON * down;
+}
+
 /**
- * Decode a visitor's recording and track sustained pitches through it, on
- * device. Yields to the event loop regularly so the progress bar moves, and
- * analyses at most `maxSeconds` of audio (the result says so when capped).
+ * One frame of audio → the lead voice's pitch, by spectral dominance. Reads
+ * the frame's partial peaks and keeps the lowest peak that tops every peak
+ * unrelated to it by DOMINANCE_RATIO; when no partial stands out (chords,
+ * silence, noise), the frame is unvoiced and returns hz null.
  */
-export async function analyseRecording(
-  file: File,
-  options: { a4?: number; maxSeconds?: number; onProgress?: (fraction: number, nextStage: "read" | "track") => void } = {}
+export function dominantVoiceReading(buf: Float32Array, sampleRate: number): PitchReading {
+  let sum = 0;
+  for (let i = 0; i < WINDOW; i++) sum += buf[i] * buf[i];
+  const rms = Math.sqrt(sum / WINDOW);
+  if (rms < RMS_GATE) return { hz: null, clarity: 0, rms };
+
+  const mags = fftMagnitude(buf);
+  const binHz = sampleRate / FFT_SIZE;
+  const firstBin = Math.max(2, Math.floor((MIN_HZ * 0.9) / binHz));
+  const lastBin = Math.min(mags.length - 2, Math.ceil((MAX_HZ * 1.1) / binHz));
+  const peaks: { hz: number; mag: number }[] = [];
+  let maxMag = 0;
+  for (let k = firstBin; k <= lastBin; k++) {
+    if (mags[k] > mags[k - 1] && mags[k] >= mags[k + 1]) {
+      const denom = mags[k - 1] - 2 * mags[k] + mags[k + 1];
+      const shift = denom !== 0 ? (0.5 * (mags[k - 1] - mags[k + 1])) / denom : 0;
+      const hz = (k + shift) * binHz;
+      if (hz >= MIN_HZ && hz <= MAX_HZ) {
+        peaks.push({ hz, mag: mags[k] });
+        if (mags[k] > maxMag) maxMag = mags[k];
+      }
+    }
+  }
+  const floor = maxMag * 0.02;
+  let lead: { hz: number; mag: number } | null = null;
+  for (const candidate of peaks) {
+    if (candidate.mag < floor) continue;
+    let ratio = Infinity;
+    let unrelated = false;
+    for (const other of peaks) {
+      if (other === candidate || related(candidate.hz, other.hz)) continue;
+      unrelated = true;
+      ratio = Math.min(ratio, candidate.mag / Math.max(other.mag, 1e-9));
+    }
+    // ratio is Infinity when every peak belongs to one harmonic family — a solo
+    // voice: its lowest partial is the fundamental itself.
+    if (ratio >= DOMINANCE_RATIO && (lead === null || candidate.hz < lead.hz)) {
+      lead = candidate;
+    }
+  }
+  if (lead === null) return { hz: null, clarity: 0, rms };
+  return { hz: lead.hz, clarity: Math.min(1, ratioFor(lead, peaks) / (DOMINANCE_RATIO + 0.5)), rms };
+
+  function ratioFor(peak: { hz: number; mag: number }, all: { hz: number; mag: number }[]): number {
+    let ratio = Infinity;
+    for (const other of all) {
+      if (other === peak || related(peak.hz, other.hz)) continue;
+      ratio = Math.min(ratio, peak.mag / Math.max(other.mag, 1e-9));
+    }
+    return ratio;
+  }
+}
+
+/**
+ * Decode a visitor's recording and track the lead voice's sustained pitches
+ * through it, on device. Yields to the event loop regularly so the progress
+ * bar moves, and analyses at most `maxSeconds` of audio (the result says so
+ * when capped). Unvoiced frames are skipped rather than fed in: a gap in the
+ * singing never breaks a held note, only a genuinely different pitch does.
+ */
+export type RecordingOptions = {
+  a4?: number;
+  maxSeconds?: number;
+  onProgress?: (fraction: number, nextStage: "read" | "track") => void;
+};
+
+/**
+ * The analysis loop itself, over already-decoded samples: 1024-sample hops,
+ * lead-voice readings fed to the sustain tracker, at most `maxSeconds` analysed
+ * (the result says so when capped). Browser-free on purpose, so the node checks
+ * run the exact path a visitor's upload takes.
+ */
+export async function analyseSamples(
+  mono: Float32Array,
+  sampleRate: number,
+  options: RecordingOptions = {}
 ): Promise<FileAnalysis> {
   const a4 = options.a4 ?? 440;
   const maxSeconds = options.maxSeconds ?? 180;
+  const limit = Math.min(mono.length, Math.floor(sampleRate * maxSeconds));
+  const capped = mono.length > limit;
+  const tracker = createSustainTracker();
+  const hop = 1024;
+  const totalFrames = Math.max(1, Math.floor((limit - WINDOW) / hop));
+  let frame = 0;
+  for (let w = 0; w + WINDOW <= limit; w += hop) {
+    const reading = dominantVoiceReading(mono.subarray(w, w + WINDOW), sampleRate);
+    if (reading.hz !== null) feedFrame(tracker, reading, a4);
+    frame += 1;
+    if (frame % 96 === 0) {
+      options.onProgress?.(frame / totalFrames, "track");
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+  }
+  options.onProgress?.(1, "track");
+  return {
+    lowestMidi: tracker.lowestMidi,
+    highestMidi: tracker.highestMidi,
+    heldCount: tracker.heldCount,
+    secondsAnalysed: limit / sampleRate,
+    capped,
+  };
+}
+
+/**
+ * Decode a visitor's recording in the tab (nothing is uploaded) and run
+ * analyseSamples on it. Unvoiced frames are skipped rather than fed in: a gap
+ * in the singing never breaks a held note, only a genuinely different pitch does.
+ */
+export async function analyseRecording(
+  file: File,
+  options: RecordingOptions = {}
+): Promise<FileAnalysis> {
   let AudioCtor: typeof AudioContext;
   try {
     AudioCtor = window.AudioContext;
@@ -185,28 +382,7 @@ export async function analyseRecording(
     const data = audio.getChannelData(c);
     for (let i = 0; i < audio.length; i++) mono[i] += data[i] / channels;
   }
-  const limit = Math.min(audio.length, Math.floor(sampleRate * maxSeconds));
-  const capped = audio.length > limit;
-  const tracker = createSustainTracker();
-  const hop = 1024;
-  const totalFrames = Math.max(1, Math.floor((limit - WINDOW) / hop));
-  let frame = 0;
-  for (let w = 0; w + WINDOW <= limit; w += hop) {
-    const reading = detectPitch(mono.subarray(w, w + WINDOW), sampleRate);
-    feedFrame(tracker, reading, a4);
-    frame += 1;
-    if (frame % 96 === 0) {
-      options.onProgress?.(frame / totalFrames, "track");
-      await new Promise((resolve) => setTimeout(resolve, 0));
-    }
-  }
-  options.onProgress?.(1, "track");
+  const analysis = await analyseSamples(mono, sampleRate, options);
   await ctx.close().catch(() => undefined);
-  return {
-    lowestMidi: tracker.lowestMidi,
-    highestMidi: tracker.highestMidi,
-    heldCount: tracker.heldCount,
-    secondsAnalysed: limit / sampleRate,
-    capped,
-  };
+  return analysis;
 }
