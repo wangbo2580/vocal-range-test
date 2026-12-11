@@ -1691,6 +1691,7 @@
   "analyticsTags": {
     "ga4": "G-GLSGNPKPX1",
     "clarity": "zqoebn38ed",
+    "cloudflare": "e2319e6ee66c434a878f156290868e7a",
     "gtm": "GTM-NFNMK2PJ",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",

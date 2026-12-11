@@ -3,24 +3,23 @@ import { readFile, writeFile, mkdir, readdir, lstat, realpath, rename, unlink } 
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import ts from 'typescript';
 import manifest from './media-runtime/manifest.json' with { type: 'json' };
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const here = dirname(fileURLToPath(import.meta.url));
+// Matches the module specifier of `import ... from '...'`, `import '...'`,
+// `export ... from '...'` and `await import('...')`. A rare false positive
+// (e.g. a specifier inside a string) only means assets get prepared, so a
+// regex is safe here and avoids a hard dependency on the typescript package.
+const importSpecifier = /(?:\bimport\s+(?:type\s+)?(?:[\w*\s{},$\n]*?\s+from\s+)?|\bexport\s+(?:type\s+)?(?:\*(?:\s+as\s+[\w$]+)?|\{[^}]*\})\s+from\s+|\bimport\s*\(\s*)['"]([^'"]+)['"]/g;
 function importsRuntime(source, path, root) {
-  const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);
-  let selected = false;
-  const matches = specifier => {
+  importSpecifier.lastIndex = 0;
+  for (const match of source.matchAll(importSpecifier)) {
+    const specifier = match[1];
     const target = specifier.startsWith('@/') ? resolve(root, specifier.slice(2)) : specifier.startsWith('.') ? resolve(dirname(path), specifier) : '';
-    return target.replace(/\.[cm]?[jt]s$/, '') === join(root, 'lib', 'media-transcription');
-  };
-  function visit(node) {
-    if ((ts.isImportDeclaration(node) && !node.importClause?.isTypeOnly || ts.isExportDeclaration(node) && !node.isTypeOnly) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier) && matches(node.moduleSpecifier.text)) selected = true;
-    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword && node.arguments.length === 1 && ts.isStringLiteral(node.arguments[0]) && matches(node.arguments[0].text)) selected = true;
-    ts.forEachChild(node, visit);
+    if (target.replace(/\.[cm]?[jt]s$/, '') === join(root, 'lib', 'media-transcription')) return true;
   }
-  visit(tree); return selected;
+  return false;
 }
 
 async function used(directory, root) {
