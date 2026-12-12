@@ -91,6 +91,11 @@
       "id": "faq",
       "title": "Questions about the calculator",
       "body": "What people ask before their first calculation."
+    },
+    {
+      "id": "closing",
+      "title": "Ready to see your range?",
+      "body": "Two note names are all it takes — type your lowest and highest and read the distance in semitones and octaves."
     }
   ],
   "faq": [
