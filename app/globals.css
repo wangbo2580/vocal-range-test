@@ -47,6 +47,7 @@
 
 /* ---------- pages: guide, pricing, contact, legal, calculator ---------- */
 .pg-page-head .lede { max-width: 46rem; }
+.pg-updated { margin: 8px auto 0; max-width: 46rem; font-size: 0.875rem; color: var(--text-muted); }
 
 .pg-steps { list-style: none; counter-reset: step; margin: 18px 0 0; padding: 0; display: grid; gap: 18px; }
 .pg-steps li { counter-increment: step; position: relative; padding-left: 2.6rem; }

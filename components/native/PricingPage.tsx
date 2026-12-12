@@ -2,7 +2,7 @@ import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { Rich } from "./richtext";
-import { Faq, SectionList, takeClosing, takeFaq } from "./PageParts";
+import { Faq, SectionList, formatDate, lastUpdatedOf, takeClosing, takeFaq } from "./PageParts";
 import type { NativeRouteProps } from "./registry";
 
 const CHECKOUT = "/api/pay/checkout";
@@ -13,6 +13,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
   const { closing, body } = takeClosing(content.sections);
   const { faqSection, faq, body: bodyNoFaq } = takeFaq(body, content.faq);
   const freeCta = content.ctas.find((c) => c.primary) ?? content.ctas[0];
+  const updated = lastUpdatedOf(content);
 
   return (
     <>
@@ -21,6 +22,11 @@ export function PricingPage({ content, config }: NativeRouteProps) {
         <div className="ss-container pg-page-head">
           <h1>{content.h1}</h1>
           <Rich className="lede" text={content.heroText} />
+          {updated ? (
+            <p className="pg-updated">
+              Last updated <time dateTime={updated}>{formatDate(updated)}</time>
+            </p>
+          ) : null}
         </div>
         <section id="plans" aria-label={t.plansAria}>
           <input type="radio" id="billing-monthly" name="billing" className="billing-radio" defaultChecked />
@@ -114,6 +120,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             </p>
           </div>
         </section>
+        {bodyNoFaq.length ? <SectionList sections={bodyNoFaq} /> : null}
         {faq.length || faqSection ? (
           <Section id="faq" title={faqSection?.title ?? t.faqTitle} lead={faqSection?.body ? <Rich inline text={faqSection.body} /> : undefined}>
             <Faq faq={faq} />

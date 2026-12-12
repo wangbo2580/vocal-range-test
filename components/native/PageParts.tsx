@@ -5,7 +5,7 @@ import { Rich } from "./richtext";
 export type PageSection = PageContent["sections"][number];
 type AnyTable = NonNullable<PageSection["table"]>;
 
-function formatDate(iso: string): string {
+export function formatDate(iso: string): string {
   const date = new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso);
   if (Number.isNaN(date.getTime())) return iso;
   return date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -110,6 +110,25 @@ export function SectionList({ sections }: { sections: readonly PageSection[] }) 
       ))}
     </>
   );
+}
+
+/** The page's latest checked/observed date, for the visible last-updated marker. */
+export function lastUpdatedOf(content: PageContent): string | null {
+  const candidates: string[] = [];
+  const add = (value: unknown) => {
+    if (typeof value === "string") {
+      const match = value.match(/\d{4}-\d{2}-\d{2}/);
+      if (match) candidates.push(match[0]);
+    }
+  };
+  add(content.heroText);
+  for (const section of content.sections ?? []) {
+    add(section.body);
+    add(section.table?.lastCheckedAt);
+    for (const row of section.table?.rows ?? []) add(row.observedAt);
+  }
+  candidates.sort();
+  return candidates.length ? candidates[candidates.length - 1] : null;
 }
 
 /** The section whose id marks the page's end renders as the Closing, not as a plain section. */
