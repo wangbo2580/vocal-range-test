@@ -455,6 +455,14 @@ details.more > .more-body { padding: 4px 16px 16px; display: grid; gap: 12px; }
 .compare-panel .compare-intro { margin: 0; color: var(--text-muted); font-size: 0.875rem; }
 .compare-panel td a { color: var(--accent); }
 @media (max-width: 920px) {
+  /* The native picker owns the complete row, including the visible label. */
+  .mode-field { display: grid; align-items: center; }
+  .mode-field > * { grid-area: 1 / 1; }
+  .mode-field .control-label { z-index: 1; pointer-events: none; margin: 0; padding-inline-start: 14px; }
+  .mode-field .field-select { padding-inline-start: 5.5em; }
+  .vt-stage[data-mode="mic"][data-state="ready"] .vt-part:not(.result-side) { display: flex; flex-direction: column; }
+  .vt-stage[data-mode="mic"][data-state="ready"] .capability-actions { order: -1; }
+  .vt-stage[data-mode="mic"][data-state="ready"] .tool-primary { margin: 0 0 14px; }
   .vt-body { grid-template-columns: 1fr; }
   .vt-part { padding: 22px 18px 24px; }
   .vt-part.result-side { border-left: 0; border-top: 1px solid var(--line); }
