@@ -2,7 +2,7 @@
   "title": "Pricing – Vocal Range Training Programs | Vocal Range Test",
   "description": "Free vocal range test, or a paid practice plan: Range Builder at $9 a month or $89 a year, and a 30-Day Range Program at $19.99 once. Cancel anytime.",
   "h1": "Vocal Range Training Program Pricing",
-  "heroText": "These plans are for singers who want more than a one-off test: a number to track between sessions, guided practice sets that push the top and bottom of your range, and a 30-day program with a fixed goal. The free vocal range test and the range calculator stay free, with no account. The paid plans are for the practice that comes after the test.",
+  "heroText": "These plans are for singers who want more than a one-off test: a number to track between sessions, guided practice sets that push the top and bottom of your range, and a program with a fixed goal. The free vocal range test and the range calculator stay free, with no account. The paid plans are for the practice that comes after the test.",
   "ctas": [
     {
       "label": "Take the free test",
@@ -35,7 +35,7 @@
         },
         {
           "title": "30-Day Range Program",
-          "body": "A fixed 30-day program for one focused push: 120 practice sessions a month while it runs, 4 saved baselines to log where you started and where you land. One payment, no renewal."
+          "body": "For one focused push: 120 practice sessions a month while it runs, 4 saved baselines to log where you started and where you land. One payment, no renewal."
         }
       ]
     },

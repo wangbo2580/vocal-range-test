@@ -6,6 +6,7 @@
 // compare panel — and, at the result moment, the entry plan's OfferCard.
 
 import { useState } from "react";
+import { track } from "@/lib/shipsite-events";
 import { OfferCard, offerIsShowable } from "@/components/Paywall";
 import type { PaywallOffer } from "@/components/Paywall";
 import { ENTRY_OFFER } from "@/lib/offer";
@@ -49,6 +50,7 @@ export function RangeResult({ answer, heldCount, t, offer }: Props) {
     a.download = `vocal-range-${answer.lowName.replace("#", "s")}-${answer.highName.replace("#", "s")}.svg`;
     document.body.appendChild(a);
     a.click();
+    track("export", { format: "svg" });
     a.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 4000);
   };
@@ -90,7 +92,7 @@ export function RangeResult({ answer, heldCount, t, offer }: Props) {
       ) : null}
       <KeyboardStrip low={answer.lowMidi} high={answer.highMidi} comfortLow={comfortLow} comfortHigh={comfortHigh} />
       <div className="result-actions">
-        <button type="button" className="quiet-link" onClick={downloadCard}>
+        <button type="button" className="quiet-link" data-shipsite-export="svg" onClick={downloadCard}>
           {t.downloadCard}
         </button>
         <button

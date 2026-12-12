@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "@/lib/shipsite-events";
+
 import { useState, type ChangeEvent } from "react";
 import { computeFromNotes, type RangeAnswer } from "@/lib/range";
 import type { PaywallOffer } from "@/components/Paywall";
@@ -32,9 +34,11 @@ export function CalculatorTool({ t, offer, id }: Props) {
       else document.getElementById("calc-highest-note")?.focus();
       return;
     }
+    track("task_start", { tool: "vocal-range-calculator" });
     const out = computeFromNotes(low, high);
     if (out.ok) {
       setAnswer(out.answer);
+      track("task_complete", { tool: "vocal-range-calculator" });
       setError(null);
     } else {
       setAnswer(null);
