@@ -1,0 +1,115 @@
+{
+  "title": "How Accurate Are Vocal Range Tests? Errors & Fixes",
+  "description": "Why vocal range test readings go wrong — octave jumps, microphones, room noise — and how to test so your result is trustworthy. Verify your own reading in minutes.",
+  "h1": "How Accurate Are Vocal Range Tests? Where Errors Come From and How to Test So You Can Trust the Reading",
+  "heroText": "A vocal range test is only as good as the way you take it. The pitch detection itself — the part that listens and names each note — is reliable; repeat runs on reference recordings stay within ±1 semitone at least 90% of the time. The errors come from everything around that: an octave the detector guesses wrong, a microphone that distorts, a room that adds noise, a technique that feeds it something no listener could judge. This page walks through the three ways a reading goes wrong and gives you a five-step method that avoids all of them, so the result you get is one you can trust.",
+  "ctas": [
+    {
+      "label": "Take the free vocal range test",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Count the gap between two notes",
+      "href": "/vocal-range-calculator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-trust",
+      "title": "What a vocal range reading can be trusted for",
+      "body": "Pitch detection in the browser is a solved problem: given a clean, steady sung note, the detector names it correctly almost every time. So the question is not whether the tool can hear pitch — it can. The question is whether it heard your voice fairly. Almost every wrong result traces back to one of three things: the detector snapping to the wrong octave, a microphone or device mangling the signal, or the room and your technique feeding it an unclear note. Learn to spot those three and you can judge any reading, including your own. The honest framing: treat your result as a solid baseline, give or take about a semitone at each end, not a laboratory measurement."
+    },
+    {
+      "id": "octave-jumps",
+      "title": "Error 1: octave jumps — the most common misread",
+      "body": "Octave jumps are the error you will actually meet. A sung note is sometimes read an octave above or below where you sang it, which can turn a normal range into an absurd one. It happens because pitch detectors match the repeating pattern of a sound wave, and at the extremes your tone gives them the least to work with: a weak or breathy note near the top of your range has a soft fundamental, and low notes rich in overtones can make the harmonic content louder than the pitch itself.",
+      "items": [
+        {
+          "title": "The signals of a misread",
+          "body": "Your result shows an extreme note you know you cannot sustain. The span looks impossibly wide for your experience. Or one lone note sits an octave away from the rest of an otherwise sensible range. Any one of these is reason enough to re-test that note rather than accept the reading."
+        },
+        {
+          "title": "Why it matters",
+          "body": "A single octave jump at one end can change the span by twelve semitones — enough to move a voice-type estimate from baritone to tenor or alto to soprano. It is the difference between a useful result and a meaningless one."
+        }
+      ]
+    },
+    {
+      "id": "microphone",
+      "title": "Error 2: your microphone and device",
+      "body": "The detector can only judge what the microphone sends it, and not all setups send an honest signal. Laptop mics pick up fan noise and sit far from your mouth; some phone mics apply voice-processing tuned for calls, which trims exactly the frequencies singing occupies. Bluetooth headsets are the worst offenders — the audio is compressed, delayed and shaped for speech, so sustained notes arrive flattened or clipped. And the browser's built-in input picker can silently route you to a mic you never meant to use, which is why the built-in default is the least trustworthy setup of all. Before testing, set the input explicitly to a plain wired microphone and keep it close."
+    },
+    {
+      "id": "environment-technique",
+      "title": "Error 3: the room and your technique",
+      "body": "Even a good mic in a bad test gives a bad reading. Background noise and echoey rooms mix other sounds into your note. Sliding into a note — starting low and sweeping up to it — gives the detector a moving target instead of a pitch to name. Singing each note for only a moment does the same: the detector needs a steady tone to settle on. And pushing into a strained scream or a wispy falsetto at the extremes produces notes that register, but that do not reflect your real, usable range. The test should measure what you can actually sing in a song, not what you can momentarily produce."
+    },
+    {
+      "id": "how-to-test",
+      "title": "How to test: five steps for a reading you can trust",
+      "body": "Take the test this way and you sidestep all three errors at once. The whole thing takes a few minutes, and the steps are the same whether you sing in the shower or in a choir.",
+      "items": [
+        {
+          "title": "Find a quiet room",
+          "body": "Close the windows, pause the fan, wait out the lawnmower. A soft-furnished room beats a bare echoey one — a bedroom is better than a stairwell."
+        },
+        {
+          "title": "Set your mic close and plain",
+          "body": "Choose a wired microphone as the input explicitly rather than letting the browser pick one, and sit close enough that your voice drowns out the room."
+        },
+        {
+          "title": "Warm up first",
+          "body": "Five minutes of humming or lip trills. Cold vocal folds shorten your range at both ends, so an unwarmed test under-reports what you can really sing."
+        },
+        {
+          "title": "Sustain each note for about two seconds",
+          "body": "Hold every note steady at a comfortable volume — no sliding up to it, no shouting at the top. Two steady seconds is enough for the detector to settle and name the pitch confidently."
+        },
+        {
+          "title": "Work inward from the edges",
+          "body": "Take your lowest and highest notes while your voice is freshest and under control, then fill the middle. This way the extremes — the notes most likely to be misread — get your best tone, not your tired tone."
+        }
+      ]
+    },
+    {
+      "id": "cross-check",
+      "title": "When a reading looks wrong: how to cross-check it",
+      "body": "A suspect result usually announces itself — one impossible note, one absurd span. Before you believe it or dismiss it, run these three checks, which take minutes. (If you would rather first understand what a trustworthy result should look like, the guide on [how to find your vocal range](/how-to-find-your-vocal-range/) walks through the notes and notation.)",
+      "items": [
+        {
+          "title": "Retest the suspect note in isolation",
+          "body": "If your result flagged E2 but you doubt it, sing just that note again, slowly and steadily, and watch what the detector reads. A note that lands in the same place twice is far more believable than one that came from a single sweep."
+        },
+        {
+          "title": "Retake the full test on a different device",
+          "body": "Switch from the laptop mic to your phone's, or the other way round. If both devices agree on the same low and high notes, the reading is yours; if they disagree, the suspect one was probably the mic, not the voice."
+        },
+        {
+          "title": "Compare against a piano or keyboard reference",
+          "body": "Play your reported lowest and highest notes on any keyboard app and try to match them by ear. If the piano note is clearly beyond what you sang, an octave jump is the likely culprit — and the [range calculator](/vocal-range-calculator/) will tell you exactly how far apart the disputed notes are."
+        }
+      ]
+    },
+    {
+      "id": "when-it-is-real",
+      "title": "When a different result is genuinely your range changing",
+      "body": "Not every difference between two runs is an error. A tired voice sits lower and narrower than a rested one; a freshly warmed voice reaches further than a cold one; even the time of day moves the edges by a note. If two careful tests — same room, same mic, both warmed up — still disagree by a semitone or two, believe both: that movement is your range breathing, not the tool failing. This is exactly why re-testing under the same conditions matters more than any single result."
+    },
+    {
+      "id": "measure",
+      "title": "Now measure it properly",
+      "body": "The [free vocal range test](/) needs no sign-up and gives you the full result immediately — lowest and highest notes, the span, and a voice-type estimate. Your audio never leaves your device; everything is processed locally in your browser. Take it once with the five-step method above, note the result, and take it again in a few weeks the same way. A baseline you can trust today is what makes every future comparison worth making."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I test with a recording of myself instead of singing live?",
+      "answer": "No. The test listens to your microphone in real time and needs a live, sustained note to settle on. A recording adds its own playback distortion on top of the original, so there is no version of it the detector can trust."
+    },
+    {
+      "question": "My second result differs by a semitone — is something broken?",
+      "answer": "No. A semitone of movement between careful runs is within the honest margin of any microphone test, and voice types overlap at their boundaries anyway. Re-test under the same conditions before concluding anything, and only chase a note that lands impossibly far from the rest."
+    }
+  ]
+}

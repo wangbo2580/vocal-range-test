@@ -33,6 +33,10 @@ export function VocalRangeCalculatorPage({ content, config }: NativeRouteProps) 
             <div className="closing-inner">
               <h2>{closing.title}</h2>
               {closing.body ? <Rich className="lede" text={closing.body} /> : null}
+              <p className="pg-related">
+                Re-checking a reading you already took? See{" "}
+                <a href="/methodology/">how accurate vocal range tests are</a> and where readings go wrong.
+              </p>
               <div className="cta-row">
                 <a className="btn btn-primary" href={TOOL_HREF}>
                   {t.calcCompute}
