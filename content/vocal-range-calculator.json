@@ -67,7 +67,7 @@
     {
       "id": "reading-the-result",
       "title": "Reading the result",
-      "body": "The numbers describe your range; the rest of the result helps you use it.",
+      "body": "The span is calculated from the notes you enter; it does not confirm that you sang them. If either reading seems unlikely, see [how to check a suspicious note](/methodology/).",
       "items": [
         {
           "title": "Semitones",

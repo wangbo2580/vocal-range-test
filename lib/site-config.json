@@ -42,7 +42,7 @@
       "copyContractRef": "copy:939fd06579c55cffb370494592b09ece33efb7e3f2e498cbd3e808be085e99cb",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-10"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/pricing/",
@@ -99,7 +99,7 @@
       "copyContractRef": "copy:c4ea6d19293cfc7d374eb2e63d01afb37cb007268f0a5164d70e98054e5e59c5",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-10"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/how-to-find-your-vocal-range/",
@@ -1703,6 +1703,7 @@
     }
   ],
   "footerNote": "Vocal Range Test is an independent site and is not affiliated with ToneGym, Singing Carrots or any singer named on these pages. The test estimates your range from what you sing; it is not medical or vocal-teaching advice.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-GLSGNPKPX1",
     "clarity": "zqoebn38ed",

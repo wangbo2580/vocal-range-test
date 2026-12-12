@@ -23,8 +23,8 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How the test works",
-      "body": "The test listens to your voice through the microphone and measures the pitches you hold, not passing sounds. You keep every result on your own device.",
+      "title": "Find two steady notes",
+      "body": "For this voice range test, use your microphone or a recording. Start on an easy note, move down gradually and hold your lowest comfortable note for two seconds. Repeat going up. Stop before you feel strain.",
       "steps": [
         {
           "title": "Pick a quiet room",
@@ -147,7 +147,7 @@
     {
       "id": "result-interpretation",
       "title": "Reading your result",
-      "body": "Your result is more than two notes. Each part answers a different question about your voice.",
+      "body": "Your lowest and highest sustained notes mark the ends of your range today. Twelve semitones make one octave. Voice types overlap: your estimate is a starting point, not a classification. Compare your notes with the [full voice range chart](/how-to-find-your-vocal-range/). If one note sits far outside the others, see [how to check an unexpected reading](/methodology/).",
       "items": [
         {
           "title": "Lowest and highest note",
@@ -174,34 +174,18 @@
     },
     {
       "id": "get-started",
-      "title": "Find your range now",
-      "body": "The test above takes about a minute and stays on your device — or read [how to find your vocal range](/how-to-find-your-vocal-range/) first, and see the [practice plans](/pricing/) for when you want to widen it."
+      "title": "Try your two notes",
+      "body": "Return to the test with your microphone or recording, or [calculate the span between two known notes](/vocal-range-calculator/)."
     }
   ],
   "faq": [
     {
-      "question": "Do I need singing experience to take the test?",
-      "answer": "No. If you can hold a single steady note for two seconds, you can take it. Beginners often read a slightly narrower range on the first try because their highest notes are not warmed up yet."
+      "question": "Can I take the test without allowing microphone access?",
+      "answer": "Yes. Choose a recording instead. The audio stays in your browser."
     },
     {
-      "question": "How accurate is the result?",
-      "answer": "The pitch measurement itself is precise; the estimate of your voice type is a hint, not a diagnosis. Range shifts with warm-up, fatigue and practice, so treat the result as today's reading rather than a permanent label."
-    },
-    {
-      "question": "Can I test without a microphone?",
-      "answer": "Yes. The range calculator takes two note names by hand, for example from a piano or an existing result, and returns the same range, semitone count and voice-type estimate."
-    },
-    {
-      "question": "Does the test work on a phone?",
-      "answer": "Yes, in a current browser. Headphones help on any device, because they keep backing tones out of the microphone."
-    },
-    {
-      "question": "How often should I retest?",
-      "answer": "Every few weeks if you practice regularly. Retest under the same conditions, warm room and warmed-up voice, so the comparison is fair."
-    },
-    {
-      "question": "Is my recording uploaded anywhere?",
-      "answer": "No. The test runs entirely in your browser, and no audio leaves your device."
+      "question": "Do I need singing experience?",
+      "answer": "No. Start with a note that feels easy and sing at a comfortable volume."
     }
   ],
   "schema": {
