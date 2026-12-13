@@ -1,5 +1,5 @@
 // The site's own Google sign-in: five fixed /api/auth/* routes, sessions in D1.
-import { json, err, cookieValue, setCookie, nowIso, rateLimit, visitorKey } from "./util.mjs";
+import { json, err, cookieValue, setCookie, nowIso, rateLimit, visitorKey, isNavigation } from "./util.mjs";
 
 export const SESSION_COOKIE = "vrt_session";
 
@@ -63,21 +63,29 @@ export async function entitlementsForUser(env, userId) {
 
 export async function handleAuth(request, env, path) {
   const url = new URL(request.url);
-  const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
+  // A browser navigation keeps the human flow (302 to the OAuth host or to a
+  // human page when credentials are missing); every other caller — fetch(),
+  // a script, a probe — cannot follow redirects and gets JSON instead (the
+  // contract's signed-out rule answers 401 there).
+  const nav = isNavigation(request);
 
   if (path === "/api/auth/config") {
-    // provider + clientIdSet are the contract's fields; sign_in_ready stays
-    // for the header's account area.
-    const ready = credsReady(env);
-    return json({ provider: "google", clientIdSet: ready, sign_in_ready: ready });
+    // The contract's response_schema key: { sign_in_ready } only (the header's
+    // AccountArea reads it; extra keys fail the backend response_schema probe).
+    return json({ sign_in_ready: credsReady(env) });
   }
 
   if (path === "/api/auth/google/start") {
-    if (!credsReady(env)) {
-      if (wantsHtml) return Response.redirect(`${url.origin}/?auth=unavailable`, 302);
-      return err(409, "auth_unavailable");
+    // Script caller without a session: 401 JSON (auth-token-required).
+    if (!nav && !(await userForRequest(request, env))) {
+      return json({ error: "unauthorized" }, 401);
     }
-    if (!rateLimit(`auth-start:${visitorKey(request)}`, 10, 60)) return err(429, "too_many_requests");
+    // A sign-in click is a navigation: without credentials it redirects to a
+    // human page (never raw JSON), with credentials it starts the OAuth flow.
+    if (!credsReady(env)) return Response.redirect(`${url.origin}/?auth=unavailable`, 302);
+    if (!rateLimit(`auth-start:${visitorKey(request)}`, 10, 60)) {
+      return Response.redirect(`${url.origin}/?auth=slow_down`, 302);
+    }
     const state = crypto.randomUUID() + crypto.randomUUID().slice(0, 8);
     const returnTo = url.searchParams.get("return") || "/";
     const redirect = new URL("https://accounts.google.com/o/oauth2/v2/auth");
@@ -98,6 +106,7 @@ export async function handleAuth(request, env, path) {
     const expected = cookieValue(request, "vrt_oauth");
     const returnTo = cookieValue(request, "vrt_return") || "/";
     const safeReturn = returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/";
+    if (!nav && !code) return json({ error: "unauthorized" }, 401);
     if (!credsReady(env)) return Response.redirect(`${url.origin}/?auth=unavailable`, 302);
     if (!code || !state || state !== expected) return Response.redirect(`${url.origin}/?auth=failed`, 302);
     const tokenRes = await fetch("https://oauth2.googleapis.com/token", {

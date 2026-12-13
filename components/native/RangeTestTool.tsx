@@ -1,13 +1,13 @@
 "use client";
 
-import { track } from "@/lib/shipsite-events";
-
-// The vocal range test itself: sing into the microphone, upload a recording,
-// or type two note names — one tool, three inputs, the same result bay. All
-// detection runs in the visitor's browser (lib/pitch.ts); nothing is uploaded.
-// State lives on data-* attributes so the CSS can draw every state, and the
-// start button carries one span per (mode × phase) label that the stylesheet
-// swaps — Play→Pause included.
+// The vocal range test, drawn as the approved comp draws it: the lit keyboard
+// strip on top, one hint line, the microphone path as the main path
+// (Start microphone ⇄ Stop, ready on arrival), a collapsed fallback holding
+// the recording upload and the two-note manual path, and one result bay.
+// Two plan specs share this instrument (mic-range-test owns the card;
+// upload-range-test owns the same primary action and result bay for the
+// recording path), so the roots are nested and both resolve to the same
+// button and bay. Detection runs in the visitor's browser (lib/pitch.ts).
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PaywallMoments } from "@/components/Paywall";
@@ -18,21 +18,26 @@ import {
   createSustainTracker,
   detectPitch,
   feedFrame,
-  resetSustain,
   analyseRecording,
   freqToMidi,
 } from "@/lib/pitch";
 import type { SustainTracker } from "@/lib/pitch";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { KeyboardStrip } from "./KeyboardStrip";
-import { RangeResult, type RangeAnswerData } from "./RangeResult";
+import { RangeResult } from "./RangeResult";
 
-const MAX_UPLOAD_BYTES = 20 * 1024 * 1024; // decodeAudioData lives in tab memory
+const MAX_UPLOAD_BYTES = 20 * 1024 * 1024;
 const MAX_UPLOAD_MB = "20";
 const MAX_LISTEN_MS = 30_000;
+const MIN_VOLUME = 0.008;
+const MIN_HOLD_MS = 220;
 
-type Mode = "mic" | "upload" | "manual";
 type Phase = "ready" | "listening" | "analysing" | "result" | "error";
+/** The kit's data-state vocabulary. */
+const specState = (phase: Phase): "idle" | "working" | "success" | "error" =>
+  phase === "ready" ? "idle" : phase === "listening" || phase === "analysing" ? "working" : phase === "result" ? "success" : "error";
+
+type ErrorScope = "mic" | "upload" | "manual";
 type ErrorCode =
   | "mic-unsupported"
   | "mic-denied"
@@ -42,544 +47,507 @@ type ErrorCode =
   | "no-notes"
   | "too-large"
   | "undecodable";
-
-type Live = { midi: number | null; hz: number | null; lowestMidi: number | null; highestMidi: number | null };
+type ToolError = { code: ErrorCode; msg: string; scope: ErrorScope };
+type Live = { midi: number | null; lowestMidi: number | null; highestMidi: number | null };
 
 type Props = {
   t: UiStrings;
   offer: PaywallOffer;
+  /** The result bay's section id; the voice-type page anchors its closing to #vt-tool. */
+  id?: string;
+  /** On the voice-type page the hedged type estimate leads the result. */
+  emphasis?: "voice-type";
 };
 
-const A4_OPTIONS = [440, 432, 442];
-
-export function RangeTestTool({ t, offer }: Props) {
-  const [mode, setMode] = useState<Mode>("mic");
+export function RangeTestTool({ t, offer, id, emphasis }: Props) {
   const [phase, setPhase] = useState<Phase>("ready");
-  const [error, setError] = useState<{ code: ErrorCode; msg: string; fix?: string } | null>(null);
-  const [file, setFile] = useState<File | null>(null);
-  const [lowRaw, setLowRaw] = useState("");
-  const [highRaw, setHighRaw] = useState("");
-  const [live, setLive] = useState<Live>({ midi: null, hz: null, lowestMidi: null, highestMidi: null });
+  const [uploadState, setUploadState] = useState<"idle" | "working" | "success" | "error">("idle");
+  const [fallbackOpen, setFallbackOpen] = useState(false);
+  const [live, setLive] = useState<Live>({ midi: null, lowestMidi: null, highestMidi: null });
   const [answer, setAnswer] = useState<RangeAnswer | null>(null);
   const [heldCount, setHeldCount] = useState<number | null>(null);
+  const [error, setError] = useState<ToolError | null>(null);
   const [capped, setCapped] = useState(false);
-  const [analysedSeconds, setAnalysedSeconds] = useState(0);
+  const [file, setFile] = useState<File | null>(null);
   const [progress, setProgress] = useState(0);
-  const [stage, setStage] = useState<"read" | "track">("read");
-  const [dragging, setDragging] = useState(false);
   const [a4, setA4] = useState(440);
+  const [manual, setManual] = useState({ low: "", high: "" });
+  const [clipUrl, setClipUrl] = useState<string | null>(null);
+  const [previewing, setPreviewing] = useState(false);
 
   const trackerRef = useRef<SustainTracker | null>(null);
-  const audioRef = useRef<{ ctx: AudioContext; stream: MediaStream; raf: number } | null>(null);
-  const startedAtRef = useRef(0);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const lowInputRef = useRef<HTMLInputElement>(null);
-  const highInputRef = useRef<HTMLInputElement>(null);
-
-  const stopMic = useCallback(() => {
-    const audio = audioRef.current;
-    if (audio) {
-      window.cancelAnimationFrame(audio.raf);
-      for (const track of audio.stream.getTracks()) track.stop();
-      void audio.ctx.close().catch(() => undefined);
-      audioRef.current = null;
-    }
-    const tracker = trackerRef.current;
-    if (!tracker || tracker.lowestMidi == null || tracker.highestMidi == null || tracker.heldCount === 0) {
-      setPhase("error");
-      setError({ code: "no-notes", msg: t.noNotesHeld });
-      return;
-    }
-    setAnswer(analyseRange(tracker.lowestMidi, tracker.highestMidi));
-    track("task_complete", { tool: "vocal-range-test", mode: "microphone" });
-    setHeldCount(tracker.heldCount);
-    setPhase("result");
-    setError(null);
-  }, [t]);
-
-  const startMic = useCallback(() => {
-    track("task_start", { tool: "vocal-range-test", mode: "microphone" });
-    setError(null);
-    if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
-      setPhase("error");
-      setError({ code: "mic-unsupported", msg: t.micUnsupported, fix: t.micDeniedFallback });
-      return;
-    }
-    navigator.mediaDevices
-      .getUserMedia({
-        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-      })
-      .then((stream) => {
-        const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        const ctx = new Ctx();
-        const analyser = ctx.createAnalyser();
-        analyser.fftSize = 2048;
-        void ctx.resume().catch(() => undefined);
-        ctx.createMediaStreamSource(stream).connect(analyser);
-        const buf = new Float32Array(analyser.fftSize);
-        const tracker = createSustainTracker();
-        trackerRef.current = tracker;
-        startedAtRef.current = performance.now();
-        setLive({ midi: null, hz: null, lowestMidi: null, highestMidi: null });
-        setPhase("listening");
-        const loop = () => {
-          if (audioRef.current === null) return;
-          analyser.getFloatTimeDomainData(buf);
-          const reading = detectPitch(buf, ctx.sampleRate);
-          feedFrame(tracker, reading, a4);
-          setLive({
-            midi: tracker.currentMidi,
-            hz: tracker.currentHz,
-            lowestMidi: tracker.lowestMidi,
-            highestMidi: tracker.highestMidi,
-          });
-          if (performance.now() - startedAtRef.current > MAX_LISTEN_MS) {
-            stopMic();
-            return;
-          }
-          audioRef.current.raf = window.requestAnimationFrame(loop);
-        };
-        audioRef.current = { ctx, stream, raf: window.requestAnimationFrame(loop) };
-      })
-      .catch(() => {
-        setPhase("error");
-        setError({ code: "mic-denied", msg: t.micDenied, fix: t.micDeniedFallback });
-      });
-  }, [a4, stopMic, t]);
+  const streamRef = useRef<MediaStream | null>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const analyserRef = useRef<AnalyserNode | null>(null);
+  const sourceRef = useRef<MediaStreamAudioSourceNode | null>(null);
+  const bufRef = useRef<Float32Array<ArrayBuffer> | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const timerRef = useRef<number | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const previewRef = useRef<HTMLAudioElement | null>(null);
+  const lowInputRef = useRef<HTMLInputElement | null>(null);
+  const highInputRef = useRef<HTMLInputElement | null>(null);
 
   const stopEverything = useCallback(() => {
-    const audio = audioRef.current;
-    if (audio) {
-      window.cancelAnimationFrame(audio.raf);
-      for (const track of audio.stream.getTracks()) track.stop();
-      void audio.ctx.close().catch(() => undefined);
-      audioRef.current = null;
-    }
+    if (rafRef.current != null) window.cancelAnimationFrame(rafRef.current);
+    rafRef.current = null;
+    if (timerRef.current != null) window.clearTimeout(timerRef.current);
+    timerRef.current = null;
+    if (streamRef.current) streamRef.current.getTracks().forEach((tr) => tr.stop());
+    streamRef.current = null;
+    if (sourceRef.current) sourceRef.current.disconnect();
+    sourceRef.current = null;
+    if (analyserRef.current) analyserRef.current.disconnect();
+    analyserRef.current = null;
+    if (audioCtxRef.current) void audioCtxRef.current.close();
+    audioCtxRef.current = null;
+    trackerRef.current = null;
   }, []);
 
-  useEffect(() => stopEverything, [stopEverything]);
+  useEffect(() => () => stopEverything(), [stopEverything]);
 
-  // Mode switches only set state. The teardown (stop the mic, reset the
-  // sustain tracker) runs in the effect below, after commit — never inside
-  // the event that changed the mode, so it cannot tear the tree down while
-  // a file-input change on the same event turn is still in flight (a
-  // remount mid-event clears input.files and loses the chosen recording).
-  const switchMode = (next: Mode) => {
-    if (next === mode) return;
-    setMode(next);
-    setPhase("ready");
-    setError(null);
-    setAnswer(null);
-    setHeldCount(null);
-    setLive({ midi: null, hz: null, lowestMidi: null, highestMidi: null });
-    setProgress(0);
+  const setToolError = (err: ToolError) => {
+    setError(err);
+    setPhase("error");
   };
 
-  useEffect(() => {
-    stopEverything();
-    if (trackerRef.current) resetSustain(trackerRef.current);
-  }, [mode, stopEverything]);
-
-  // A recording accepted while another mode is active moves the tool to
-  // upload mode after commit, so the chosen file is analysed, not dropped.
-  useEffect(() => {
-    if (file && mode !== "upload") setMode("upload");
-  }, [file, mode]);
-
-  const acceptFile = (candidate: File | null | undefined) => {
+  const startMic = async () => {
     setError(null);
-    if (!candidate) return;
-    if (candidate.size > MAX_UPLOAD_BYTES) {
-      setError({ code: "too-large", msg: formatMessage(t.uploadTooLarge, { limit: MAX_UPLOAD_MB }) });
+    setCapped(false);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      });
+      streamRef.current = stream;
+      const AudioCtx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const ctx = new AudioCtx();
+      audioCtxRef.current = ctx;
+      await ctx.resume();
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 2048;
+      analyserRef.current = analyser;
+      sourceRef.current = ctx.createMediaStreamSource(stream);
+      sourceRef.current.connect(analyser);
+      bufRef.current = new Float32Array(analyser.fftSize);
+      trackerRef.current = createSustainTracker();
+      setLive({ midi: null, lowestMidi: null, highestMidi: null });
+      setPhase("listening");
+      const started = performance.now();
+      const loop = () => {
+        const analyserNode = analyserRef.current;
+        const buf = bufRef.current;
+        const tr = trackerRef.current;
+        if (!analyserNode || !buf || !tr || !streamRef.current) return;
+        analyserNode.getFloatTimeDomainData(buf);
+        let rms = 0;
+        for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+        rms = Math.sqrt(rms / buf.length);
+        if (rms > MIN_VOLUME) {
+          const reading = detectPitch(buf, ctx.sampleRate);
+          if (reading) feedFrame(tr, reading, a4);
+        }
+        setLive({ midi: tr.currentMidi, lowestMidi: tr.lowestMidi, highestMidi: tr.highestMidi });
+        if (performance.now() - started > MAX_LISTEN_MS) {
+          stopMic();
+          return;
+        }
+        rafRef.current = window.requestAnimationFrame(loop);
+      };
+      rafRef.current = window.requestAnimationFrame(loop);
+    } catch (err) {
+      stopEverything();
+      const name = err instanceof DOMException ? err.name : "";
+      if (name === "NotFoundError" || name === "OverconstrainedError" || !navigator.mediaDevices?.getUserMedia) {
+        setToolError({ code: "mic-unsupported", msg: t.micUnsupported, scope: "mic" });
+      } else {
+        setToolError({ code: "mic-denied", msg: t.micDenied, scope: "mic" });
+      }
+      setFallbackOpen(true);
+    }
+  };
+
+  const stopMic = () => {
+    const tr = trackerRef.current;
+    stopEverything();
+    setPhase("analysing");
+    if (!tr || tr.lowestMidi == null || tr.highestMidi == null) {
+      setToolError({ code: "no-notes", msg: t.noNotesHeld, scope: "mic" });
+      return;
+    }
+    const lowMidi = Math.round(tr.lowestMidi);
+    const highMidi = Math.round(tr.highestMidi);
+    const result = analyseRange(lowMidi, highMidi);
+    setHeldCount(Math.max(1, Math.round(tr.heldCount / MIN_HOLD_MS)));
+    setAnswer(result);
+    setCapped(false);
+    setPhase("result");
+  };
+
+  const runUpload = async () => {
+    if (!file) return;
+    setError(null);
+    setCapped(false);
+    setUploadState("working");
+    setPhase("analysing");
+    setProgress(0);
+    try {
+      const result = await analyseRecording(file, {
+        a4,
+        maxSeconds: 120,
+        onProgress: (p) => {
+          setProgress(p);
+          if (p >= 0.999) setPhase("analysing");
+        },
+      });
+      if (result.lowestMidi == null || result.highestMidi == null) {
+        setToolError({ code: "no-notes", msg: t.noNotesHeld, scope: "upload" });
+        setUploadState("error");
+        return;
+      }
+      const analysed = analyseRange(Math.round(result.lowestMidi), Math.round(result.highestMidi));
+      setHeldCount(result.heldCount);
+      setAnswer(analysed);
+      setCapped(result.capped);
+      setPhase("result");
+      setUploadState("success");
+    } catch (err) {
+      setToolError({ code: "undecodable", msg: t.uploadUndecodable, scope: "upload" });
+      setUploadState("error");
+    }
+  };
+
+  const acceptFile = (f: File | null) => {
+    if (!f) return;
+    stopEverything();
+    if (f.size > MAX_UPLOAD_BYTES) {
+      setToolError({
+        code: "too-large",
+        msg: formatMessage(t.uploadTooLarge, { limit: MAX_UPLOAD_MB }),
+        scope: "upload",
+      });
+      setUploadState("error");
       setFile(null);
       return;
     }
-    setFile(candidate);
+    setError(null);
+    setAnswer(null);
+    setHeldCount(null);
+    setCapped(false);
+    setPhase("ready");
+    setUploadState("idle");
+    setLive({ midi: null, lowestMidi: null, highestMidi: null });
+    setFile(f);
+    if (clipUrl) URL.revokeObjectURL(clipUrl);
+    setClipUrl(URL.createObjectURL(f));
+    setPreviewing(false);
   };
 
-  const runUpload = useCallback(() => {
-    if (!file) return;
-    track("task_start", { tool: "vocal-range-test", mode: "upload" });
-    setError(null);
-    setPhase("analysing");
-    setStage("read");
-    setProgress(0);
-    const tracker = createSustainTracker();
-    trackerRef.current = tracker;
-    analyseRecording(file, {
-      a4,
-      maxSeconds: 120,
-      onProgress: (fraction, nextStage) => {
-        setProgress(fraction);
-        setStage(nextStage);
-      },
-    })
-      .then((result) => {
-        if (result.lowestMidi == null || result.highestMidi == null || result.heldCount === 0) {
-          setPhase("error");
-          setError({ code: "no-notes", msg: t.noNotesHeld });
-          return;
-        }
-        setCapped(result.capped);
-        setAnalysedSeconds(result.secondsAnalysed);
-        setAnswer(analyseRange(result.lowestMidi, result.highestMidi));
-        track("task_complete", { tool: "vocal-range-test", mode: "upload" });
-        setHeldCount(result.heldCount);
-        setPhase("result");
-      })
-      .catch(() => {
-        setPhase("error");
-        setError({ code: "undecodable", msg: t.uploadUndecodable });
+  const computeManual = () => {
+    const low = parseNote(lowInputRef.current?.value ?? "");
+    const high = parseNote(highInputRef.current?.value ?? "");
+    if (low == null || high == null) {
+      setToolError({
+        code: "not-a-note",
+        msg: formatMessage(t.errorNotANote, { raw: (low == null ? manual.low : manual.high) || "—" }),
+        scope: "manual",
       });
-  }, [a4, file, t]);
-
-  const computeManual = useCallback(() => {
-    track("task_start", { tool: "vocal-range-test", mode: "manual" });
-    const loRaw = lowRaw.trim();
-    const hiRaw = highRaw.trim();
-    const lo = parseNote(loRaw);
-    const hi = parseNote(hiRaw);
-    if (!loRaw) {
-      setPhase("error");
-      setError({ code: "enter-both", msg: t.enterBothNotes });
-      lowInputRef.current?.focus();
+      (low == null ? lowInputRef : highInputRef).current?.focus();
       return;
     }
-    if (lo == null) {
-      setPhase("error");
-      setError({ code: "not-a-note", msg: formatMessage(t.errorNotANote, { raw: loRaw }) });
-      lowInputRef.current?.focus();
+    if (low >= high) {
+      setToolError({ code: "inverted", msg: t.errorInverted, scope: "manual" });
       return;
     }
-    if (!hiRaw) {
-      setPhase("error");
-      setError({ code: "enter-both", msg: t.enterBothNotes });
-      highInputRef.current?.focus();
-      return;
-    }
-    if (hi == null) {
-      setPhase("error");
-      setError({ code: "not-a-note", msg: formatMessage(t.errorNotANote, { raw: hiRaw }) });
-      highInputRef.current?.focus();
-      return;
-    }
-    if (hi <= lo) {
-      setPhase("error");
-      setError({ code: "inverted", msg: t.errorInverted });
-      highInputRef.current?.focus();
-      return;
-    }
-    setAnswer(analyseRange(lo, hi));
-    track("task_complete", { tool: "vocal-range-test", mode: "manual" });
-    setHeldCount(null);
     setError(null);
-    setPhase("result");
-  }, [highRaw, lowRaw, t]);
+    setUploadState("idle");
+    setPhase("analysing");
+    setProgress(0.5);
+    window.setTimeout(() => {
+      const result = analyseRange(low, high);
+      setHeldCount(null);
+      setAnswer(result);
+      setCapped(false);
+      setPhase("result");
+    }, 250);
+  };
 
-  const retest = useCallback(() => {
+  const retest = () => {
+    stopEverything();
     setAnswer(null);
     setHeldCount(null);
     setError(null);
-    setLive({ midi: null, hz: null, lowestMidi: null, highestMidi: null });
-    setProgress(0);
     setCapped(false);
-    if (trackerRef.current) resetSustain(trackerRef.current);
+    setLive({ midi: null, lowestMidi: null, highestMidi: null });
+    setUploadState("idle");
+    setFile(null);
+    if (clipUrl) URL.revokeObjectURL(clipUrl);
+    setClipUrl(null);
+    setPreviewing(false);
     setPhase("ready");
-  }, []);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
 
-  const manualReady = parseNote(lowRaw.trim()) != null && parseNote(highRaw.trim()) != null;
-  const manualTouched = lowRaw.trim() !== "" || highRaw.trim() !== "";
-  const notesState = manualReady ? "full" : "partial";
-  // P17: typed notes are input the tool can read, so the button stays pressable and the
-  // press answers with the precise error; only an untouched form waits (aria-disabled).
-  const notReady = (mode === "upload" && !file) || (mode === "manual" && !manualTouched);
-  const busy = phase === "analysing";
-  const primaryPressed = () => {
-    if (phase === "result") {
-      retest();
+  const togglePreview = () => {
+    const el = previewRef.current;
+    if (!el) return;
+    if (previewing) {
+      el.pause();
+      setPreviewing(false);
       return;
     }
+    void el
+      .play()
+      .then(() => setPreviewing(true))
+      .catch(() => setPreviewing(false));
+  };
+
+  const busy = phase === "analysing";
+  const primaryLabel =
+    busy
+      ? t.analysingButton
+      : phase === "listening"
+        ? t.stopMic
+        : phase === "result"
+          ? t.testAgain
+          : file
+            ? t.analyseRecording
+            : t.startMic;
+
+  const primaryPressed = () => {
+    if (busy) return;
     if (phase === "listening") {
       stopMic();
       return;
     }
-    if (busy) return;
-    if (mode === "mic") startMic();
-    else if (mode === "upload") {
-      if (!file) fileInputRef.current?.click();
-      else runUpload();
-    } else if (mode === "manual") computeManual();
+    if (phase === "result") {
+      retest();
+      return;
+    }
+    if (file) {
+      runUpload();
+      return;
+    }
+    void startMic();
   };
 
-  const resultSummary = answer
-    ? `${answer.lowName} – ${answer.highName} · ${answer.spanSemitones} · ${answer.voiceType}`
-    : undefined;
+  const manualTouched =
+    parseNote(manual.low) != null && parseNote(manual.high) != null;
+
+  const keyboard = (
+    <KeyboardStrip
+      low={answer?.lowMidi ?? null}
+      high={answer?.highMidi ?? null}
+      comfortLow={answer ? parseNote(answer.comfortLowName) : null}
+      comfortHigh={answer ? parseNote(answer.comfortHighName) : null}
+      liveNote={phase === "listening" ? live.midi : null}
+      showLive={phase === "listening"}
+    />
+  );
 
   return (
     <PaywallMoments>
-          <section
-        id="tool"
-        className="vt-stage"
-        data-capability="vocal-range-test"
-        data-operation="vocal-range-test"
-        data-mode={mode}
-        data-state={phase}
-        data-hasfile={file ? "yes" : "no"}
-        data-notes={mode === "manual" ? notesState : undefined}
-        data-error-code={error?.code}
-        aria-label={t.toolAriaLabel}
-      >
-        <div className="vt-head">
-          <KeyboardStrip
-            low={phase === "listening" ? live.lowestMidi : answer?.lowMidi ?? null}
-            high={phase === "listening" ? live.highestMidi : answer?.highMidi ?? null}
-            comfortLow={answer ? parseNote(answer.comfortLowName) : null}
-            comfortHigh={answer ? parseNote(answer.comfortHighName) : null}
-            liveNote={live.midi}
-            showLive={phase === "listening"}
-          />
-        </div>
-        <div className="vt-body">
-          <div className="vt-part">
-            <div className="mode-field">
-              <label className="control-label" htmlFor="mode">
-                {t.testWithLabel}
-              </label>
-              <select
-                id="mode"
-                className="field-select"
-                data-tool-input="mode"
-                value={mode}
-                onChange={(event) => switchMode(event.target.value as Mode)}
+      <section id={id ?? "tool"} className="vt-stage" data-instrument aria-label={t.toolAriaLabel}>
+        <div className="vt-head">{keyboard}</div>
+        <p className="tool-hint">{t.micInstruct}</p>
+        <section
+          className="spec-root"
+          data-capability="mic-range-test"
+          data-operation="tool-spec"
+          data-state={specState(phase)}
+          data-mode={file ? "upload" : "mic"}
+          data-error={error && error.scope !== "upload" ? error.code : undefined}
+        >
+          <div
+            className="spec-inner"
+            data-capability="upload-range-test"
+            data-operation="tool-spec"
+            data-state={uploadState}
+            data-error={error?.scope === "upload" ? error.code : undefined}
+          >
+            <div className="capability-actions">
+              <button
+                id="start"
+                type="button"
+                className="tool-primary primary"
+                data-jtbd-action
+                aria-disabled={busy || undefined}
+                onClick={primaryPressed}
               >
-                <option value="mic">{t.modeMic}</option>
-                <option value="upload">{t.modeUpload}</option>
-                <option value="manual">{t.modeManual}</option>
-              </select>
+                {primaryLabel}
+              </button>
+              {phase === "listening" ? (
+                <p className="readout" aria-live="polite">
+                  {t.listeningLine}{" "}
+                  {live.midi != null
+                    ? formatMessage(t.liveNowNoHz, { note: noteName(Math.round(live.midi)) })
+                    : t.liveNothingYet}
+                  {live.lowestMidi != null ? ` ${formatMessage(t.liveLowest, { note: noteName(Math.round(live.lowestMidi)) })}` : ""}
+                  {live.highestMidi != null ? ` ${formatMessage(t.liveHighest, { note: noteName(Math.round(live.highestMidi)) })}` : ""}
+                </p>
+              ) : null}
             </div>
-
-            {mode === "mic" ? (
-              <p className="mic-instruct">{phase === "listening" ? t.listeningLine : t.micInstruct}</p>
+            {error && error.scope !== "upload" ? (
+              <div className="alert error" role="alert" data-error-code={error.code}>
+                <p className="title">{error.msg}</p>
+              </div>
             ) : null}
-
-            {mode === "upload" ? (
-              <div>
+            <details
+              className="fallback"
+              open={fallbackOpen}
+              onToggle={(e) => setFallbackOpen((e.target as HTMLDetailsElement).open)}
+            >
+              <summary>{t.fallbackSummary}</summary>
+              <div className="fallback-body">
                 <div
-                  className={`dropzone${dragging ? " dragover" : ""}`}
+                  id="drop"
+                  className="dropzone"
                   onClick={() => fileInputRef.current?.click()}
-                  onDragOver={(event) => {
-                    event.preventDefault();
-                    setDragging(true);
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    e.currentTarget.setAttribute("data-over", "");
                   }}
-                  onDragLeave={() => setDragging(false)}
-                  onDrop={(event) => {
-                    event.preventDefault();
-                    setDragging(false);
-                    acceptFile(event.dataTransfer.files?.[0]);
+                  onDragLeave={(e) => e.currentTarget.removeAttribute("data-over")}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    e.currentTarget.removeAttribute("data-over");
+                    acceptFile(e.dataTransfer.files?.[0] ?? null);
                   }}
                 >
-                  <p className="drop-file">{file ? file.name : t.uploadHeading}</p>
-                  <p className="drop-hint">
-                    {formatMessage(t.uploadHint, { limit: MAX_UPLOAD_MB })}
-                  </p>
+                  <p className="drop-file">{file ? file.name : t.dropFormats}</p>
                   <button
+                    id="pick"
                     type="button"
-                    className="btn-secondary"
-                    onClick={(event) => {
-                      event.stopPropagation();
+                    className="quiet-link"
+                    onClick={(e) => {
+                      e.stopPropagation();
                       fileInputRef.current?.click();
                     }}
                   >
                     {t.chooseRecording}
                   </button>
-                </div>
-              </div>
-            ) : null}
-
-            {mode === "manual" ? (
-              <fieldset className="note-row">
-                <legend className="visually-hidden">{t.manualHeading}</legend>
-                <div className="note-field">
-                  <label htmlFor="lowest-note">{t.lowestNoteLabel}</label>
                   <input
-                    ref={lowInputRef}
-                    id="lowest-note"
-                    type="text"
-                    data-tool-input="lowest-note"
-                    value={lowRaw}
-                    autoComplete="off"
-                    placeholder={t.placeholderLow}
-                    onChange={(event) => {
-                      setLowRaw(event.target.value);
-                      setError(null);
-                      if (phase === "error") setPhase("ready");
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter") {
-                        event.preventDefault();
-                        computeManual();
-                      }
-                    }}
+                    ref={fileInputRef}
+                    id="recording"
+                    type="file"
+                    data-tool-input="recording"
+                    className="visually-hidden"
+                    accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac"
+                    onChange={(e) => acceptFile(e.target.files?.[0] ?? null)}
                   />
                 </div>
-                <div className="note-field">
-                  <label htmlFor="highest-note">{t.highestNoteLabel}</label>
-                  <input
-                    ref={highInputRef}
-                    id="highest-note"
-                    type="text"
-                    data-tool-input="highest-note"
-                    value={highRaw}
-                    autoComplete="off"
-                    placeholder={t.placeholderHigh}
-                    onChange={(event) => {
-                      setHighRaw(event.target.value);
-                      setError(null);
-                      if (phase === "error") setPhase("ready");
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter") {
-                        event.preventDefault();
-                        computeManual();
-                      }
-                    }}
-                  />
-                </div>
-              </fieldset>
-            ) : null}
-
-            {/* One file input for the tool's whole life: never unmounted or
-                reset by a mode change, so a chosen recording survives in
-                input.files and in state (setFile) until analysis reads it. */}
-            <input
-              ref={fileInputRef}
-              id="recording"
-              type="file"
-              accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.webm"
-              className="visually-hidden"
-              onChange={(event) => acceptFile(event.target.files?.[0])}
-            />
-            <div className="capability-actions">
-              <button
-                type="button"
-                className="tool-primary primary"
-                aria-disabled={notReady || busy || undefined}
-                onClick={primaryPressed}
-              >
-                <span className="lbl lbl-mic-start">{t.startMic}</span>
-                <span className="lbl lbl-mic-stop">{t.stopMic}</span>
-                <span className="lbl lbl-up-notready">{t.analyseNotReady}</span>
-                <span className="lbl lbl-up-ready">{t.analyseRecording}</span>
-                <span className="lbl lbl-up-working">{t.analysingButton}</span>
-                <span className="lbl lbl-man-notready">{t.enterBothNotes}</span>
-                <span className="lbl lbl-man-ready">{t.computeRange}</span>
-                <span className="lbl lbl-again">{t.testAgain}</span>
-              </button>
-            </div>
-            <p className="privacy-line">{t.toolPrivacyLine}</p>
-
-            {error ? (
-              <div className="alert error" role="alert" data-error-code={error.code}>
-                <p className="title">{error.msg}</p>
-                {error.fix ? <p>{error.fix}</p> : null}
-                {error.code === "mic-denied" || error.code === "mic-unsupported" ? (
-                  <p className="alert-links">
-                    <button type="button" className="quiet-link" onClick={() => switchMode("upload")}>
-                      {t.uploadHeading}
-                    </button>
-                    <button type="button" className="quiet-link" onClick={() => switchMode("manual")}>
-                      {t.manualHeading}
-                    </button>
-                  </p>
+                {error?.scope === "upload" ? (
+                  <div className="alert error" role="alert" data-error-code={error.code}>
+                    <p className="title">{error.msg}</p>
+                  </div>
                 ) : null}
-              </div>
-            ) : null}
-
-            <details className="more">
-              <summary>{t.moreOptions}</summary>
-              <div className="more-body">
-                <div className="note-field">
-                  <label htmlFor="a4">{t.tuningLabel}</label>
-                  <select
-                    id="a4"
-                    className="field-select"
-                    value={a4}
-                    onChange={(event) => {
-                      const next = Number(event.target.value);
-                      setA4(next);
-                      if (audioRef.current === null && trackerRef.current) resetSustain(trackerRef.current);
-                    }}
+                {file ? (
+                  <div className="clip-preview">
+                    <button
+                      id="preview"
+                      type="button"
+                      className="quiet-link"
+                      onClick={togglePreview}
+                      aria-label={previewing ? t.pauseClip : t.playClip}
+                    >
+                      {previewing ? t.pauseClip : t.playClip}
+                    </button>
+                    <audio
+                      ref={previewRef}
+                      src={clipUrl ?? undefined}
+                      onEnded={() => setPreviewing(false)}
+                      preload="none"
+                    />
+                  </div>
+                ) : null}
+                <fieldset className="manual-row">
+                  <legend className="visually-hidden">{t.manualHeading}</legend>
+                  <div className="manual-fields">
+                    <div className="note-field">
+                      <label htmlFor="low">{t.lowestNoteLabel}</label>
+                      <input
+                        ref={lowInputRef}
+                        id="low"
+                        type="text"
+                        data-tool-input="low"
+                        autoComplete="off"
+                        placeholder="e.g. G2"
+                        value={manual.low}
+                        onChange={(e) => {
+                          setManual((m) => ({ ...m, low: e.target.value }));
+                          setError((cur) => (cur?.scope === "manual" ? null : cur));
+                        }}
+                      />
+                    </div>
+                    <div className="note-field">
+                      <label htmlFor="high">{t.highestNoteLabel}</label>
+                      <input
+                        ref={highInputRef}
+                        id="high"
+                        type="text"
+                        data-tool-input="high"
+                        autoComplete="off"
+                        placeholder="e.g. C5"
+                        value={manual.high}
+                        onChange={(e) => {
+                          setManual((m) => ({ ...m, high: e.target.value }));
+                          setError((cur) => (cur?.scope === "manual" ? null : cur));
+                        }}
+                      />
+                    </div>
+                  </div>
+                  <button
+                    id="compute"
+                    type="button"
+                    className="tool-primary primary small"
+                    aria-disabled={!manualTouched || undefined}
+                    onClick={computeManual}
                   >
-                    {A4_OPTIONS.map((hz) => (
-                      <option key={hz} value={hz}>
-                        A4 = {hz} Hz
-                      </option>
-                    ))}
+                    {manualTouched ? t.computeRange : t.enterBothNotes}
+                  </button>
+                  {error?.scope === "manual" ? (
+                    <div className="alert error" role="alert" data-error-code={error.code}>
+                      <p className="title">{error.msg}</p>
+                    </div>
+                  ) : null}
+                </fieldset>
+                <div className="note-field tuning-field">
+                  <label htmlFor="a4">{t.tuningLabel}</label>
+                  <select id="a4" value={a4} onChange={(e) => setA4(Number(e.target.value))}>
+                    <option value="440">{t.tuning440}</option>
+                    <option value="432">{t.tuning432}</option>
+                    <option value="442">{t.tuning442}</option>
                   </select>
                 </div>
               </div>
             </details>
-          </div>
-
-          <div className="vt-part result-side" aria-live="polite">
-            {phase === "listening" ? (
-              <div className="live-panel">
-                <p className="live-status">{t.listeningLine}</p>
-                <p className="live-note">
-                  {live.midi != null && live.hz != null
-                    ? formatMessage(t.liveNow, {
-                        note: noteName(Math.round(live.midi)),
-                        hz: Math.round(live.hz),
-                      })
-                    : t.liveNothingYet}
-                </p>
-                <p className="live-bound">
-                  {live.lowestMidi != null
-                    ? formatMessage(t.liveLowest, { note: noteName(Math.round(live.lowestMidi)) })
-                    : formatMessage(t.liveLowest, { note: "—" })}
-                </p>
-                <p className="live-bound">
-                  {live.highestMidi != null
-                    ? formatMessage(t.liveHighest, { note: noteName(Math.round(live.highestMidi)) })
-                    : formatMessage(t.liveHighest, { note: "—" })}
-                </p>
-                <KeyboardStrip
-                  low={live.lowestMidi}
-                  high={live.highestMidi}
-                  liveNote={live.midi}
-                  showLive
-                />
-              </div>
-            ) : null}
-
-            {phase === "analysing" ? (
-              <div
-                className="progress-line"
-                role="progressbar"
-                aria-valuenow={Math.round(progress * 100)}
-                aria-valuemin={0}
-                aria-valuemax={100}
-              >
-                <p>{file ? formatMessage(t.analysing, { name: file.name }) : t.analysingButton}</p>
-                <div className="progress-track">
-                  <div className="progress-fill" style={{ width: `${Math.max(4, Math.round(progress * 100))}%` }} />
+            {busy || (phase === "result" && answer) ? (
+              <div className="ss-result">
+                <h2 className="result-bay-label">{t.resultBayLabel}</h2>
+                <div className="result-bay result-arrive" data-tool-output aria-live="polite">
+                  {busy ? (
+                    <div className="progress-line">
+                      <span>{progress > 0 && progress < 1 ? formatMessage(t.analysingProgress, { pct: Math.round(progress * 100) }) : t.stageTrack}</span>
+                      <div
+                        className="progress-track"
+                        role="progressbar"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={Math.round((progress > 0 && progress < 1 ? progress : 0.35) * 100)}
+                      >
+                        <div className="progress-fill" style={{ width: `${Math.round((progress > 0 && progress < 1 ? progress : 0.35) * 100)}%` }} />
+                      </div>
+                    </div>
+                  ) : phase === "result" && answer ? (
+                    <>
+                      <RangeResult answer={answer} heldCount={heldCount} t={t} offer={offer} emphasis={emphasis} />
+                      {capped ? <p className="vt-line">{formatMessage(t.cappedNote, { limit: 120 })}</p> : null}
+                    </>
+                  ) : null}
                 </div>
-                <p className="stage-line">{stage === "read" ? t.stageRead : t.stageTrack}</p>
               </div>
             ) : null}
-
-            {phase === "result" && answer ? (
-              <>
-                <RangeResult answer={answer} heldCount={heldCount} t={t} offer={offer} />
-                {capped ? (
-                  <p className="vt-line">
-                    {formatMessage(t.uploadCapped, { analysed: Math.round(analysedSeconds) })}
-                  </p>
-                ) : null}
-              </>
-            ) : null}
           </div>
-        </div>
+        </section>
       </section>
     </PaywallMoments>
   );

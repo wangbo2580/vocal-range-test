@@ -34,11 +34,12 @@ type Props = {
   heldCount: number | null;
   t: UiStrings;
   offer: PaywallOffer;
+  /** On the voice-type page the hedged type estimate leads the result, ahead of the figures. */
+  emphasis?: "voice-type";
 };
 
-export function RangeResult({ answer, heldCount, t, offer }: Props) {
+export function RangeResult({ answer, heldCount, t, offer, emphasis }: Props) {
   const [compare, setCompare] = useState(false);
-  const summary = `${answer.lowName} – ${answer.highName} · ${answer.spanSemitones} · ${answer.voiceType}`;
   const comfortLow = parseNote(answer.comfortLowName);
   const comfortHigh = parseNote(answer.comfortHighName);
 
@@ -61,9 +62,15 @@ export function RangeResult({ answer, heldCount, t, offer }: Props) {
     return t.compareOutside;
   };
 
+  const typeLine = (
+    <p className={emphasis === "voice-type" ? "vt-line vt-line-lead" : "vt-line"}>
+      {formatMessage(t.voiceTypeLine, { type: answer.voiceType })}
+    </p>
+  );
+
   return (
-    <div className="result-bay result-arrive" data-tool-output={summary}>
-      <p className="result-label">{t.resultHeading}</p>
+    <div className="result-body">
+      {emphasis === "voice-type" ? typeLine : null}
       <div className="result-figures">
         <div className="result-cell">
           <span className="k">{t.lowestNoteLabel}</span>
@@ -77,7 +84,7 @@ export function RangeResult({ answer, heldCount, t, offer }: Props) {
       <p className="range-sub">
         {t.spanLabel}: {answer.spanSemitones} · {answer.spanOctaves}
       </p>
-      <p className="vt-line">{formatMessage(t.voiceTypeLine, { type: answer.voiceType })}</p>
+      {emphasis !== "voice-type" ? typeLine : null}
       <p className="vt-line">
         {t.comfortLabel}: <strong>{answer.comfortLowName} – {answer.comfortHighName}</strong> ({t.comfortSuffix}).
       </p>

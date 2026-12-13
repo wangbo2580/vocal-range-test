@@ -10,6 +10,7 @@
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { AccountArea } from "@/components/AccountArea";
+import { SiteEvents } from "@/components/SiteEvents";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 
@@ -83,6 +84,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
   const groups = (config.footerGroups ?? []) as FooterGroup[];
   return (
     <footer className="site-footer">
+      <SiteEvents />
       <div className="ss-container">
         <nav className="groups" aria-label="Footer">
           {groups.map((g) => (

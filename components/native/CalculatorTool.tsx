@@ -12,7 +12,7 @@ type Props = { t: ReturnType<typeof uiStringsFor>; offer: PaywallOffer; id?: str
 
 /** The two-note calculator: type the lowest and highest note, read the same range card the mic test gives. */
 export function CalculatorTool({ t, offer, id }: Props) {
-  const [low, setLow] = useState("C3");
+  const [low, setLow] = useState("A2");
   const [high, setHigh] = useState("G4");
   const [answer, setAnswer] = useState<RangeAnswer | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -34,14 +34,15 @@ export function CalculatorTool({ t, offer, id }: Props) {
       else document.getElementById("calc-highest-note")?.focus();
       return;
     }
-    track("task_start", { tool: "vocal-range-calculator" });
+    track("task_start", { tool: "note-range-calculator" });
     const out = computeFromNotes(low, high);
     if (out.ok) {
       setAnswer(out.answer);
-      track("task_complete", { tool: "vocal-range-calculator" });
+      track("task_complete", { tool: "note-range-calculator" });
       setError(null);
     } else {
       setAnswer(null);
+      track("task_error", { tool: "note-range-calculator", reason: out.error });
       setError(out.error === "inverted" ? t.errorInverted : formatMessage(t.errorNotANote, { raw: out.badRaw ?? "" }));
     }
   }
@@ -50,8 +51,8 @@ export function CalculatorTool({ t, offer, id }: Props) {
     <section
       className="calc-tool"
       id={id}
-      data-capability="vocal-range-calculator"
-      data-operation="vocal-range-calculator"
+      data-capability="note-range-calculator"
+      data-operation="tool-spec"
       data-state={answer ? "result" : error ? "error" : "idle"}
       aria-label={t.calcAria}
     >
@@ -64,7 +65,7 @@ export function CalculatorTool({ t, offer, id }: Props) {
               <input
                 id="calc-lowest-note"
                 className="field-input"
-                data-tool-input="lowest-note"
+                data-tool-input="low"
                 type="text"
                 inputMode="text"
                 autoComplete="off"
@@ -78,7 +79,7 @@ export function CalculatorTool({ t, offer, id }: Props) {
               <input
                 id="calc-highest-note"
                 className="field-input"
-                data-tool-input="highest-note"
+                data-tool-input="high"
                 type="text"
                 inputMode="text"
                 autoComplete="off"

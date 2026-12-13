@@ -41,6 +41,15 @@ export function Faq({ faq }: { faq: readonly { question: string; answer: string 
 
 /** A frozen copy table, scrolling inside its own frame on a phone; the checked date stated once beside it. */
 export function ContentTable({ table }: { table: AnyTable }) {
+  const sourceUrl = table.rows.map((r) => r.sourceUrl).find(Boolean);
+  const sourceHost = (() => {
+    if (!sourceUrl) return null;
+    try {
+      return new URL(sourceUrl).hostname;
+    } catch {
+      return null;
+    }
+  })();
   return (
     <figure className="pg-table">
       <div className="ss-scroll">
@@ -78,8 +87,16 @@ export function ContentTable({ table }: { table: AnyTable }) {
       </div>
       {table.lastCheckedAt && !table.columns.includes("Checked") ? (
         <figcaption className="pg-table-note">
-          Checked against the linked source,{" "}
-          <time dateTime={table.lastCheckedAt}>{formatDate(table.lastCheckedAt)}</time>.
+          {sourceUrl && sourceHost ? (
+            <>
+              Checked against <a href={sourceUrl} rel="noopener">{sourceHost}</a>,{" "}
+              <time dateTime={table.lastCheckedAt}>{formatDate(table.lastCheckedAt)}</time>.
+            </>
+          ) : (
+            <>
+              Checked <time dateTime={table.lastCheckedAt}>{formatDate(table.lastCheckedAt)}</time>.
+            </>
+          )}
         </figcaption>
       ) : null}
     </figure>

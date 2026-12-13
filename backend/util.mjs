@@ -40,6 +40,19 @@ export function visitorKey(request) {
   return request.headers.get("CF-Connecting-IP") ?? "unknown";
 }
 
+// A visitor's click on a link or button arrives as a top-level navigation
+// (Sec-Fetch-Mode: navigate, or Accept: text/html). Every other caller — a
+// page's fetch(), a script, an uptime or smoke probe — cannot follow
+// redirects, so the redirecting routes (sign-in, checkout, portal, return)
+// answer it with JSON instead of a 302: the contract's signed-out caller gets
+// its 401 there, and a caller that probes the API never chases a redirect.
+export function isNavigation(request) {
+  const mode = request.headers.get("Sec-Fetch-Mode");
+  if (mode) return mode === "navigate";
+  const accepts = request.headers.get("Accept") ?? "";
+  return accepts.includes("text/html");
+}
+
 export function cookieValue(request, name) {
   const header = request.headers.get("Cookie") ?? "";
   for (const part of header.split(";")) {

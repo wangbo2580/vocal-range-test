@@ -28,12 +28,14 @@ export function LegalDoc({ content, config }: Props) {
             </p>
           ) : null}
         </div>
-        <SectionList sections={body} />
-        {faq.length || faqSection ? (
-          <Section id="faq" title={faqSection?.title ?? t.faqTitle} lead={faqSection?.body ? <Rich inline text={faqSection.body} /> : undefined}>
-            {faq.length ? <Faq faq={faq} /> : null}
-          </Section>
-        ) : null}
+        <article>
+          <SectionList sections={body} />
+          {faq.length || faqSection ? (
+            <Section id="faq" title={faqSection?.title ?? t.faqTitle} lead={faqSection?.body ? <Rich inline text={faqSection.body} /> : undefined}>
+              {faq.length ? <Faq faq={faq} /> : null}
+            </Section>
+          ) : null}
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

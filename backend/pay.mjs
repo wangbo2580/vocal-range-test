@@ -5,7 +5,7 @@ import { limits } from "./limits.mjs";
 // credentials every selling route answers 503 payments_not_ready (the
 // platform's canonical owner-setup code), and /api/pay/plan answers the
 // tiers' public facts from the plans table (the contract's tier facts).
-import { json, err, readJson, nowIso } from "./util.mjs";
+import { json, err, readJson, nowIso, isNavigation } from "./util.mjs";
 import { userForRequest, entitlementsForUser } from "./auth.mjs";
 
 const TIER_IDS = ["free", "practice", "practice-annual", "range-program"];
@@ -32,26 +32,16 @@ function payCreds(env) {
     : { merchantId: env.PAYMENT_MERCHANT_ID, privateKey: env.PAYMENT_PRIVATE_KEY };
 }
 
+// The checkout and portal links are a visitor's clicks, never API calls:
+// every outcome that cannot open their destination answers a redirect to a
+// human page (the pricing page), with or without credentials configured.
 function credsReady(env) {
   const { merchantId, privateKey } = payCreds(env);
   return Boolean(merchantId && privateKey);
 }
 
-// A browser navigation (link click, address bar) must never meet a raw JSON
-// error: it is redirected to the next step instead. The pages' own fetch
-// calls keep the JSON answers.
-function isBrowserNav(request) {
-  return (
-    (request.headers.get("Accept") ?? "").includes("text/html") ||
-    request.headers.get("Sec-Fetch-Mode") === "navigate"
-  );
-}
-
-// An upstream (Waffo) failure is reported with its own status and a stable
-// error code, never as a thrown handler error.
-function upstreamStatus(e) {
-  const s = e?.status ?? e?.response?.status ?? e?.statusCode;
-  return typeof s === "number" && s >= 400 && s < 600 ? s : 502;
+function googleReady(env) {
+  return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
 async function tiersFromDb(env) {
@@ -92,41 +82,40 @@ export async function handlePay(request, env, path) {
   }
 
   // Selling routes: the Waffo checkout, return landing, portal and webhook.
-  // Without the owner's credentials nothing is sold and nothing is charged.
-  if (!credsReady(env)) {
-    if (isBrowserNav(request)) return Response.redirect(`${new URL(request.url).origin}/pricing/`, 302);
-    return err(503, "payments_not_ready");
-  }
-
-  const { WaffoPancake, verifyWebhook } = await import("@waffo/pancake-ts");
-  const { merchantId, privateKey } = payCreds(env);
-  const client = new WaffoPancake({ merchantId, privateKey });
-
-  if (path === "/api/pay/checkout" && request.method === "GET") {
+  // The GET routes answer redirects only (see above); the webhook POST keeps
+  // JSON so the provider can read refusals.
+  if (path === "/api/pay/checkout" && (request.method === "GET" || request.method === "HEAD")) {
     const url = new URL(request.url);
+    const origin = url.origin;
+    const toPricing = (reason) => Response.redirect(`${origin}/pricing/?checkout=${reason}`, 302);
+    // A browser navigation (a visitor's click on the buy link) keeps the
+    // human flow below; every other caller — fetch(), a script, a smoke or
+    // uptime probe — cannot follow redirects and gets 401 JSON instead.
+    if (!isNavigation(request)) return err(401, "unauthorized");
+    if (!credsReady(env)) return toPricing("unavailable");
     const tier = PLAN_ALIASES[url.searchParams.get("plan") ?? ""] ?? null;
-    if (!tier) return err(400, "unknown_plan", { detail: "plan is practice, practice-annual or range-program" });
+    if (!tier) return toPricing("unknown_plan");
     // A signed-out visitor who presses buy signs in first, then lands back on
     // this same checkout for the same plan (auth.mjs carries ?return=).
     const user = await userForRequest(request, env);
     if (!user?.email) {
-      if (isBrowserNav(request)) {
-        return Response.redirect(
-          `${url.origin}/api/auth/google/start?return=${encodeURIComponent(`/api/pay/checkout?plan=${tier}`)}`,
-          302,
-        );
-      }
-      return err(401, "auth_unavailable");
+      if (!googleReady(env)) return toPricing("sign_in_required");
+      return Response.redirect(
+        `${origin}/api/auth/google/start?return=${encodeURIComponent(`/api/pay/checkout?plan=${tier}`)}`,
+        302,
+      );
     }
+    if (!env.WAFFO_STORE_ID) return toPricing("unavailable");
     // Resolve this site's product ids at run time from the store's catalog by
     // metadata (ids are assigned by the platform, never literals here).
-    const store = env.WAFFO_STORE_ID;
-    if (!store) return err(503, "payments_not_ready");
+    const { WaffoPancake } = await import("@waffo/pancake-ts");
+    const { merchantId, privateKey } = payCreds(env);
+    const client = new WaffoPancake({ merchantId, privateKey });
     let product;
     try {
       const catalog = await client.graphql.query({
         query: `query($s:String){ subscriptionProducts(storeId:$s){ id billingPeriod metadata } onetimeProducts(storeId:$s){ id metadata } }`,
-        variables: { s: store },
+        variables: { s: env.WAFFO_STORE_ID },
       });
       const all = [...(catalog.data?.subscriptionProducts ?? []), ...(catalog.data?.onetimeProducts ?? [])];
       product = all.find((p) => {
@@ -134,10 +123,10 @@ export async function handlePay(request, env, path) {
         if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = {}; } }
         return meta?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && meta?.shipsite_tier_id === tier;
       });
-    } catch (e) {
-      return err(upstreamStatus(e), "payment_upstream_error", { detail: "catalog_lookup_failed" });
+    } catch {
+      return toPricing("unavailable");
     }
-    if (!product) return err(503, "payments_not_ready");
+    if (!product) return toPricing("unavailable");
     let result;
     try {
       result = await client.checkout.authenticated.create({
@@ -146,30 +135,39 @@ export async function handlePay(request, env, path) {
         buyerIdentity: user.email,
         buyerEmail: user.email,
         metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "", shipsite_tier_id: tier },
-        successUrl: `${url.origin}/api/pay/return`,
+        successUrl: `${origin}/api/pay/return`,
       });
-    } catch (e) {
-      return err(upstreamStatus(e), "payment_upstream_error", { detail: "checkout_session_failed" });
+    } catch {
+      return toPricing("unavailable");
     }
     return Response.redirect(result.checkoutUrl, 302);
   }
 
-  if (path === "/api/pay/return" && request.method === "GET") {
+  if (path === "/api/pay/return" && (request.method === "GET" || request.method === "HEAD")) {
+    // Script callers get JSON; the buyer's browser takes the redirect home.
+    if (!isNavigation(request)) return json({ ok: true, handled: "browser_redirect" });
     return Response.redirect(`${new URL(request.url).origin}/?paid=return`, 302);
   }
 
-  if (path === "/api/pay/portal" && request.method === "GET") {
+  if (path === "/api/pay/portal" && (request.method === "GET" || request.method === "HEAD")) {
+    // The portal is a signed-in buyer's click: like checkout, every outcome
+    // that cannot open it answers a redirect, never raw JSON.
     const url = new URL(request.url);
+    const origin = url.origin;
+    const toPricing = (reason) => Response.redirect(`${origin}/pricing/?portal=${reason}`, 302);
+    if (!isNavigation(request)) return err(401, "unauthorized");
+    if (!credsReady(env)) return toPricing("unavailable");
     const user = await userForRequest(request, env);
     if (!user?.email) {
-      if (isBrowserNav(request)) {
-        return Response.redirect(
-          `${url.origin}/api/auth/google/start?return=${encodeURIComponent("/api/pay/portal")}`,
-          302,
-        );
-      }
-      return err(401, "auth_unavailable");
+      if (!googleReady(env)) return toPricing("sign_in_required");
+      return Response.redirect(
+        `${origin}/api/auth/google/start?return=${encodeURIComponent("/api/pay/portal")}`,
+        302,
+      );
     }
+    const { WaffoPancake } = await import("@waffo/pancake-ts");
+    const { merchantId, privateKey } = payCreds(env);
+    const client = new WaffoPancake({ merchantId, privateKey });
     let link;
     try {
       const { portalUrl } = await client.auth.createCustomerPortalLink({
@@ -177,8 +175,8 @@ export async function handlePay(request, env, path) {
         buyerIdentity: user.email,
       });
       link = portalUrl;
-    } catch (e) {
-      return err(upstreamStatus(e), "payment_upstream_error", { detail: "portal_link_failed" });
+    } catch {
+      return toPricing("unavailable");
     }
     return new Response(null, {
       status: 302,
@@ -187,11 +185,15 @@ export async function handlePay(request, env, path) {
   }
 
   if (path === "/api/pay/webhook" && request.method === "POST") {
+    // The provider's own call, never a visitor click: with no credentials
+    // configured nothing can be verified yet, so the route refuses.
+    if (!credsReady(env)) return err(503, "payments_not_ready");
     // The signature is checked before anything else: a wrong signature is a
     // refusal (400 JSON, no retry storm), never a thrown handler error.
     const body = await request.text();
     let event;
     try {
+      const { verifyWebhook } = await import("@waffo/pancake-ts");
       event = verifyWebhook(body, request.headers.get("X-Waffo-Signature"));
     } catch {
       return err(400, "invalid_signature");

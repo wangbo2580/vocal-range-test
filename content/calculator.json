@@ -2,7 +2,7 @@
   "title": "Vocal Range Calculator — Enter Your Notes, Get Your Range",
   "description": "Enter your lowest and highest note and the vocal range calculator returns the span in semitones and octaves, your comfortable range and a voice-type estimate.",
   "h1": "Vocal Range Calculator",
-  "heroText": "Enter the lowest and highest note you can sing — A3 and E5, say — and the vocal range calculator returns the span in semitones and octaves, your comfortable range, and a voice-type estimate based on where those two notes sit. It reads scientific pitch notation, so middle C is written C4. Don't know your notes yet? Find them with the [microphone test](/) on the home page, or record yourself and follow the [upload guide](/how-to-find-your-vocal-range/).",
+  "heroText": "Enter the lowest and highest note you can sing (A3 and E5, say) and the vocal range calculator returns the span in semitones and octaves, your comfortable range, and a voice-type estimate based on where those two notes sit. It reads scientific pitch notation, so middle C is written C4. Don't know your notes yet? Find them with the [microphone test](/) on the home page, or record yourself and follow the [upload guide](/how-to-find-your-vocal-range/).",
   "ctas": [
     {
       "label": "Find my notes with the mic test",
@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "The counting rule",
-          "body": "Every half step is one semitone and 12 semitones make an octave. E3 to G4 is 15: twelve up to E4, then three more to G4. A tenor's typical band, C3 to C5, is exactly 24 — two octaves."
+          "body": "Every half step is one semitone and 12 semitones make an octave. E3 to G4 is 15: twelve up to E4, then three more to G4. A tenor's typical band, C3 to C5, is exactly 24: two octaves."
         },
         {
           "title": "Sharps and flats are the same key",
@@ -48,7 +48,7 @@
     {
       "id": "notation-and-types",
       "title": "Reading the numbers",
-      "body": "Note names follow [scientific pitch notation](https://en.wikipedia.org/wiki/Scientific_pitch_notation), the system used on sheet music and in most singing apps: middle C is C4, and each new number starts at the B below it. Counting in semitones matters because that is how the voice-type bands are defined — a span of 24 semitones is two octaves whether it starts at C3 or at F2.",
+      "body": "Note names follow [scientific pitch notation](https://en.wikipedia.org/wiki/Scientific_pitch_notation), the system used on sheet music and in most singing apps: middle C is C4, and each new number starts at the B below it. Counting in semitones matters because that is how the voice-type bands are defined: a span of 24 semitones is two octaves whether it starts at C3 or at F2.",
       "items": [
         {
           "title": "What a typical span looks like",
@@ -69,7 +69,7 @@
   "faq": [
     {
       "question": "Can I take the two notes from a piano or an app?",
-      "answer": "Yes. Find the lowest and highest note you can hold — on a real keyboard or a piano app — sing along with each until your voice matches it, then type the two note names here."
+      "answer": "Yes. Find the lowest and highest note you can hold on a real keyboard or a piano app, sing along with each until your voice matches it, then type the two note names here."
     },
     {
       "question": "I only know my notes by sound, not by name.",

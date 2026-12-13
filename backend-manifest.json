@@ -18,8 +18,7 @@
         { "request": { "body": { "name": "Not a name", "path": "/" } } }
       ] },
     { "method": "GET", "path": "/api/auth/config", "implementation": "handler", "responseKeys": ["sign_in_ready"] },
-    { "method": "POST", "path": "/api/auth/google/start", "implementation": "handler", "responseKeys": ["error"],
-      "samples": [ { "request": { "body": {} } } ] },
+    { "method": "GET", "path": "/api/auth/google/start", "implementation": "handler" },
     { "method": "GET", "path": "/api/auth/me", "implementation": "handler", "responseKeys": ["signed_in", "tier", "entitlements", "user"] },
     { "method": "POST", "path": "/api/auth/logout", "implementation": "handler", "responseKeys": ["signed_in"] },
     { "method": "GET", "path": "/api/results", "implementation": "handler", "auth": true },
@@ -34,7 +33,7 @@
       "responseKeys": ["tier", "tiers", "limits", "entitlements", "error", "price", "guided_practice_per_month", "renews", "practice_plan", "retest_tracking", "pass_days"],
       "samples": [
         { "request": { "query": { "tier": "practice" } } },
-        { "request": { "query": { "tier": "platinum" } } }
+        { "request": { "query": { "tier": "range_program" } } }
       ] },
     { "method": "GET", "path": "/api/pay/checkout", "implementation": "handler",
       "samples": [ { "request": { "query": { "plan": "practice" } } } ] },

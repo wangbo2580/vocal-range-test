@@ -18,6 +18,7 @@ export function AltoVocalRangePage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
+        <article>
         <div className="ss-container pg-page-head">
           <h1>{content.h1}</h1>
           <Rich className="lede" text={content.heroText} />
@@ -52,6 +53,7 @@ export function AltoVocalRangePage({ content, config }: NativeRouteProps) {
             ) : null}
           </div>
         </Section>
+      </article>
       </main>
       <SiteFooter config={config} />
     </>

@@ -15,6 +15,7 @@ export function HowToFindYourVocalRangePage({ content, config }: NativeRouteProp
     <>
       <SiteHeader config={config} />
       <main id="main">
+        <article>
         <div className="ss-container pg-page-head">
           <h1>{content.h1}</h1>
           <Rich className="lede" text={firstSentence(content.heroText)} />
@@ -46,6 +47,7 @@ export function HowToFindYourVocalRangePage({ content, config }: NativeRouteProp
             </div>
           </Section>
         ) : null}
+      </article>
       </main>
       <SiteFooter config={config} />
     </>

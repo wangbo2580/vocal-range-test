@@ -65,6 +65,7 @@
       "table": {
         "caption": "Free, Practice and Range Program side by side",
         "columns": [
+          "",
           "Free",
           "Practice",
           "Range Program"
@@ -74,7 +75,8 @@
             "cells": [
               "Price",
               "$0",
-              "$6.99 a month, or $69 a year"
+              "$6.99 a month, or $69 a year",
+              "$19 once"
             ],
             "status": "working",
             "recordKey": "price-row",
@@ -85,7 +87,8 @@
             "cells": [
               "Guided exercises with pitch feedback",
               "None",
-              "90 sessions a month"
+              "90 sessions a month",
+              "60 sessions a month"
             ],
             "status": "working",
             "recordKey": "sessions-row",
@@ -96,6 +99,7 @@
             "cells": [
               "Daily plan from your measured range",
               "No",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -107,7 +111,8 @@
             "cells": [
               "Progress over time",
               "Retest results saved locally",
-              "Lowest and highest note charted continuously"
+              "Lowest and highest note charted continuously",
+              "Final retest comparison after the course"
             ],
             "status": "working",
             "recordKey": "progress-row",
@@ -115,7 +120,7 @@
             "sourceUrl": "https://vocalrangetest.tools/pricing/"
           }
         ],
-        "lastCheckedAt": "2026-12-08"
+        "lastCheckedAt": null
       }
     },
     {
@@ -154,7 +159,7 @@
       "@type": "Brand",
       "name": "Vocal Range Test"
     },
-    "description": "Free vocal range test plus paid guided practice plans built from your measured range.",
+    "description": "Vocal range training programs for singers with guided practice sessions, saved baselines and exercises to track progress over time.",
     "offers": [
       {
         "@type": "Offer",

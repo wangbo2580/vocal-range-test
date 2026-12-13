@@ -1,8 +1,8 @@
-// The little piano strip both range tools share: one key per semitone from
-// C2 to C6, black keys narrow and tall, the visitor's measured band lit warm,
-// the comfortable zone lit sage, and the note sounding right now lit
-// brightest. The readout beside it names the same notes in words, so the
-// whole figure is hidden from assistive tech.
+// The little piano strip both range tools share: one white key per white
+// semitone from C2 to C6, the black keys sitting on the boundaries between
+// them, the visitor's measured band lit warm, the comfortable zone lit sage,
+// and the note sounding right now lit brightest. The readout beside it names
+// the same notes in words, so the whole figure is hidden from assistive tech.
 
 import { whiteKeys, keyIsBlack } from "./range-shared";
 
@@ -26,25 +26,39 @@ export function KeyboardStrip({
   liveNote?: number | null;
   showLive?: boolean;
 }) {
-  const keys = whiteKeys(STRIP_LOW, STRIP_HIGH);
+  const whites = whiteKeys(STRIP_LOW, STRIP_HIGH);
+  const total = whites.length;
+  const blacks: { midi: number; idx: number }[] = [];
+  for (let m = STRIP_LOW; m <= STRIP_HIGH; m++) {
+    if (!keyIsBlack(m)) continue;
+    blacks.push({ midi: m, idx: whiteKeys(STRIP_LOW, m).length });
+  }
+  const litOf = (m: number): { lit?: string; live?: boolean } => {
+    const isLive = showLive && liveNote != null && Math.abs(m - liveNote) < 0.5;
+    if (isLive) return { live: true };
+    const inComfort = comfortLow != null && comfortHigh != null && m >= Math.floor(comfortLow) && m <= Math.ceil(comfortHigh);
+    const inBand = low != null && high != null && m >= Math.floor(low) && m <= Math.ceil(high);
+    if (inComfort) return { lit: "comfort" };
+    if (inBand) return { lit: "" };
+    return {};
+  };
+  const key = (m: number, cls: string, style?: { left: string }) => {
+    const { lit, live } = litOf(m);
+    return (
+      <span
+        key={m}
+        className={cls}
+        {...(style ? { style } : {})}
+        {...(lit !== undefined ? { "data-lit": lit } : {})}
+        {...(live ? { "data-live": "" } : {})}
+      />
+    );
+  };
   return (
     <figure className="kb" aria-hidden="true">
       <div className="kb-keys">
-        {keys.map((m) => {
-          const inBand = low != null && high != null && m >= Math.floor(low) && m <= Math.ceil(high);
-          const inComfort =
-            comfortLow != null && comfortHigh != null && m >= Math.floor(comfortLow) && m <= Math.ceil(comfortHigh);
-          const live = showLive && liveNote != null && Math.abs(m - liveNote) < 0.5;
-          const lit = live ? undefined : inComfort ? "comfort" : inBand ? "" : undefined;
-          return (
-            <span
-              key={m}
-              className={`k${keyIsBlack(m) ? " black" : ""}`}
-              {...(lit !== undefined ? { "data-lit": lit } : {})}
-              {...(live ? { "data-live": "" } : {})}
-            />
-          );
-        })}
+        {whites.map((m) => key(m, "k"))}
+        {blacks.map((b) => key(b.midi, "k black", { left: `calc((100% - ${(total - 1) * 2}px) * ${b.idx} / ${total} + ${b.idx * 2}px)` }))}
       </div>
       <div className="kb-oct" aria-hidden="true">
         <span>C2</span>

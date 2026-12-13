@@ -3,7 +3,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { ENTRY_OFFER } from "@/lib/offer";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { RangeTestTool } from "./RangeTestTool";
-import { Rich, firstSentence } from "./richtext";
+import { Rich } from "./richtext";
 import { Faq, SectionList, takeClosing, takeFaq } from "./PageParts";
 import type { NativeRouteProps } from "./registry";
 
@@ -21,7 +21,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <HeroTool title={content.h1} lead={firstSentence(content.heroText)}>
+        <HeroTool title={content.h1} lead={<Rich inline text={content.heroText} />}>
           <RangeTestTool t={t} offer={ENTRY_OFFER} />
         </HeroTool>
         <SectionList sections={bodyNoFaq} />
