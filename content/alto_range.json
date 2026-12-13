@@ -51,7 +51,7 @@
             "status": "working",
             "recordKey": "alto-compare-contralto",
             "observedAt": "2026-12-08",
-            "sourceUrl": "https://vocalrangetest.tools/alto-vocal-range/"
+            "sourceUrl": "https://en.wikipedia.org/wiki/Contralto"
           },
           {
             "cells": [
@@ -62,7 +62,7 @@
             "status": "working",
             "recordKey": "alto-compare-mezzo",
             "observedAt": "2026-12-08",
-            "sourceUrl": "https://vocalrangetest.tools/alto-vocal-range/"
+            "sourceUrl": "https://en.wikipedia.org/wiki/Mezzo-soprano"
           },
           {
             "cells": [
@@ -73,7 +73,7 @@
             "status": "working",
             "recordKey": "alto-compare-tenor",
             "observedAt": "2026-12-08",
-            "sourceUrl": "https://vocalrangetest.tools/alto-vocal-range/"
+            "sourceUrl": "https://en.wikipedia.org/wiki/Tenor"
           }
         ],
         "lastCheckedAt": "2026-12-08"

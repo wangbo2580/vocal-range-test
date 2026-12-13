@@ -19,7 +19,7 @@
     {
       "id": "how-it-answers",
       "title": "How the estimate works",
-      "body": "Voice type follows from three things the test measures: the lowest note you hold, the highest note you hold, and where the comfortable zone falls between them. The estimate is hedged on purpose.",
+      "body": "Voice type follows from three things the test measures: the lowest note you hold, the highest note you hold, and where the comfortable zone falls between them. Press \"Start microphone\" (or use the recording fallback in the same panel) and the result leads with the estimate: the closest type and the reasoning, then the range itself. The estimate is hedged on purpose.",
       "items": [
         {
           "title": "It weighs the comfortable zone most",
@@ -31,14 +31,14 @@
         },
         {
           "title": "It separates full voice from falsetto",
-          "body": "Notes produced in falsetto, the light register above the usual top, do not count toward the estimate unless you can sustain them connected, because they misplace the type upward."
+          "body": "Notes produced in falsetto, the light register above the usual top, do not count toward the estimate unless you can sustain them connected, because they misplace the type upward. That is why the test counts notes held steady for about two seconds, not passing squeaks."
         }
       ]
     },
     {
       "id": "types",
       "title": "The voice types",
-      "body": "Six categories cover most voices. The test names the one your measured range and comfortable zone fit best.",
+      "body": "Six categories cover most voices. The test names the one your measured range and comfortable zone fit best, printed as \"Closest by range\", so the estimate never poses as a verdict.",
       "items": [
         {
           "title": "Popular music bends the labels",
@@ -130,11 +130,11 @@
     {
       "id": "choose-songs",
       "title": "What to do with the answer",
-      "body": "A voice type is useful because it tells you which songs fit without transposing. Pick songs whose melody mostly stays inside your comfortable zone, and you will sound stronger with less effort than chasing songs written for a higher or lower type. If your result says your range is unusual, or you want the raw notes without the estimate, the [vocal range calculator](/vocal-range-calculator/) converts any two notes into a range and octave span directly.",
+      "body": "A voice type is useful because it tells you which songs fit without transposing. Pick songs whose melody mostly stays inside your comfortable zone, and you will sound stronger with less effort than chasing songs written for a higher or lower type. The result panel shows that zone lit on a keyboard, below the type line. If your result says your range is unusual, or you want the raw numbers without the estimate, the [vocal range calculator](/vocal-range-calculator/) converts any two notes into a range and octave span directly.",
       "items": [
         {
           "title": "Retest as your voice changes",
-          "body": "A voice type can shift with training: a singer who unlocks a reliable low register may move from mezzo-soprano toward alto. Retest every few weeks and watch the comfortable zone, not just the extremes."
+          "body": "A voice type can shift with training: a singer who unlocks a reliable low register may move from mezzo-soprano toward alto. Your last 20 results stay in your own browser, so retest every few weeks and watch the comfortable zone, not just the extremes."
         }
       ]
     }
@@ -142,11 +142,11 @@
   "faq": [
     {
       "question": "What is the difference between a vocal range test and a voice type test?",
-      "answer": "A vocal range test measures the notes: your lowest, your highest and the span between them. A voice type test uses those same measurements plus your comfortable zone to place you in a category like soprano, mezzo-soprano, alto, tenor, baritone or bass. This page gives you the type; the raw numbers come with it."
+      "answer": "A vocal range test measures the notes: your lowest, your highest and the span between them. A voice type test uses those same measurements plus your comfortable zone to place you in a category like soprano, mezzo-soprano, alto, tenor, baritone or bass. This page's tool is both at once: it leads with the type estimate and prints the raw range under it."
     },
     {
       "question": "Can the test tell my voice type from a recording?",
-      "answer": "Yes. Select an audio file of yourself singing your full range and the test analyzes it the same way as a live microphone session, returning the range, the voice-type estimate and the comfortable zone. The file is decoded in your browser and is never uploaded anywhere."
+      "answer": "Yes. Select a wav, mp3, m4a, ogg or flac recording of yourself singing your full range (up to 20 MB) and the test analyzes it the same way as a live microphone session, returning the range, the voice-type estimate and the comfortable zone. The file is decoded in your browser and is never uploaded anywhere; the first 120 seconds are analysed."
     },
     {
       "question": "Why does the estimate say two types instead of one?",

@@ -19,29 +19,29 @@
     {
       "id": "how-it-works",
       "title": "How the test works",
-      "body": "A test takes about a minute. The tool listens for sustained pitches — notes you hold steady for a second or two — and ignores brief squeaks and cracks, so the result reflects what you can actually sing, not a lucky slide.",
+      "body": "A test takes about a minute. Press \"Start microphone\" and the tool listens for sustained pitches: notes you hold steady for a second or two. It ignores brief squeaks and cracks, and each run ends by itself after 30 seconds, so the result reflects what you can actually sing, not a lucky slide.",
       "items": [
         {
           "title": "No microphone? Upload a recording",
-          "body": "Pick any recording of yourself singing — mp3, m4a, wav or ogg, from your phone or computer. It is decoded and analyzed on your own device, never uploaded, and returns the same result panel the microphone test gives."
+          "body": "The fallback panel (\"No microphone, or it's blocked?\") takes a recording instead: wav, mp3, m4a, ogg or flac, up to 20 MB, recorded on your phone or computer. It is decoded and analyzed on your own device, never uploaded, and the first 120 seconds are analysed, which is where the extremes usually show. The same panel also takes two typed note names, so the test never dead-ends."
         }
       ],
       "steps": [
         {
           "title": "Allow the microphone",
-          "body": "Your browser asks permission before the tool can hear you. If it blocks the request, the upload path below appears right where you are — the test never dead-ends."
+          "body": "Press Start microphone and your browser asks permission before the tool can hear you. If it blocks the request, the fallback panel appears right where you are, so the test never dead-ends."
         },
         {
           "title": "Sustain your lowest note",
-          "body": "Hold the deepest note you can sing steadily. The tool records the lowest sustained pitch it hears."
+          "body": "Hold the deepest note you can sing steadily for a second or two. The readout names the note you are on now and tracks the lowest sustained pitch it hears."
         },
         {
           "title": "Slide to your highest note",
-          "body": "Glide up slowly and hold the top note you can sustain. Held notes count; passing squeaks do not."
+          "body": "Glide up slowly and hold the top note you can sustain. Held notes count; passing squeaks do not. Press Stop when you are done, or let the 30-second run end by itself."
         },
         {
           "title": "Read your result",
-          "body": "You get both notes by name, the span in semitones and octaves, your comfortable range, a voice-type estimate, and a shareable result card."
+          "body": "The result appears under the test: both notes by name, the span in semitones and octaves, your comfortable range, a hedged voice-type estimate, and a result card you can download."
         }
       ],
       "image": {
@@ -54,7 +54,7 @@
     {
       "id": "voice-type-chart",
       "title": "Typical ranges by voice type",
-      "body": "A range alone does not name your voice type — singers are classified by range, tessitura (the middle where the voice sits most comfortably) and timbre. The chart shows typical ranges for the seven classical types, with middle C written as C4. Most untrained adults land near the middle of their band, not at its extremes. Figures follow [Wikipedia's voice type overview](https://en.wikipedia.org/wiki/Voice_type).",
+      "body": "A range alone does not name your voice type: singers are classified by range, tessitura (the middle where the voice sits most comfortably) and timbre. The chart shows typical ranges for the seven classical types, with middle C written as C4. Most untrained adults land near the middle of their band, not at its extremes, and your result marks these bands on the keyboard strip so you can see where you sit. Figures follow [Wikipedia's voice type overview](https://en.wikipedia.org/wiki/Voice_type).",
       "table": {
         "caption": "Typical ranges of the classical voice types",
         "columns": [
@@ -174,7 +174,7 @@
     {
       "id": "result-interpretation",
       "title": "What your result means",
-      "body": "Treat the estimate as a starting point. What matters more than the extremes is your comfortable range — the notes you can sing on any day without strain — and where inside it your voice sounds its best. Songs live there, so choose a song's key by your comfortable range, not by your single highest note.",
+      "body": "Treat the estimate as a starting point. What matters more than the extremes is your comfortable range, the notes you can sing on any day without strain, and where inside it your voice sounds its best. Songs live there, so choose a song's key by your comfortable range, not by your single highest note.",
       "items": [
         {
           "title": "Stable notes only",
@@ -182,11 +182,11 @@
         },
         {
           "title": "A hedged estimate",
-          "body": "The tool names the closest voice type and says so: a full classification also uses tessitura and timbre, and a teacher hears things a browser cannot. For the next step, see the [voice type test](/vocal-type-test/)."
+          "body": "The result names the closest voice type and says so: the line reads \"Closest by range\", with the note that a full classification also uses tessitura and timbre, and a teacher hears things a browser cannot. For the next step, see the [voice type test](/vocal-type-test/)."
         },
         {
           "title": "Retest to track progress",
-          "body": "Your last 20 results stay in your own browser, so you can watch your lowest and highest note move. To push them further, the [Practice plans](/pricing/) build exercises from your measured range."
+          "body": "Your last 20 results stay in your own browser, so you can watch your lowest and highest note move, and the result card downloads as a file you can keep. To push the notes further, the [Practice plans](/pricing/) build exercises from your measured range."
         }
       ],
       "image": {
@@ -199,34 +199,34 @@
     {
       "id": "start-now",
       "title": "Ready when you are",
-      "body": "Scroll back up, allow the microphone, and sing — your range is about a minute away."
+      "body": "Scroll back up, press Start microphone, and sing. If the microphone says no, the fallback panel sitting under the test takes a recording or two typed notes."
     },
     {
       "id": "faq",
       "title": "Common questions",
-      "body": "These are the questions singers ask before and after their first test — from what counts as a real note to what the free test includes and where to go next."
+      "body": "These are the questions singers ask before and after their first test: from what counts as a real note to what the free test includes and where to go next."
     }
   ],
   "faq": [
     {
       "question": "What is vocal range?",
-      "answer": "Your vocal range is the distance between the lowest note you can sing clearly and the highest. It is usually given as the two note names plus the span between them — semitones or octaves, for example 'two octaves, C3 to C5'."
+      "answer": "Your vocal range is the distance between the lowest note you can sing clearly and the highest. It is usually given as the two note names plus the span between them: semitones or octaves, for example 'two octaves, C3 to C5'."
     },
     {
       "question": "Is the test free?",
-      "answer": "Yes, and it is not a cut-down version: full results, the comfortable zone and the result card all come free, with no account. Paid plans only add guided practice built from the range you measured."
+      "answer": "Yes, and it is not a cut-down version: full results, the comfortable zone, the compare table and the result card all come free, with no account. Paid plans only add guided practice built from the range you measured."
     },
     {
       "question": "My browser blocked the microphone. What now?",
-      "answer": "You still have a path. Record yourself singing on your phone, then upload the file on this page — it is analyzed on your own device and returns the same result panel. The [how-to guide](/how-to-find-your-vocal-range/) covers recording tips."
+      "answer": "You still have two paths, both in the same panel. Upload a recording of yourself singing (wav, mp3, m4a, ogg or flac, up to 20 MB; the first 120 seconds are analysed) and it is analyzed on your own device with the same result panel, or type your lowest and highest note names directly. The [how-to guide](/how-to-find-your-vocal-range/) covers recording tips."
     },
     {
       "question": "How accurate is it?",
-      "answer": "It is precise about what it hears: the lowest and highest pitches you sustain. It is careful about what it concludes, which is why the voice-type estimate is hedged. The [methodology page](/methodology/) explains how the pitch detection works and where its limits are."
+      "answer": "It is precise about what it hears: the lowest and highest pitches you sustain, detected in your browser with a tunable reference (A4 = 440 Hz by default, with 432 and 442 Hz under More options). It is careful about what it concludes, which is why the voice-type estimate is hedged. The [methodology page](/methodology/) explains how the pitch detection works and where its limits are."
     },
     {
       "question": "What is the difference between range and voice type?",
-      "answer": "Range is one measurement — how far your voice spans. Voice type is a classification built from range, tessitura and timbre, so two singers with the same range can be different types. Compare your result with the chart above, or take the [voice type test](/vocal-type-test/)."
+      "answer": "Range is one measurement: how far your voice spans. Voice type is a classification built from range, tessitura and timbre, so two singers with the same range can be different types. Compare your result with the chart above, or take the [voice type test](/vocal-type-test/)."
     }
   ],
   "schema": {

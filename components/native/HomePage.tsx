@@ -21,7 +21,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <HeroTool title={content.h1} lead={<Rich inline text={content.heroText} />}>
+        <HeroTool title={content.h1} lead={content.heroText}>
           <RangeTestTool t={t} offer={ENTRY_OFFER} />
         </HeroTool>
         <SectionList sections={bodyNoFaq} />

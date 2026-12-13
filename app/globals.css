@@ -259,7 +259,7 @@ button.tool-primary:disabled, button.primary:disabled { opacity: 0.45; cursor: n
   place-items: center;
   gap: 10px;
   background: transparent;
-  border: 2px dashed transparent;
+  border: 2px dashed var(--line-strong);
   border-radius: 12px;
   text-align: center;
   cursor: pointer;
@@ -269,6 +269,7 @@ button.tool-primary:disabled, button.primary:disabled { opacity: 0.45; cursor: n
 .dropzone.dragover,
 .dropzone[data-over] {
   border-color: var(--accent);
+  border-style: solid;
   background: var(--drag-fill);
 }
 .drop-file { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
@@ -596,6 +597,19 @@ table.data th {
 /* ── Page parts ────────────────────────────────────────────────────────── */
 .lede { font-size: 1.125rem; line-height: 1.6; color: var(--text-muted); }
 .title { margin: 0; }
+
+/* Inner-page head: the page's name at display size, its one-line lede under it. */
+.pg-page-head { padding-block: clamp(30px, 4.5vw, 52px) 4px; }
+.pg-page-head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.15rem + 2.4vw, 2.8rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.pg-page-head .lede { margin: 12px 0 0; max-inline-size: 56ch; text-wrap: pretty; }
+.pg-page-head .quiet-actions { margin: 12px 0 0; }
 
 .points {
   list-style: none;

@@ -70,7 +70,7 @@ export function ContentTable({ table }: { table: AnyTable }) {
                 {r.cells.map((cell, ci) =>
                   ci === 0 ? (
                     <th key={ci} scope="row">
-                      {cell}
+                      <Rich inline text={cell} />
                     </th>
                   ) : (
                     // A cell may carry a markdown link (a row's source citation);

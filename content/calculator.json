@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How to use it",
-      "body": "Two notes are all the calculator needs. Type them in the format choir directors write: the letter, an optional sharp (#) or flat (b), and the octave number.",
+      "body": "Two notes are all the calculator needs. Type them in the format choir directors write: the letter, an optional sharp (#) or flat (b), and the octave number. Press \"Work out my range\" and the answer appears below the fields at once; the counting runs entirely in your browser and nothing is sent anywhere.",
       "items": [
         {
           "title": "The counting rule",
@@ -27,7 +27,7 @@
         },
         {
           "title": "Sharps and flats are the same key",
-          "body": "A#3 and Bb3 name one and the same pitch, so type whichever you prefer; the result does not change."
+          "body": "A#3 and Bb3 name one and the same pitch, so type whichever you prefer; the result does not change. If the two notes are mistyped the other way round, the calculator tells you before it computes."
         }
       ],
       "steps": [
@@ -41,7 +41,7 @@
         },
         {
           "title": "Read the span",
-          "body": "The calculator counts the semitones between the two notes, converts them into octaves, places your span on the voice-type chart, and adds your comfortable range and a hedged estimate."
+          "body": "Press \"Work out my range\". The calculator counts the semitones between the two notes, converts them into octaves, places your span on the voice-type chart, and adds your comfortable range and a hedged estimate in the result panel below."
         }
       ]
     },
@@ -69,7 +69,7 @@
   "faq": [
     {
       "question": "Can I take the two notes from a piano or an app?",
-      "answer": "Yes. Find the lowest and highest note you can hold on a real keyboard or a piano app, sing along with each until your voice matches it, then type the two note names here."
+      "answer": "Yes. Find the lowest and highest note you can hold on a real keyboard or a piano app, sing along with each until your voice matches it, then type the two note names here and press Work out my range. You can also bring note names over from a microphone or upload result on the [home test](/)."
     },
     {
       "question": "I only know my notes by sound, not by name.",
@@ -77,7 +77,7 @@
     },
     {
       "question": "What is a comfortable range?",
-      "answer": "The notes you can sing on any day, without strain and reliably in tune. It is narrower than your full span, and it matters more when you choose the key of a song, because that is where the melody spends its time."
+      "answer": "The notes you can sing on any day, without strain and reliably in tune. It is narrower than your full span, and it matters more when you choose the key of a song, because that is where the melody spends its time. The result panel marks yours on the keyboard strip alongside the span."
     }
   ],
   "schema": {
