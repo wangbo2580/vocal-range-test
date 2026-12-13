@@ -1,29 +1,29 @@
 {
-  "title": "Privacy Policy | Vocal Range Test",
-  "description": "How Vocal Range Test handles data: the range test runs in your browser, microphone audio never leaves your device, and purchases are handled by a payment provider.",
+  "title": "Privacy Policy — Vocal Range Test",
+  "description": "How Vocal Range Test handles your data: audio never leaves your device, payments go through Stripe, and contact messages go only to the owner.",
   "h1": "Privacy Policy",
-  "heroText": "This policy explains what Vocal Range Test collects, what it never collects, and who handles payments. It applies to vocalrangetest.tools.",
+  "heroText": "Vocal Range Test is built so that almost nothing about you ever reaches a server. This page says exactly what is and is not collected.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-collect",
+      "id": "audio",
+      "title": "Your audio",
+      "body": "Both tools process audio entirely in your browser. Microphone input and files you select are analyzed on your device and are never uploaded, recorded or stored by us. Closing the page discards everything."
+    },
+    {
+      "id": "data-we-collect",
       "title": "What we collect",
-      "body": "The site collects no account data unless you buy a plan, and no advertising profiles. The microphone range test runs entirely in your browser: the audio it hears is analysed on your device and is never uploaded, stored or sent anywhere. Your results stay on your screen."
+      "body": "If you buy a paid plan, our payment processor Stripe handles the payment and receives your email and billing details; we receive only a record that the plan is active. If you write to us through the message form on the contact page, we receive your message and any contact details you include, and we keep them only to reply. We do not run advertising trackers and we do not sell data."
     },
     {
-      "id": "purchases",
-      "title": "Purchases",
-      "body": "Plans are sold through a third-party payment provider. It processes your payment details under its own privacy terms; this site receives only the records needed to confirm your purchase and support you, such as the plan, the date and the amount. We never see or store your card number."
+      "id": "deletion",
+      "title": "Access and deletion",
+      "body": "You can ask what we hold about you or ask us to delete it by sending a note through the contact page form. Because audio never reaches us, there is nothing to delete there; requests concern payment records and contact messages only."
     },
     {
-      "id": "cookies-and-analytics",
-      "title": "Cookies and analytics",
-      "body": "Details of the cookies the site uses and how to control them are on the cookies page. In short: what is needed for the site to work, plus privacy-respecting usage counts."
-    },
-    {
-      "id": "your-rights",
-      "title": "Your rights and requests",
-      "body": "You can ask what purchase records exist for you, or ask for them to be deleted. Write through the contact form and include the date and plan name from your receipt. Requests are answered within a few business days."
+      "id": "changes",
+      "title": "Changes",
+      "body": "If this policy changes materially, the revised version replaces this page, so check back here for the current terms."
     },
     {
       "id": "your-files",

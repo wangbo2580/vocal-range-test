@@ -1,0 +1,126 @@
+{
+  "title": "Vocal Range Calculator — Enter Your Notes, Get Your Range",
+  "description": "Enter your lowest and highest note and the vocal range calculator returns the span in semitones and octaves, your comfortable range and a voice-type estimate.",
+  "h1": "Vocal Range Calculator",
+  "heroText": "Enter the lowest and highest note you can sing — A3 and E5, say — and the vocal range calculator returns the span in semitones and octaves, your comfortable range, and a voice-type estimate based on where those two notes sit. It reads scientific pitch notation, so middle C is written C4. Don't know your notes yet? Find them with the [microphone test](/) on the home page, or record yourself and follow the [upload guide](/how-to-find-your-vocal-range/).",
+  "ctas": [
+    {
+      "label": "Find my notes with the mic test",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how detection works",
+      "href": "/methodology/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to use it",
+      "body": "Two notes are all the calculator needs. Type them in the format choir directors write: the letter, an optional sharp (#) or flat (b), and the octave number.",
+      "items": [
+        {
+          "title": "The counting rule",
+          "body": "Every half step is one semitone and 12 semitones make an octave. E3 to G4 is 15: twelve up to E4, then three more to G4. A tenor's typical band, C3 to C5, is exactly 24 — two octaves."
+        },
+        {
+          "title": "Sharps and flats are the same key",
+          "body": "A#3 and Bb3 name one and the same pitch, so type whichever you prefer; the result does not change."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Type your lowest note",
+          "body": "In scientific pitch notation the octave number rises at B: the A just below middle C is A3, and middle C itself is C4."
+        },
+        {
+          "title": "Type your highest note",
+          "body": "Same format. If the two notes you sang were the E below middle C and the G above it, type E3 and G4."
+        },
+        {
+          "title": "Read the span",
+          "body": "The calculator counts the semitones between the two notes, converts them into octaves, places your span on the voice-type chart, and adds your comfortable range and a hedged estimate."
+        }
+      ]
+    },
+    {
+      "id": "notation-and-types",
+      "title": "Reading the numbers",
+      "body": "Note names follow [scientific pitch notation](https://en.wikipedia.org/wiki/Scientific_pitch_notation), the system used on sheet music and in most singing apps: middle C is C4, and each new number starts at the B below it. Counting in semitones matters because that is how the voice-type bands are defined — a span of 24 semitones is two octaves whether it starts at C3 or at F2.",
+      "items": [
+        {
+          "title": "What a typical span looks like",
+          "body": "Most voices cover roughly one and a half to two octaves of usable, stable notes; trained singers extend further at both ends. If your span sits well below the band you expected, retest with notes you can truly hold."
+        },
+        {
+          "title": "Where your span sits",
+          "body": "Compare your result with the [range chart on the home page](/) or, if your notes sit low for your voice, with the [alto range guide](/alto-vocal-range/)."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Common questions",
+      "body": "Three questions come up most with this calculator: where to get the two notes, what to do if you cannot name them yet, and why the comfortable range matters more than the span."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I take the two notes from a piano or an app?",
+      "answer": "Yes. Find the lowest and highest note you can hold — on a real keyboard or a piano app — sing along with each until your voice matches it, then type the two note names here."
+    },
+    {
+      "question": "I only know my notes by sound, not by name.",
+      "answer": "Take the free [microphone test](/) instead: it names both notes for you and gives the same span and estimate, and you can bring the note names back here afterwards to explore them."
+    },
+    {
+      "question": "What is a comfortable range?",
+      "answer": "The notes you can sing on any day, without strain and reliably in tune. It is narrower than your full span, and it matters more when you choose the key of a song, because that is where the melody spends its time."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Vocal Range Calculator",
+        "url": "https://vocalrangetest.tools/vocal-range-calculator/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser",
+        "description": "Enter your lowest and highest note and get the span in semitones and octaves, your comfortable range and a hedged voice-type estimate.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Vocal Range Test"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I take the two notes from a piano or an app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes: find the lowest and highest note you can hold on any keyboard, sing along until your voice matches each, then type the two note names."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a comfortable range?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The notes you can sing on any day, without strain and reliably in tune. It is narrower than your full span and matters most when choosing a song's key."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

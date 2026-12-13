@@ -1,25 +1,38 @@
 {
-  "title": "Cookie Policy — Vocal Range Test",
-  "description": "Cookie Policy for Vocal Range Test: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Vocal Range Test. Practices change only after this page is updated.",
+  "title": "Cookie Notice — Vocal Range Test",
+  "description": "Which cookies Vocal Range Test sets, which it does not, and how to clear or block them in your browser.",
+  "h1": "Cookie Notice",
+  "heroText": "Vocal Range Test sets a small number of cookies, and only for things you asked for: keeping you signed in and remembering that you closed this notice.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-set",
+      "title": "What we set",
+      "body": "When you sign in, a session cookie keeps you signed in between visits. When you close this notice, a preference cookie remembers that choice so it does not open again. Neither follows you to other sites and neither is used for advertising.",
+      "items": [
+        {
+          "title": "Session cookie",
+          "body": "Set at sign-in. Keeps your account session open. Cleared when you sign out."
+        },
+        {
+          "title": "Notice preference",
+          "body": "Set when you dismiss this notice. Stores one yes/no value, nothing else."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "what-we-do-not-set",
+      "title": "What we do not set",
+      "body": "The microphone test and the audio file analysis run entirely in your browser. Your recording never leaves your device, so no test result is stored in a cookie or sent anywhere. We set no advertising or cross-site tracking cookies."
+    },
+    {
+      "id": "clearing",
+      "title": "Clearing and blocking",
+      "body": "Every browser lets you delete cookies or block them per site, usually under privacy settings. Blocking all cookies means the sign-in session will not stay open, but both tests still work. The details of what else we collect sit in our [privacy policy](/privacy/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-10"
+    "@type": "WebPage"
   }
 }

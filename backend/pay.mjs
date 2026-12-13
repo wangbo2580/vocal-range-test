@@ -1,14 +1,25 @@
 import { limits } from "./limits.mjs";
-// Payment-platform routes. This site launches free first: the owner's Waffo
-// credentials are not connected yet, so no page links here. When the keys go
-// on the Worker these routes turn on; until then every selling route answers
-// 503 payments_not_ready (the platform's canonical owner-setup code), and
-// /api/pay/plan answers the tier limits from
-// the plans table (the contract's public tier facts).
+// Payment-platform routes (Waffo): the Practice subscription ($6.99/mo) and
+// its annual billing ($69/yr) and the one-time Range Program ($19, 30 days)
+// sell here; the test itself is free and complete. Without the owner's
+// credentials every selling route answers 503 payments_not_ready (the
+// platform's canonical owner-setup code), and /api/pay/plan answers the
+// tiers' public facts from the plans table (the contract's tier facts).
 import { json, err, readJson, nowIso } from "./util.mjs";
 import { userForRequest, entitlementsForUser } from "./auth.mjs";
 
-const TIER_IDS = ["free", "pro", "pro-annual", "pass-30"];
+const TIER_IDS = ["free", "practice", "practice-annual", "range-program"];
+// Checkout plan spellings: the tier ids and the backend contract's
+// spellings resolve to the same tiers (practice_monthly → practice,
+// practice_annual → practice-annual, range_program → range-program).
+const PLAN_ALIASES = {
+  practice: "practice",
+  practice_monthly: "practice",
+  "practice-annual": "practice-annual",
+  practice_annual: "practice-annual",
+  "range-program": "range-program",
+  range_program: "range-program",
+};
 
 // Waffo: one MERCHANT_ID for both modes, one PRIVATE_KEY per mode. The
 // environment decides which set the Worker charges with, never the keys it
@@ -47,9 +58,12 @@ async function tiersFromDb(env) {
   const rows = await env.DB.prepare("SELECT tier, price, practice_plan, retest_tracking, pass_days FROM plans ORDER BY rowid").all();
   const out = {};
   for (const r of rows.results ?? []) {
+    const tierLimits = limits[r.tier] ?? { guided_sessions_per_month: null, saved_history_entries: 20 };
     out[r.tier] = {
       price: r.price,
-      limits: limits[r.tier],
+      limits: tierLimits,
+      guided_practice_per_month: tierLimits.guided_sessions_per_month ?? null,
+      renews: r.tier === "range-program" ? false : r.tier === "free" ? null : true,
       practice_plan: Boolean(r.practice_plan),
       retest_tracking: Boolean(r.retest_tracking),
       pass_days: r.pass_days ?? null,
@@ -90,8 +104,8 @@ export async function handlePay(request, env, path) {
 
   if (path === "/api/pay/checkout" && request.method === "GET") {
     const url = new URL(request.url);
-    const tier = url.searchParams.get("plan");
-    if (!TIER_IDS.includes(tier) || tier === "free") return err(400, "unknown_tier");
+    const tier = PLAN_ALIASES[url.searchParams.get("plan") ?? ""] ?? null;
+    if (!tier) return err(400, "unknown_plan", { detail: "plan is practice, practice-annual or range-program" });
     // A signed-out visitor who presses buy signs in first, then lands back on
     // this same checkout for the same plan (auth.mjs carries ?return=).
     const user = await userForRequest(request, env);
@@ -191,7 +205,9 @@ export async function handlePay(request, env, path) {
         // The 30-day pass is a one-time purchase with fixed access; the
         // subscriptions are active until the platform says otherwise.
         let periodEnd = null;
-        if (tier === "pass-30" || tier === "practice-pass") {
+        // The Range Program is a one-time purchase with fixed 30-day access;
+        // the subscriptions are active until the platform says otherwise.
+        if (tier === "range-program") {
           const row = await env.DB.prepare("SELECT pass_days FROM plans WHERE tier = ?").bind(tier).first();
           const days = Number(row?.pass_days ?? 30) || 30;
           periodEnd = new Date(Date.now() + days * 86400000).toISOString();

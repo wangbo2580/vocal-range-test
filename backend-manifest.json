@@ -26,15 +26,18 @@
     { "method": "POST", "path": "/api/results", "implementation": "handler", "auth": true },
     { "method": "GET", "path": "/api/plan", "implementation": "handler", "auth": true },
     { "method": "POST", "path": "/api/plan/progress", "implementation": "handler", "auth": true },
+    { "method": "POST", "path": "/api/practice/session", "implementation": "handler", "auth": true,
+      "responseKeys": ["ok", "remaining", "limit", "error"],
+      "samples": [ { "request": { "body": { "kind": "glide" } } } ] },
     { "method": "GET", "path": "/api/pay/status", "implementation": "handler", "responseKeys": ["keysBound", "mode", "project"] },
     { "method": "GET", "path": "/api/pay/plan", "implementation": "handler",
-      "responseKeys": ["tier", "tiers", "limits", "entitlements", "error", "price", "practice_plan", "retest_tracking", "pass_days"],
+      "responseKeys": ["tier", "tiers", "limits", "entitlements", "error", "price", "guided_practice_per_month", "renews", "practice_plan", "retest_tracking", "pass_days"],
       "samples": [
-        { "request": { "query": { "tier": "pass-30" } } },
+        { "request": { "query": { "tier": "practice" } } },
         { "request": { "query": { "tier": "platinum" } } }
       ] },
     { "method": "GET", "path": "/api/pay/checkout", "implementation": "handler",
-      "samples": [ { "request": { "query": { "plan": "pro" } } } ] },
+      "samples": [ { "request": { "query": { "plan": "practice" } } } ] },
     { "method": "GET", "path": "/api/pay/return", "implementation": "handler" },
     { "method": "GET", "path": "/api/pay/portal", "implementation": "handler" },
     { "method": "POST", "path": "/api/pay/webhook", "implementation": "handler" }

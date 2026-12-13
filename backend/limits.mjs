@@ -1,7 +1,11 @@
-const builder = { practice_sessions_per_month: 100, saved_baselines: 12, new_exercise_sets_per_month: 4, saved_local_baselines: 12 };
+// Per-tier limits, the pricing contract's numbers (monetization/1.3): the
+// free test is complete on its own; paid tiers meter guided practice sessions
+// a month — Practice 90 (monthly or annual billing), Range Program 60 during
+// its 30 days. Every tier keeps 20 saved history entries online.
+const practice = { guided_sessions_per_month: 90, saved_history_entries: 20 };
 export const limits = {
-  free: { usage_per_month: 500, tests_per_month: 500, saved_local_baselines: 1 },
-  pro: builder,
-  'pro-annual': builder,
-  'pass-30': { practice_sessions_per_month: 120, saved_baselines: 4, saved_local_baselines: 12 },
+  free: { guided_sessions_per_month: null, saved_history_entries: 20 },
+  practice,
+  "practice-annual": practice,
+  "range-program": { guided_sessions_per_month: 60, saved_history_entries: 20 },
 };

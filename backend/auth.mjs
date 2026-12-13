@@ -26,22 +26,38 @@ export async function entitlementsForUser(env, userId) {
     "SELECT product, status, period_end FROM orders WHERE user_id = ? AND status = 'active'"
   ).bind(userId).all();
   const now = nowIso();
-  let pro = false;
-  let proAnnual = false;
-  let passDays = null;
+  let practice = false;
+  let practiceAnnual = false;
+  let tracking = false;
+  let programDays = null;
   for (const o of orders.results ?? []) {
-    if ((o.product === "pro" || o.product === "pro-annual") && (!o.period_end || o.period_end > now)) {
-      pro = true;
-      if (o.product === "pro-annual") proAnnual = true;
+    // Legacy product ids (pro, pro-annual, pass-30, practice-pass) keep the
+    // same entitlements they granted when bought: a carried buyer loses
+    // nothing when the tiers change.
+    if (!o.period_end || o.period_end > now) {
+      if (o.product === "practice" || o.product === "practice-annual" || o.product === "pro" || o.product === "pro-annual") {
+        practice = true;
+        tracking = true;
+        if (o.product === "practice-annual" || o.product === "pro-annual") practiceAnnual = true;
+      }
     }
-    if ((o.product === "practice-pass" || o.product === "pass-30") && o.period_end && o.period_end > now) {
-      passDays = Math.max(0, Math.ceil((new Date(o.period_end) - new Date(now)) / 86400000));
+    if (o.product === "range-program" || o.product === "pass-30" || o.product === "practice-pass") {
+      if (o.period_end && o.period_end > now) {
+        programDays = Math.max(programDays ?? 0, Math.ceil((new Date(o.period_end) - new Date(now)) / 86400000));
+      }
     }
   }
-  const tier = pro ? (proAnnual ? "pro-annual" : "pro") : passDays !== null ? "pass-30" : "free";
+  let tier = "free";
+  if (practice) tier = practiceAnnual ? "practice-annual" : "practice";
+  else if (programDays !== null) tier = "range-program";
   return {
     tier,
-    entitlements: { practice_plan: pro || passDays !== null, retest_tracking: pro, pass_days_remaining: pro ? null : passDays },
+    renews: practice ? true : tier === "range-program" ? false : null,
+    entitlements: {
+      guided_practice: practice || programDays !== null,
+      progress_tracking: tracking,
+      days_remaining: practice ? null : programDays,
+    },
   };
 }
 
@@ -50,7 +66,10 @@ export async function handleAuth(request, env, path) {
   const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
 
   if (path === "/api/auth/config") {
-    return json({ sign_in_ready: credsReady(env) });
+    // provider + clientIdSet are the contract's fields; sign_in_ready stays
+    // for the header's account area.
+    const ready = credsReady(env);
+    return json({ provider: "google", clientIdSet: ready, sign_in_ready: ready });
   }
 
   if (path === "/api/auth/google/start") {
@@ -58,7 +77,7 @@ export async function handleAuth(request, env, path) {
       if (wantsHtml) return Response.redirect(`${url.origin}/?auth=unavailable`, 302);
       return err(409, "auth_unavailable");
     }
-    if (!rateLimit(`auth-start:${visitorKey(request)}`, 20, 3600)) return err(429, "too_many_requests");
+    if (!rateLimit(`auth-start:${visitorKey(request)}`, 10, 60)) return err(429, "too_many_requests");
     const state = crypto.randomUUID() + crypto.randomUUID().slice(0, 8);
     const returnTo = url.searchParams.get("return") || "/";
     const redirect = new URL("https://accounts.google.com/o/oauth2/v2/auth");
@@ -123,12 +142,19 @@ export async function handleAuth(request, env, path) {
     // 401 without a session (auth-token-required): the page client only asks
     // /api/auth/me while the session-hint cookie says a session may exist, so
     // a logged-out visit never sees this answer in its console.
-    if (!user) return json({ signed_in: false, tier: "free", entitlements: { practice_plan: false, retest_tracking: false, pass_days_remaining: null } }, 401);
+    if (!user) {
+      return json({ signed_in: false, tier: "free", entitlements: { guided_practice: false, progress_tracking: false, days_remaining: null } }, 401);
+    }
     const ent = await entitlementsForUser(env, user.id);
+    // plan + subscription are what the header's account area reads; signed_in
+    // keeps the older snake_case shape the owner's login fix verified.
     return json({
       signed_in: true,
+      signedIn: true,
       user: { name: user.name, email: user.email, picture: user.picture },
       tier: ent.tier,
+      plan: ent.tier,
+      subscription: ent.renews === true,
       entitlements: ent.entitlements,
     });
   }

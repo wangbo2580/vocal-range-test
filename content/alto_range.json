@@ -1,0 +1,183 @@
+{
+  "title": "Alto Vocal Range: Notes, Songs and Famous Altos | Vocal Range Test",
+  "description": "The alto vocal range in note names, how it differs from mezzo-soprano and tenor, famous alto singers and how to test your own range.",
+  "h1": "Alto Vocal Range: Notes, Songs and Famous Altos",
+  "heroText": "An alto sits at the lower end of the female and children's voices. In choral writing the alto part is written from roughly F3 to F5, though an individual alto's lowest note and highest note can fall on either side of that. This page gives the note names, the boundary with mezzo-soprano, songs that sit well for altos, and a quick way to measure your own range.",
+  "ctas": [
+    {
+      "label": "Test your range in the browser",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-alto",
+      "title": "What counts as an alto",
+      "body": "Alto is short for contralto in solo contexts, and it is the lowest standard female voice part in a choir. Three things define it together, and looking at only one of them mislabels people.",
+      "items": [
+        {
+          "title": "The notes",
+          "body": "The written alto part in choral music runs from about F3, the F below middle C, to F5. A typical alto's comfortable range sits between C4 and E5, and a true contralto can reach F3 or lower with weight."
+        },
+        {
+          "title": "Where the voice lives",
+          "body": "Tessitura matters more than extremes. An alto is comfortable spending most of a song below E4; a soprano with a few strong low notes is still a soprano. Ask which octave you sing in for a whole evening, not which single note you once hit."
+        },
+        {
+          "title": "Timbre",
+          "body": "Altos carry a darker, warmer tone than mezzos. Directors use that sound to anchor the middle of a chord, which is why the alto line often holds the harmony while sopranos carry the melody."
+        }
+      ]
+    },
+    {
+      "id": "alto-vs-mezzo-tenor",
+      "title": "Alto vs mezzo-soprano and tenor",
+      "body": "The boundaries are fuzzy because these are choir parts first and voice types second.",
+      "table": {
+        "caption": "How alto sits against its neighbours",
+        "columns": [
+          "Voice",
+          "Typical range",
+          "How it differs from alto"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Contralto",
+              "F3 to F5",
+              "The rarest voice type; darker and lower-weighted than most altos"
+            ],
+            "status": "working",
+            "recordKey": "alto-compare-contralto",
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://vocalrangetest.tools/alto-vocal-range/"
+          },
+          {
+            "cells": [
+              "Mezzo-soprano",
+              "A3 to A5",
+              "Overlaps alto at the bottom but is comfortable higher, around A4 to D5"
+            ],
+            "status": "working",
+            "recordKey": "alto-compare-mezzo",
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://vocalrangetest.tools/alto-vocal-range/"
+          },
+          {
+            "cells": [
+              "Tenor",
+              "C3 to A4",
+              "The male voice with a similar written range to alto, sounding an octave lower"
+            ],
+            "status": "working",
+            "recordKey": "alto-compare-tenor",
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://vocalrangetest.tools/alto-vocal-range/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
+    },
+    {
+      "id": "alto-songs",
+      "title": "Songs that sit well for altos",
+      "body": "Look for melodies that stay in the C4 to E5 window and dip below middle C at the verse. Jazz standards and country ballads usually fit; many pop hits written by sopranos push past E5.",
+      "steps": [
+        {
+          "title": "Check the highest note first",
+          "body": "Find the melody's peak. If it sits at F5 or above for more than a passing moment, an alto will either transpose or strain. Songs like Summertime and Dream a Little Dream of Me stay inside alto territory in their standard keys."
+        },
+        {
+          "title": "Check where the song spends its time",
+          "body": "A song whose verses hover around G3 to C4 feels natural to an alto even when the chorus reaches E5. That middle region is exactly the alto's tessitura."
+        }
+      ]
+    },
+    {
+      "id": "famous-altos",
+      "title": "Famous alto singers",
+      "body": "Widely cited alto and contralto voices include Ella Fitzgerald, whose low register stayed full well into her sixties; Adele, whose verses sit in the alto window; and Annie Lennox, a true contralto whose recorded lows reach F3. Choral alto lines were written for voices like Marian Anderson's. Treat these as orientation, not verdicts: a singer's published range changes with the song and the year."
+    },
+    {
+      "id": "find-your-alto",
+      "title": "Measure your own lowest and highest note",
+      "body": "You can settle the question in two minutes instead of guessing. Sing a sustained scale on the tool and read your result card, then compare the note names against the table above. Our guide to finding your vocal range covers the manual piano method if you prefer to check by ear."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is F3 to F5 an alto range?",
+      "answer": "Yes. F3 to F5 is the written alto part in standard choral music and a common measured range for altos. What makes the label stick is where you are comfortable, not the extremes: an alto spends most of a song below E5 and is at home below E4."
+    },
+    {
+      "question": "Can an alto hit soprano notes?",
+      "answer": "Many altos can touch C6 in head voice or falsetto, but that does not make them sopranos. Voice type follows the range you can sustain with good tone repeatedly, plus your timbre and tessitura. One squeaked high note is not data."
+    },
+    {
+      "question": "Am I alto or mezzo if my range is C3 to C6?",
+      "answer": "A very wide range fits both labels, so use tessitura and tone. Sing a song you know well: if most notes felt easy below E4 you are probably alto; if you sat around A4 and D5 you are probably mezzo. A hedged voice-type estimate from a test gives a second opinion."
+    },
+    {
+      "question": "Why does my measured range differ from sheet music?",
+      "answer": "Sheet music gives written notes, which transpose with key choices, and publishers write choir parts conservatively. Your measured range in scientific pitch notation is what your voice actually sustained on the day you tested, so a note or two of difference from a printed range is normal."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Alto Vocal Range: Notes, Songs and Famous Altos",
+        "description": "The alto range in note names, how it compares with mezzo-soprano and tenor, songs that fit altos, and famous alto singers.",
+        "author": {
+          "@type": "Organization",
+          "name": "Vocal Range Test"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Vocal Range Test"
+        },
+        "url": "https://vocalrangetest.tools/alto-vocal-range/",
+        "mainEntityOfPage": "https://vocalrangetest.tools/alto-vocal-range/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is F3 to F5 an alto range?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. F3 to F5 is the written alto part in standard choral music and a common measured range for altos. What makes the label stick is where you are comfortable, not the extremes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can an alto hit soprano notes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many altos can touch C6 in head voice or falsetto, but voice type follows the range you can sustain with good tone repeatedly, plus timbre and tessitura."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Am I alto or mezzo if my range is C3 to C6?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A very wide range fits both labels, so use tessitura and tone: easy below E4 suggests alto, comfortable around A4 to D5 suggests mezzo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my measured range differ from sheet music?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sheet music gives written notes that transpose with keys, and publishers write parts conservatively; your measured range is what your voice sustained on the test day."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

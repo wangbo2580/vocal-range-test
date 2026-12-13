@@ -6,6 +6,7 @@ import { handleContact } from "./contact.mjs";
 import { handleEvents } from "./events.mjs";
 import { handlePay } from "./pay.mjs";
 import { handlePlan } from "./plan.mjs";
+import { handlePractice } from "./practice.mjs";
 import { handleResults } from "./results.mjs";
 import { handleStats } from "./stats.mjs";
 import { err, json } from "./util.mjs";
@@ -24,6 +25,7 @@ export async function handleApi(request, env) {
   if (path.startsWith("/api/auth/")) return handleAuth(request, env, path);
   if (path.startsWith("/api/pay/")) return handlePay(request, env, path);
   if (path === "/api/results") return handleResults(request, env);
+  if (path === "/api/practice/session") return handlePractice(request, env, path);
   if (path.startsWith("/api/plan")) return handlePlan(request, env, path);
   return err(404, "not_found");
 }

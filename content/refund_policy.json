@@ -1,0 +1,33 @@
+{
+  "title": "Refund Policy — Vocal Range Test",
+  "description": "How refunds, cancellations and one-time purchases work on Vocal Range Test, and how to request a refund for Practice or the Range Program.",
+  "h1": "Refund Policy",
+  "heroText": "This page explains what happens to your money when you cancel a subscription or ask for a refund on Vocal Range Test.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "body": "Practice is a subscription: $6.99 a month, or $69 a year. You can cancel at any time from your account or by writing to us. Cancelling stops the next charge; you keep access until the end of the period you already paid for. We do not refund periods you used before cancelling."
+    },
+    {
+      "id": "one-time-purchases",
+      "title": "One-time purchases",
+      "body": "The Range Program is a one-time purchase of $19. It is not a subscription and never renews. If it is not what you expected, the same refund request below applies to it."
+    },
+    {
+      "id": "refund-window",
+      "title": "Refund window",
+      "body": "Ask within 14 days of a charge and we refund it in full, whether it is a subscription payment or the one-time Range Program. After 14 days, a refund is at our discretion and we look at each case. Refunds go back to the card you paid with through our payment provider and usually appear within a few business days."
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Use the form on our refund request page. It takes one minute and asks for everything we need to find your payment."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

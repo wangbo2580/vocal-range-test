@@ -63,7 +63,7 @@ export async function handlePlan(request, env, path) {
 
   if (path === "/api/plan" && request.method === "GET") {
     if (!rateLimit(`plan-get:${visitorKey(request)}`, 60, 3600)) return err(429, "too_many_requests");
-    if (!ent.entitlements.practice_plan) return err(403, "not_entitled", { detail: "no active Pro or Pass order" });
+    if (!ent.entitlements.guided_practice) return err(403, "not_entitled", { detail: "no active Practice or Range Program plan" });
     const latest = await env.DB.prepare(
       "SELECT lowest_note, highest_note FROM test_results WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT 1"
     ).bind(user.id).first();
@@ -91,7 +91,7 @@ export async function handlePlan(request, env, path) {
 
   if (path === "/api/plan/progress" && request.method === "POST") {
     if (!rateLimit(`plan-progress:${visitorKey(request)}`, 120, 3600)) return err(429, "too_many_requests");
-    if (!ent.entitlements.practice_plan) return err(403, "not_entitled");
+    if (!ent.entitlements.guided_practice) return err(403, "not_entitled");
     const body = await readJson(request);
     const itemId = Number(body.plan_item_id);
     const dayIndex = Number(body.day_index);
@@ -103,10 +103,15 @@ export async function handlePlan(request, env, path) {
       return json({ recorded: false, streak_days: await streakFor(env, user.id) });
     }
     const now = nowIso();
-    const start = ent.tier === "pass-30" ? new Date(Date.now() - 30 * 86400000).toISOString() : now.slice(0, 7) + "-01";
+    // The Range Program's 30 days meter from its start, not the month's;
+    // the subscriptions meter per calendar month. Legacy pass ids keep
+    // their old 30-day window too, so a carried buyer loses nothing.
+    const start = ent.tier === "range-program" || ent.tier === "pass-30" || ent.tier === "practice-pass"
+      ? new Date(Date.now() - 30 * 86400000).toISOString()
+      : now.slice(0, 7) + "-01";
     const saved = await env.DB.prepare(
       "INSERT OR IGNORE INTO practice_progress (user_id, plan_item_id, day_index, completed_at) SELECT ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM practice_progress WHERE user_id = ? AND completed_at >= ?) < ?"
-    ).bind(user.id, itemId, dayIndex, now, user.id, start, limits[ent.tier].practice_sessions_per_month).run();
+    ).bind(user.id, itemId, dayIndex, now, user.id, start, limits[ent.tier]?.guided_sessions_per_month ?? 90).run();
     if (!saved.meta.changes && !await env.DB.prepare("SELECT 1 FROM practice_progress WHERE user_id = ? AND plan_item_id = ? AND day_index = ?").bind(user.id, itemId, dayIndex).first()) return err(429, "practice_session_limit");
     return json({ recorded: true, streak_days: await streakFor(env, user.id) });
   }

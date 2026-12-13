@@ -1,25 +1,34 @@
 {
-  "title": "Refund Policy — Vocal Range Test",
-  "description": "Refund Policy for Vocal Range Test: data practices, commitments, and how to reach the operator.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Vocal Range Test. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Request a Refund — Vocal Range Test",
+  "description": "Request a refund for Practice or the Range Program through our contact form: what to include and what happens next.",
+  "h1": "Request a Refund",
+  "heroText": "Write to us through the form on the contact page and we refund eligible charges within 14 days of payment.",
+  "ctas": [
+    {
+      "label": "Open the refund form",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "how-it-works",
+      "title": "How to ask",
+      "body": "We handle refunds through the message form on our contact page. Open it, choose the billing subject, and your message reaches the owner directly. Include three things so we can find the payment: the email address on the receipt, the plan name (Practice or Range Program), and roughly when you were charged."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "what-happens-next",
+      "title": "What happens next",
+      "body": "We read every request and reply within a few business days. If the charge falls inside the 14-day window described in our refund policy, the refund goes back to the card you paid with and usually appears within a few business days after we process it. If something about the charge looks wrong to you, say so in the same message; we would rather fix it than argue."
+    },
+    {
+      "id": "before-you-ask",
+      "title": "Before you ask",
+      "body": "Cancelling a Practice subscription does not need a refund request: cancel from your account or ask us to cancel, and you keep access until the paid period ends. The full terms sit in our refund policy, and the [pricing page](/pricing/) shows what each plan includes before you buy."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-10"
+    "@type": "WebPage"
   }
 }
