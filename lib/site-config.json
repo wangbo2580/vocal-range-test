@@ -305,6 +305,17 @@
       "navLabel": "Test Accuracy",
       "lastModified": "2026-12-11",
       "canonical": "/methodology/"
+    },
+    {
+      "path": "/vocal-type-test/",
+      "contentKey": "vocal-type-test",
+      "role": "article",
+      "title": "Vocal Type Test: What If Two Choir Parts Fit?",
+      "description": "If your vocal type test points to two choir parts, learn why comfortable notes matter more than endpoints and which part to try first at rehearsal.",
+      "index": true,
+      "navLabel": "When choir parts overlap",
+      "lastModified": "2026-12-13",
+      "canonical": "/vocal-type-test/"
     }
   ],
   "nav": [
@@ -1669,6 +1680,10 @@
         {
           "label": "Find Your Range",
           "href": "/how-to-find-your-vocal-range/"
+        },
+        {
+          "label": "When choir parts overlap",
+          "href": "/vocal-type-test/"
         }
       ]
     },

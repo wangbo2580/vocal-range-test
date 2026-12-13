@@ -1,0 +1,51 @@
+{
+  "title": "Vocal Type Test: What If Two Choir Parts Fit?",
+  "description": "If your vocal type test points to two choir parts, learn why comfortable notes matter more than endpoints and which part to try first at rehearsal.",
+  "h1": "How to read your vocal type test when two choir parts overlap",
+  "heroText": "If your measured range fits two choir parts, try the one whose phrases sit mostly where you can sing comfortably, time after time. You may be able to sing every note in both parts, but getting through a line once is different from singing it through a whole rehearsal.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "range-and-tessitura",
+      "title": "What your result measures",
+      "body": "Your vocal range runs from the lowest note to the highest note you measured. Your tessitura is the pitch area where you can comfortably spend much of a song. Think of a note you can reach for a quick entrance versus a note you can hold through the end of a phrase without having to push. The test result gives you a starting point for exploring parts, not a definitive voice type or a choir assignment."
+    },
+    {
+      "id": "same-range-different-parts",
+      "title": "Same range, different parts to try",
+      "body": "Imagine two fictional singers whose test results show the same measured range: **A3–G5**. They’re joining a choir where the alto and soprano lines in the music they’ll rehearse sit mostly in different pitch areas. Here’s how the two singers might choose where to start.",
+      "items": [
+        {
+          "title": "Maya · Try alto",
+          "body": "Maya sings most comfortably around **C4–G4**, where this choir’s alto line spends most of its time."
+        },
+        {
+          "title": "Ellie · Try soprano",
+          "body": "Ellie sings most comfortably around **A4–D5**, where this choir’s soprano line spends most of its time. These pitch bands belong to the example, not to all alto and soprano parts. Different music can put the same named part in a different place."
+        }
+      ]
+    },
+    {
+      "id": "when-the-evidence-is-inconclusive",
+      "title": "What won’t settle the tie",
+      "body": "Endpoints alone can’t tell you which part fits better. Neither can a single easy phrase: it may sit lower or higher than the rest of the part. And if a reading changes on retest, don’t use the new number as a tiebreaker.",
+      "items": [
+        {
+          "title": "Check the notes you’re working from",
+          "body": "If you haven’t measured your notes yet, start with the [vocal range test](/). Use the [vocal range chart](/how-to-find-your-vocal-range/) to see where typical ranges overlap. If a note looks out of place or changes between attempts, use the [methodology guide](/methodology/) to check the reading before you rely on it."
+        }
+      ]
+    },
+    {
+      "id": "try-both-at-rehearsal",
+      "title": "Compare the parts at rehearsal",
+      "body": "Ask for representative passages from both parts in the music the choir is learning. Sing each at rehearsal tempo, then repeat it. Notice which pitches keep coming back and which ones you have to sustain. A quick high note may pass without much trouble; a lower note held at the end of several phrases can tell you more about how the part feels to sing.",
+      "items": [
+        {
+          "title": "If neither part feels harder",
+          "body": "Ask the director which section to try first. Treat the placement as provisional so you can revisit it once you’ve sung more of the repertoire."
+        }
+      ]
+    }
+  ]
+}

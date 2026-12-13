@@ -14,6 +14,7 @@ import { PrivacyPage } from "./PrivacyPage";
 import { RefundPolicyPage } from "./RefundPolicyPage";
 import { RefundPage } from "./RefundPage";
 import { TermsPage } from "./TermsPage";
+import { VocalTypeTestPage } from "./VocalTypeTestPage";
 import { VocalRangeCalculatorPage } from "./VocalRangeCalculatorPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -37,6 +38,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund-policy/": RefundPolicyPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,
+  "/vocal-type-test/": VocalTypeTestPage,
   "/vocal-range-calculator/": VocalRangeCalculatorPage,
 };
 
