@@ -147,8 +147,9 @@
     "@type": "Product",
     "name": "Vocal Range Test training programs",
     "url": "https://vocalrangetest.tools/pricing/",
+    "description": "Vocal range training programs for singers with guided practice sessions, saved baselines and exercises to track progress over time.",
     "brand": {
-      "@type": "Organization",
+      "@type": "Brand",
       "name": "Vocal Range Test"
     },
     "offers": [
