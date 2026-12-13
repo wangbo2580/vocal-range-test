@@ -36,7 +36,9 @@ export function VocalRangeCalculatorPage({ content, config }: NativeRouteProps) 
               {closing.body ? <Rich className="lede" text={closing.body} /> : null}
               <p className="pg-related">
                 Re-checking a reading you already took? See{" "}
-                <a href="/methodology/">how accurate vocal range tests are</a> and where readings go wrong.
+                <a href="/methodology/">how accurate vocal range tests are</a> and where readings go wrong. Weighing a
+                choir part? See <a href="/alto-vocal-range/">where the alto vocal range sits</a> and which line to try
+                first.
               </p>
               <div className="cta-row">
                 <a className="btn btn-primary" href={TOOL_HREF}>

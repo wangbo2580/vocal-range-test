@@ -1,0 +1,111 @@
+{
+  "title": "Alto Vocal Range: Where It Sits and Which Part to Try",
+  "description": "Where the alto vocal range sits in a choir score (about F3–F5), how alto 1 and alto 2 differ, and how to pick which part to try first from your own range.",
+  "h1": "The Alto Vocal Range: Where It Sits and Which Part to Try First",
+  "heroText": "The alto vocal range sits at about F3–F5 — but \"alto\" names a choir part, not your voice type, and the part hands you a line to sing. Two singers with identical ranges can find alto 1 and alto 2 ask very different things of their voices, because the two lines sit differently even when they share the same written extremes. This page shows you how to decode an alto line from the score itself: two short worked excerpts with every beat counted, a marking method you can run on your own copy, a way to check the spans with the range calculator, and a rule for choosing which part to try first from what you can actually repeat — not what you can touch once.",
+  "ctas": [
+    {
+      "label": "Measure my range now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Count the span of an alto line",
+      "href": "/vocal-range-calculator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "reading-f3-f5",
+      "title": "What F3–F5 actually says",
+      "body": "Scientific pitch notation names every note with a letter and an octave number, and the anchor is middle C, which is always written C4. C5 is the C one octave above it, C3 one octave below. So when a choir score says the alto range is F3–F5, it reads: from the F in the octave below middle C, up to the F in the octave above C5 — a two-octave span. The number matters more than the letter: F4 and F5 are a whole octave apart, and misreading the little number is the most common mistake new choir members make when they first look at a score."
+    },
+    {
+      "id": "part-not-voice-type",
+      "title": "Alto is a part, not a diagnosis",
+      "body": "Here is the distinction that saves a lot of confusion: \"contralto\" is a voice type — a classification of your instrument — while \"alto\" is a line on the score. The part does not tell you what kind of voice you have; it assigns you a job for this rehearsal and this concert. Mezzos sing alto all the time, and so do sopranos who read well in the middle of the staff. Being handed the alto part is not a verdict about your voice, and being a natural contralto does not obligate you to volunteer for it. If you want to classify your voice type, that is a separate exercise — one the vocal range test estimates alongside your range."
+    },
+    {
+      "id": "alto-1-vs-alto-2",
+      "title": "Alto 1 and alto 2: same extremes, different job",
+      "body": "When a choir splits the altos, the two lines usually share the same written endpoints — the lowest and highest notes on the page can be identical. What differs is where each line spends its time. That middle territory is called tessitura: the zone where a line settles, the notes you hold and repeat, not the ones you visit once. Alto 1 lives higher in the tessitura, so it returns to the top of the range again and again. Alto 2 anchors the harmony lower, sitting in the middle and taking the low notes. The same overall range therefore asks different things of your voice: alto 2 tests your low notes and your stamina in the middle; alto 1 tests whether you can come back to the top of the range all rehearsal long."
+    },
+    {
+      "id": "two-excerpts",
+      "title": "Two excerpts, every beat counted",
+      "body": "This is the part you can actually use. Below are two short alto lines, both written between A3 and D5 — the same lowest note, the same highest note — and each exactly 17 semitones wide, a little over an octave and a half. For every note and every rest, the beat count is marked. For the upper zone — count anything at C5 or above — the beats spent there are totalled for each line. Same endpoints, very different lines.",
+      "items": [
+        {
+          "title": "Excerpt A — the alto-2-shaped line",
+          "body": "Four bars in 4/4, 16 beats in total: | A3 (2) B3 (1) C4 (1) | D4 (2) E4 (2) | F4 (1) G4 (1) A4 (2) | D5 (2) rest (2) |. Lowest note A3, highest D5. Only one note reaches the upper zone — the closing D5, held for 2 beats — so 2 of the 16 beats ask for the top of the part, and a rest follows it to give you recovery."
+        },
+        {
+          "title": "Excerpt B — the alto-1-shaped line",
+          "body": "The same four bars, the same 16 beats: | rest (1) A3 (1) C4 (2) | E4 (1) A4 (3) | C5 (2) B4 (1) C5 (1) | D5 (3) rest (1) |. Lowest A3, highest D5 — identical endpoints on paper — but this line keeps coming back up: 6 of the 16 beats sit at C5 or above, including the repeated C5s in bar 3 and the final D5 held for 3 beats."
+        },
+        {
+          "title": "Blank record rows to copy",
+          "body": "Copy these rows onto paper beside any score and fill one in per line: Line — Lowest note — Highest note — Span in semitones — Beats at C5 or above. Leave two rows blank for alto 1 and alto 2, and keep a third spare for any line you want to compare later. The two excerpts above, filled in, are your worked examples: both A3–D5, both 17 semitones, 2 upper-zone beats versus 6."
+        }
+      ]
+    },
+    {
+      "id": "mark-your-own-line",
+      "title": "How to mark any alto line the same way",
+      "body": "You do not need the excerpts to do this — the method works on whatever line your director hands you, with nothing but a pencil and the beat count you already know from the time signature.",
+      "items": [
+        {
+          "title": "Circle the long notes",
+          "body": "Circle every note of two beats or more. Long notes are where tessitura shows itself: a C5 you pass through costs you nothing, but a C5 you hold for three beats has to be sustained, and sustained notes are what your measured range is actually made of."
+        },
+        {
+          "title": "Bracket the repeated notes",
+          "body": "Draw a bracket over runs of the same pitch, like the repeated C5s in excerpt B. Repeated high notes cost more than a single visit — each return is a fresh ask — so a line with four C5s spread through a verse is a higher line than one with one long C5, even at the same total beat count."
+        },
+        {
+          "title": "Count the rests",
+          "body": "Write the beat count above every rest, and look at where they fall. Rests are your recovery time: a rest right after the highest notes means the line gives you a breather, while a line that asks for its top notes back to back with no rest between them is working you harder than its beat count suggests."
+        }
+      ]
+    },
+    {
+      "id": "check-with-the-calculator",
+      "title": "Check the span, then compare against your range",
+      "body": "Once you have marked a line, take its lowest and highest notes and enter both into the range calculator. It returns the span in semitones and octaves, so you can verify your pencil arithmetic on any alto line in seconds — and it works just as well on your own measured range. If you have not measured that yet, the free test on the home page does it through your microphone with no sign-up, and [how to find your vocal range](/how-to-find-your-vocal-range/) walks through the whole procedure step by step. With both spans in hand, go back to the score and mark which of the line's sustained notes — the circled long notes and bracketed repeats — fall inside your range and which sit above it."
+    },
+    {
+      "id": "which-part-to-try",
+      "title": "Which part to try first",
+      "body": "Judge by your repeatable range, not your highest note. Your highest note is what you can touch once, on a good day, warmed up; a part lives on what you can come back to all evening. So work down from the top: take the line's highest sustained note and try holding it for the longest written duration you circled. If you can do that twice in a row without the tone fraying, the line is fair game — move on to comparing tessitura, and pick the line whose upper-zone beat count your voice shrugs at. If you cannot repeat it, start with the other line, whatever the endpoints on paper say. A line whose top note you can barely touch will feel like a fight every rehearsal, even though it is technically inside your range."
+    },
+    {
+      "id": "ask-the-director",
+      "title": "Before you commit: three questions for the director",
+      "body": "Your pencil marks and your measured range get you to a sensible first try. The person who can see the whole score and the whole season can take you the rest of the way, so before you settle into a seat, ask:",
+      "items": [
+        {
+          "title": "How high does this part actually live?",
+          "body": "You already know how to ask it now: not \"what is the top note?\" but \"how many beats sit at the top?\" A director can tell you at a glance whether the alto line grazes its ceiling once or camps there for three movements."
+        },
+        {
+          "title": "Is switching parts straightforward later?",
+          "body": "Ask whether alto 1 and alto 2 swap freely in this choir after a few rehearsals. Knowing the door stays open lets you make your first choice on the tessitura evidence rather than gambling on it."
+        },
+        {
+          "title": "How should the top notes be sung?",
+          "body": "Directors differ on whether the top of the alto part is taken in full voice, in head voice, or doubled down the octave in the corners. The answer can change whether a note at the edge of your range is a working note or a colouring note — and that changes which part fits."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if my measured range doesn't reach A3?",
+      "answer": "Don't rule the part out on the written lowest note alone. Many alto lines visit their bottom note rarely, and some almost never sustain it. Mark the line with the method above and count how many beats actually sit below your own floor — if the answer is one passing note, the part may still fit; if the line anchors there, ask the director about the other side of the split."
+    },
+    {
+      "question": "Do I need to read music fluently to use the beat counts?",
+      "answer": "You need only two skills, both on this page: reading note names with octave numbers, like A3 or D5, and counting beats under a time signature. If naming the notes is the part that slows you down, the range calculator will confirm the letter and number of any pitch you can hum, and the excerpts give you the marked-up answer to check your own markings against."
+    }
+  ]
+}

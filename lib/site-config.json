@@ -316,6 +316,17 @@
       "navLabel": "When choir parts overlap",
       "lastModified": "2026-12-13",
       "canonical": "/vocal-type-test/"
+    },
+    {
+      "path": "/alto-vocal-range/",
+      "contentKey": "alto-vocal-range",
+      "role": "guide",
+      "title": "Alto Vocal Range: Where It Sits and Which Part to Try",
+      "description": "Where the alto vocal range sits in a choir score (about F3–F5), how alto 1 and alto 2 differ, and how to pick which part to try first from your own range.",
+      "index": true,
+      "navLabel": "Alto Vocal Range",
+      "lastModified": "2026-12-13",
+      "canonical": "/alto-vocal-range/"
     }
   ],
   "nav": [
@@ -343,6 +354,10 @@
         {
           "label": "Test Accuracy",
           "href": "/methodology/"
+        },
+        {
+          "label": "Alto Vocal Range",
+          "href": "/alto-vocal-range/"
         }
       ]
     }
@@ -1684,6 +1699,10 @@
         {
           "label": "When choir parts overlap",
           "href": "/vocal-type-test/"
+        },
+        {
+          "label": "Alto Vocal Range",
+          "href": "/alto-vocal-range/"
         }
       ]
     },
