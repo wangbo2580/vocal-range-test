@@ -29,19 +29,19 @@
       "steps": [
         {
           "title": "Allow the microphone",
-          "body": "Press Start microphone and your browser asks permission before the tool can hear you. If it blocks the request, the fallback panel appears right where you are, so the test never dead-ends."
+          "body": "Press Start microphone and allow the browser's prompt. If it blocks the request, the fallback panel opens in its place."
         },
         {
           "title": "Sustain your lowest note",
-          "body": "Hold the deepest note you can sing steadily for a second or two. The readout names the note you are on now and tracks the lowest sustained pitch it hears."
+          "body": "Hold your deepest steady note for a second or two; the readout names the lowest sustained pitch it hears."
         },
         {
           "title": "Slide to your highest note",
-          "body": "Glide up slowly and hold the top note you can sustain. Held notes count; passing squeaks do not. Press Stop when you are done, or let the 30-second run end by itself."
+          "body": "Glide up slowly and hold your top note; squeaks do not count. Press Stop, or let the 30-second run end itself."
         },
         {
           "title": "Read your result",
-          "body": "The result appears under the test: both notes by name, the span in semitones and octaves, your comfortable range, a hedged voice-type estimate, and a result card you can download."
+          "body": "Both notes by name, the span in semitones and octaves, your comfortable range, a hedged voice-type estimate, and a downloadable result card."
         }
       ],
       "image": {
@@ -189,6 +189,45 @@
           "body": "Your last 20 results stay in your own browser, so you can watch your lowest and highest note move, and the result card downloads as a file you can keep. To push the notes further, the [Practice plans](/pricing/) build exercises from your measured range."
         }
       ],
+      "table": {
+        "caption": "Each line of the result, and what it tells you",
+        "columns": [
+          "Result line",
+          "What it tells you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Your lowest and highest note",
+              "The extremes you sustained — the raw material of your range."
+            ]
+          },
+          {
+            "cells": [
+              "The span",
+              "Semitones and octaves between the extremes, for example two octaves, C3 to C5."
+            ]
+          },
+          {
+            "cells": [
+              "Comfortable range",
+              "The notes you sing on any day without strain; choose a song's key here, not at your single highest note."
+            ]
+          },
+          {
+            "cells": [
+              "Closest by range",
+              "A hedged voice-type estimate: tessitura and timbre count too, and a teacher hears what a browser cannot."
+            ]
+          },
+          {
+            "cells": [
+              "Last 20 results",
+              "Kept in your own browser, so you can watch the extremes move between retests."
+            ]
+          }
+        ]
+      },
       "image": {
         "src": "/images/result-practice.png",
         "alt": "A singer practicing at a keyboard",

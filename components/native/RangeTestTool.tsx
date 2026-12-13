@@ -19,6 +19,7 @@ import {
   detectPitch,
   feedFrame,
   analyseRecording,
+  encodeWav,
   freqToMidi,
 } from "@/lib/pitch";
 import type { SustainTracker } from "@/lib/pitch";
@@ -85,6 +86,9 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
   const timerRef = useRef<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const previewRef = useRef<HTMLAudioElement | null>(null);
+  const decodedRef = useRef<AudioBuffer | null>(null);
+  const playCtxRef = useRef<AudioContext | null>(null);
+  const playSrcRef = useRef<AudioBufferSourceNode | null>(null);
   const lowInputRef = useRef<HTMLInputElement | null>(null);
   const highInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -101,6 +105,18 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
     analyserRef.current = null;
     if (audioCtxRef.current) void audioCtxRef.current.close();
     audioCtxRef.current = null;
+    const playing = playSrcRef.current;
+    if (playing) {
+      playSrcRef.current = null;
+      try {
+        playing.onended = null;
+        playing.stop();
+      } catch {
+        // already stopped
+      }
+      playing.disconnect();
+    }
+    previewRef.current?.pause();
     trackerRef.current = null;
   }, []);
 
@@ -208,6 +224,13 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
       setHeldCount(result.heldCount);
       setAnswer(analysed);
       setCapped(result.capped);
+      decodedRef.current = result.buffer;
+      // Where WebAudio could not build an AudioBuffer (some Safari builds), play a
+      // WAV rendered from the decoded samples instead of the original file.
+      if (!result.buffer && result.clip) {
+        if (clipUrl) URL.revokeObjectURL(clipUrl);
+        setClipUrl(URL.createObjectURL(encodeWav(result.clip.channels, result.clip.sampleRate)));
+      }
       setPhase("result");
       setUploadState("success");
     } catch (err) {
@@ -239,6 +262,7 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
     setFile(f);
     if (clipUrl) URL.revokeObjectURL(clipUrl);
     setClipUrl(URL.createObjectURL(f));
+    decodedRef.current = null;
     setPreviewing(false);
   };
 
@@ -282,19 +306,63 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
     setFile(null);
     if (clipUrl) URL.revokeObjectURL(clipUrl);
     setClipUrl(null);
+    decodedRef.current = null;
     setPreviewing(false);
     setPhase("ready");
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
+  const stopPreview = useCallback(() => {
+    const playing = playSrcRef.current;
+    if (playing) {
+      playSrcRef.current = null;
+      try {
+        playing.onended = null;
+        playing.stop();
+      } catch {
+        // already stopped
+      }
+      playing.disconnect();
+    }
+    previewRef.current?.pause();
+    setPreviewing(false);
+  }, []);
+
   const togglePreview = () => {
-    const el = previewRef.current;
-    if (!el) return;
     if (previewing) {
-      el.pause();
-      setPreviewing(false);
+      stopPreview();
       return;
     }
+    // Prefer Web Audio playback of the decoded clip; the <audio> element is the fallback.
+    // (Some WebKit builds have no AudioContext at all — there the WAV of the decoded
+    // clip, swapped into clipUrl after a run, plays through the element.)
+    const buffer = decodedRef.current;
+    if (buffer) {
+      try {
+        const AudioCtx =
+          window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (!playCtxRef.current) playCtxRef.current = new AudioCtx();
+        const ctx = playCtxRef.current;
+        void ctx.resume();
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+        src.connect(ctx.destination);
+        src.onended = () => {
+          if (playSrcRef.current === src) {
+            playSrcRef.current = null;
+            setPreviewing(false);
+          }
+        };
+        src.start();
+        playSrcRef.current = src;
+        setPreviewing(true);
+        return;
+      } catch {
+        // fall through to the <audio> element
+      }
+    }
+    const el = previewRef.current;
+    if (!el) return;
     void el
       .play()
       .then(() => setPreviewing(true))

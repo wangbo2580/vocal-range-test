@@ -148,7 +148,29 @@ export type FileAnalysis = {
   heldCount: number;
   secondsAnalysed: number;
   capped: boolean;
+  /** The decoded clip, kept so the result bay can play it back. */
+  buffer: AudioBuffer | null;
+  /** The decoded samples, so the result bay can build a playable WAV where WebAudio is missing. */
+  clip: { sampleRate: number; channels: Float32Array[] } | null;
 };
+
+/** A decoded recording in plain sample form, with an AudioBuffer when one could be made. */
+type DecodedAudio = {
+  sampleRate: number;
+  length: number;
+  channels: Float32Array[];
+  buffer: AudioBuffer | null;
+};
+
+function bufferChannels(buffer: AudioBuffer): Float32Array[] {
+  const out: Float32Array[] = [];
+  for (let c = 0; c < buffer.numberOfChannels; c += 1) out.push(buffer.getChannelData(c));
+  return out;
+}
+
+function fromBuffer(buffer: AudioBuffer): DecodedAudio {
+  return { sampleRate: buffer.sampleRate, length: buffer.length, channels: bufferChannels(buffer), buffer };
+}
 
 export class DecodeError extends Error {}
 
@@ -157,32 +179,201 @@ export class DecodeError extends Error {}
  * device. Yields to the event loop regularly so the progress bar moves, and
  * analyses at most `maxSeconds` of audio (the result says so when capped).
  */
+/** Strip a leading ID3v2 tag: large tag frames trip some WebKit MP3 decoders. Returns null when there is none. */
+function stripId3(bytes: Uint8Array): Uint8Array | null {
+  if (bytes.length < 10 || bytes[0] !== 0x49 || bytes[1] !== 0x44 || bytes[2] !== 0x33) return null;
+  const size =
+    ((bytes[6] & 0x7f) << 21) | ((bytes[7] & 0x7f) << 14) | ((bytes[8] & 0x7f) << 7) | (bytes[9] & 0x7f);
+  const start = 10 + size;
+  if (start <= 10 || start >= bytes.length) return null;
+  return bytes.subarray(start);
+}
+
+async function decodeRecording(raw: ArrayBuffer, ctx: BaseAudioContext | null): Promise<DecodedAudio> {
+  // 1) the browser's own decoder (WAV, MP3, M4A, OGG, FLAC where supported).
+  if (ctx) {
+    try {
+      return fromBuffer(await ctx.decodeAudioData(raw.slice(0)));
+    } catch {
+      // fall through
+    }
+    // 2) the same decoder without a leading ID3v2 tag.
+    const stripped = stripId3(new Uint8Array(raw));
+    if (stripped) {
+      try {
+        return fromBuffer(await ctx.decodeAudioData(stripped.slice().buffer as ArrayBuffer));
+      } catch {
+        // fall through
+      }
+    }
+  }
+  // 3) software MP3 decode (mpg123, WASM) — works with or without WebAudio.
+  const mp3 = await decodeMp3(new Uint8Array(raw));
+  if (mp3 && mp3.samplesDecoded > 0 && mp3.sampleRate > 0) {
+    if (ctx) {
+      const buffer = ctx.createBuffer(mp3.channels.length, mp3.samplesDecoded, mp3.sampleRate);
+      for (let c = 0; c < mp3.channels.length && c < buffer.numberOfChannels; c++) {
+        buffer.copyToChannel(new Float32Array(mp3.channels[c]), c);
+      }
+      return { sampleRate: buffer.sampleRate, length: buffer.length, channels: bufferChannels(buffer), buffer };
+    }
+    return { sampleRate: mp3.sampleRate, length: mp3.samplesDecoded, channels: mp3.channels, buffer: null };
+  }
+  // 4) a plain PCM WAV parsed by hand — no WebAudio needed either.
+  const wav = parseWav(new Uint8Array(raw));
+  if (wav) {
+    if (ctx) {
+      const buffer = ctx.createBuffer(wav.channels.length, wav.samplesDecoded, wav.sampleRate);
+      for (let c = 0; c < wav.channels.length && c < buffer.numberOfChannels; c++) {
+        buffer.copyToChannel(new Float32Array(wav.channels[c]), c);
+      }
+      return { sampleRate: buffer.sampleRate, length: buffer.length, channels: bufferChannels(buffer), buffer };
+    }
+    return { sampleRate: wav.sampleRate, length: wav.samplesDecoded, channels: wav.channels, buffer: null };
+  }
+  throw new DecodeError("decode");
+}
+
+/** Parse a plain PCM WAV (16/24/32-bit int, 32-bit float, mono or stereo) without WebAudio. */
+function parseWav(bytes: Uint8Array): { channels: Float32Array[]; samplesDecoded: number; sampleRate: number } | null {
+  try {
+    if (bytes.length < 44) return null;
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const tag = (o: number) => String.fromCharCode(bytes[o], bytes[o + 1], bytes[o + 2], bytes[o + 3]);
+    if (tag(0) !== "RIFF" || tag(8) !== "WAVE") return null;
+    let off = 12;
+    let format = -1;
+    let channels = 0;
+    let sampleRate = 0;
+    let bits = 0;
+    let dataStart = -1;
+    let dataLen = 0;
+    while (off + 8 <= bytes.length) {
+      const id = tag(off);
+      const size = view.getUint32(off + 4, true);
+      const body = off + 8;
+      if (id === "fmt " && size >= 16) {
+        format = view.getUint16(body, true);
+        channels = view.getUint16(body + 2, true);
+        sampleRate = view.getUint32(body + 4, true);
+        bits = view.getUint16(body + 14, true);
+      } else if (id === "data") {
+        dataStart = body;
+        dataLen = Math.min(size, bytes.length - body);
+      }
+      off = body + size + (size % 2);
+    }
+    if (format !== 1 && format !== 3 && format !== 0xfffe) return null;
+    if (!channels || !sampleRate || dataStart < 0 || bits % 8 !== 0) return null;
+    const frameBytes = (bits / 8) * channels;
+    const frames = Math.floor(dataLen / frameBytes);
+    if (frames <= 0) return null;
+    const out: Float32Array[] = [];
+    for (let c = 0; c < Math.min(channels, 2); c += 1) out.push(new Float32Array(frames));
+    for (let f = 0; f < frames; f += 1) {
+      for (let c = 0; c < out.length; c += 1) {
+        const p = dataStart + f * frameBytes + c * (bits / 8);
+        let v: number;
+        if (bits === 16) v = view.getInt16(p, true) / 32768;
+        else if (bits === 24) {
+          let iv = (bytes[p + 2] << 16) | (bytes[p + 1] << 8) | bytes[p];
+          if (iv & 0x800000) iv = (iv | 0xff000000) | 0;
+          v = iv / 8388608;
+        } else if (bits === 32 && format === 3) v = view.getFloat32(p, true);
+        else if (bits === 32) v = view.getInt32(p, true) / 2147483648;
+        else return null;
+        out[c][f] = v;
+      }
+    }
+    return { channels: out, samplesDecoded: frames, sampleRate };
+  } catch {
+    return null;
+  }
+}
+
+/** Encode the decoded samples as a 16-bit PCM WAV Blob — playback where WebAudio is missing. */
+export function encodeWav(channels: Float32Array[], sampleRate: number): Blob {
+  const chans = Math.max(1, Math.min(channels.length, 2));
+  const frames = channels[0]?.length ?? 0;
+  const frameBytes = 2 * chans;
+  const dataBytes = frames * frameBytes;
+  const view = new DataView(new ArrayBuffer(44 + dataBytes));
+  const str = (o: number, s: string) => {
+    for (let i = 0; i < s.length; i += 1) view.setUint8(o + i, s.charCodeAt(i));
+  };
+  str(0, "RIFF");
+  view.setUint32(4, 36 + dataBytes, true);
+  str(8, "WAVE");
+  str(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, chans, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * frameBytes, true);
+  view.setUint16(32, frameBytes, true);
+  view.setUint16(34, 16, true);
+  str(36, "data");
+  view.setUint32(40, dataBytes, true);
+  let off = 44;
+  for (let f = 0; f < frames; f += 1) {
+    for (let c = 0; c < chans; c += 1) {
+      const s = Math.max(-1, Math.min(1, channels[c]?.[f] ?? 0));
+      view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      off += 2;
+    }
+  }
+  return new Blob([view.buffer], { type: "audio/wav" });
+}
+
+async function decodeMp3(
+  bytes: Uint8Array
+): Promise<{ channels: Float32Array[]; samplesDecoded: number; sampleRate: number } | null> {
+  try {
+    // The bundler resolves the specifier to src/MPEGDecoder.js, which
+    // default-exports the class (the package index re-exports it by name).
+    const mod = (await import("mpg123-decoder")) as typeof import("mpg123-decoder") & {
+      default?: typeof import("mpg123-decoder")["MPEGDecoder"];
+    };
+    const MPEGDecoder = mod.MPEGDecoder ?? mod.default;
+    const decoder = new MPEGDecoder();
+    await decoder.ready;
+    try {
+      const out = decoder.decode(bytes);
+      if (!out.samplesDecoded || !out.sampleRate || !out.channelData?.length) return null;
+      return { channels: out.channelData as Float32Array[], samplesDecoded: out.samplesDecoded, sampleRate: out.sampleRate };
+    } finally {
+      decoder.free();
+    }
+  } catch {
+    return null;
+  }
+}
+
 export async function analyseRecording(
   file: File,
   options: { a4?: number; maxSeconds?: number; onProgress?: (fraction: number, nextStage: "read" | "track") => void } = {}
 ): Promise<FileAnalysis> {
   const a4 = options.a4 ?? 440;
   const maxSeconds = options.maxSeconds ?? 180;
-  let AudioCtor: typeof AudioContext;
+  options.onProgress?.(0, "read");
+  // WebAudio is optional: a browser without it still decodes through the software paths.
+  const AudioCtor: typeof AudioContext | undefined =
+    typeof window === "undefined"
+      ? undefined
+      : (window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext);
+  const ctx = typeof AudioCtor === "function" ? new AudioCtor() : null;
+  let audio: DecodedAudio;
   try {
-    AudioCtor = window.AudioContext;
+    audio = await decodeRecording(await file.arrayBuffer(), ctx);
   } catch {
-    throw new DecodeError("unsupported");
-  }
-  const ctx = new AudioCtor();
-  let audio: AudioBuffer;
-  try {
-    const bytes = await file.arrayBuffer();
-    audio = await ctx.decodeAudioData(bytes);
-  } catch {
-    await ctx.close().catch(() => undefined);
+    await ctx?.close().catch(() => undefined);
     throw new DecodeError("decode");
   }
   const sampleRate = audio.sampleRate;
   const mono = new Float32Array(audio.length);
-  const channels = Math.min(audio.numberOfChannels, 2);
+  const channels = Math.min(audio.channels.length, 2);
   for (let c = 0; c < channels; c++) {
-    const data = audio.getChannelData(c);
+    const data = audio.channels[c];
     for (let i = 0; i < audio.length; i++) mono[i] += data[i] / channels;
   }
   const limit = Math.min(audio.length, Math.floor(sampleRate * maxSeconds));
@@ -201,12 +392,14 @@ export async function analyseRecording(
     }
   }
   options.onProgress?.(1, "track");
-  await ctx.close().catch(() => undefined);
+  await ctx?.close().catch(() => undefined);
   return {
     lowestMidi: tracker.lowestMidi,
     highestMidi: tracker.highestMidi,
     heldCount: tracker.heldCount,
     secondsAnalysed: limit / sampleRate,
     capped,
+    buffer: audio.buffer,
+    clip: { sampleRate, channels: audio.channels },
   };
 }
