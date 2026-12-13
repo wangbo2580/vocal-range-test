@@ -14,6 +14,7 @@ import { nativeRoutes } from "./native/registry";
 // export, and the selling funnel — POSTed to /api/_site/events and echoed to
 // every analytics tag the page loads (Clarity included). The kit's own Layout
 // mounts it, but this site renders its own chrome, so the renderer mounts it.
+import { CheckoutEvents } from "./CheckoutEvents";
 import { SiteEvents } from "./SiteEvents";
 
 // One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
@@ -431,6 +432,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             code (owner 2026-11-20); QA measures each outcome. */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
         <SiteEvents />
+        <CheckoutEvents />
       </body>
     </html>
   );

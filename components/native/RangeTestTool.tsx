@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "@/lib/shipsite-events";
+
 // The vocal range test itself: sing into the microphone, upload a recording,
 // or type two note names — one tool, three inputs, the same result bay. All
 // detection runs in the visitor's browser (lib/pitch.ts); nothing is uploaded.
@@ -89,12 +91,14 @@ export function RangeTestTool({ t, offer }: Props) {
       return;
     }
     setAnswer(analyseRange(tracker.lowestMidi, tracker.highestMidi));
+    track("task_complete", { tool: "vocal-range-test", mode: "microphone" });
     setHeldCount(tracker.heldCount);
     setPhase("result");
     setError(null);
   }, [t]);
 
   const startMic = useCallback(() => {
+    track("task_start", { tool: "vocal-range-test", mode: "microphone" });
     setError(null);
     if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
       setPhase("error");
@@ -195,6 +199,7 @@ export function RangeTestTool({ t, offer }: Props) {
 
   const runUpload = useCallback(() => {
     if (!file) return;
+    track("task_start", { tool: "vocal-range-test", mode: "upload" });
     setError(null);
     setPhase("analysing");
     setStage("read");
@@ -218,6 +223,7 @@ export function RangeTestTool({ t, offer }: Props) {
         setCapped(result.capped);
         setAnalysedSeconds(result.secondsAnalysed);
         setAnswer(analyseRange(result.lowestMidi, result.highestMidi));
+        track("task_complete", { tool: "vocal-range-test", mode: "upload" });
         setHeldCount(result.heldCount);
         setPhase("result");
       })
@@ -228,6 +234,7 @@ export function RangeTestTool({ t, offer }: Props) {
   }, [a4, file, t]);
 
   const computeManual = useCallback(() => {
+    track("task_start", { tool: "vocal-range-test", mode: "manual" });
     const loRaw = lowRaw.trim();
     const hiRaw = highRaw.trim();
     const lo = parseNote(loRaw);
@@ -263,6 +270,7 @@ export function RangeTestTool({ t, offer }: Props) {
       return;
     }
     setAnswer(analyseRange(lo, hi));
+    track("task_complete", { tool: "vocal-range-test", mode: "manual" });
     setHeldCount(null);
     setError(null);
     setPhase("result");
