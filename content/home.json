@@ -54,7 +54,7 @@
     {
       "id": "voice-type-chart",
       "title": "Typical ranges by voice type",
-      "body": "A range alone does not name your voice type: singers are classified by range, tessitura (the middle where the voice sits most comfortably) and timbre. The chart shows typical ranges for the seven classical types, with middle C written as C4. Most untrained adults land near the middle of their band, not at its extremes, and your result marks these bands on the keyboard strip so you can see where you sit. Figures follow [Wikipedia's voice type overview](https://en.wikipedia.org/wiki/Voice_type).",
+      "body": "A range alone does not name your voice type. The chart shows typical ranges for the seven classical types, with middle C written as C4. Most untrained adults land near the middle of their band, not at its extremes, and your result marks these bands on the keyboard strip so you can see where you sit. Figures follow [Wikipedia's voice type overview](https://en.wikipedia.org/wiki/Voice_type).",
       "table": {
         "caption": "Typical ranges of the classical voice types",
         "columns": [
@@ -238,12 +238,11 @@
     {
       "id": "start-now",
       "title": "Ready when you are",
-      "body": "Scroll back up, press Start microphone, and sing. If the microphone says no, the fallback panel sitting under the test takes a recording or two typed notes."
+      "body": "Scroll back up, press Start microphone, and sing."
     },
     {
       "id": "faq",
-      "title": "Common questions",
-      "body": "These are the questions singers ask before and after their first test: from what counts as a real note to what the free test includes and where to go next."
+      "title": "Common questions"
     }
   ],
   "faq": [

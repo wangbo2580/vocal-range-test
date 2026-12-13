@@ -599,6 +599,9 @@ table.data th {
 .title { margin: 0; }
 
 /* Inner-page head: the page's name at display size, its one-line lede under it. */
+/* A bare .ss-container under main sits on main's lines grid, so it aligns the
+   way .ss-lines > .ss-container does: to the shared content edge, not centred. */
+main > .ss-container { inline-size: auto; margin-inline: 0; }
 .pg-page-head { padding-block: clamp(30px, 4.5vw, 52px) 4px; }
 .pg-page-head h1 {
   margin: 0;

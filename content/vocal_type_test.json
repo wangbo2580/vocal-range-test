@@ -5,7 +5,7 @@
   "heroText": "Sing from your lowest to your highest sustained note and this test answers the question behind it: what voice type am I? It measures your range, gives a hedged voice-type estimate with the reasoning, and shows the comfortable zone where your voice sits easiest. Your voice stays on your device, and no sign-up is needed.",
   "ctas": [
     {
-      "label": "Test my voice type",
+      "label": "Start microphone — find my voice type",
       "href": "/",
       "primary": true
     },
