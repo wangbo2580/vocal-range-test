@@ -117,6 +117,8 @@ const primary = {
   cappedNote: "The first {limit} seconds are analysed — the extremes usually show by then.",
   playClip: "Play the recording",
   pauseClip: "Pause",
+  noRecording: "No recording to play",
+  noRecordingHint: "This run had no recording — nothing was captured to play back.",
 
   // -- page labels ----------------------------------------------------------
   faqTitle: "Frequently asked questions",

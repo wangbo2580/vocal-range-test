@@ -86,9 +86,8 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
   const timerRef = useRef<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const previewRef = useRef<HTMLAudioElement | null>(null);
-  const decodedRef = useRef<AudioBuffer | null>(null);
-  const playCtxRef = useRef<AudioContext | null>(null);
-  const playSrcRef = useRef<AudioBufferSourceNode | null>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
   const lowInputRef = useRef<HTMLInputElement | null>(null);
   const highInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -105,17 +104,6 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
     analyserRef.current = null;
     if (audioCtxRef.current) void audioCtxRef.current.close();
     audioCtxRef.current = null;
-    const playing = playSrcRef.current;
-    if (playing) {
-      playSrcRef.current = null;
-      try {
-        playing.onended = null;
-        playing.stop();
-      } catch {
-        // already stopped
-      }
-      playing.disconnect();
-    }
     previewRef.current?.pause();
     trackerRef.current = null;
   }, []);
@@ -146,6 +134,21 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
       sourceRef.current.connect(analyser);
       bufRef.current = new Float32Array(analyser.fftSize);
       trackerRef.current = createSustainTracker();
+      // Record the session, so the finished run keeps a clip the visitor can play back.
+      try {
+        const Recorder = typeof MediaRecorder !== "undefined" ? MediaRecorder : null;
+        if (Recorder) {
+          const rec = new Recorder(stream);
+          chunksRef.current = [];
+          rec.ondataavailable = (e) => {
+            if (e.data.size > 0) chunksRef.current.push(e.data);
+          };
+          rec.start();
+          recorderRef.current = rec;
+        }
+      } catch {
+        recorderRef.current = null;
+      }
       setLive({ midi: null, lowestMidi: null, highestMidi: null });
       setPhase("listening");
       const started = performance.now();
@@ -184,19 +187,36 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
 
   const stopMic = () => {
     const tr = trackerRef.current;
-    stopEverything();
-    setPhase("analysing");
-    if (!tr || tr.lowestMidi == null || tr.highestMidi == null) {
-      setToolError({ code: "no-notes", msg: t.noNotesHeld, scope: "mic" });
-      return;
+    const rec = recorderRef.current;
+    recorderRef.current = null;
+    const finish = () => {
+      stopEverything();
+      setPhase("analysing");
+      if (!tr || tr.lowestMidi == null || tr.highestMidi == null) {
+        setToolError({ code: "no-notes", msg: t.noNotesHeld, scope: "mic" });
+        return;
+      }
+      const lowMidi = Math.round(tr.lowestMidi);
+      const highMidi = Math.round(tr.highestMidi);
+      const result = analyseRange(lowMidi, highMidi);
+      setHeldCount(Math.max(1, Math.round(tr.heldCount / MIN_HOLD_MS)));
+      setAnswer(result);
+      setCapped(false);
+      setPhase("result");
+    };
+    // Flush the recording first, so the run keeps a clip the visitor can play back.
+    if (rec && rec.state !== "inactive") {
+      rec.onstop = () => {
+        const blob = new Blob(chunksRef.current, { type: rec.mimeType || "audio/webm" });
+        chunksRef.current = [];
+        if (clipUrl) URL.revokeObjectURL(clipUrl);
+        if (blob.size > 0) setClipUrl(URL.createObjectURL(blob));
+        finish();
+      };
+      rec.stop();
+    } else {
+      finish();
     }
-    const lowMidi = Math.round(tr.lowestMidi);
-    const highMidi = Math.round(tr.highestMidi);
-    const result = analyseRange(lowMidi, highMidi);
-    setHeldCount(Math.max(1, Math.round(tr.heldCount / MIN_HOLD_MS)));
-    setAnswer(result);
-    setCapped(false);
-    setPhase("result");
   };
 
   const runUpload = async () => {
@@ -224,10 +244,10 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
       setHeldCount(result.heldCount);
       setAnswer(analysed);
       setCapped(result.capped);
-      decodedRef.current = result.buffer;
-      // Where WebAudio could not build an AudioBuffer (some Safari builds), play a
-      // WAV rendered from the decoded samples instead of the original file.
-      if (!result.buffer && result.clip) {
+      // Hand playback a WAV rendered from the decoded samples, always: the
+      // analysis context closes inside analyseRecording, so its AudioBuffer is
+      // not replayable everywhere — playback goes through the <audio> element.
+      if (result.clip) {
         if (clipUrl) URL.revokeObjectURL(clipUrl);
         setClipUrl(URL.createObjectURL(encodeWav(result.clip.channels, result.clip.sampleRate)));
       }
@@ -262,7 +282,6 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
     setFile(f);
     if (clipUrl) URL.revokeObjectURL(clipUrl);
     setClipUrl(URL.createObjectURL(f));
-    decodedRef.current = null;
     setPreviewing(false);
   };
 
@@ -306,67 +325,26 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
     setFile(null);
     if (clipUrl) URL.revokeObjectURL(clipUrl);
     setClipUrl(null);
-    decodedRef.current = null;
     setPreviewing(false);
     setPhase("ready");
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   const stopPreview = useCallback(() => {
-    const playing = playSrcRef.current;
-    if (playing) {
-      playSrcRef.current = null;
-      try {
-        playing.onended = null;
-        playing.stop();
-      } catch {
-        // already stopped
-      }
-      playing.disconnect();
-    }
     previewRef.current?.pause();
     setPreviewing(false);
   }, []);
 
   const togglePreview = () => {
-    if (previewing) {
-      stopPreview();
-      return;
-    }
-    // Prefer Web Audio playback of the decoded clip; the <audio> element is the fallback.
-    // (Some WebKit builds have no AudioContext at all — there the WAV of the decoded
-    // clip, swapped into clipUrl after a run, plays through the element.)
-    const buffer = decodedRef.current;
-    if (buffer) {
-      try {
-        const AudioCtx =
-          window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        if (!playCtxRef.current) playCtxRef.current = new AudioCtx();
-        const ctx = playCtxRef.current;
-        void ctx.resume();
-        const src = ctx.createBufferSource();
-        src.buffer = buffer;
-        src.connect(ctx.destination);
-        src.onended = () => {
-          if (playSrcRef.current === src) {
-            playSrcRef.current = null;
-            setPreviewing(false);
-          }
-        };
-        src.start();
-        playSrcRef.current = src;
-        setPreviewing(true);
-        return;
-      } catch {
-        // fall through to the <audio> element
-      }
-    }
     const el = previewRef.current;
     if (!el) return;
-    void el
-      .play()
-      .then(() => setPreviewing(true))
-      .catch(() => setPreviewing(false));
+    if (previewing) {
+      el.pause();
+      return;
+    }
+    // No seek before play(): on a preload="none" element the forced load aborts
+    // the playback play() just started. The rewind happens in onEnded instead.
+    void el.play().catch(() => setPreviewing(false));
   };
 
   const busy = phase === "analysing";
@@ -459,6 +437,34 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
                 <p className="title">{error.msg}</p>
               </div>
             ) : null}
+            {file || clipUrl || (phase === "result" && answer) ? (
+              <div className="clip-preview">
+                <button
+                  id="preview"
+                  type="button"
+                  className="quiet-link"
+                  disabled={!clipUrl || undefined}
+                  title={clipUrl ? t.playClip : t.noRecordingHint}
+                  onClick={clipUrl ? togglePreview : undefined}
+                  aria-label={previewing ? t.pauseClip : clipUrl ? t.playClip : t.noRecording}
+                >
+                  {previewing ? t.pauseClip : clipUrl ? t.playClip : t.noRecording}
+                </button>
+                {!clipUrl ? <p className="tool-hint">{t.noRecordingHint}</p> : null}
+                <audio
+                  ref={previewRef}
+                  src={clipUrl ?? undefined}
+                  onEnded={() => {
+                    const el = previewRef.current;
+                    if (el && el.duration) el.currentTime = 0;
+                    setPreviewing(false);
+                  }}
+                  onPlay={() => setPreviewing(true)}
+                  onPause={() => setPreviewing(false)}
+                  preload="none"
+                />
+              </div>
+            ) : null}
             <details
               className="fallback"
               open={fallbackOpen}
@@ -506,25 +512,6 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
                 {error?.scope === "upload" ? (
                   <div className="alert error" role="alert" data-error-code={error.code}>
                     <p className="title">{error.msg}</p>
-                  </div>
-                ) : null}
-                {file ? (
-                  <div className="clip-preview">
-                    <button
-                      id="preview"
-                      type="button"
-                      className="quiet-link"
-                      onClick={togglePreview}
-                      aria-label={previewing ? t.pauseClip : t.playClip}
-                    >
-                      {previewing ? t.pauseClip : t.playClip}
-                    </button>
-                    <audio
-                      ref={previewRef}
-                      src={clipUrl ?? undefined}
-                      onEnded={() => setPreviewing(false)}
-                      preload="none"
-                    />
                   </div>
                 ) : null}
                 <fieldset className="manual-row">

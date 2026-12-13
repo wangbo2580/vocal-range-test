@@ -38,7 +38,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Card or PayPal at checkout. Cancel a subscription anytime from your account; refunds follow the [refund policy](/refund-policy/).",
+      "body": "Card or PayPal at checkout — your payment details go straight to the processor, never to our servers. Cancel a subscription anytime from your account.",
       "items": [
         {
           "title": "Free",
