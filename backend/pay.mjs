@@ -1,3 +1,4 @@
+import { limits } from "./limits.mjs";
 // Payment-platform routes. This site launches free first: the owner's Waffo
 // credentials are not connected yet, so no page links here. When the keys go
 // on the Worker these routes turn on; until then every selling route answers
@@ -48,6 +49,7 @@ async function tiersFromDb(env) {
   for (const r of rows.results ?? []) {
     out[r.tier] = {
       price: r.price,
+      limits: limits[r.tier],
       practice_plan: Boolean(r.practice_plan),
       retest_tracking: Boolean(r.retest_tracking),
       pass_days: r.pass_days ?? null,
@@ -70,9 +72,9 @@ export async function handlePay(request, env, path) {
       return json({ tier: asked, ...tiers[asked] });
     }
     const user = await userForRequest(request, env);
-    if (!user) return json({ tier: "free", tiers });
+    if (!user) return json({ tier: "free", limits: limits.free, tiers });
     const ent = await entitlementsForUser(env, user.id);
-    return json({ tier: ent.tier, entitlements: ent.entitlements, tiers });
+    return json({ tier: ent.tier, limits: limits[ent.tier], entitlements: ent.entitlements, tiers });
   }
 
   // Selling routes: the Waffo checkout, return landing, portal and webhook.

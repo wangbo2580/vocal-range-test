@@ -1,6 +1,7 @@
+import { limits } from "./limits.mjs";
 // Saved test results (signed-in retest tracking) — POST and GET /api/results.
 import { json, err, readJson, nowIso, rateLimit, visitorKey, noteToSemitone } from "./util.mjs";
-import { userForRequest } from "./auth.mjs";
+import { userForRequest, entitlementsForUser } from "./auth.mjs";
 import { regeneratePlan } from "./plan.mjs";
 
 const VOICES = new Set(["soprano", "mezzo-soprano", "alto", "tenor", "baritone", "bass"]);
@@ -9,11 +10,13 @@ export async function handleResults(request, env) {
   const user = await userForRequest(request, env);
   if (!user) return err(401, "unauthorized");
 
+  const { tier } = await entitlementsForUser(env, user.id);
+  const quota = limits[tier];
   if (request.method === "GET") {
     if (!rateLimit(`results-get:${visitorKey(request)}`, 60, 3600)) return err(429, "too_many_requests");
     const rows = await env.DB.prepare(
-      "SELECT id, lowest_note, highest_note, semitones, voice_type, source, created_at FROM test_results WHERE user_id = ? ORDER BY created_at DESC LIMIT 100"
-    ).bind(user.id).all();
+      "SELECT id, lowest_note, highest_note, semitones, voice_type, source, created_at FROM test_results WHERE user_id = ? ORDER BY created_at DESC LIMIT ?"
+    ).bind(user.id, quota.saved_baselines ?? quota.saved_local_baselines).all();
     return json({
       results: (rows.results ?? []).map((r) => ({
         result_id: r.id,
@@ -43,9 +46,11 @@ export async function handleResults(request, env) {
     if (!clientId || clientId.length > 64) return err(400, "invalid note name or range");
     const dup = await env.DB.prepare("SELECT id FROM test_results WHERE client_id = ?").bind(clientId).first();
     if (dup) return err(409, "duplicate_client_id");
+    const now = nowIso();
     const ins = await env.DB.prepare(
-      "INSERT INTO test_results (user_id, lowest_note, highest_note, semitones, voice_type, source, client_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
-    ).bind(user.id, lowest, highest, semitones, voice, source, clientId, nowIso()).run();
+      "INSERT INTO test_results (user_id, lowest_note, highest_note, semitones, voice_type, source, client_id, created_at) SELECT ?, ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM test_results WHERE user_id = ? AND created_at >= ?) < ?"
+    ).bind(user.id, lowest, highest, semitones, voice, source, clientId, now, user.id, now.slice(0, 7) + "-01", quota.tests_per_month ?? Number.MAX_SAFE_INTEGER).run();
+    if (!ins.meta.changes) return err(429, "monthly_test_limit");
     const plan = await regeneratePlan(env, user.id);
     return json({ saved: true, result_id: ins.meta.last_row_id, plan_regenerated: Boolean(plan) });
   }

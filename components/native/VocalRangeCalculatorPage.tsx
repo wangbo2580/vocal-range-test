@@ -22,6 +22,7 @@ export function VocalRangeCalculatorPage({ content, config }: NativeRouteProps) 
         <HeroTool title={content.h1} lead={firstSentence(content.heroText)}>
           <CalculatorTool t={t} offer={ENTRY_OFFER} id="calc-tool" />
         </HeroTool>
+        <div className="ss-container"><p className="pg-updated">Last updated <time dateTime="2026-12-12">12 December 2026</time></p></div>
         <SectionList sections={bodyNoFaq} />
         {faq.length || faqSection ? (
           <Section id="faq" title={faqSection?.title ?? t.faqTitle} lead={faqSection?.body ? <Rich inline text={faqSection.body} /> : undefined}>

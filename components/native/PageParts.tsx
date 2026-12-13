@@ -49,7 +49,7 @@ export function ContentTable({ table }: { table: AnyTable }) {
           <thead>
             <tr>
               {table.columns.map((c, i) => (
-                <th key={i} scope="col">
+                <th key={i} scope="col" style={c === "Typical range" ? { whiteSpace: "nowrap" } : undefined}>
                   {c}
                 </th>
               ))}
@@ -76,7 +76,7 @@ export function ContentTable({ table }: { table: AnyTable }) {
           </tbody>
         </table>
       </div>
-      {table.lastCheckedAt ? (
+      {table.lastCheckedAt && !table.columns.includes("Checked") ? (
         <figcaption className="pg-table-note">
           Checked against the linked source,{" "}
           <time dateTime={table.lastCheckedAt}>{formatDate(table.lastCheckedAt)}</time>.

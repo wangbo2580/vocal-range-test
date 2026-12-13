@@ -1,3 +1,8 @@
+"use client";
+import { useState, useEffect } from "react";
+
+type Allowances = Record<string, number>;
+type Plan = { tier: string; limits: Allowances; tiers: Record<string, {limits: Allowances}> };
 import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -9,12 +14,37 @@ const CHECKOUT = "/api/pay/checkout";
 
 /** Pricing: the tiers side by side with a monthly/annual toggle, the comparison, then the questions. */
 export function PricingPage({ content, config }: NativeRouteProps) {
+  const [plan, setPlan] = useState<Plan>();
+  const [annual, setAnnual] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/pay/plan", { cache: "no-store", signal: controller.signal })
+      .then(r => { if (!r.ok) throw Error(); return r.json(); })
+      .then(setPlan).catch(() => {});
+    return () => controller.abort();
+  }, []);
+  const quota = (tier: string, key: string) =>
+    (plan?.tier === tier ? plan.limits : plan?.tiers?.[tier]?.limits)?.[key] ?? "…";
+  const builder = annual ? "pro-annual" : "pro";
   const t = uiStringsFor(config.language);
   const { closing, body } = takeClosing(content.sections);
   const { faqSection, faq, body: bodyNoFaq } = takeFaq(body, content.faq);
   const freeCta = content.ctas.find((c) => c.primary) ?? content.ctas[0];
   const updated = lastUpdatedOf(content);
 
+  const comparison = bodyNoFaq.map(section => {
+    if (section.id !== "comparison" || !section.table) return section;
+    const rows = section.table.rows.map((row, index) => {
+      const tier = ["free", "pro", "pro-annual", "pass-30"][index];
+      if (!tier || tier === "free") return row;
+      const cells = [...row.cells];
+      cells[2] = `${quota(tier, "practice_sessions_per_month")} a month`;
+      cells[3] = String(quota(tier, "saved_baselines"));
+      if (tier !== "pass-30") cells[4] = `${quota(tier, "new_exercise_sets_per_month")} a month`;
+      return { ...row, cells };
+    });
+    return { ...section, table: { ...section.table, rows } };
+  });
   return (
     <>
       <SiteHeader config={config} />
@@ -28,9 +58,9 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             </p>
           ) : null}
         </div>
-        <section id="plans" aria-label={t.plansAria}>
-          <input type="radio" id="billing-monthly" name="billing" className="billing-radio" defaultChecked />
-          <input type="radio" id="billing-annual" name="billing" className="billing-radio" />
+        <section id="plans" className="ss-lines" aria-label={t.plansAria}>
+          <input type="radio" id="billing-monthly" onChange={() => setAnnual(false)} name="billing" className="billing-radio" defaultChecked />
+          <input type="radio" id="billing-annual" onChange={() => setAnnual(true)} name="billing" className="billing-radio" />
           <div className="ss-container">
             <div className="billing-toggle">
               <label htmlFor="billing-monthly">{t.billingMonthly}</label>
@@ -45,8 +75,8 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                   $0 <span className="plan-per">forever</span>
                 </p>
                 <ul>
-                  <li>500 tests a month</li>
-                  <li>1 saved baseline</li>
+                  <li>{quota("free", "tests_per_month")} tests a month</li>
+                  <li>{quota("free", "saved_local_baselines")} saved baseline</li>
                   <li>The full test: lowest and highest note, semitones, octaves, voice type</li>
                 </ul>
                 <div className="plan-cta">
@@ -68,9 +98,9 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                   <p className="plan-price-note">billed $89 yearly · save 18%</p>
                 </div>
                 <ul>
-                  <li>100 practice sessions a month</li>
-                  <li>12 saved baselines</li>
-                  <li>4 new exercise sets a month</li>
+                  <li>{quota(builder, "practice_sessions_per_month")} practice sessions a month</li>
+                  <li>{quota(builder, "saved_baselines")} saved baselines</li>
+                  <li>{quota(builder, "new_exercise_sets_per_month")} new exercise sets a month</li>
                 </ul>
                 <div className="plan-cta">
                   <a
@@ -99,8 +129,8 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                 </p>
                 <p className="plan-price-note">30 days of access — no subscription</p>
                 <ul>
-                  <li>120 practice sessions</li>
-                  <li>12 saved baselines</li>
+                  <li>{quota("pass-30", "practice_sessions_per_month")} practice sessions</li>
+                  <li>{quota("pass-30", "saved_local_baselines")} saved baselines</li>
                   <li>Everything in Range Builder</li>
                 </ul>
                 <div className="plan-cta">
@@ -120,7 +150,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             </p>
           </div>
         </section>
-        {bodyNoFaq.length ? <SectionList sections={bodyNoFaq} /> : null}
+        {bodyNoFaq.length ? <SectionList sections={comparison} /> : null}
         {faq.length || faqSection ? (
           <Section id="faq" title={faqSection?.title ?? t.faqTitle} lead={faqSection?.body ? <Rich inline text={faqSection.body} /> : undefined}>
             <Faq faq={faq} />

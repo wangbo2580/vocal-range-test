@@ -1,3 +1,4 @@
+import { limits } from "./limits.mjs";
 // The practice plan: deterministic generation from in-house exercise content,
 // calibrated to the caller's latest saved range. No external provider.
 import { json, err, readJson, nowIso, noteToSemitone, semitoneToNote, rateLimit, visitorKey } from "./util.mjs";
@@ -101,9 +102,12 @@ export async function handlePlan(request, env, path) {
       await env.DB.prepare("DELETE FROM practice_progress WHERE plan_item_id = ? AND day_index = ?").bind(itemId, dayIndex).run();
       return json({ recorded: false, streak_days: await streakFor(env, user.id) });
     }
-    await env.DB.prepare(
-      "INSERT OR IGNORE INTO practice_progress (user_id, plan_item_id, day_index, completed_at) VALUES (?, ?, ?, ?)"
-    ).bind(user.id, itemId, dayIndex, nowIso()).run();
+    const now = nowIso();
+    const start = ent.tier === "pass-30" ? new Date(Date.now() - 30 * 86400000).toISOString() : now.slice(0, 7) + "-01";
+    const saved = await env.DB.prepare(
+      "INSERT OR IGNORE INTO practice_progress (user_id, plan_item_id, day_index, completed_at) SELECT ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM practice_progress WHERE user_id = ? AND completed_at >= ?) < ?"
+    ).bind(user.id, itemId, dayIndex, now, user.id, start, limits[ent.tier].practice_sessions_per_month).run();
+    if (!saved.meta.changes && !await env.DB.prepare("SELECT 1 FROM practice_progress WHERE user_id = ? AND plan_item_id = ? AND day_index = ?").bind(user.id, itemId, dayIndex).first()) return err(429, "practice_session_limit");
     return json({ recorded: true, streak_days: await streakFor(env, user.id) });
   }
 

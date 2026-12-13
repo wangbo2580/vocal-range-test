@@ -28,7 +28,7 @@
     { "method": "POST", "path": "/api/plan/progress", "implementation": "handler", "auth": true },
     { "method": "GET", "path": "/api/pay/status", "implementation": "handler", "responseKeys": ["keysBound", "mode", "project"] },
     { "method": "GET", "path": "/api/pay/plan", "implementation": "handler",
-      "responseKeys": ["tier", "tiers", "entitlements", "error", "price", "practice_plan", "retest_tracking", "pass_days"],
+      "responseKeys": ["tier", "tiers", "limits", "entitlements", "error", "price", "practice_plan", "retest_tracking", "pass_days"],
       "samples": [
         { "request": { "query": { "tier": "pass-30" } } },
         { "request": { "query": { "tier": "platinum" } } }
