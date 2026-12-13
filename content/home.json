@@ -20,12 +20,6 @@
       "id": "how-it-works",
       "title": "How the test works",
       "body": "A test takes about a minute. Press \"Start microphone\" and the tool listens for sustained pitches: notes you hold steady for a second or two. It ignores brief squeaks and cracks, and each run ends by itself after 30 seconds, so the result reflects what you can actually sing, not a lucky slide.",
-      "items": [
-        {
-          "title": "No microphone? Upload a recording",
-          "body": "The fallback panel (\"No microphone, or it's blocked?\") takes a recording instead: wav, mp3, m4a, ogg or flac, up to 20 MB, recorded on your phone or computer. It is decoded and analyzed on your own device, never uploaded, and the first 120 seconds are analysed, which is where the extremes usually show. The same panel also takes two typed note names, so the test never dead-ends."
-        }
-      ],
       "steps": [
         {
           "title": "Allow the microphone",
@@ -174,21 +168,7 @@
     {
       "id": "result-interpretation",
       "title": "What your result means",
-      "body": "Treat the estimate as a starting point. What matters more than the extremes is your comfortable range, the notes you can sing on any day without strain, and where inside it your voice sounds its best. Songs live there, so choose a song's key by your comfortable range, not by your single highest note.",
-      "items": [
-        {
-          "title": "Stable notes only",
-          "body": "A note counts when you can hold it in tune. A brief squeak at the top is not part of your range."
-        },
-        {
-          "title": "A hedged estimate",
-          "body": "The result names the closest voice type and says so: the line reads \"Closest by range\", with the note that a full classification also uses tessitura and timbre, and a teacher hears things a browser cannot. For the next step, see the [voice type test](/vocal-type-test/)."
-        },
-        {
-          "title": "Retest to track progress",
-          "body": "Your last 20 results stay in your own browser, so you can watch your lowest and highest note move, and the result card downloads as a file you can keep. To push the notes further, the [Practice plans](/pricing/) build exercises from your measured range."
-        }
-      ],
+      "body": "Treat the estimate as a starting point. What matters more than the extremes is your comfortable range, the notes you can sing on any day without strain, and where inside it your voice sounds its best. Songs live there, so choose a song's key by your comfortable range, not by your single highest note. The [how-to guide](/how-to-find-your-vocal-range/) reads every line of the result in detail.",
       "table": {
         "caption": "Each line of the result, and what it tells you",
         "columns": [
@@ -223,7 +203,7 @@
           {
             "cells": [
               "Last 20 results",
-              "Kept in your own browser, so you can watch the extremes move between retests."
+              "Kept in your own browser, so you can watch the extremes move between retests. To push the notes further, the [Practice plans](/pricing/) build exercises from your measured range."
             ]
           }
         ]

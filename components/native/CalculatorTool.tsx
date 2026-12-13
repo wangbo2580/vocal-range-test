@@ -107,7 +107,7 @@ export function CalculatorTool({ t, offer, id }: Props) {
           <p className="privacy-line">{t.calcPrivacyLine}</p>
         </div>
         {answer ? (
-          <div className="calc-part result">
+          <div className="calc-part result" data-tool-output aria-live="polite">
             <RangeResult answer={answer} heldCount={null} t={t} offer={offer} />
           </div>
         ) : null}
