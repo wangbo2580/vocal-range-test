@@ -64,14 +64,16 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 async function readAccount(): Promise<void> {
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
     .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
-  if (hasSessionHint()) {
-    try {
-      const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
-      const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
-      if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
-      if (response.status === 401) clearSessionHint();
-    } catch { /* read as signed out */ }
-  }
+  // Always ask /api/auth/me, whatever the hint cookie says: the sign-in callback never sets the readable
+  // shipsite_session_hint cookie, so gating the check on it left every signed-in visitor's header signed out
+  // forever (owner orq_r7abkg91co). The hint cookie only marks a session for back/forward restore; a 401
+  // (no session) reads as signed out and clears the stale hint as before.
+  try {
+    const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
+    const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
+    if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
+    if (response.status === 401) clearSessionHint();
+  } catch { /* read as signed out */ }
   publish({ status: "signed-out", signInReady: await readiness });
 }
 
