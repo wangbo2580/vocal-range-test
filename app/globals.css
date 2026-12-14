@@ -673,7 +673,7 @@ main > .ss-container { inline-size: auto; margin-inline: 0; }
   display: grid;
   gap: 14px;
 }
-.pg-steps li {
+.pg-steps > li {
   counter-increment: step;
   position: relative;
   padding-inline-start: 46px;
@@ -697,8 +697,28 @@ main > .ss-container { inline-size: auto; margin-inline: 0; }
   font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
 }
-.pg-steps li strong { font-weight: 700; }
+.pg-steps li strong { display: block; font-weight: 700; }
 .pg-steps li p { margin: 0; color: var(--text-muted); }
+/* Sub-points under a step: one short dash line per idea, so each step scans
+   as title → instruction → detail instead of one long paragraph. */
+.pg-steps .step-points { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.pg-steps .step-points li {
+  counter-increment: none;
+  position: relative;
+}
+.pg-steps .step-points li::before {
+  content: "–";
+  position: absolute;
+  left: -16px;
+  top: 0;
+  width: auto;
+  height: auto;
+  display: inline;
+  background: none;
+  border-radius: 0;
+  color: var(--text-muted);
+  font-weight: 400;
+}
 
 /* FAQ rows: tone-step panels, no divider rules. */
 .pg-faq {
@@ -900,8 +920,11 @@ main > .ss-container { inline-size: auto; margin-inline: 0; }
 /* Reading measure: paragraphs cap near 80 characters, one measure for all body text. */
 main p { max-inline-size: 60ch; }
 ol.pg-steps, ul.points, .pg-faq { max-inline-size: 60ch; }
+/* Step counters sit in a 46px gutter left of the text; widen the list by that
+   gutter so the step text itself lands on the same 60ch measure as every p. */
+ol.pg-steps { max-inline-size: calc(60ch + 46px); }
 /* The lead shares the heading measure (var(--ss-lead), about 880px). */
-.lede { max-inline-size: min(880px, 100%); text-wrap: balance; }
+.lede, .lead, .ss-lead, .ss-hero-intro > p { max-inline-size: min(880px, 100%); text-wrap: balance; }
 /* The tool stage: the instrument with presence on its hero position (the page's subject). */
 .vt-stage { padding: clamp(20px, 3vw, 36px); }
 .vt-stage .kb-keys { height: 120px; }
