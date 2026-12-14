@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How the test works",
-      "body": "A test takes about a minute. Press \"Start microphone\" and the tool listens for sustained pitches: notes you hold steady for a second or two. It ignores brief squeaks and cracks, and each run ends by itself after 30 seconds, so the result reflects what you can actually sing, not a lucky slide.",
+      "body": "A test takes about a minute. Press \"Start microphone\" and the tool listens for sustained pitches: notes you hold steady for a second or two. It ignores brief squeaks and cracks, and each run ends by itself after 30 seconds, so the result reflects what you can actually sing, not a lucky slide. The vocal range test runs its whole analysis on your own device, so a shy first attempt stays private and you can retake it as often as you like.",
       "steps": [
         {
           "title": "Allow the microphone",
@@ -240,7 +240,7 @@
     },
     {
       "question": "How accurate is it?",
-      "answer": "It is precise about what it hears: the lowest and highest pitches you sustain, detected in your browser with a tunable reference (A4 = 440 Hz by default, with 432 and 442 Hz under More options). It is careful about what it concludes, which is why the voice-type estimate is hedged. The [methodology page](/methodology/) explains how the pitch detection works and where its limits are."
+      "answer": "It is precise about what it hears: the lowest and highest pitches you sustain, detected in your browser with a tunable reference (A4 = 440 Hz by default, with 432 and 442 Hz under More options). It is careful about what it concludes, which is why the voice-type estimate is hedged. Like any vocal range test, it is exact about a steady note and cautious about a slide: hold each pitch for a second or two and the readout settles. The [methodology page](/methodology/) explains how the pitch detection works and where its limits are."
     },
     {
       "question": "What is the difference between range and voice type?",

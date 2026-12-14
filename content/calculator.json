@@ -33,15 +33,25 @@
       "steps": [
         {
           "title": "Type your lowest note",
-          "body": "In scientific pitch notation the octave number rises at B: the A just below middle C is A3, and middle C itself is C4."
+          "body": "Use scientific pitch notation: the octave number rises at B.",
+          "points": [
+            "The A just below middle C is A3, and middle C itself is C4."
+          ]
         },
         {
           "title": "Type your highest note",
-          "body": "Same format. If the two notes you sang were the E below middle C and the G above it, type E3 and G4."
+          "body": "Same format as the low note.",
+          "points": [
+            "If the two notes you sang were the E below middle C and the G above it, type E3 and G4."
+          ]
         },
         {
           "title": "Read the span",
-          "body": "Press \"Work out my range\". The calculator counts the semitones between the two notes, converts them into octaves, places your span on the voice-type chart, and adds your comfortable range and a hedged estimate in the result panel below."
+          "body": "Press \"Work out my range\".",
+          "points": [
+            "The calculator counts the semitones between the two notes and converts them into octaves.",
+            "It places your span on the voice-type chart, with your comfortable range and a hedged estimate in the result panel below."
+          ]
         }
       ]
     },

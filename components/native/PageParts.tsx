@@ -11,14 +11,25 @@ export function formatDate(iso: string): string {
   return date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
-/** A numbered how-to sequence: plain counters at text size, one step per row. */
-export function Steps({ steps }: { steps: readonly { title: string; body: string }[] }) {
+/** A numbered how-to sequence: plain counters at text size, one step per row.
+ *  Each step scans as a bold title line, one short instruction, then any
+ *  detail broken into sub-points — never one long paragraph per item. */
+export function Steps({ steps }: { steps: readonly { title: string; body: string; points?: readonly string[] }[] }) {
   return (
     <ol className="pg-steps">
       {steps.map((s) => (
         <li key={s.title}>
           <strong>{s.title}</strong>
-          <Rich text={s.body} />
+          {s.body ? <Rich text={s.body} /> : null}
+          {s.points && s.points.length > 0 ? (
+            <ul className="step-points">
+              {s.points.map((point) => (
+                <li key={point}>
+                  <Rich text={point} />
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </li>
       ))}
     </ol>

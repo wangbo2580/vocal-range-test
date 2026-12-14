@@ -18,19 +18,37 @@
       "steps": [
         {
           "title": "Warm up for two minutes",
-          "body": "Sing a few easy scales in the middle of your voice first. A cold voice sits a note or two narrower than a warmed-up one, and a warmed-up result is the one that reflects what you can actually sing."
+          "body": "Sing a few easy scales in the middle of your voice first.",
+          "points": [
+            "A cold voice sits a note or two narrower than a warmed-up one.",
+            "The warmed-up result is the one that reflects what you can actually sing."
+          ]
         },
         {
           "title": "Allow the microphone",
-          "body": "When you press start, your browser asks permission to use the microphone. Choose Allow, then pick the mic you actually speak into if several are listed. If the prompt never appears or your browser blocks it, see the section below on testing without a microphone."
+          "body": "When you press start, your browser asks permission to use the microphone. Choose Allow, then pick the mic you actually speak into if several are listed.",
+          "points": [
+            "If the prompt never appears or your browser blocks it, use the recording method in the section below instead."
+          ]
         },
         {
           "title": "Sing from low to high",
-          "body": "Start on a comfortable low note and hold it for a second or two so the test registers it. Slide down until the note no longer speaks cleanly, then start at the bottom of your range and sing upward, holding each note along the way. Stop at the highest note you can sustain, not a quick squeak."
+          "body": "Start on a comfortable low note and hold it for a second or two so the test registers it.",
+          "points": [
+            "Slide down until the note no longer speaks cleanly.",
+            "Then start at the bottom of your range and sing upward, holding each note along the way.",
+            "Stop at the highest note you can sustain, not a quick squeak."
+          ]
         },
         {
           "title": "Read the result",
-          "body": "The test reports your lowest note, highest note, the distance between them in semitones and octaves, a hedged voice-type estimate, and a comfortable zone: the stretch of notes that sits easiest in your voice. Note names use scientific pitch notation, so C4 is middle C and every higher octave adds one to the number."
+          "body": "",
+          "points": [
+            "Your lowest note, highest note, and the distance between them in semitones and octaves.",
+            "A hedged voice-type estimate.",
+            "A comfortable zone: the stretch of notes that sits easiest in your voice.",
+            "Note names use scientific pitch notation, so C4 is middle C and every higher octave adds one to the number."
+          ]
         }
       ],
       "image": {
