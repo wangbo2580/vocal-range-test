@@ -43,7 +43,11 @@ export function detectPitch(buf: Float32Array, sampleRate: number): PitchReading
     cmnd[tau] = (diff[tau] * (tau - tauMin)) / (running || 1);
   }
 
-  // First local minimum under the absolute threshold; else the global minimum.
+  // First local minimum, else the global minimum. The accept threshold is
+  // relative to the best dip: an enveloped, tremolo-ed or noisy note raises
+  // every dip — at the true period and at its multiples alike — above any fixed
+  // absolute value, so a fixed 0.12 skips the true period and lets the global
+  // minimum land on a subharmonic (a G5 melody reading as C2, a B5 as B4).
   let chosen = -1;
   let best = -1;
   let bestVal = Infinity;
@@ -55,10 +59,28 @@ export function detectPitch(buf: Float32Array, sampleRate: number): PitchReading
       bestVal = v;
       best = tau;
     }
-    if (chosen === -1 && v < 0.12 && v <= next && v < prev) chosen = tau;
+    if (chosen === -1 && v <= next && v < prev) chosen = tau;
   }
   if (best < 0 || bestVal > 0.5) return { hz: null, clarity: 0, rms };
-  const tau = chosen !== -1 ? chosen : best;
+  const accept = Math.max(0.2, bestVal * 1.2);
+  let tau = chosen !== -1 && cmnd[chosen] <= accept ? chosen : best;
+  // Anti-subharmonic guard: the cumulative mean can grade a dip at k× the true
+  // period below the true one. Walk down the period ladder while a genuinely
+  // shorter period has a dip; a signal whose period is really longer has no dip
+  // at the shorter lags, so this cannot drag a true pitch off its period.
+  const cmndAt = (t: number) => {
+    let v = cmnd[t];
+    if (t > tauMin + 1 && cmnd[t - 1] < v) v = cmnd[t - 1];
+    if (t < tauMax && cmnd[t + 1] < v) v = cmnd[t + 1];
+    return v;
+  };
+  for (let k = 2; k <= 12; k++) {
+    const cand = Math.round(tau / k);
+    if (cand <= tauMin + 1) break;
+    const v = cmndAt(cand);
+    if (v < 0.35 && v < 2 * cmndAt(tau)) tau = cand;
+    else break;
+  }
 
   // Parabolic refinement around the chosen dip.
   const x0 = tau > tauMin ? cmnd[tau - 1] : cmnd[tau];
@@ -207,19 +229,9 @@ async function decodeRecording(raw: ArrayBuffer, ctx: BaseAudioContext | null): 
       }
     }
   }
-  // 3) software MP3 decode (mpg123, WASM) — works with or without WebAudio.
-  const mp3 = await decodeMp3(new Uint8Array(raw));
-  if (mp3 && mp3.samplesDecoded > 0 && mp3.sampleRate > 0) {
-    if (ctx) {
-      const buffer = ctx.createBuffer(mp3.channels.length, mp3.samplesDecoded, mp3.sampleRate);
-      for (let c = 0; c < mp3.channels.length && c < buffer.numberOfChannels; c++) {
-        buffer.copyToChannel(new Float32Array(mp3.channels[c]), c);
-      }
-      return { sampleRate: buffer.sampleRate, length: buffer.length, channels: bufferChannels(buffer), buffer };
-    }
-    return { sampleRate: mp3.sampleRate, length: mp3.samplesDecoded, channels: mp3.channels, buffer: null };
-  }
-  // 4) a plain PCM WAV parsed by hand — no WebAudio needed either.
+  // 3) a plain PCM WAV parsed by hand — exact, and it keeps the MP3 decoder
+  // from ever chewing on a WAV container (its wasm decoder reports garbage
+  // "success" on one). No WebAudio needed either.
   const wav = parseWav(new Uint8Array(raw));
   if (wav) {
     if (ctx) {
@@ -230,6 +242,18 @@ async function decodeRecording(raw: ArrayBuffer, ctx: BaseAudioContext | null): 
       return { sampleRate: buffer.sampleRate, length: buffer.length, channels: bufferChannels(buffer), buffer };
     }
     return { sampleRate: wav.sampleRate, length: wav.samplesDecoded, channels: wav.channels, buffer: null };
+  }
+  // 4) software MP3 decode (mpg123, WASM) — works with or without WebAudio.
+  const mp3 = await decodeMp3(new Uint8Array(raw));
+  if (mp3 && mp3.samplesDecoded > 0 && mp3.sampleRate > 0) {
+    if (ctx) {
+      const buffer = ctx.createBuffer(mp3.channels.length, mp3.samplesDecoded, mp3.sampleRate);
+      for (let c = 0; c < mp3.channels.length && c < buffer.numberOfChannels; c++) {
+        buffer.copyToChannel(new Float32Array(mp3.channels[c]), c);
+      }
+      return { sampleRate: buffer.sampleRate, length: buffer.length, channels: bufferChannels(buffer), buffer };
+    }
+    return { sampleRate: mp3.sampleRate, length: mp3.samplesDecoded, channels: mp3.channels, buffer: null };
   }
   throw new DecodeError("decode");
 }

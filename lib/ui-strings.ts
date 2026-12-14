@@ -54,7 +54,7 @@ const primary = {
   stageTrack: "Tracking sustained notes",
   uploadCapped: "The recording is long — the first {analysed} are analysed.",
   uploadTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-  uploadUndecodable: "This file's audio could not be decoded in the browser. Try WAV or MP3.",
+  uploadUndecodable: "That file didn't decode as audio. Upload a real audio file, such as an mp3, m4a, wav or ogg recording.",
 
   manualHeading: "No mic handy? Enter two notes by hand.",
   lowestNoteLabel: "Lowest note",
