@@ -75,7 +75,7 @@
         },
         {
           "title": "Head voice and falsetto",
-          "body": "Most male singers can flute notes above their sung top in falsetto. Count only notes you can sustain with full voice; falsetto peaks inflate the span without telling you what you can actually sing in a song."
+          "body": "Most male singers can flute notes above their sung top in falsetto. List the fluted peak separately: a soprano-style E5 that never carries a phrase is a ceiling you can touch, not a note a song can sit on, so your working top for repertoire stays at the full-voice note below it."
         }
       ],
       "table": {
@@ -89,8 +89,8 @@
           {
             "cells": [
               "Soprano",
-              "C4 to G5",
-              "about 1.5 octaves"
+              "C4 to C6",
+              "about 2 octaves"
             ],
             "status": "unconfirmed",
             "recordKey": "vt-soprano",
@@ -111,8 +111,8 @@
           {
             "cells": [
               "Alto",
-              "F3 to D5",
-              "about 1.6 octaves"
+              "F3 to F5",
+              "about 2 octaves"
             ],
             "status": "unconfirmed",
             "recordKey": "vt-alto",
@@ -122,8 +122,8 @@
           {
             "cells": [
               "Tenor",
-              "C3 to A4",
-              "about 1.7 octaves"
+              "C3 to C5",
+              "about 2 octaves"
             ],
             "status": "unconfirmed",
             "recordKey": "vt-tenor",
@@ -133,8 +133,8 @@
           {
             "cells": [
               "Baritone",
-              "G2 to F4",
-              "about 1.6 octaves"
+              "A2 to A4",
+              "about 2 octaves"
             ],
             "status": "unconfirmed",
             "recordKey": "vt-baritone",
@@ -144,8 +144,8 @@
           {
             "cells": [
               "Bass",
-              "E2 to D4",
-              "about 1.7 octaves"
+              "E2 to E4",
+              "about 2 octaves"
             ],
             "status": "unconfirmed",
             "recordKey": "vt-bass",

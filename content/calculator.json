@@ -52,13 +52,27 @@
       "items": [
         {
           "title": "What a typical span looks like",
-          "body": "Most voices cover roughly one and a half to two octaves of usable, stable notes; trained singers extend further at both ends. If your span sits well below the band you expected, retest with notes you can truly hold."
+          "body": "Most voices cover roughly one and a half to two octaves of usable, stable notes; trained singers extend further at both ends, and the [published spans for the classical voice types](https://en.wikipedia.org/wiki/Vocal_range) mostly fall inside that band. If your span sits well below the band you expected, retest with notes you can truly hold."
         },
         {
           "title": "Where your span sits",
           "body": "Compare your result with the [range chart on the home page](/) or, if your notes sit low for your voice, with the [alto range guide](/alto-vocal-range/)."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Where the octave number changes",
+        "columns": [
+          "Note you type",
+          "What it means"
+        ],
+        "rows": [
+          { "cells": ["A3", "The A just below middle C — still octave 3"] },
+          { "cells": ["B3", "The last note of octave 3"] },
+          { "cells": ["C4", "Middle C — the octave number rises here"] },
+          { "cells": ["B4", "The last note of octave 4"] },
+          { "cells": ["C5", "One octave above middle C"] }
+        ]
+      }
     },
     {
       "id": "faq",

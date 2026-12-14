@@ -618,7 +618,7 @@ main > .ss-container { inline-size: auto; margin-inline: 0; }
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
-.pg-page-head .lede { margin: 12px 0 0; max-inline-size: 56ch; text-wrap: pretty; }
+.pg-page-head .lede { margin: 12px 0 0; text-wrap: balance; }
 .pg-page-head .quiet-actions { margin: 12px 0 0; }
 
 .points {
@@ -644,7 +644,7 @@ main > .ss-container { inline-size: auto; margin-inline: 0; }
   gap: 14px;
   justify-items: center;
   text-align: center;
-  max-inline-size: 56ch;
+  max-inline-size: min(880px, 100%);
   margin-inline: auto;
 }
 .closing-inner h2 { margin: 0; }
@@ -728,7 +728,7 @@ main > .ss-container { inline-size: auto; margin-inline: 0; }
   margin: 0;
   padding-block: 2px 14px;
   color: var(--text-muted);
-  max-inline-size: 54ch;
+  max-inline-size: 60ch;
 }
 
 .pg-table { margin: 18px 0 0; }
@@ -897,9 +897,24 @@ main > .ss-container { inline-size: auto; margin-inline: 0; }
 /* The plan card's head: name and price are one heading (no label above the price). */
 .plan-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 0 0 10px; }
 .plan-head .plan-price { margin: 0; }
-/* Reading measure: paragraphs cap near 80 characters. */
+/* Reading measure: paragraphs cap near 80 characters, one measure for all body text. */
 main p { max-inline-size: 60ch; }
-.lede { max-inline-size: 56ch; }
-/* The voice-type page's tool: the same instrument with more presence on its own stage. */
-#vt-tool.vt-stage { padding: clamp(20px, 3vw, 36px); }
-#vt-tool .kb-keys { height: 84px; }
+ol.pg-steps, ul.points, .pg-faq { max-inline-size: 60ch; }
+/* The lead shares the heading measure (var(--ss-lead), about 880px). */
+.lede { max-inline-size: min(880px, 100%); text-wrap: balance; }
+/* The tool stage: the instrument with presence on its hero position (the page's subject). */
+.vt-stage { padding: clamp(20px, 3vw, 36px); }
+.vt-stage .kb-keys { height: 120px; }
+@media (max-width: 719px) { .vt-stage .kb-keys { height: 44px; } }
+/* The calculator stage: the instrument with presence on its hero position. */
+.calc-tool { padding: clamp(20px, 3vw, 36px); min-block-size: 390px; }
+@media (max-width: 719px) { .calc-tool { min-block-size: 0; } }
+/* The alto window: the guide's own facts drawn as one strip. */
+.alto-window { margin: 26px 0 0; max-inline-size: min(880px, 100%); }
+.aw-track { position: relative; height: 72px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.aw-band { position: absolute; bottom: 28px; height: 26px; border-radius: 8px; }
+.aw-part { background: color-mix(in srgb, var(--accent) 16%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.aw-zone { background: color-mix(in srgb, var(--accent) 36%, transparent); }
+.aw-verse { background: color-mix(in srgb, var(--accent) 8%, transparent); border: 1px dashed color-mix(in srgb, var(--accent) 35%, transparent); }
+.aw-tick { position: absolute; bottom: 5px; transform: translateX(-50%); font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
+.alto-window figcaption { margin-top: 10px; font-size: 0.875rem; line-height: 1.5; color: var(--text-muted); max-inline-size: 60ch; }
