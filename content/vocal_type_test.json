@@ -60,7 +60,7 @@
           {
             "cells": [
               "Soprano",
-              "C4 to G5",
+              "C4 to C6",
               "The highest common female voice; melody lines in choirs"
             ],
             "status": "unconfirmed",
@@ -82,7 +82,7 @@
           {
             "cells": [
               "Contralto (alto)",
-              "F3 to D5",
+              "F3 to F5",
               "The lowest female voice; rich and dark at the bottom"
             ],
             "status": "unconfirmed",
@@ -93,7 +93,7 @@
           {
             "cells": [
               "Tenor",
-              "C3 to A4",
+              "C3 to C5",
               "The highest common male voice; bright top"
             ],
             "status": "unconfirmed",
@@ -104,7 +104,7 @@
           {
             "cells": [
               "Baritone",
-              "G2 to F4",
+              "A2 to A4",
               "The most common male voice; balanced middle"
             ],
             "status": "unconfirmed",
@@ -115,7 +115,7 @@
           {
             "cells": [
               "Bass",
-              "E2 to D4",
+              "E2 to E4",
               "The lowest male voice; depth at the bottom of the choir"
             ],
             "status": "unconfirmed",

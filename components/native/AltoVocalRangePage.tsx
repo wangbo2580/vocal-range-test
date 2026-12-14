@@ -8,11 +8,40 @@ import type { NativeRouteProps } from "./registry";
  * The alto guide, in the same family as the how-to-find guide: a read that hands
  * its reader to the tools — the closing band links to them and carries their ctas.
  */
+/** The guide's own facts drawn as one strip: alto part F3–F5, comfortable C4–E5, verses G3–C4. */
+const AW_SPAN = 21; // semitones from C3 to A5
+const aw = (st: number) => `${((st / AW_SPAN) * 100).toFixed(2)}%`;
+
+function AltoWindowFigure() {
+  return (
+    <figure className="alto-window ss-container">
+      <div
+        className="aw-track"
+        role="img"
+        aria-label="Strip diagram: the written alto part runs F3 to F5; an alto's comfortable window sits between C4 and E5; alto verses usually hover between G3 and C4."
+      >
+        <span className="aw-band aw-part" style={{ left: aw(5), width: aw(12) }} aria-hidden="true" />
+        <span className="aw-band aw-verse" style={{ left: aw(7), width: aw(5) }} aria-hidden="true" />
+        <span className="aw-band aw-zone" style={{ left: aw(12), width: aw(4) }} aria-hidden="true" />
+        <span className="aw-tick" style={{ left: aw(0) }}>C3</span>
+        <span className="aw-tick" style={{ left: aw(12) }}>C4 · middle C</span>
+        <span className="aw-tick" style={{ left: aw(17) }}>F5</span>
+        <span className="aw-tick" style={{ left: aw(21) }}>A5</span>
+      </div>
+      <figcaption>
+        The written alto part (F3–F5), the comfortable window an alto sings in (C4–E5) and the verse
+        region songs naturally dip into (G3–C4) — middle C marked.
+      </figcaption>
+    </figure>
+  );
+}
+
 export function AltoVocalRangePage({ content, config }: NativeRouteProps) {
   const firstCta = content.ctas[0];
   const secondCta = content.ctas[1];
   const { faqSection, faq, body } = takeFaq(content.sections, content.faq);
   const faqTitle = faqSection?.title ?? "Frequently asked questions";
+  const songsIdx = body.findIndex((s) => s.id === "alto-songs");
 
   return (
     <>
@@ -23,7 +52,11 @@ export function AltoVocalRangePage({ content, config }: NativeRouteProps) {
           <h1>{content.h1}</h1>
           <Rich className="lede" text={content.heroText} />
         </div>
-        <SectionList sections={body} />
+        {songsIdx === -1 ? <SectionList sections={body} /> : (<>
+          <SectionList sections={body.slice(0, songsIdx + 1)} />
+          <AltoWindowFigure />
+          <SectionList sections={body.slice(songsIdx + 1)} />
+        </>)}
         {faq.length || faqSection ? (
           <Section id="faq" title={faqTitle} lead={faqSection?.body ? <Rich inline text={faqSection.body} /> : undefined}>
             {faq.length ? <Faq faq={faq} /> : null}
