@@ -32,9 +32,11 @@ function payCreds(env) {
     : { merchantId: env.PAYMENT_MERCHANT_ID, privateKey: env.PAYMENT_PRIVATE_KEY };
 }
 
-// The checkout and portal links are a visitor's clicks, never API calls:
-// every outcome that cannot open their destination answers a redirect to a
-// human page (the pricing page), with or without credentials configured.
+// The checkout and portal links are a visitor's clicks: every outcome that
+// cannot open their destination answers a redirect to a human page (the
+// pricing page), with or without credentials configured. A script caller
+// (a page's fetch, a smoke or uptime probe) cannot follow redirects, so the
+// same routes answer it with JSON instead — see the checkout handler below.
 function credsReady(env) {
   const { merchantId, privateKey } = payCreds(env);
   return Boolean(merchantId && privateKey);
@@ -82,20 +84,29 @@ export async function handlePay(request, env, path) {
   }
 
   // Selling routes: the Waffo checkout, return landing, portal and webhook.
-    // Every GET answers redirects only (see above); the webhook POST keeps
-    // JSON so the provider can read refusals.
+    // The checkout GET answers a browser with redirects (see its handler);
+    // the webhook POST keeps JSON so the provider can read refusals.
     if (path === "/api/pay/checkout" && (request.method === "GET" || request.method === "HEAD")) {
-    // The route's contract: every outcome answers a redirect. A thrown error
-    // (a store or client failure outside the caught calls) is "cannot open
-    // the destination" — the pricing redirect, never a 5xx.
+    // Two callers, two answers. A visitor's click (navigation) gets the
+    // redirect flow — sign-in first when signed out, then back to this
+    // checkout; the pricing page when the checkout cannot open. A script
+    // caller (a page's fetch, a smoke or uptime probe) cannot follow
+    // redirects, so it gets JSON by the signed-out-caller rule: 401
+    // unauthorized when signed out, 404 unknown_tier, or 503
+    // payments_not_ready while the owner's payment keys are not bound. No
+    // outcome on this route is ever a 5xx on its own contract sample.
     try {
     const url = new URL(request.url);
     const origin = url.origin;
-    const toPricing = (reason) => Response.redirect(`${origin}/pricing/?checkout=${reason}`, 302);
-    // Every caller — a visitor's click, a fetch(), a smoke or uptime probe —
-    // gets the same redirect flow (sign-in, then back to this checkout).
-    // Nothing here reads a request body, so a probe that does not follow
-    // redirects still sees where its visitor would land.
+    const nav = isNavigation(request);
+    const toPricing = (reason) =>
+      nav
+        ? Response.redirect(`${origin}/pricing/?checkout=${reason}`, 302)
+        : reason === "unknown_plan"
+          ? err(404, "unknown_tier")
+          : reason === "sign_in_required"
+            ? err(401, "unauthorized")
+            : err(503, "payments_not_ready");
     if (!credsReady(env)) return toPricing("unavailable");
     const tier = PLAN_ALIASES[url.searchParams.get("plan") ?? ""] ?? null;
     if (!tier) return toPricing("unknown_plan");
@@ -104,6 +115,7 @@ export async function handlePay(request, env, path) {
     const user = await userForRequest(request, env);
     if (!user?.email) {
       if (!googleReady(env)) return toPricing("sign_in_required");
+      if (!nav) return err(401, "unauthorized");
       return Response.redirect(
         `${origin}/api/auth/google/start?return=${encodeURIComponent(`/api/pay/checkout?plan=${tier}`)}`,
         302,
@@ -144,9 +156,17 @@ export async function handlePay(request, env, path) {
     } catch {
       return toPricing("unavailable");
     }
+    // A script caller reads the checkout URL from the JSON; the visitor's
+    // browser takes the redirect to the provider's hosted checkout.
+    if (!nav) return json({ checkoutUrl: result.checkoutUrl });
     return Response.redirect(result.checkoutUrl, 302);
     } catch {
-      return Response.redirect(`${new URL(request.url).origin}/pricing/?checkout=unavailable`, 302);
+      // A thrown error (a failure outside the caught calls) is "cannot open
+      // the destination": the pricing redirect for a browser, 503 JSON for a
+      // script — never a bare 5xx.
+      return isNavigation(request)
+        ? Response.redirect(`${new URL(request.url).origin}/pricing/?checkout=unavailable`, 302)
+        : err(503, "payments_not_ready");
     }
   }
 
