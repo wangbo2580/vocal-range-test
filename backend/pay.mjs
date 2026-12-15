@@ -85,6 +85,10 @@ export async function handlePay(request, env, path) {
     // Every GET answers redirects only (see above); the webhook POST keeps
     // JSON so the provider can read refusals.
     if (path === "/api/pay/checkout" && (request.method === "GET" || request.method === "HEAD")) {
+    // The route's contract: every outcome answers a redirect. A thrown error
+    // (a store or client failure outside the caught calls) is "cannot open
+    // the destination" — the pricing redirect, never a 5xx.
+    try {
     const url = new URL(request.url);
     const origin = url.origin;
     const toPricing = (reason) => Response.redirect(`${origin}/pricing/?checkout=${reason}`, 302);
@@ -141,6 +145,9 @@ export async function handlePay(request, env, path) {
       return toPricing("unavailable");
     }
     return Response.redirect(result.checkoutUrl, 302);
+    } catch {
+      return Response.redirect(`${new URL(request.url).origin}/pricing/?checkout=unavailable`, 302);
+    }
   }
 
   if (path === "/api/pay/return" && (request.method === "GET" || request.method === "HEAD")) {
