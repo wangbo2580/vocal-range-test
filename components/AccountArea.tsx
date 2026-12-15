@@ -32,6 +32,13 @@ export type Account =
 
 const HINT_COOKIE = "shipsite_session_hint";
 
+/** What ?auth=<code> on the return from a failed sign-in means (backend/auth.mjs redirects back with these). */
+const AUTH_MESSAGES: Record<string, string> = {
+  unavailable: "Sign-in isn't available right now. Please try again later.",
+  failed: "Sign-in didn't complete. Please try again.",
+  slow_down: "Too many sign-in attempts. Please wait a minute and try again.",
+};
+
 let current: Account = { status: "loading" };
 let pending: Promise<void> | null = null;
 const listeners = new Set<() => void>();
@@ -151,6 +158,8 @@ const look: Record<string, CSSProperties> = {
   avatar: { flex: "0 0 auto", display: "inline-grid", placeItems: "center", width: "32px", height: "32px", borderRadius: "999px", overflow: "hidden", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontWeight: 700, fontSize: "0.875rem" },
   name: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   menu: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "2px", minWidth: "220px", padding: "8px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
+  authNote: { margin: 0, fontSize: "0.8125rem", lineHeight: 1.4, color: "var(--text-muted, CanvasText)" },
+  authNoteFloating: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 60, margin: 0, maxWidth: "260px", padding: "8px 10px", fontSize: "0.8125rem", lineHeight: 1.4, color: "var(--text-muted, CanvasText)", background: "var(--surface, Canvas)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
   meta: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
   item: { display: "block", width: "100%", padding: "10px", border: "none", borderRadius: "var(--radius-control, 8px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", textAlign: "start", textDecoration: "none", cursor: "pointer" },
 };
@@ -181,9 +190,25 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const words = { ...ENGLISH, ...labels };
   const [open, setOpen] = useState(false);
   const [here, setHere] = useState("/");
+  const [authNote, setAuthNote] = useState<string | null>(null);
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
-  useEffect(() => { setHere(`${window.location.pathname}${window.location.search}`); }, []);
+  // A failed sign-in returns here with ?auth=<code> (backend/auth.mjs). Show its message by the Sign in
+  // control once, then drop the param from the URL so a refresh or Back does not re-show it.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("auth");
+    const message = code ? AUTH_MESSAGES[code] : undefined;
+    if (message) {
+      setAuthNote(message);
+      params.delete("auth");
+      const query = params.toString();
+      window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
+    }
+    setHere(`${window.location.pathname}${window.location.search}`);
+  }, []);
+  // A successful sign-in clears any note a failed one left behind.
+  useEffect(() => { if (account.status === "signed-in") setAuthNote(null); }, [account.status]);
   useEffect(() => {
     if (!open) return;
     const away = (event: MouseEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
@@ -201,6 +226,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
         {ready
           ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+        {authNote ? <p role="status" style={layout === "list" ? look.authNote : look.authNoteFloating}>{authNote}</p> : null}
       </div>
     );
   }
