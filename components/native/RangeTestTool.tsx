@@ -24,6 +24,11 @@ import {
 } from "@/lib/pitch";
 import type { SustainTracker } from "@/lib/pitch";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+// The measurement helper (lib/shipsite-events.ts): the site's own report of
+// task_start / task_complete, posted to /api/_site/events at the moment each
+// happens. The kit's data-state observer is best-effort; production
+// measurement must not depend on it (owner-accounts.md, "Events").
+import { track } from "@/lib/shipsite-events";
 import { KeyboardStrip } from "./KeyboardStrip";
 import { RangeResult } from "./RangeResult";
 
@@ -151,6 +156,7 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
       }
       setLive({ midi: null, lowestMidi: null, highestMidi: null });
       setPhase("listening");
+      track("task_start", { tool: "mic-range-test", mode: "mic" });
       const started = performance.now();
       const loop = () => {
         const analyserNode = analyserRef.current;
@@ -203,6 +209,7 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
       setAnswer(result);
       setCapped(false);
       setPhase("result");
+      track("task_complete", { tool: "mic-range-test", mode: "mic" });
     };
     // Flush the recording first, so the run keeps a clip the visitor can play back.
     if (rec && rec.state !== "inactive") {
@@ -225,6 +232,7 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
     setCapped(false);
     setUploadState("working");
     setPhase("analysing");
+    track("task_start", { tool: "upload-range-test", mode: "upload" });
     setProgress(0);
     try {
       const result = await analyseRecording(file, {
@@ -253,6 +261,7 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
       }
       setPhase("result");
       setUploadState("success");
+      track("task_complete", { tool: "upload-range-test", mode: "upload" });
     } catch (err) {
       setToolError({ code: "undecodable", msg: t.uploadUndecodable, scope: "upload" });
       setUploadState("error");
@@ -304,6 +313,7 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
     setError(null);
     setUploadState("idle");
     setPhase("analysing");
+    track("task_start", { tool: "mic-range-test", mode: "manual" });
     setProgress(0.5);
     window.setTimeout(() => {
       const result = analyseRange(low, high);
@@ -311,6 +321,7 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
       setAnswer(result);
       setCapped(false);
       setPhase("result");
+      track("task_complete", { tool: "mic-range-test", mode: "manual" });
     }, 250);
   };
 
