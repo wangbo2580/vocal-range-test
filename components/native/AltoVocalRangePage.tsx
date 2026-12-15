@@ -23,7 +23,7 @@ function AltoWindowFigure() {
         <span className="aw-band aw-part" style={{ left: aw(5), width: aw(12) }} aria-hidden="true" />
         <span className="aw-band aw-verse" style={{ left: aw(7), width: aw(5) }} aria-hidden="true" />
         <span className="aw-band aw-zone" style={{ left: aw(12), width: aw(4) }} aria-hidden="true" />
-        <span className="aw-tick" style={{ left: aw(0) }}>C3</span>
+        <span className="aw-tick aw-tick-start" style={{ left: aw(0) }}>C3</span>
         <span className="aw-tick" style={{ left: aw(12) }}>C4 · middle C</span>
         <span className="aw-tick" style={{ left: aw(17) }}>F5</span>
         <span className="aw-tick" style={{ left: aw(21) }}>A5</span>

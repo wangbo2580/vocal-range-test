@@ -970,4 +970,8 @@ ol.pg-steps { max-inline-size: calc(32em + 46px); }
 .aw-zone { background: color-mix(in srgb, var(--accent) 36%, transparent); }
 .aw-verse { background: color-mix(in srgb, var(--accent) 8%, transparent); border: 1px dashed color-mix(in srgb, var(--accent) 35%, transparent); }
 .aw-tick { position: absolute; bottom: 5px; transform: translateX(-50%); font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
+/* Edge ticks stay inside the strip: the first aligns left, the last right, so neither half-clips.
+   (.aw-tick-start is set in markup: :first-of-type matches the bands, which are spans too.) */
+.aw-tick-start { transform: none; }
+.aw-tick:last-of-type { transform: translateX(-100%); }
 .alto-window figcaption { margin-top: 10px; font-size: 0.875rem; line-height: 1.5; color: var(--text-muted); max-inline-size: 60ch; }

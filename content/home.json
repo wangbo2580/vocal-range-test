@@ -168,7 +168,21 @@
     {
       "id": "result-interpretation",
       "title": "What your result means",
-      "body": "Treat the estimate as a starting point. What matters more than the extremes is your comfortable range, the notes you can sing on any day without strain, and where inside it your voice sounds its best. Songs live there, so choose a song's key by your comfortable range, not by your single highest note. A vocal range test measures where your voice sits, not how well it is trained: strain, breath support and tone quality stay the teacher's judgement. The [how-to guide](/how-to-find-your-vocal-range/) reads every line of the result in detail.",
+      "body": "Treat the estimate as a starting point. What matters more than the extremes is your comfortable range — the notes you can sing on any day without strain — and where inside it your voice sounds its best.",
+      "items": [
+        {
+          "title": "Choose songs by your comfortable range",
+          "body": "Songs live there, so pick a song's key by your comfortable range, not by your single highest note."
+        },
+        {
+          "title": "The test measures where your voice sits, not how well it is trained",
+          "body": "Strain, breath support and tone quality stay the teacher's judgement."
+        },
+        {
+          "title": "Read every line in detail",
+          "body": "The [how-to guide](/how-to-find-your-vocal-range/) reads each line of the result."
+        }
+      ],
       "table": {
         "caption": "Each line of the result, and what it tells you",
         "columns": [
