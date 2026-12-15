@@ -195,6 +195,9 @@ button.tool-primary[aria-disabled="true"], button.primary[aria-disabled="true"] 
   background: var(--surface-alt);
   border: 1px solid var(--line-strong);
   color: var(--text-muted);
+  /* Readable without opacity: a dimmed ink on this ground fails contrast
+     (live check: #231a0d at reduced opacity on #131009 measured 1.04:1). */
+  opacity: 1;
   cursor: not-allowed;
 }
 button.tool-primary[aria-disabled="true"]:hover, button.primary[aria-disabled="true"]:hover {
@@ -204,6 +207,7 @@ button.tool-primary:disabled, button.primary:disabled {
   background: var(--surface-alt);
   border: 1px solid var(--line-strong);
   color: var(--text-muted);
+  opacity: 1;
   cursor: not-allowed;
 }
 

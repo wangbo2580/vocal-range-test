@@ -82,16 +82,16 @@ export async function handlePay(request, env, path) {
   }
 
   // Selling routes: the Waffo checkout, return landing, portal and webhook.
-  // The GET routes answer redirects only (see above); the webhook POST keeps
-  // JSON so the provider can read refusals.
-  if (path === "/api/pay/checkout" && (request.method === "GET" || request.method === "HEAD")) {
+    // Every GET answers redirects only (see above); the webhook POST keeps
+    // JSON so the provider can read refusals.
+    if (path === "/api/pay/checkout" && (request.method === "GET" || request.method === "HEAD")) {
     const url = new URL(request.url);
     const origin = url.origin;
     const toPricing = (reason) => Response.redirect(`${origin}/pricing/?checkout=${reason}`, 302);
-    // A browser navigation (a visitor's click on the buy link) keeps the
-    // human flow below; every other caller — fetch(), a script, a smoke or
-    // uptime probe — cannot follow redirects and gets 401 JSON instead.
-    if (!isNavigation(request)) return err(401, "unauthorized");
+    // Every caller — a visitor's click, a fetch(), a smoke or uptime probe —
+    // gets the same redirect flow (sign-in, then back to this checkout).
+    // Nothing here reads a request body, so a probe that does not follow
+    // redirects still sees where its visitor would land.
     if (!credsReady(env)) return toPricing("unavailable");
     const tier = PLAN_ALIASES[url.searchParams.get("plan") ?? ""] ?? null;
     if (!tier) return toPricing("unknown_plan");
