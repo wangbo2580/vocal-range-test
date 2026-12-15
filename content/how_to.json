@@ -77,7 +77,7 @@
       ]
     },
     {
-      "id": "vocal-range-chart",
+      "id": "voice-type-chart",
       "title": "Reading the vocal range chart from low to high",
       "body": "A vocal range chart lines the six standard voice types up against one yardstick, so you can see at a glance which notes belong to whom. Read each row left to right: the lowest usable note, then the comfortable zone — the tessitura where the voice spends most of its singing time — then the highest, and finally the width of that stretch in semitones. The guide above shows you how to find your vocal range; this chart is what turns the two notes you measured into a picture of where your voice sits.",
       "table": {
