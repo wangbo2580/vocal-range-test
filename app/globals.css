@@ -438,6 +438,38 @@ table.data th {
   width: auto;
   flex: 1 1 auto;
 }
+.alert-note { margin: 0; color: var(--text-muted); }
+
+.mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.mode-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.mode-chip {
+  appearance: none;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 7px 14px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.mode-chip.active {
+  color: var(--text);
+  background: color-mix(in srgb, var(--line-strong) 24%, var(--surface-alt));
+  border-color: var(--line-strong);
+  font-weight: 600;
+}
 
 .more { display: grid; }
 .more > summary {
