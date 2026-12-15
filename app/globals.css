@@ -907,6 +907,11 @@ main > .ss-container { inline-size: auto; margin-inline: 0; }
 .type-note { margin: 0 0 var(--space-5); font-size: 0.875rem; color: var(--text-muted); }
 .type-note a { color: var(--text); }
 .vt-line-lead { font-size: 1.3rem; font-weight: 650; color: var(--text); margin: 2px 0 10px; }
+/* The example result under "What to do with the answer": the strip at card scale, its caption in the muted measure. */
+.comfort-example { margin: var(--space-4) 0 var(--space-5); max-inline-size: min(880px, 100%); }
+.comfort-example .kb-keys { height: 64px; }
+.comfort-example figcaption { margin-top: var(--space-2); font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; max-inline-size: 60ch; }
+@media (max-width: 719px) { .comfort-example .kb-keys { height: 44px; } }
 @media (max-width: 980px) {
   .vt-split { grid-template-columns: 1fr; }
   .vt-photo { max-width: 480px; }

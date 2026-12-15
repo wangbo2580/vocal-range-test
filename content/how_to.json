@@ -85,7 +85,7 @@
     {
       "id": "voice-type-chart",
       "title": "Where your range sits",
-      "body": "Ranges overlap between voice types, so treat the table as a starting point rather than a label. It lists the typical spans used in choral singing.",
+      "body": "Ranges overlap between voice types, so treat the table as a starting point rather than a label. It lists the typical spans used in choral singing, matching the classification summarized in [Wikipedia's vocal range overview](https://en.wikipedia.org/wiki/Vocal_range).",
       "items": [
         {
           "title": "Range is not the whole story",

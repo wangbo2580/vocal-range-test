@@ -116,6 +116,32 @@ function TypesSection({ section }: { section: PageSection }) {
   );
 }
 
+/** "What to do with the answer": the items plus the product's own example result, so this stretch has something to land on. */
+function ChooseSongsSection({ section }: { section: PageSection }) {
+  return (
+    <Section id={section.id} title={section.title} lead={section.body ? <Rich inline text={section.body} /> : undefined}>
+      <figure className="comfort-example">
+        <KeyboardStrip low={parseNote("C3")} high={parseNote("C5")} comfortLow={parseNote("A3")} comfortHigh={parseNote("A4")} />
+        <figcaption>
+          An example result for a tenor: the measured band C3 to C5, with the comfortable zone — the notes to pick songs from — lit on the same strip the test shows.
+        </figcaption>
+      </figure>
+      {section.items ? (
+        <ul className="points">
+          {section.items.map((i) => (
+            <li key={i.title}>
+              <div>
+                <strong>{i.title}</strong>
+                {i.body ? <Rich text={i.body} /> : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </Section>
+  );
+}
+
 /** The voice-type search's page: the test preset so the hedged type answer leads, then how it answers, the six types, what to do with the result, the questions, and back to the test. */
 export function VocalTypeTestPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -134,6 +160,7 @@ export function VocalTypeTestPage({ content, config }: NativeRouteProps) {
         {content.sections.map((s) => {
           if (s.id === "how-it-answers") return <HowRow key={s.id} section={s} />;
           if (s.id === "types") return <TypesSection key={s.id} section={s} />;
+          if (s.id === "choose-songs") return <ChooseSongsSection key={s.id} section={s} />;
           return (
             <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <Rich inline text={s.body} /> : undefined}>
               {s.items ? (
