@@ -613,7 +613,7 @@ main > .ss-container { inline-size: auto; margin-inline: 0; }
 .pg-page-head h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 1.15rem + 2.4vw, 2.8rem);
+  font-size: var(--text-display);
   line-height: 1.14;
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -931,14 +931,17 @@ main > .ss-container { inline-size: auto; margin-inline: 0; }
 /* The plan card's head: name and price are one heading (no label above the price). */
 .plan-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 0 0 10px; }
 .plan-head .plan-price { margin: 0; }
-/* Reading measure: paragraphs cap near 80 characters, one measure for all body text. */
-main p { max-inline-size: 60ch; }
-ol.pg-steps, ul.points, .pg-faq { max-inline-size: 60ch; }
+/* Reading measure: paragraphs cap at 32em (45-75 characters a line), one measure
+   for all body text. */
+main p, main .ss-flow p { max-inline-size: 32em; }
+ol.pg-steps, ul.points, .pg-faq { max-inline-size: 32em; }
 /* Step counters sit in a 46px gutter left of the text; widen the list by that
-   gutter so the step text itself lands on the same 60ch measure as every p. */
-ol.pg-steps { max-inline-size: calc(60ch + 46px); }
-/* The lead shares the heading measure (var(--ss-lead), about 880px). */
-.lede, .lead, .ss-lead, .ss-hero-intro > p { max-inline-size: min(880px, 100%); text-wrap: balance; }
+   gutter so the step text itself lands on the same measure as every p. */
+ol.pg-steps { max-inline-size: calc(32em + 46px); }
+/* The lead shares the heading measure (var(--ss-lead), about 880px) on the home's
+   hero intro; an inner page's own lead and prose read narrower, 45-75 characters. */
+.lede, .lead, .ss-lead { max-inline-size: min(34em, 100%); text-wrap: balance; }
+.ss-hero-intro > p { max-inline-size: min(880px, 100%); text-wrap: balance; }
 /* The tool stage: the instrument with presence on its hero position (the page's subject). */
 .vt-stage { padding: clamp(20px, 3vw, 36px); }
 .vt-stage .kb-keys { height: 120px; }
