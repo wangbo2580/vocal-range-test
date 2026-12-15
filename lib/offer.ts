@@ -27,7 +27,7 @@ export const ENTRY_OFFER: EntryOffer = {
   id: "practice",
   tierId: "practice",
   button: "Start Practice — $6.99/month",
-  terms: "Renews monthly · cancel anytime",
+  terms: "Renews monthly · cancel anytime · 14-day money-back guarantee",
   href: "/api/pay/checkout?plan=practice",
   secondaryLabel: "Prefer one payment? The 30-Day Range Program, $19 — compare plans",
   secondaryHref: "/pricing/",

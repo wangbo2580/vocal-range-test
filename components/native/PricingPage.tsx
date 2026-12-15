@@ -13,7 +13,7 @@ type CardMeta = { figure: string; period: string; note?: string; terms?: string 
 /** Each card's big price figure and its terms line — the same numbers the checkout charges. */
 const META: Record<string, CardMeta> = {
   Free: { figure: "$0", period: "no account" },
-  Practice: { figure: "$6.99", period: "a month", terms: "Renews monthly · cancel anytime" },
+  Practice: { figure: "$6.99", period: "a month", terms: "Renews monthly · cancel anytime · 14-day money-back guarantee" },
   "Practice yearly": {
     figure: "$5.75",
     period: "a month",
