@@ -752,6 +752,15 @@ main > .ss-container { inline-size: auto; margin-inline: 0; }
 }
 
 .pg-table { margin: 18px 0 0; }
+/* Narrow screens: the auto table layout squeezed the label column to 92px at a
+   390px viewport, wrapping the two-word header "Voice type" onto two lines —
+   and flooring just the label column steals the width back from the other
+   columns (a 4-column comparison table squeezes its cells to ~27px). So on a
+   phone give the whole table the width its words need and let it scroll in its
+   own .ss-scroll frame; on wider screens nothing changes. */
+@media (max-width: 480px) {
+  .pg-table .ss-scroll > table { min-inline-size: 40rem; }
+}
 .pg-table-note {
   margin: 8px 0 0;
   font-size: 0.875rem;
