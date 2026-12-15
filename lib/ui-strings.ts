@@ -28,6 +28,7 @@ const primary = {
   toolAriaLabel: "Vocal range test",
 
   micInstruct: "Hold your lowest note, then slide to your highest. Held notes count; squeaks don't.",
+  micWhy: "Your browser will ask for microphone access so the test can hear your lowest and highest notes. Nothing is uploaded, and you can decline.",
   startMic: "Start microphone",
   stopMic: "Stop",
   testAgain: "Test again",
@@ -63,6 +64,8 @@ const primary = {
   placeholderHigh: "e.g. G4",
   computeRange: "Compute range",
   enterBothNotes: "Enter both notes",
+  manualCta: "Enter two notes by hand",
+  uploadCta: "Upload a recording",
   errorNotANote: "“{raw}” is not a note name — try C3, F#4 or Bb2.",
   errorInverted: "The highest note must be above the lowest note.",
 

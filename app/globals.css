@@ -429,6 +429,15 @@ table.data th {
   align-items: center;
   gap: 2px 18px;
 }
+.alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.alert-actions .tool-primary {
+  width: auto;
+  flex: 1 1 auto;
+}
 
 .more { display: grid; }
 .more > summary {

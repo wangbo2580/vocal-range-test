@@ -411,6 +411,7 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
             data-error={error?.scope === "upload" ? error.code : undefined}
           >
             <div className="capability-actions">
+              {!file && phase === "ready" ? <p className="tool-hint mic-why">{t.micWhy}</p> : null}
               <button
                 id="start"
                 type="button"
@@ -435,6 +436,32 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
             {error && error.scope !== "upload" ? (
               <div className="alert error" role="alert" data-error-code={error.code}>
                 <p className="title">{error.msg}</p>
+                {error.scope === "mic" && (error.code === "mic-denied" || error.code === "mic-unsupported") ? (
+                  <div className="alert-actions">
+                    <button
+                      id="fallback-manual"
+                      type="button"
+                      className="tool-primary primary"
+                      onClick={() => {
+                        setFallbackOpen(true);
+                        lowInputRef.current?.focus();
+                      }}
+                    >
+                      {t.manualCta}
+                    </button>
+                    <button
+                      id="fallback-upload"
+                      type="button"
+                      className="tool-primary primary"
+                      onClick={() => {
+                        setFallbackOpen(true);
+                        fileInputRef.current?.click();
+                      }}
+                    >
+                      {t.uploadCta}
+                    </button>
+                  </div>
+                ) : null}
               </div>
             ) : null}
             {file || clipUrl || (phase === "result" && answer) ? (
