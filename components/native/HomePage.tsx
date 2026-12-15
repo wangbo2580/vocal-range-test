@@ -4,14 +4,30 @@ import { ENTRY_OFFER } from "@/lib/offer";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { RangeTestTool } from "./RangeTestTool";
 import { Rich } from "./richtext";
-import { Faq, SectionList, takeClosing, takeFaq } from "./PageParts";
+import { KeyboardStrip } from "./KeyboardStrip";
+import { Faq, SectionList, Steps, takeClosing, takeFaq } from "./PageParts";
 import type { NativeRouteProps } from "./registry";
+import type { PageSection } from "./PageParts";
+
+/** The product's own figure set beside "How the test works": the keyboard strip a finished run draws, with a sample band lit. */
+function ResultSample() {
+  return (
+    <figure className="kb-sample">
+      <KeyboardStrip low={55} high={72} />
+      <figcaption>
+        A finished run: G3 to C5 — 17 semitones, about 1.4 octaves. Your result draws this same strip with your own band lit.
+      </figcaption>
+    </figure>
+  );
+}
 
 /** The home: the test first, then how it works, the voice-type chart, reading the result, the FAQ, and back to the test. */
 export function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const { closing, body } = takeClosing(content.sections);
   const { faqSection, faq, body: bodyNoFaq } = takeFaq(body, content.faq);
+  const howSection = bodyNoFaq.find((s) => s.id === "how-it-works");
+  const rest: readonly PageSection[] = bodyNoFaq.filter((s) => s !== howSection);
 
   const primaryCta = [...content.ctas].reverse().find((c) => c.primary) ?? content.ctas[content.ctas.length - 1];
   const quietCtas = content.ctas.filter((c) => c !== primaryCta);
@@ -24,7 +40,17 @@ export function HomePage({ content, config }: NativeRouteProps) {
         <HeroTool title={content.h1} lead={content.heroText}>
           <RangeTestTool t={t} offer={ENTRY_OFFER} />
         </HeroTool>
-        <SectionList sections={bodyNoFaq} />
+        {howSection ? (
+          <Section
+            id={howSection.id}
+            title={howSection.title}
+            lead={howSection.body ? <Rich inline text={howSection.body} /> : undefined}
+            aside={<ResultSample />}
+          >
+            {howSection.steps ? <Steps steps={howSection.steps} /> : null}
+          </Section>
+        ) : null}
+        <SectionList sections={rest} />
         {faq.length || faqSection ? (
           <Section id="faq" title={faqSection?.title ?? t.faqTitle} lead={faqSection?.body ? <Rich inline text={faqSection.body} /> : undefined}>
             <Faq faq={faq} />
