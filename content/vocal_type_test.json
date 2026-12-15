@@ -130,8 +130,20 @@
     {
       "id": "choose-songs",
       "title": "What to do with the answer",
-      "body": "A voice type is useful because it tells you which songs fit without transposing. Pick songs whose melody mostly stays inside your comfortable zone, and you will sound stronger with less effort than chasing songs written for a higher or lower type. The result panel shows that zone lit on a keyboard, below the type line. If your result says your range is unusual, or you want the raw numbers without the estimate, the [vocal range calculator](/vocal-range-calculator/) converts any two notes into a range and octave span directly.",
+      "body": "A voice type is useful because it tells you which songs fit without transposing.",
       "items": [
+        {
+          "title": "Pick songs by the zone",
+          "body": "Pick songs whose melody mostly stays inside your comfortable zone, and you will sound stronger with less effort than chasing songs written for a higher or lower type."
+        },
+        {
+          "title": "Where the zone shows",
+          "body": "The result panel shows that zone lit on a keyboard, below the type line."
+        },
+        {
+          "title": "Want the raw numbers",
+          "body": "If your result says your range is unusual, or you want the raw numbers without the estimate, the [vocal range calculator](/vocal-range-calculator/) converts any two notes into a range and octave span directly."
+        },
         {
           "title": "Retest as your voice changes",
           "body": "A voice type can shift with training: a singer who unlocks a reliable low register may move from mezzo-soprano toward alto. Your last 20 results stay in your own browser, so retest every few weeks and watch the comfortable zone, not just the extremes."
