@@ -127,7 +127,7 @@ const primary = {
   faqTitle: "Frequently asked questions",
   billingMonthly: "Monthly",
   billingAnnual: "Annual",
-  billingSave: "save 18%",
+  billingSave: "save 18% vs monthly",
   billingLegend: "Billing period",
   plansAria: "Plans and prices",
   planBadge: "Recommended",
