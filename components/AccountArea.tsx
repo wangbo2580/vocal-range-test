@@ -127,6 +127,8 @@ export type AccountAreaLabels = {
   signOut: string;
   manage: string;
   upgrade: string;
+  /** Shown when a visitor returns from a sign-in attempt still signed out, with no completion code. */
+  signInIncomplete: string;
   /** The menu button's accessible name, e.g. "Account". */
   account: string;
   /** The plan line, e.g. (plan) => `Plan: ${plan}`; the plan id is mapped to its name by planName. */
@@ -135,6 +137,7 @@ export type AccountAreaLabels = {
 
 const ENGLISH: AccountAreaLabels = {
   signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
+  signInIncomplete: "Sign-in didn't finish — you're still signed out. Try again; the range test works without signing in.",
   account: "Account", plan: (name) => `Plan: ${name}`,
 };
 
@@ -218,13 +221,32 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", escape); };
   }, [open]);
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
+  // The visitor clicked Sign in: remember the attempt, so a return without a
+  // completion code (the window was closed, the phone bounced out of the
+  // flow) still explains itself instead of silently landing back signed out.
+  const notePending = useCallback(() => {
+    try { sessionStorage.setItem("shipsite_signin_pending", "1"); } catch { /* storage blocked */ }
+  }, []);
+  useEffect(() => {
+    if (account.status === "loading") return;
+    let flag = false;
+    try { flag = sessionStorage.getItem("shipsite_signin_pending") === "1"; } catch { flag = false; }
+    if (account.status === "signed-in") {
+      if (flag) { try { sessionStorage.removeItem("shipsite_signin_pending"); } catch { /* storage blocked */ } }
+      return;
+    }
+    if (flag) {
+      try { sessionStorage.removeItem("shipsite_signin_pending"); } catch { /* storage blocked */ }
+      setAuthNote((was) => was ?? words.signInIncomplete);
+    }
+  }, [account.status, words.signInIncomplete]);
 
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          ? <a href={`/api/auth/google/start?return=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn} onClick={notePending}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
         {authNote ? <p role="status" style={layout === "list" ? look.authNote : look.authNoteFloating}>{authNote}</p> : null}
       </div>

@@ -69,6 +69,10 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
   const [phase, setPhase] = useState<Phase>("ready");
   const [uploadState, setUploadState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [fallbackOpen, setFallbackOpen] = useState(false);
+  // The "Test with" selector: microphone (the main path), a recording file,
+  // or two note names. The fallback details panel holds the file and manual
+  // inputs; choosing either mode opens it.
+  const [mode, setMode] = useState<"mic" | "upload" | "manual">("mic");
   const [live, setLive] = useState<Live>({ midi: null, lowestMidi: null, highestMidi: null });
   const [answer, setAnswer] = useState<RangeAnswer | null>(null);
   const [heldCount, setHeldCount] = useState<number | null>(null);
@@ -95,6 +99,7 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
   const chunksRef = useRef<Blob[]>([]);
   const lowInputRef = useRef<HTMLInputElement | null>(null);
   const highInputRef = useRef<HTMLInputElement | null>(null);
+  const fallbackRef = useRef<HTMLDetailsElement | null>(null);
 
   const stopEverything = useCallback(() => {
     if (rafRef.current != null) window.cancelAnimationFrame(rafRef.current);
@@ -114,6 +119,18 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
   }, []);
 
   useEffect(() => () => stopEverything(), [stopEverything]);
+
+  // A tap on a "Test with" option must visibly do something: switch the
+  // highlighted mode and, for the file and two-note paths, open the panel
+  // that holds those inputs and bring it into view.
+  const chooseMode = (next: "mic" | "upload" | "manual") => {
+    setMode(next);
+    if (next === "mic") return;
+    setFallbackOpen(true);
+    window.requestAnimationFrame(() =>
+      fallbackRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }),
+    );
+  };
 
   const setToolError = (err: ToolError) => {
     setError(err);
@@ -188,6 +205,11 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
         setToolError({ code: "mic-denied", msg: t.micDenied, scope: "mic" });
       }
       setFallbackOpen(true);
+      // The denied visitor must meet the two working paths without hunting:
+      // open the fallback panel and bring it to where they are looking.
+      window.requestAnimationFrame(() =>
+        fallbackRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }),
+      );
     }
   };
 
@@ -422,6 +444,24 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
             data-error={error?.scope === "upload" ? error.code : undefined}
           >
             <div className="capability-actions">
+              <div className="mode-row" role="group" aria-label={t.testWithLabel}>
+                <span className="mode-label" aria-hidden="true">{t.testWithLabel}</span>
+                {([
+                  ["mic", t.modeMic],
+                  ["upload", t.modeUpload],
+                  ["manual", t.modeManual],
+                ] as const).map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    className={`mode-chip${mode === value ? " active" : ""}`}
+                    aria-pressed={mode === value}
+                    onClick={() => chooseMode(value)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
               {!file && phase === "ready" ? <p className="tool-hint mic-why">{t.micWhy}</p> : null}
               <button
                 id="start"
@@ -447,6 +487,9 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
             {error && error.scope !== "upload" ? (
               <div className="alert error" role="alert" data-error-code={error.code}>
                 <p className="title">{error.msg}</p>
+                {error.scope === "mic" && (error.code === "mic-denied" || error.code === "mic-unsupported") ? (
+                  <p className="alert-note">{t.micDeniedFallback}</p>
+                ) : null}
                 {error.scope === "mic" && (error.code === "mic-denied" || error.code === "mic-unsupported") ? (
                   <div className="alert-actions">
                     <button
@@ -504,6 +547,7 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
               </div>
             ) : null}
             <details
+              ref={fallbackRef}
               className="fallback"
               open={fallbackOpen}
               onToggle={(e) => setFallbackOpen((e.target as HTMLDetailsElement).open)}
