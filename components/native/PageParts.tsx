@@ -69,7 +69,7 @@ export function ContentTable({ table }: { table: AnyTable }) {
           <thead>
             <tr>
               {table.columns.map((c, i) => (
-                <th key={i} scope="col" style={c === "Typical range" ? { whiteSpace: "nowrap" } : undefined}>
+                <th key={i} scope="col" style={c === "Typical range" || c === "Comfortable zone" ? { whiteSpace: "nowrap" } : undefined}>
                   {c}
                 </th>
               ))}

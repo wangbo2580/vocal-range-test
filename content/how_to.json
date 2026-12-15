@@ -175,6 +175,57 @@
       }
     },
     {
+      "id": "vocal-range-chart",
+      "title": "Vocal range chart: how to read it",
+      "body": "A vocal range chart lines the six standard voice types up against one yardstick, so you can see at a glance which notes belong to whom. It uses scientific pitch notation: the letter names the note, the number names the octave, and C4 is middle C — so a soprano's row running C4 to C6 means the voice spans from middle C to the C two octaves above it. The guide above shows you how to find your vocal range; this chart is what turns the two notes you measured into a picture of where your voice sits. Read each row left to right, from the lowest usable note through the comfortable zone — the tessitura where the voice spends most of its singing time — to the highest.",
+      "table": {
+        "caption": "Vocal range chart: low note, comfortable zone and high note by voice type",
+        "columns": [
+          "Voice type",
+          "Low note",
+          "Comfortable zone",
+          "High note"
+        ],
+        "rows": [
+          {
+            "cells": ["Soprano", "C4", "G4 to E5", "C6"],
+            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
+          },
+          {
+            "cells": ["Mezzo-soprano", "A3", "E4 to C5", "A5"],
+            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
+          },
+          {
+            "cells": ["Alto", "F3", "C4 to A4", "F5"],
+            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
+          },
+          {
+            "cells": ["Tenor", "C3", "G3 to E4", "C5"],
+            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
+          },
+          {
+            "cells": ["Baritone", "A2", "E3 to C4", "A4"],
+            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
+          },
+          {
+            "cells": ["Bass", "E2", "B2 to G3", "E4"],
+            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      },
+      "items": [
+        {
+          "title": "Compare your two notes, row by row",
+          "body": "Take your measured low note and high note and walk down the chart until a row's comfortable zone covers the notes you actually sing, not just the two you once touched. The types overlap heavily at their edges — a baritone's top note A4 sits inside the alto's row, and the top of a bass's row (E4) is only a fourth above the bottom of a soprano's (C4) — which is why mixed choirs blend instead of stacking. The type whose zone swallows most of your singing is the one to try first; its extremes are a bonus, not the test."
+        },
+        {
+          "title": "Put your own numbers in",
+          "body": "The chart only means something once it has your notes in it. Run the [vocal range test](/) on the home page — sing your lowest and highest sustained note into the microphone and it reports both in exactly this notation, free, in about a minute. If you already know your two notes, enter them in the [vocal range calculator](/vocal-range-calculator/) instead: it places your span on the same chart, counts the semitones and gives a hedged voice-type estimate."
+        }
+      ]
+    },
+    {
       "id": "common-mistakes",
       "title": "Common mistakes",
       "body": "Three habits distort the result more than anything else.",
