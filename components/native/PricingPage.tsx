@@ -18,7 +18,7 @@ const META: Record<string, CardMeta> = {
     figure: "$5.75",
     period: "a month",
     note: "billed $69 a year",
-    terms: "Renews yearly at $69 · cancel anytime",
+    terms: "Renews yearly · cancel anytime",
   },
   "Range Program": { figure: "$19", period: "once", terms: "One payment · no renewal" },
 };

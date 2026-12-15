@@ -1,9 +1,7 @@
 import { HeroTool, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { ENTRY_OFFER } from "@/lib/offer";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { parseNote } from "@/lib/range";
-import { RangeTestTool } from "./RangeTestTool";
 import { KeyboardStrip } from "./KeyboardStrip";
 import { Rich } from "./richtext";
 import { Faq, formatDate, type PageSection } from "./PageParts";
@@ -147,14 +145,26 @@ export function VocalTypeTestPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const primaryCta = [...content.ctas].reverse().find((c) => c.primary) ?? content.ctas[content.ctas.length - 1];
   const quietCtas = content.ctas.filter((c) => c !== primaryCta);
-  const hrefFor = (href: string) => (href === "/" ? "#vt-tool" : href);
 
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
         <HeroTool title={content.h1} lead={content.heroText}>
-          <RangeTestTool t={t} offer={ENTRY_OFFER} id="vt-tool" emphasis="voice-type" />
+          <div className="cta-row">
+            {primaryCta ? (
+              <a className="btn btn-primary" href={primaryCta.href}>
+                {primaryCta.label}
+              </a>
+            ) : null}
+            <span className="quiet-actions">
+              {quietCtas.map((c) => (
+                <a key={c.label} className="quiet-link" href={c.href}>
+                  {c.label}
+                </a>
+              ))}
+            </span>
+          </div>
         </HeroTool>
         <article>
         {content.sections.map((s) => {
@@ -187,13 +197,13 @@ export function VocalTypeTestPage({ content, config }: NativeRouteProps) {
           <div className="closing-inner">
             <div className="cta-row">
               {primaryCta ? (
-                <a className="btn btn-primary" href={hrefFor(primaryCta.href)}>
+                <a className="btn btn-primary" href={primaryCta.href}>
                   {primaryCta.label}
                 </a>
               ) : null}
               <span className="quiet-actions">
                 {quietCtas.map((c) => (
-                  <a key={c.label} className="quiet-link" href={hrefFor(c.href)}>
+                  <a key={c.label} className="quiet-link" href={c.href}>
                     {c.label}
                   </a>
                 ))}
