@@ -9,15 +9,45 @@ import { Faq, SectionList, Steps, takeClosing, takeFaq } from "./PageParts";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "./PageParts";
 
-/** The product's own figure set beside "How the test works": the keyboard strip a finished run draws, with a sample band lit. */
-function ResultSample() {
+/** The product's own figures beside "How the test works": the keyboard strip a finished run draws,
+ *  with a sample band lit, and above it the session such a run listens to (the section's approved photo). */
+function ResultSample({ image }: { image?: PageSection["image"] }) {
   return (
-    <figure className="kb-sample">
-      <KeyboardStrip low={55} high={72} />
-      <figcaption>
-        A finished run: G3 to C5 — 17 semitones, about 1.4 octaves. Your result draws this same strip with your own band lit.
-      </figcaption>
-    </figure>
+    <>
+      <figure className="kb-sample">
+        <KeyboardStrip low={55} high={72} />
+        <figcaption>
+          A finished run: G3 to C5 — 17 semitones, about 1.4 octaves. Your result draws this same strip with your own band lit.
+        </figcaption>
+      </figure>
+      {image ? (
+        <figure className="vt-photo">
+          <picture>
+            <source
+              type="image/avif"
+              srcSet="/images/derived/how-it-works-singing.w480.avif 480w"
+              sizes="(min-width: 1100px) 420px, 92vw"
+            />
+            <img
+              src="/images/derived/how-it-works-singing.w480.webp"
+              srcSet="/images/derived/how-it-works-singing.w480.webp 480w"
+              sizes="(min-width: 1100px) 420px, 92vw"
+              alt={image.alt}
+              loading="lazy"
+            />
+          </picture>
+          <figcaption>
+            {image.credit ? (
+              <>
+                {image.alt} — photo: <a href={image.sourceUrl} rel="noopener">{image.credit}</a>
+              </>
+            ) : (
+              image.alt
+            )}
+          </figcaption>
+        </figure>
+      ) : null}
+    </>
   );
 }
 
@@ -45,7 +75,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
             id={howSection.id}
             title={howSection.title}
             lead={howSection.body ? <Rich inline text={howSection.body} /> : undefined}
-            aside={<ResultSample />}
+            aside={<ResultSample image={howSection.image} />}
           >
             {howSection.steps ? <Steps steps={howSection.steps} /> : null}
           </Section>
