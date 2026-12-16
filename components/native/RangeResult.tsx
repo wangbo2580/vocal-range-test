@@ -26,6 +26,8 @@ export type RangeAnswerData = {
   voiceType: string;
   comfortLowName: string;
   comfortHighName: string;
+  /** Present when analyseRange produced it; the hedged passaggio hint. */
+  passaggio?: { primo: string; secondo: string } | null;
 };
 
 type Props = {
@@ -33,7 +35,7 @@ type Props = {
   /** Steady notes the microphone test held; null on the manual/calculator path. */
   heldCount: number | null;
   t: UiStrings;
-  offer: PaywallOffer;
+  offer?: PaywallOffer | null;
   /** On the voice-type page the hedged type estimate leads the result, ahead of the figures. */
   emphasis?: "voice-type";
 };
@@ -88,6 +90,12 @@ export function RangeResult({ answer, heldCount, t, offer, emphasis }: Props) {
       <p className="vt-line">
         {t.comfortLabel}: <strong>{answer.comfortLowName} – {answer.comfortHighName}</strong> ({t.comfortSuffix}).
       </p>
+      {answer.passaggio ? (
+        <p className="vt-line">
+          <strong>{t.passaggioLabel}:</strong>{" "}
+          {formatMessage(t.passaggioLine, { primo: answer.passaggio.primo, secondo: answer.passaggio.secondo })}
+        </p>
+      ) : null}
       {heldCount != null ? (
         <p className="vt-line">
           {formatMessage(t.notesSungLine, {

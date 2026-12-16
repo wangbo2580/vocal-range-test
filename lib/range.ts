@@ -29,6 +29,22 @@ export const VOICE_WINDOWS: readonly VoiceWindow[] = [
   { id: "bass", label: "Bass", lo: 40, hi: 64 },
 ];
 
+/**
+ * Where each type's flip points (passaggi) usually sit, after Richard
+ * Miller's passaggio tables (soprano E♭4/F♯5, mezzo-soprano E4/E5,
+ * contralto A4/D5, tenor D4/G4, baritone B3/E4, bass A♭3/D♭4). Shown only
+ * as a hedged hint beside the estimate: they move with technique, so they
+ * are landmarks, not a measurement of this singer's voice.
+ */
+export const PASSAGGI: Record<string, { primo: string; secondo: string }> = {
+  Soprano: { primo: "Eb4", secondo: "F#5" },
+  "Mezzo-soprano": { primo: "E4", secondo: "E5" },
+  Contralto: { primo: "A4", secondo: "D5" },
+  Tenor: { primo: "D4", secondo: "G4" },
+  Baritone: { primo: "B3", secondo: "E4" },
+  Bass: { primo: "Ab3", secondo: "Db4" },
+};
+
 const LETTER_SEMITONES: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] as const;
 
@@ -149,12 +165,16 @@ export type RangeAnswer = {
   voiceType: string;
   comfortLowName: string;
   comfortHighName: string;
+  /** The type's usual flip points ("D4"/"G4"), or null when no table row matches. */
+  passaggio: { primo: string; secondo: string } | null;
 };
 
 /** The full answer for a valid lowest/highest pair. */
 export function analyseRange(lowMidi: number, highMidi: number): RangeAnswer {
   const span = highMidi - lowMidi;
   const zone = comfortZone(lowMidi, highMidi);
+  const voiceType = classifyVoice(lowMidi, highMidi);
+  const passaggi = PASSAGGI[voiceType] ?? null;
   return {
     lowMidi,
     highMidi,
@@ -165,6 +185,7 @@ export function analyseRange(lowMidi: number, highMidi: number): RangeAnswer {
     voiceType: classifyVoice(lowMidi, highMidi),
     comfortLowName: noteName(zone.lo),
     comfortHighName: noteName(zone.hi),
+    passaggio: passaggi ? { primo: passaggi.primo, secondo: passaggi.secondo } : null,
   };
 }
 

@@ -1,25 +1,20 @@
 {
-  "title": "Voice Type Test: What Is My Voice Type? | Vocal Range Test",
-  "description": "Find your voice type in one test: sing into your mic or upload a recording and get your range, an honest estimate and the notes that sit easiest.",
+  "title": "Vocal Type Test: What Is My Voice Type? | Vocal Range Test",
+  "description": "Free vocal type test: sing into your mic or upload a recording and read your voice type, comfortable zone and passaggio hint — an honest estimate, no sign-up.",
   "h1": "What Is My Voice Type? Find Out in One Test",
-  "heroText": "Sing from your lowest to your highest sustained note and this test answers the question behind it: what voice type am I? It measures your range, gives a hedged voice-type estimate with the reasoning, and shows the comfortable zone where your voice sits easiest. Your voice stays on your device, and no sign-up is needed.",
+  "heroText": "Sing from your lowest to your highest sustained note and this vocal type test answers the question behind it: what voice type am I? It measures your range, gives a hedged voice-type estimate with the reasoning, shows the comfortable zone where your voice sits easiest, and adds a passaggio hint. Your voice stays on your device, and no sign-up is needed.",
   "ctas": [
     {
       "label": "Start microphone — find my voice type",
-      "href": "/",
+      "href": "#vt-tool",
       "primary": true
-    },
-    {
-      "label": "Upload a recording instead",
-      "href": "/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-answers",
-      "title": "How the estimate works",
-      "body": "Voice type follows from three things the test measures: the lowest note you hold, the highest note you hold, and where the comfortable zone falls between them. Press \"Start microphone\" (or use the recording fallback in the same panel) and the result leads with the estimate: the closest type and the reasoning, then the range itself. The estimate is hedged on purpose.",
+      "id": "bands",
+      "title": "Voice-type bands and comfortable zone: why one range can fit two types",
+      "body": "Two singers can hold the very same lowest and highest notes and still sing different repertoire: a voice type describes the band a voice lives in, not the two extremes it once touched. The test measures three things — the lowest note you hold, the highest note you hold, and where the comfortable zone falls between them — and weighs the zone most, because the stretch that takes no effort is what a voice type describes in practice. A measured range near a band boundary honestly fits two types, so the estimate names both instead of forcing one.",
       "items": [
         {
           "title": "It weighs the comfortable zone most",
@@ -30,15 +25,15 @@
           "body": "Ranges overlap between categories, and a range near a boundary, such as a mezzo-soprano who touches a soprano's low notes, gets an estimate with both options named rather than a forced single label."
         },
         {
-          "title": "It separates full voice from falsetto",
-          "body": "Notes produced in falsetto, the light register above the usual top, do not count toward the estimate unless you can sustain them connected, because they misplace the type upward. That is why the test counts notes held steady for about two seconds, not passing squeaks."
+          "title": "Pick songs by the zone",
+          "body": "Pick songs whose melody mostly stays inside your comfortable zone, and you will sound stronger with less effort than chasing songs written for a higher or lower type."
         }
       ]
     },
     {
       "id": "types",
-      "title": "The voice types",
-      "body": "Six categories cover most voices. The test names the one your measured range and comfortable zone fit best, printed as \"Closest by range\", so the estimate never poses as a verdict.",
+      "title": "The common voice types and where each band sits",
+      "body": "Six categories cover most voices, and the table lines their bands up on one yardstick. The test names the row your measured range and comfortable zone fit best, printed as \"Closest by range\", so the estimate never poses as a verdict.",
       "items": [
         {
           "title": "Popular music bends the labels",
@@ -128,27 +123,97 @@
       }
     },
     {
-      "id": "choose-songs",
-      "title": "What to do with the answer",
-      "body": "A voice type is useful because it tells you which songs fit without transposing.",
+      "id": "steps",
+      "title": "Step-by-step: from your test result to a voice type",
+      "body": "The whole run takes about a minute: two sustained notes, and the result answers with a type, a zone and a hint.",
+      "steps": [
+        {
+          "title": "Warm up for two minutes",
+          "body": "Sing a few easy scales in the middle of your voice first — a cold voice reads a note or two narrower than a warmed-up one."
+        },
+        {
+          "title": "Sing your lowest note",
+          "body": "Press Start microphone, slide down until the note no longer speaks cleanly, then hold the lowest one for about two seconds.",
+          "points": [
+            "Breathy or croaked extremes do not count toward the estimate."
+          ]
+        },
+        {
+          "title": "Sing your highest note",
+          "body": "Start at the bottom of your range and climb, holding each note along the way; stop at the highest you can sustain, not a quick squeak."
+        },
+        {
+          "title": "Read the three answers",
+          "body": "The result leads with the hedged voice-type estimate, prints the range in semitones and octaves, shows the comfortable zone lit on a keyboard, and adds a passaggio hint for the estimated type."
+        },
+        {
+          "title": "Check the fit against the bands",
+          "body": "Walk your zone down the table above. If you already know your two notes and want the raw numbers without singing again, the [vocal range calculator](/vocal-range-calculator/) converts them directly."
+        }
+      ]
+    },
+    {
+      "id": "passaggio",
+      "title": "Passaggio and timbre: the judgement beyond numbers",
+      "body": "Numbers narrow the field; two judgements finish it. The first is the passaggio — the area where a voice flips between registers, a primo (first) and a secondo (second) passage each. Every band flips at characteristic notes, which is why the result prints a passaggio hint for your estimated type: where your own voice turns over is a strong tell. The second is timbre — the colour and weight of the voice, which no measurement on this page captures. Two baritones with identical measured ranges can differ in nothing the test records and still sound entirely different.",
+      "table": {
+        "caption": "Passaggi by voice type: where each band flips",
+        "columns": [
+          "Voice type",
+          "Primo passaggio",
+          "Secondo passaggio"
+        ],
+        "rows": [
+          { "cells": ["Soprano", "E♭4", "F♯5"] },
+          { "cells": ["Mezzo-soprano", "E4", "E5"] },
+          { "cells": ["Contralto (alto)", "A4", "D5"] },
+          { "cells": ["Tenor", "D4", "G4"] },
+          { "cells": ["Baritone", "B3", "E4"] },
+          { "cells": ["Bass", "A♭3", "D♭4"] }
+        ]
+      },
       "items": [
         {
-          "title": "Pick songs by the zone",
-          "body": "Pick songs whose melody mostly stays inside your comfortable zone, and you will sound stronger with less effort than chasing songs written for a higher or lower type."
+          "title": "Use the hint as a check",
+          "body": "As you sweep up through your range, note where the voice turns over. If that flip lands near the printed second passaggio, the type estimate gains weight."
         },
         {
-          "title": "Where the zone shows",
-          "body": "The result panel shows that zone lit on a keyboard, below the type line."
+          "title": "Timbre stays yours alone",
+          "body": "Training, resonance and repertoire taste are outside the measurement; treat the estimate as a starting point for repertoire, not a verdict."
+        }
+      ]
+    },
+    {
+      "id": "reliability",
+      "title": "How reliable is this estimate: method and limits",
+      "body": "The method is plain: the pitch detector tracks each note you sing — or play back from a recording — on your own device, keeps only the notes held steady for about two seconds at real volume, and reads the type off the measured band and comfortable zone. The limits are the honest ones of any range-based estimate.",
+      "items": [
+        {
+          "title": "It separates full voice from falsetto",
+          "body": "Notes produced in falsetto, the light register above the usual top, do not count toward the estimate unless you can sustain them connected, because they misplace the type upward. That is why the test counts notes held steady for about two seconds, not passing squeaks."
         },
         {
-          "title": "Want the raw numbers",
-          "body": "If your result says your range is unusual, or you want the raw numbers without the estimate, the [vocal range calculator](/vocal-range-calculator/) converts any two notes into a range and octave span directly."
+          "title": "Hedged by design",
+          "body": "When the comfortable zone fits two rows, the result names both; a single confident label would be the less honest output. Time and training usually make the fit clearer."
         },
         {
           "title": "Retest as your voice changes",
           "body": "A voice type can shift with training: a singer who unlocks a reliable low register may move from mezzo-soprano toward alto. Your last 20 results stay in your own browser, so retest every few weeks and watch the comfortable zone, not just the extremes."
+        },
+        {
+          "title": "Where it is not enough",
+          "body": "For repertoire decisions a trained teacher hears colour, breath and registration together. Use the estimate to know which row to start from, not to end the conversation."
         }
       ]
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions"
+    },
+    {
+      "id": "get-started",
+      "title": "Ready for your own answer?",
+      "body": "Scroll back to the test, sing your lowest and highest sustained note, and read the estimate — with its reasoning — beside your comfortable zone."
     }
   ],
   "faq": [
@@ -167,6 +232,10 @@
     {
       "question": "Is voice type the same as vocal range?",
       "answer": "No. Range is a measurement; voice type is a classification built from the range plus where the voice is most comfortable and how it behaves there. Two baritones can have identical measured ranges but different voices. The guide to [finding your vocal range](/how-to-find-your-vocal-range/) covers the measurement side in detail."
+    },
+    {
+      "question": "How do I find out what is my voice type without a teacher?",
+      "answer": "Sing your lowest and highest sustained notes into the vocal type test above, or select a recording of them, and read the hedged estimate beside the comfortable zone. Check the passaggio hint against where your own voice flips, then retest warmed up — the test is free, so nothing is lost by running it twice."
     }
   ],
   "schema": {
@@ -174,8 +243,8 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "Voice Type Test: What Is My Voice Type?",
-        "description": "Sing or upload a recording and get your voice type with range, estimate and comfortable zone.",
+        "name": "Vocal Type Test: What Is My Voice Type?",
+        "description": "Sing or upload a recording and get your voice type with range, estimate, comfortable zone and passaggio hint.",
         "url": "https://vocalrangetest.tools/vocal-type-test/"
       },
       {
@@ -211,6 +280,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. Range is a measurement; voice type is a classification built from the range plus where the voice is most comfortable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I find out what is my voice type without a teacher?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sing your lowest and highest sustained notes into the vocal type test, or select a recording of them, and read the hedged estimate beside the comfortable zone. Check the passaggio hint against where your own voice flips, then retest warmed up."
             }
           }
         ]

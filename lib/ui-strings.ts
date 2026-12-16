@@ -77,6 +77,8 @@ const primary = {
   voiceTypeLine: "Closest by range: {type} — a guide, not a teacher’s verdict.",
   comfortLabel: "Comfortable zone",
   comfortSuffix: "tessitura",
+  passaggioLabel: "Passaggio hint",
+  passaggioLine: "the flip points for that type usually sit near {primo}, then {secondo} — landmarks, not walls; technique moves them.",
   notesSungLine: "Notes sung: {low} → {high} ({count} notes)",
   downloadCard: "Download result card",
   compareSingers: "Compare with famous singers",
