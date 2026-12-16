@@ -1,6 +1,6 @@
 {
-  "title": "How to Find Your Vocal Range: Free Vocal Range Test & Chart",
-  "description": "Test your vocal range free: sing into your mic, upload a recording, or match piano notes. This vocal range test guide reads your voice type off the chart.",
+  "title": "Singer Vocal Ranges: How to Find Your Vocal Range (Free Test & Chart)",
+  "description": "Singer vocal ranges explained: soprano to bass bands, documented examples and octave widths. Find your vocal range free, then read it off the vocal range chart.",
   "h1": "How to Find Your Vocal Range",
   "heroText": "You can find your vocal range in under five minutes with three methods: sing your lowest and highest sustained note into your microphone, let the test analyze a recording of you singing, or match the notes yourself against a piano. Measure your lowest and highest note — with your microphone or a recording, or by typing the two notes into the calculator — and read your voice type, semitone width and octaves straight off the chart below. This guide walks through each method so you get a range you can trust, then shows you how to read the result.",
   "ctas": [
@@ -87,10 +87,30 @@
           "What it tells you"
         ],
         "rows": [
-          { "cells": ["Lowest and highest note", "The two boundary notes you held steady for a second or two at real volume — the outer edges of the range, reported in scientific pitch notation."] },
-          { "cells": ["Span in semitones and octaves", "The distance between the boundaries: roughly 18 to 24 semitones (1.5 to 2 octaves) is typical for an untrained singer."] },
-          { "cells": ["Comfortable zone (tessitura)", "Where your pitch sat during the sweep with no pushing at either end — the stretch you should pick songs and choir parts by."] },
-          { "cells": ["Voice type (hedged estimate)", "The chart row whose comfortable zone covers your easy stretch, not merely your extremes — which is why the estimate comes hedged rather than as a verdict."] }
+          {
+            "cells": [
+              "Lowest and highest note",
+              "The two boundary notes you held steady for a second or two at real volume — the outer edges of the range, reported in scientific pitch notation."
+            ]
+          },
+          {
+            "cells": [
+              "Span in semitones and octaves",
+              "The distance between the boundaries: roughly 18 to 24 semitones (1.5 to 2 octaves) is typical for an untrained singer."
+            ]
+          },
+          {
+            "cells": [
+              "Comfortable zone (tessitura)",
+              "Where your pitch sat during the sweep with no pushing at either end — the stretch you should pick songs and choir parts by."
+            ]
+          },
+          {
+            "cells": [
+              "Voice type (hedged estimate)",
+              "The chart row whose comfortable zone covers your easy stretch, not merely your extremes — which is why the estimate comes hedged rather than as a verdict."
+            ]
+          }
         ]
       },
       "items": [
@@ -109,6 +129,156 @@
       ]
     },
     {
+      "id": "read-table",
+      "title": "How to read a singer vocal range table",
+      "body": "A singer vocal range table puts every voice type on one yardstick, so the columns compare rather than decorate. The typical range is the documented band the type usually covers; the comfortable zone is the narrower stretch where the voice spends its singing time; the span is that stretch's width in semitones. To read a singer vocal range well, walk the zones first and the boundary notes second — the chart in the next section is this site's own table, and the same rules apply to any chart you meet.",
+      "items": [
+        {
+          "title": "Read the zone column first",
+          "body": "Songs spend their time inside a voice's comfortable zone, not at its extremes, so the row whose zone matches your easy stretch is the useful answer."
+        },
+        {
+          "title": "Expect the bands to overlap",
+          "body": "Vocal ranges overlap by design: a baritone's top F4 sits inside the alto's row, and the top of the bass's row is the very note the soprano's row starts on. No single boundary note decides a type."
+        },
+        {
+          "title": "Read spans in semitones",
+          "body": "Twelve semitones make one octave, and 18 to 24 semitones is a typical untrained singer. The octave number steps up on every B to C, which is why G3 carries a 3 while sitting just below middle C."
+        }
+      ]
+    },
+    {
+      "id": "female-examples",
+      "title": "Soprano, mezzo and alto: documented examples",
+      "body": "The three female bands overlap, and documented voices show how far real singers stretch them in both directions. Operatic sopranos treat the “soprano C” (C6) as a working note, and coloratura soprano — the highest female voice in opera — adds fast leaps, trills and runs above it; at the other end, the Guinness record for the lowest note sung by a female sits an octave and a third below the alto band.",
+      "table": {
+        "caption": "Soprano, mezzo and alto: documented examples",
+        "columns": [
+          "Voice type",
+          "Typical band",
+          "Documented readings"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Soprano",
+              "C4 to G6",
+              "Maria Callas remains the reference soprano of the 20th century; operatic sopranos work up to the “soprano C” (C6)"
+            ]
+          },
+          {
+            "cells": [
+              "Mezzo-soprano",
+              "A3 to G5",
+              "The band most mezzo-sopranos live in; its A3 floor sits inside the alto's row and its G5 ceiling inside the soprano's"
+            ]
+          },
+          {
+            "cells": [
+              "Contralto (alto)",
+              "F3 to F5",
+              "Extremes reach D3 to B♭5; Helen Leahey holds the Guinness record for the lowest note sung by a female at D2, an octave and a third below the band"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "male-examples",
+      "title": "Tenor, baritone and bass: documented examples",
+      "body": "On the male side the documented extremes sit far outside the ordinary bands, and the record notes were produced in the whistle register — the light register above a male singer's usual top — rather than in full voice. That is exactly why this site's test does not count whistle notes toward a type.",
+      "table": {
+        "caption": "Tenor, baritone and bass: documented examples",
+        "columns": [
+          "Voice type",
+          "Typical band",
+          "Documented readings"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Tenor",
+              "C3 to C5",
+              "Adam Lopez held the Guinness highest vocal note by a male from 2008 to 2018: D♯8 (4435 Hz), three semitones above the top key of a grand piano, part of a six-octave overall range"
+            ]
+          },
+          {
+            "cells": [
+              "Baritone",
+              "A2 to A4",
+              "The most common male band; its top F4 sits inside the alto's row and its floor reaches into the tenor's, which is why mixed choirs blend"
+            ]
+          },
+          {
+            "cells": [
+              "Bass",
+              "E2 to E4",
+              "Tim Storms holds the Guinness records for the lowest note produced by a human (0.189 Hz, G−7) and the widest vocal range, roughly ten octaves from G♯−5 to G♯5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wide-range",
+      "title": "What counts as a wide range in octaves",
+      "body": "Vocal ranges are counted in octaves, and how wide counts as wide depends on who is singing: most untrained singers span about 1.5 to 2 octaves, training commonly stretches that to 2 to 3, and the documented records run to six octaves and beyond. A wider span is not automatically better — what matters for choosing songs is the comfortable zone in the middle, which stays narrower than the full range.",
+      "table": {
+        "caption": "Octave spans: typical, trained and documented",
+        "columns": [
+          "Voice",
+          "Typical span",
+          "What it means"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Untrained",
+              "1.5–2 octaves",
+              "18 to 24 semitones; the ordinary result of the free vocal range test"
+            ]
+          },
+          {
+            "cells": [
+              "Trained",
+              "2–3 octaves",
+              "The extremes strengthen with practice; the comfortable zone improves most"
+            ]
+          },
+          {
+            "cells": [
+              "Documented extremes",
+              "6 octaves and more",
+              "Adam Lopez's six octaves; Tim Storms's roughly ten, the low end of it felt more than heard"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "compare-result",
+      "title": "Compare your own result with the table",
+      "body": "Two measured notes are all you need to place yourself on a singer vocal range table. Run the free test, then walk your result down the rows.",
+      "steps": [
+        {
+          "title": "Take your two notes",
+          "body": "Your lowest and highest sustained notes, each held a second or two at real volume. Breathy or scraped extremes do not count."
+        },
+        {
+          "title": "Find the rows your notes touch",
+          "body": "Walk down the table and note every row your two boundary notes land in — most voices touch two or three."
+        },
+        {
+          "title": "Let the comfortable zone settle it",
+          "body": "The row whose comfortable zone covers the notes you sing most is the type to try first; its extremes are a bonus, not the test."
+        },
+        {
+          "title": "Check the span",
+          "body": "Enter both notes in the [vocal range calculator](/vocal-range-calculator/) for the semitone count and octave span in exactly the table's notation."
+        }
+      ]
+    },
+    {
       "id": "voice-type-chart",
       "title": "Reading the vocal range chart from low to high",
       "body": "A vocal range chart lines the six standard voice types up against one yardstick, so you can see at a glance which notes belong to whom.",
@@ -122,37 +292,67 @@
         ],
         "rows": [
           {
-            "cells": ["Soprano", "C4 to G6", "G4 to E5", "31"],
+            "cells": [
+              "Soprano",
+              "C4 to G6",
+              "G4 to E5",
+              "31"
+            ],
             "recordKey": "vt-soprano",
             "observedAt": "2026-12-08",
             "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
           },
           {
-            "cells": ["Mezzo-soprano", "A3 to G5", "E4 to C5", "22"],
+            "cells": [
+              "Mezzo-soprano",
+              "A3 to G5",
+              "E4 to C5",
+              "22"
+            ],
             "recordKey": "vt-mezzo",
             "observedAt": "2026-12-08",
             "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
           },
           {
-            "cells": ["Alto", "F3 to C5", "C4 to A4", "19"],
+            "cells": [
+              "Alto",
+              "F3 to C5",
+              "C4 to A4",
+              "19"
+            ],
             "recordKey": "vt-alto",
             "observedAt": "2026-12-08",
             "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
           },
           {
-            "cells": ["Tenor", "D3 to A4", "G3 to E4", "19"],
+            "cells": [
+              "Tenor",
+              "D3 to A4",
+              "G3 to E4",
+              "19"
+            ],
             "recordKey": "vt-tenor",
             "observedAt": "2026-12-08",
             "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
           },
           {
-            "cells": ["Baritone", "B2 to F4", "E3 to C4", "18"],
+            "cells": [
+              "Baritone",
+              "B2 to F4",
+              "E3 to C4",
+              "18"
+            ],
             "recordKey": "vt-baritone",
             "observedAt": "2026-12-08",
             "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
           },
           {
-            "cells": ["Bass", "G2 to C4", "B2 to G3", "17"],
+            "cells": [
+              "Bass",
+              "G2 to C4",
+              "B2 to G3",
+              "17"
+            ],
             "recordKey": "vt-bass",
             "observedAt": "2026-12-08",
             "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
@@ -221,16 +421,76 @@
           "Where it sits on the chart"
         ],
         "rows": [
-          { "cells": ["A2", "110.00 Hz", "Baritone and bass lows"] },
-          { "cells": ["C3", "130.81 Hz", "Just below tenor low, baritone mid"] },
-          { "cells": ["E3", "164.81 Hz", "Alto low, baritone mid"] },
-          { "cells": ["A3", "220.00 Hz", "Mezzo low, tenor mid"] },
-          { "cells": ["C4", "261.63 Hz", "Middle C: soprano low, alto zone"] },
-          { "cells": ["E4", "329.63 Hz", "Top of tenor's zone, inside alto's range"] },
-          { "cells": ["A4", "440.00 Hz", "The reference: top of alto's zone, mezzo zone"] },
-          { "cells": ["C5", "523.25 Hz", "Alto top, top of mezzo's zone"] },
-          { "cells": ["E5", "659.26 Hz", "Top of soprano's zone, inside mezzo's range"] },
-          { "cells": ["C6", "1046.50 Hz", "Inside the soprano's range"] }
+          {
+            "cells": [
+              "A2",
+              "110.00 Hz",
+              "Baritone and bass lows"
+            ]
+          },
+          {
+            "cells": [
+              "C3",
+              "130.81 Hz",
+              "Just below tenor low, baritone mid"
+            ]
+          },
+          {
+            "cells": [
+              "E3",
+              "164.81 Hz",
+              "Alto low, baritone mid"
+            ]
+          },
+          {
+            "cells": [
+              "A3",
+              "220.00 Hz",
+              "Mezzo low, tenor mid"
+            ]
+          },
+          {
+            "cells": [
+              "C4",
+              "261.63 Hz",
+              "Middle C: soprano low, alto zone"
+            ]
+          },
+          {
+            "cells": [
+              "E4",
+              "329.63 Hz",
+              "Top of tenor's zone, inside alto's range"
+            ]
+          },
+          {
+            "cells": [
+              "A4",
+              "440.00 Hz",
+              "The reference: top of alto's zone, mezzo zone"
+            ]
+          },
+          {
+            "cells": [
+              "C5",
+              "523.25 Hz",
+              "Alto top, top of mezzo's zone"
+            ]
+          },
+          {
+            "cells": [
+              "E5",
+              "659.26 Hz",
+              "Top of soprano's zone, inside mezzo's range"
+            ]
+          },
+          {
+            "cells": [
+              "C6",
+              "1046.50 Hz",
+              "Inside the soprano's range"
+            ]
+          }
         ]
       }
     },
@@ -297,6 +557,15 @@
           "body": "Ranges move with practice and even with the time of day. Retest every few weeks; the trend matters more than any single result."
         }
       ]
+    },
+    {
+      "id": "measure-free",
+      "title": "Measure your range with the free test",
+      "body": "The browser [vocal range test](/) measures both boundary notes in about a minute: sing from your lowest to your highest sustained note into the microphone, or select a short recording if the microphone is blocked — a recording is decoded on your own device and never uploaded. The result prints your lowest note, highest note, span and a hedged voice-type estimate in the same notation as the vocal range chart above; the [vocal range calculator](/vocal-range-calculator/) answers two notes you already know without singing."
+    },
+    {
+      "id": "faq",
+      "title": "FAQ"
     },
     {
       "id": "get-started",

@@ -2,9 +2,10 @@ import { HeroTool, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { parseNote } from "@/lib/range";
+import { RangeTestTool } from "./RangeTestTool";
 import { KeyboardStrip } from "./KeyboardStrip";
 import { Rich } from "./richtext";
-import { Faq, formatDate, type PageSection } from "./PageParts";
+import { ContentTable, Faq, formatDate, Steps, takeClosing, takeFaq, type PageSection } from "./PageParts";
 import type { NativeRouteProps } from "./registry";
 
 /** One voice-type card: the approved row's cells with the piano strip lit to the range the copy states. */
@@ -33,38 +34,33 @@ function hostOf(url: string | undefined): string | null {
   }
 }
 
-/** "How the estimate works": the three answers beside the singer the test listens to. */
-function HowRow({ section }: { section: PageSection }) {
+/** A plain points list, shared by every items-style section on the page. */
+function Items({ section }: { section: PageSection }) {
+  if (!section.items) return null;
+  return (
+    <ul className="points">
+      {section.items.map((i) => (
+        <li key={i.title}>
+          <div>
+            <strong>{i.title}</strong>
+            {i.body ? <Rich text={i.body} /> : null}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** "Voice-type bands and comfortable zone": the reasoning beside the product's own example result. */
+function BandsSection({ section }: { section: PageSection }) {
   return (
     <Section id={section.id} title={section.title} lead={section.body ? <Rich inline text={section.body} /> : undefined}>
       <div className="vt-split">
-        <ul className="points">
-          {section.items?.map((i) => (
-            <li key={i.title}>
-              <div>
-                <strong>{i.title}</strong>
-                {i.body ? <Rich text={i.body} /> : null}
-              </div>
-            </li>
-          ))}
-        </ul>
-        <figure className="vt-photo">
-          <picture>
-            <source
-              type="image/avif"
-              srcSet="/images/derived/how-it-works-singing.w960.avif 960w, /images/derived/how-it-works-singing.w480.avif 480w"
-              sizes="(min-width: 1100px) 400px, 92vw"
-            />
-            <img
-              src="/images/derived/how-it-works-singing.w960.webp"
-              srcSet="/images/derived/how-it-works-singing.w960.webp 960w, /images/derived/how-it-works-singing.w480.webp 480w"
-              sizes="(min-width: 1100px) 400px, 92vw"
-              alt="A woman wearing headphones sings into a handheld microphone in a living room, gesturing with her free hand."
-              loading="lazy"
-            />
-          </picture>
+        <Items section={section} />
+        <figure className="comfort-example">
+          <KeyboardStrip low={parseNote("C3")} high={parseNote("C5")} comfortLow={parseNote("A3")} comfortHigh={parseNote("A4")} />
           <figcaption>
-            The session this test measures: a singer at home, holding her lowest and highest notes into a microphone.
+            An example result for a tenor: the measured band C3 to C5, with the comfortable zone — the notes to pick songs from — lit on the same strip the test shows.
           </figcaption>
         </figure>
       </div>
@@ -72,7 +68,7 @@ function HowRow({ section }: { section: PageSection }) {
   );
 }
 
-/** "The voice types": the approved table rendered as six cards, each with its band lit on the piano strip. */
+/** "The common voice types": the approved table rendered as six cards, each with its band lit on the piano strip. */
 function TypesSection({ section }: { section: PageSection }) {
   const table = section.table;
   const sourceUrl = table?.rows.map((r) => r.sourceUrl).find(Boolean);
@@ -98,119 +94,74 @@ function TypesSection({ section }: { section: PageSection }) {
           ) : null}
         </>
       ) : null}
-      {section.items ? (
-        <ul className="points">
-          {section.items.map((i) => (
-            <li key={i.title}>
-              <div>
-                <strong>{i.title}</strong>
-                {i.body ? <Rich text={i.body} /> : null}
-              </div>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      <Items section={section} />
     </Section>
   );
 }
 
-/** "What to do with the answer": the items plus the product's own example result, so this stretch has something to land on. */
-function ChooseSongsSection({ section }: { section: PageSection }) {
+/** "Passaggio and timbre": the flip table in its scroll frame, then the two judgements. */
+function PassaggioSection({ section }: { section: PageSection }) {
   return (
     <Section id={section.id} title={section.title} lead={section.body ? <Rich inline text={section.body} /> : undefined}>
-      <figure className="comfort-example">
-        <KeyboardStrip low={parseNote("C3")} high={parseNote("C5")} comfortLow={parseNote("A3")} comfortHigh={parseNote("A4")} />
-        <figcaption>
-          An example result for a tenor: the measured band C3 to C5, with the comfortable zone — the notes to pick songs from — lit on the same strip the test shows.
-        </figcaption>
-      </figure>
-      {section.items ? (
-        <ul className="points">
-          {section.items.map((i) => (
-            <li key={i.title}>
-              <div>
-                <strong>{i.title}</strong>
-                {i.body ? <Rich text={i.body} /> : null}
-              </div>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      {section.table ? <ContentTable table={section.table} /> : null}
+      <Items section={section} />
     </Section>
   );
 }
 
-/** The voice-type search's page: the test preset so the hedged type answer leads, then how it answers, the six types, what to do with the result, the questions, and back to the test. */
+/** The vocal type test's page: the tool itself first, then the bands, the six types, the steps, passaggio, reliability, the questions, and back to the test. */
 export function VocalTypeTestPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const primaryCta = [...content.ctas].reverse().find((c) => c.primary) ?? content.ctas[content.ctas.length - 1];
-  const quietCtas = content.ctas.filter((c) => c !== primaryCta);
+  const { closing, body } = takeClosing(content.sections);
+  const { faqSection, faq, body: bodyNoFaq } = takeFaq(body, content.faq);
+  const faqTitle = faqSection?.title ?? "Frequently asked questions";
 
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <HeroTool title={content.h1} lead={content.heroText}>
-          <div className="cta-row">
-            {primaryCta ? (
-              <a className="btn btn-primary" href={primaryCta.href}>
-                {primaryCta.label}
-              </a>
-            ) : null}
-            <span className="quiet-actions">
-              {quietCtas.map((c) => (
-                <a key={c.label} className="quiet-link" href={c.href}>
-                  {c.label}
-                </a>
-              ))}
-            </span>
-          </div>
+        <HeroTool title={content.h1} intro={content.heroText}>
+          <RangeTestTool t={t} id="vt-tool" />
         </HeroTool>
         <article>
-        {content.sections.map((s) => {
-          if (s.id === "how-it-answers") return <HowRow key={s.id} section={s} />;
-          if (s.id === "types") return <TypesSection key={s.id} section={s} />;
-          if (s.id === "choose-songs") return <ChooseSongsSection key={s.id} section={s} />;
-          return (
-            <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <Rich inline text={s.body} /> : undefined}>
-              {s.items ? (
-                <ul className="points">
-                  {s.items.map((i) => (
-                    <li key={i.title}>
-                      <div>
-                        <strong>{i.title}</strong>
-                        {i.body ? <Rich text={i.body} /> : null}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
+          {bodyNoFaq.map((s) => {
+            if (s.id === "bands") return <BandsSection key={s.id} section={s} />;
+            if (s.id === "types") return <TypesSection key={s.id} section={s} />;
+            if (s.id === "steps") {
+              return (
+                <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <Rich inline text={s.body} /> : undefined}>
+                  {s.steps ? <Steps steps={s.steps} /> : null}
+                </Section>
+              );
+            }
+            if (s.id === "passaggio") return <PassaggioSection key={s.id} section={s} />;
+            return (
+              <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <Rich inline text={s.body} /> : undefined}>
+                <Items section={s} />
+              </Section>
+            );
+          })}
+          {faq.length || faqSection ? (
+            <Section id="faq" title={faqTitle}>
+              <Faq faq={faq} />
             </Section>
-          );
-        })}
-        {content.faq?.length ? (
-          <Section id="faq" title={t.faqTitle}>
-            <Faq faq={content.faq} />
-          </Section>
-        ) : null}
-        <Section id="get-started" className="ss-closing-band" title={undefined}>
-          <div className="closing-inner">
-            <div className="cta-row">
-              {primaryCta ? (
-                <a className="btn btn-primary" href={primaryCta.href}>
-                  {primaryCta.label}
-                </a>
-              ) : null}
-              <span className="quiet-actions">
-                {quietCtas.map((c) => (
-                  <a key={c.label} className="quiet-link" href={c.href}>
-                    {c.label}
-                  </a>
-                ))}
-              </span>
-            </div>
-          </div>
-        </Section>
+          ) : null}
+          {closing ? (
+            <Section id={closing.id} className="ss-closing-band">
+              <div className="closing-inner">
+                <h2>{closing.title}</h2>
+                {closing.body ? <Rich className="lede" text={closing.body} /> : null}
+                <div className="cta-row">
+                  {primaryCta ? (
+                    <a className="btn btn-primary" href={primaryCta.href}>
+                      {primaryCta.label}
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+            </Section>
+          ) : null}
         </article>
       </main>
       <SiteFooter config={config} />
