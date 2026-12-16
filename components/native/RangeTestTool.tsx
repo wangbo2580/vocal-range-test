@@ -344,6 +344,7 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
       setAnswer(result);
       setCapped(false);
       setPhase("result");
+      setFallbackOpen(false);
       track("task_complete", { tool: "mic-range-test", mode: "manual" });
     }, 250);
   };
@@ -434,7 +435,7 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
           data-capability="mic-range-test"
           data-operation="tool-spec"
           data-state={specState(phase)}
-          data-mode={file ? "upload" : "mic"}
+          data-mode={mode === "manual" ? "manual" : file ? "upload" : "mic"}
           data-error={error && error.scope !== "upload" ? error.code : undefined}
         >
           <div
@@ -519,7 +520,7 @@ export function RangeTestTool({ t, offer, id, emphasis }: Props) {
                 ) : null}
               </div>
             ) : null}
-            {file || clipUrl || (phase === "result" && answer) ? (
+            {file || clipUrl ? (
               <div className="clip-preview">
                 <button
                   id="preview"

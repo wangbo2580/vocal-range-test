@@ -264,8 +264,8 @@ button.tool-primary:disabled, button.primary:disabled {
 
 /* ── Upload: 2px dashed edge; hover and drag-over light gold on deeper fill ── */
 .dropzone {
-  margin-block-start: 14px;
-  padding: 26px 20px;
+  margin-block-start: 10px;
+  padding: 18px 20px;
   display: grid;
   place-items: center;
   gap: 10px;
@@ -991,6 +991,47 @@ ol.pg-steps { max-inline-size: calc(32em + 46px); }
 .vt-stage { padding: clamp(20px, 3vw, 36px); }
 .vt-stage .kb-keys { height: 120px; }
 @media (max-width: 719px) { .vt-stage .kb-keys { height: 44px; } }
+/* P4, desktop: the whole tool loop — inputs → start → result → actions → offer —
+   fits one 1440×900 screen. The stage's head keyboard already lights the
+   result's span, so the result bay's own strip is a duplicate there; the offer
+   card lays its checkout beside the bullets; the result cells tighten. */
+@media (min-width: 900px) {
+  .vt-stage { gap: 14px; }
+  .vt-stage .result-body > .kb { display: none; }
+  /* Once a result exists the figures replace the stage keyboard, so the
+     whole loop — inputs, notice, result, actions, offer — keeps one
+     1440×900 screen even with the mic-denied fallback open. */
+  .vt-stage:has(.ss-result) .vt-head .kb { display: none; }
+  .result-cell { padding: 10px 14px; }
+  .result-cell .v { font-size: 1.5rem; }
+  .offer-card { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .offer-card > .offer-check {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    justify-self: end;
+    min-width: 300px;
+    text-align: center;
+  }
+  /* The fallback (upload + typed notes) opens beside itself, not stacked:
+     the tuning field sits right of the manual row, so the whole loop keeps
+     one 1440×900 screen even with the mic-denied notice open. */
+  .fallback-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+    row-gap: 10px;
+    align-items: end;
+  }
+  .fallback-body > .dropzone,
+  .fallback-body > .alert { grid-column: 1 / -1; margin-block-start: 0; }
+  .fallback-body > .tuning-field { grid-column: 2; justify-self: end; min-inline-size: 220px; }
+  .dropzone { padding: 12px 16px; gap: 6px; }
+  .alert.error { padding: 10px 14px; gap: 6px; }
+  /* Once the visitor has chosen typed notes, the upload zone and the
+     no-recording preview row are dead controls: hide them on desktop so the
+     whole run loop fits one 1440×900 screen. */
+  .spec-root[data-mode="manual"] .dropzone { display: none; }
+}
 /* The calculator stage: the instrument with presence on its hero position. */
 .calc-tool { padding: clamp(20px, 3vw, 36px); min-block-size: 390px; }
 @media (max-width: 719px) { .calc-tool { min-block-size: 0; } }

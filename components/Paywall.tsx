@@ -182,7 +182,7 @@ function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Rec
 // ---- Look: the site's tokens, a fallback where the site defines none ----
 
 const look = {
-  card: { boxSizing: "border-box", width: "100%", display: "grid", gap: "12px", padding: "clamp(16px, 4vw, 24px)", border: "2px solid var(--accent, currentColor)", borderRadius: "var(--radius, 12px)", background: "var(--surface, transparent)", color: "var(--text, inherit)", textAlign: "start" },
+  card: { boxSizing: "border-box", width: "100%", display: "grid", gap: "12px 24px", padding: "16px 20px", border: "2px solid var(--accent, currentColor)", borderRadius: "var(--radius, 12px)", background: "var(--surface, transparent)", color: "var(--text, inherit)", textAlign: "start" },
   title: { margin: 0, fontSize: "var(--type-heading, 1.25rem)", lineHeight: 1.25, fontWeight: 700 },
   list: { margin: 0, paddingInlineStart: "1.25em", listStylePosition: "outside", textAlign: "start", display: "grid", gap: "4px" },
   button: { boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", width: "100%", minHeight: "52px", padding: "14px 20px", border: "none", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontSize: "1.125rem", fontWeight: 700, lineHeight: 1.3, textAlign: "center", textDecoration: "none", whiteSpace: "normal", overflowWrap: "anywhere", cursor: "pointer" },
@@ -248,10 +248,12 @@ export function OfferCard({ moment = "result", offer: source, title, bullets, wo
   if (!mine || !offer) return null;
   const shown = bullets.map((line) => line.trim()).filter(Boolean).slice(0, 3);
   return (
-    <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
+    <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} className="offer-card" style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
-      <Checkout moment={moment} offer={offer} marks={marks} />
+      <div className="offer-check">
+        <Checkout moment={moment} offer={offer} marks={marks} />
+      </div>
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
     </section>
   );
