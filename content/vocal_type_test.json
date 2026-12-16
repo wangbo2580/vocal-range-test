@@ -12,7 +12,7 @@
   ],
   "sections": [
     {
-      "id": "bands",
+      "id": "how-it-answers",
       "title": "Voice-type bands and comfortable zone: why one range can fit two types",
       "body": "Two singers can hold the very same lowest and highest notes and still sing different repertoire: a voice type describes the band a voice lives in, not the two extremes it once touched. The test measures three things — the lowest note you hold, the highest note you hold, and where the comfortable zone falls between them — and weighs the zone most, because the stretch that takes no effort is what a voice type describes in practice. A measured range near a band boundary honestly fits two types, so the estimate names both instead of forcing one.",
       "items": [
@@ -211,7 +211,7 @@
       "title": "Frequently asked questions"
     },
     {
-      "id": "get-started",
+      "id": "choose-songs",
       "title": "Ready for your own answer?",
       "body": "Scroll back to the test, sing your lowest and highest sustained note, and read the estimate — with its reasoning — beside your comfortable zone."
     }

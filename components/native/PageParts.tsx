@@ -161,7 +161,7 @@ export function lastUpdatedOf(content: PageContent): string | null {
 
 /** The section whose id marks the page's end renders as the Closing, not as a plain section. */
 export function takeClosing(sections: readonly PageSection[]): { closing?: PageSection; body: PageSection[] } {
-  const closing = sections.find((s) => s.id === "get-started" || s.id === "closing" || s.id === "next-steps");
+  const closing = sections.find((s) => s.id === "get-started" || s.id === "closing" || s.id === "next-steps" || s.id === "choose-songs");
   return { closing, body: closing ? sections.filter((s) => s !== closing) : [...sections] };
 }
 

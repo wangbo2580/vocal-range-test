@@ -152,7 +152,7 @@
       "title": "Soprano, mezzo and alto: documented examples",
       "body": "The three female bands overlap, and documented voices show how far real singers stretch them in both directions. Operatic sopranos treat the “soprano C” (C6) as a working note, and coloratura soprano — the highest female voice in opera — adds fast leaps, trills and runs above it; at the other end, the Guinness record for the lowest note sung by a female sits an octave and a third below the alto band.",
       "table": {
-        "caption": "Soprano, mezzo and alto: documented examples",
+        "caption": "Range rows for the three upper voices, from documented singers",
         "columns": [
           "Voice type",
           "Typical band",
@@ -188,7 +188,7 @@
       "title": "Tenor, baritone and bass: documented examples",
       "body": "On the male side the documented extremes sit far outside the ordinary bands, and the record notes were produced in the whistle register — the light register above a male singer's usual top — rather than in full voice. That is exactly why this site's test does not count whistle notes toward a type.",
       "table": {
-        "caption": "Tenor, baritone and bass: documented examples",
+        "caption": "Range rows for the three lower bands, from documented singers",
         "columns": [
           "Voice type",
           "Typical band",
@@ -515,7 +515,7 @@
           "body": "G3 sits five semitones below middle C, and C5 one octave above it, so the span is 17 semitones, about 1.42 octaves — a healthy working range."
         },
         {
-          "title": "Find the rows your notes touch",
+          "title": "Find the rows G3 and C5 touch",
           "body": "G3 lands inside the bass, baritone and tenor rows, while C5 caps the alto's row and sits at the top of the mezzo's comfortable zone."
         },
         {
@@ -576,7 +576,7 @@
   "faq": [
     {
       "question": "How many octaves is a good vocal range?",
-      "answer": "Most untrained singers span about 1.5 to 2 octaves, roughly 18 to 24 semitones. Trained singers commonly reach 2 to 3 octaves as the extremes strengthen. A wider span is not automatically better: what matters for choosing songs is the comfortable zone in the middle, which stays narrower than the full range."
+      "answer": "Most untrained singers span about 1.5 to 2 octaves, roughly 18 to 24 semitones. Trained singers commonly reach 2 to 3 octaves as the extremes strengthen."
     },
     {
       "question": "Should I count falsetto notes in my range?",

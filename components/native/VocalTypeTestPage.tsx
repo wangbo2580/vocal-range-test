@@ -126,7 +126,7 @@ export function VocalTypeTestPage({ content, config }: NativeRouteProps) {
         </HeroTool>
         <article>
           {bodyNoFaq.map((s) => {
-            if (s.id === "bands") return <BandsSection key={s.id} section={s} />;
+            if (s.id === "how-it-answers") return <BandsSection key={s.id} section={s} />;
             if (s.id === "types") return <TypesSection key={s.id} section={s} />;
             if (s.id === "steps") {
               return (
