@@ -1,8 +1,6 @@
 import { HeroTool, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { uiStringsFor } from "@/lib/ui-strings";
 import { parseNote } from "@/lib/range";
-import { RangeTestTool } from "./RangeTestTool";
 import { KeyboardStrip } from "./KeyboardStrip";
 import { Rich } from "./richtext";
 import { ContentTable, Faq, formatDate, Steps, takeClosing, takeFaq, type PageSection } from "./PageParts";
@@ -109,9 +107,10 @@ function PassaggioSection({ section }: { section: PageSection }) {
   );
 }
 
-/** The vocal type test's page: the tool itself first, then the bands, the six types, the steps, passaggio, reliability, the questions, and back to the test. */
+/** The vocal type test's page: a guide that teaches the task — the bands, the six types, the steps,
+ *  passaggio, reliability, the questions — and hands the reader to the vocal range test, the tool's
+ *  own page, where the whole instrument lives in one place. */
 export function VocalTypeTestPage({ content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language);
   const primaryCta = [...content.ctas].reverse().find((c) => c.primary) ?? content.ctas[content.ctas.length - 1];
   const { closing, body } = takeClosing(content.sections);
   const { faqSection, faq, body: bodyNoFaq } = takeFaq(body, content.faq);
@@ -122,7 +121,11 @@ export function VocalTypeTestPage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <main id="main">
         <HeroTool title={content.h1} intro={content.heroText}>
-          <RangeTestTool t={t} id="vt-tool" />
+          <div className="cta-row">
+            <a className="btn btn-primary" href={primaryCta?.href ?? "/"}>
+              {primaryCta?.label ?? "Take the voice type test"}
+            </a>
+          </div>
         </HeroTool>
         <article>
           {bodyNoFaq.map((s) => {

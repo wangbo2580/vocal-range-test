@@ -58,11 +58,11 @@ type Live = { midi: number | null; lowestMidi: number | null; highestMidi: numbe
 
 type Props = {
   t: UiStrings;
-  /** Null on the voice-type page, where no plan offer shows. */
+  /** Null where no plan offer shows at the result. */
   offer?: PaywallOffer | null;
-  /** The result bay's section id; the voice-type page anchors its closing to #vt-tool. */
+  /** The result bay's section id. */
   id?: string;
-  /** On the voice-type page the hedged type estimate leads the result. */
+  /** With "voice-type", the hedged type estimate leads the result. */
   emphasis?: "voice-type";
 };
 

@@ -2,11 +2,11 @@
   "title": "Vocal Type Test: What Is My Voice Type? | Vocal Range Test",
   "description": "Free vocal type test: sing into your mic or upload a recording and read your voice type, comfortable zone and passaggio hint — an honest estimate, no sign-up.",
   "h1": "What Is My Voice Type? Find Out in One Test",
-  "heroText": "Sing from your lowest to your highest sustained note and this vocal type test answers the question behind it: what voice type am I? It measures your range, gives a hedged voice-type estimate with the reasoning, shows the comfortable zone where your voice sits easiest, and adds a passaggio hint. Your voice stays on your device, and no sign-up is needed.",
+  "heroText": "Sing from your lowest to your highest sustained note and the vocal type test answers the question behind it: what voice type am I? It measures your range, gives a hedged voice-type estimate with the reasoning, shows the comfortable zone where your voice sits easiest, and adds a passaggio hint. Your voice stays on your device, and no sign-up is needed.",
   "ctas": [
     {
-      "label": "Start microphone — find my voice type",
-      "href": "#vt-tool",
+      "label": "Take the voice type test",
+      "href": "/",
       "primary": true
     }
   ],
@@ -213,13 +213,13 @@
     {
       "id": "get-started",
       "title": "Ready for your own answer?",
-      "body": "Scroll back to the test, sing your lowest and highest sustained note, and read the estimate — with its reasoning — beside your comfortable zone."
+      "body": "Open the vocal range test, sing your lowest and highest sustained note, and read the estimate — with its reasoning — beside your comfortable zone."
     }
   ],
   "faq": [
     {
       "question": "What is the difference between a vocal range test and a voice type test?",
-      "answer": "A vocal range test measures the notes: your lowest, your highest and the span between them. A voice type test uses those same measurements plus your comfortable zone to place you in a category like soprano, mezzo-soprano, alto, tenor, baritone or bass. This page's tool is both at once: it leads with the type estimate and prints the raw range under it."
+      "answer": "A vocal range test measures the notes: your lowest, your highest and the span between them. A voice type test uses those same measurements plus your comfortable zone to place you in a category like soprano, mezzo-soprano, alto, tenor, baritone or bass. The [vocal range test](/) is both at once: it leads with the type estimate and prints the raw range under it."
     },
     {
       "question": "Can the test tell my voice type from a recording?",
@@ -235,7 +235,7 @@
     },
     {
       "question": "How do I find out what is my voice type without a teacher?",
-      "answer": "Sing your lowest and highest sustained notes into the vocal type test above, or select a recording of them, and read the hedged estimate beside the comfortable zone. Check the passaggio hint against where your own voice flips, then retest warmed up — the test is free, so nothing is lost by running it twice."
+      "answer": "Sing your lowest and highest sustained notes into the [vocal type test](/), or select a recording of them, and read the hedged estimate beside the comfortable zone. Check the passaggio hint against where your own voice flips, then retest warmed up — the test is free, so nothing is lost by running it twice."
     }
   ],
   "schema": {
