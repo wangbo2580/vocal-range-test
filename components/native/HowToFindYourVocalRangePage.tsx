@@ -30,7 +30,18 @@ export function HowToFindYourVocalRangePage({ content, config }: NativeRouteProp
           <Section id={closing.id} className="ss-closing-band">
             <div className="closing-inner">
               <h2>{closing.title}</h2>
-              {closing.body ? <Rich className="lede" text={closing.body} /> : null}
+              {closing.items?.length ? (
+                <ul className="points">
+                  {closing.items.map((item) => (
+                    <li key={item.title}>
+                      <div>
+                        <strong>{item.title}</strong>
+                        {item.body ? <Rich text={item.body} /> : null}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               <p className="pg-related">
                 Already have a reading and wonder whether to trust it? See{" "}
                 <a href="/methodology/">how accurate vocal range tests are</a> and how to re-check one. Singing in a
