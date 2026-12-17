@@ -21,19 +21,34 @@
           "body": "The written alto part in choral music runs from about F3, the F below middle C, to F5. A typical alto's comfortable range sits between C4 and E5, and a true contralto can reach F3 or lower with weight."
         },
         {
-          "title": "Where the voice lives",
-          "body": "Tessitura matters more than extremes. An alto is comfortable spending most of a song below E4; a soprano with a few strong low notes is still a soprano. Ask which octave you sing in for a whole evening, not which single note you once hit."
-        },
-        {
           "title": "Timbre",
           "body": "Altos carry a darker, warmer tone than mezzos. Directors use that sound to anchor the middle of a chord, which is why the alto line often holds the harmony while sopranos carry the melody."
         }
       ]
     },
     {
+      "id": "comfortable-range",
+      "title": "Comfortable range and tessitura",
+      "body": "Tessitura is the stretch of notes a voice returns to and stays in without pushing — not the widest span you can reach, but the band where the tone stays even from the first bar to the last. The alto vocal range is written F3 to F5 on the page, yet an alto's tessitura usually sits between G3 and E4: the part touches F3 and F5 at its edges and lives the rest of its life in that narrower band. Two singers can measure the same extremes and still be different voices, because the one whose tessitura sits higher will fight every verse that dips below middle C.",
+      "items": [
+        {
+          "title": "Judge comfort at the end of a song, not the first minute",
+          "body": "Sing three songs back to back. Comfort shows up as consistency: the tone in the last chorus sounds like the tone in the first. A voice working above its tessitura usually still sounds fine for thirty seconds and frayed after five minutes."
+        },
+        {
+          "title": "Count where the melody actually spends its time",
+          "body": "Ignore the peak note and tally the band the verses and choruses sit in. A song whose notes mostly fall between G3 and E4 is an alto's song even when one note touches G5 in a passing run."
+        },
+        {
+          "title": "Notice your transpose reflex",
+          "body": "If you instinctively drop the key of most songs you sing, your comfortable range sits lower than the label you have been using — that habit is a more honest measure of tessitura than any single note you have hit once."
+        }
+      ]
+    },
+    {
       "id": "alto-vs-mezzo-tenor",
       "title": "Alto vs mezzo-soprano and tenor",
-      "body": "The boundaries are fuzzy because these are choir parts first and voice types second.",
+      "body": "Alto vs mezzo-soprano is the boundary singers ask about most, and the honest answer is that the two overlap across most of the A3 to F5 strip on paper — which is why the comparison works on where each voice is at home, not on a dividing line drawn through one note.",
       "table": {
         "caption": "How alto sits against its neighbours",
         "columns": [
@@ -77,32 +92,84 @@
           }
         ],
         "lastCheckedAt": "2026-12-08"
-      }
+      },
+      "items": [
+        {
+          "title": "Alto vs mezzo-soprano: where the boundary actually falls",
+          "body": "Below G3 a mezzo's tone thins while an alto keeps its weight; above D5 a mezzo still rings while an alto is working hard. The contested strip between C4 and E4 is settled by which voice sounds unforced there — if G3 to E4 feels like home you are reading the alto row, and if A4 to D5 does, the mezzo row. Weight decides, not a single boundary note."
+        },
+        {
+          "title": "Alto vs tenor: the same staff, an octave apart",
+          "body": "In choral scores the tenor part is written C3 to C5 and the alto part F3 to F5, so the two often sit on similar staff positions — but the tenor line sounds an octave below the alto's notes. That is why a tenor and an alto can hold neighbouring lines that share written notes while sounding at opposite ends of the chord, and why the two parts blend so easily when an SATB arrangement needs the middle filled."
+        },
+        {
+          "title": "Contralto range: the deepest of the three",
+          "body": "The contralto range is the classical category alto names in solo writing: lows that reach below F3 with fullness rather than fry, a dark middle, and a top that rarely leads. It is the rarest of the female categories, which is why most singers labelled alto in a choir are really somewhere on the alto–mezzo boundary."
+        }
+      ]
     },
     {
       "id": "alto-songs",
-      "title": "Songs that sit well for altos",
-      "body": "Look for melodies that stay in the C4 to E5 window and dip below middle C at the verse. Jazz standards and country ballads usually fit; many pop hits written by sopranos push past E5.",
+      "title": "Songs that suit altos and how to choose them",
+      "body": "The alto songs that feel best keep their verses in the G3 to C4 dip below middle C and save their only climbs for a chorus that stays inside E5. Use this checklist on any song before you commit to it.",
       "steps": [
         {
-          "title": "Check the highest note first",
-          "body": "Find the melody's peak. If it sits at F5 or above for more than a passing moment, an alto will either transpose or strain. Songs like Summertime and Dream a Little Dream of Me stay inside alto territory in their standard keys."
+          "title": "Check the peak note first",
+          "body": "Find the melody's highest note. If it sits at F5 or above for more than a passing moment, an alto either transposes or strains. Summertime, Dream a Little Dream of Me and Nina Simone's Feeling Good all stay inside alto territory in their standard keys, which is why they appear on every list of alto songs.",
+          "points": [
+            "One peak note at F5 is workable; a chorus that keeps returning to it is not.",
+            "Sheet music, not the recording, tells you the written peak — recordings add ad-libs you will not be asked to sing."
+          ]
         },
         {
           "title": "Check where the song spends its time",
-          "body": "A song whose verses hover around G3 to C4 feels natural to an alto even when the chorus reaches E5. That middle region is exactly the alto's tessitura."
+          "body": "A song whose verses hover around G3 to C4 feels natural to an alto even when the chorus reaches E5. That middle region is exactly the alto's tessitura, and the verses — the part you sing most — matter more than a single high note."
+        },
+        {
+          "title": "Check the bottom, too",
+          "body": "Alto songs can ask for F3 or lower in the verses. If the song's floor is your floor, sing it through twice before performing it: a verse that sits at your absolute lowest note will not survive a dry room or a long set."
+        },
+        {
+          "title": "Transpose before you strain",
+          "body": "Most alto songs survive a key a step down or up, and the melody keeps its shape. Count the new span in semitones with the [vocal range calculator](/vocal-range-calculator/) and compare it with your own measured range before rehearsal, not after."
         }
       ]
     },
     {
       "id": "famous-altos",
       "title": "Famous alto singers",
-      "body": "Widely cited alto and contralto voices include Ella Fitzgerald, whose low register stayed full well into her sixties; Adele, whose verses sit in the alto window; and Annie Lennox, a true contralto whose recorded lows reach F3. Choral alto lines were written for voices like Marian Anderson's. Treat these as orientation, not verdicts: a singer's published range changes with the song and the year."
+      "body": "Hearing the label attached to names teaches more than any table. These singers are widely cited as altos or contraltos, and their recorded work shows what the contralto range and its neighbourhood sound like across decades and styles.",
+      "items": [
+        {
+          "title": "Marian Anderson",
+          "body": "The contralto whose grounded, unforced low register defined the sound choral arrangers write the alto line for."
+        },
+        {
+          "title": "Ella Fitzgerald",
+          "body": "Usually placed as a contralto-leaning voice; her low register stayed full well into her sixties, which is what a genuine low centre sounds like at work."
+        },
+        {
+          "title": "Nina Simone",
+          "body": "The deepest-lying of her generation's famous voices: much of her repertoire sits between G3 and E4, squarely in alto tessitura."
+        },
+        {
+          "title": "Annie Lennox",
+          "body": "A true contralto whose recorded lows reach F3 — the note the written alto part starts on."
+        },
+        {
+          "title": "Karen Carpenter",
+          "body": "Famous for how low and even her verses sit; songs like Rainy Days and Mondays keep their centre below middle C."
+        },
+        {
+          "title": "Adele",
+          "body": "Her verses sit in the alto window while the choruses climb, a good working example of the alto–mezzo boundary in one singer."
+        }
+      ]
     },
     {
       "id": "find-your-alto",
-      "title": "Measure your own lowest and highest note",
-      "body": "You can settle the question in two minutes instead of guessing. Sing a sustained scale on the tool and read your result card, then compare the note names against the table above. Our guide to finding your vocal range covers the manual piano method if you prefer to check by ear."
+      "title": "Test your lowest and highest note on this site",
+      "body": "You can settle the question in two minutes on this site instead of guessing. The [vocal range test](/) on the home page listens through your microphone as you sweep from your lowest note to your highest, then shows the note names, the semitone span and your comfortable range next to the table above. If you already know your two notes, the [vocal range calculator](/vocal-range-calculator/) converts them straight into semitones and octaves, and [how to find your vocal range](/how-to-find-your-vocal-range/) walks the measuring itself step by step."
     }
   ],
   "faq": [
