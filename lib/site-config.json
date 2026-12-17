@@ -1133,30 +1133,34 @@
       },
       "acceptance": [
         {
-          "id": "mic-denied-fallback",
-          "given": {},
           "expect": [
             {
               "kind": "contains",
-              "value": "G5"
+              "value": "C2"
             },
             {
               "kind": "contains",
-              "value": "B5"
+              "value": "G2"
             },
             {
               "kind": "contains",
-              "value": "Soprano"
+              "value": "7 semitones"
+            },
+            {
+              "kind": "contains",
+              "value": "Bass"
             }
           ],
+          "expectedState": "success",
           "files": {
             "recording": {
-              "name": "shipsite-test-music.wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=",
               "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+              "name": "shipsite-test-music.wav"
             }
           },
-          "expectedState": "success"
+          "given": {},
+          "id": "mic-denied-fallback"
         }
       ],
       "execution": "client",
@@ -2026,6 +2030,8 @@
     }
   ],
   "footerNote": "Vocal Range Test is an independent site run by its owner and is not affiliated with any singer, school or app it mentions. Results are estimates from the notes you sing or enter — a guide, not a teacher's assessment.",
+  "attribution": false,
+  "contactEmail": "hello@vocalrangetest.tools",
   "analyticsTags": {
     "ga4": "G-GLSGNPKPX1",
     "clarity": "zqoebn38ed",
