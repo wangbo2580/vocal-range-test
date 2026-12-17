@@ -131,15 +131,42 @@
     {
       "id": "read-table",
       "title": "How to read a singer vocal range table",
-      "body": "A singer vocal range table puts every voice type on one yardstick, so the columns compare rather than decorate. The typical range is the documented band the type usually covers; the comfortable zone is the narrower stretch where the voice spends its singing time; the span is that stretch's width in semitones. To read a singer vocal range well, walk the zones first and the boundary notes second — the chart in the next section is this site's own table, and the same rules apply to any chart you meet.",
+      "body": "A singer vocal range table puts every voice type on one yardstick, so the columns compare rather than decorate. To read one well, walk the zones first and the boundary notes second — the chart in the next section is this site's own table, and the same rules apply to any chart you meet.",
+      "table": {
+        "caption": "What each column of a singer vocal range table tells you",
+        "columns": [
+          "Column",
+          "What it tells you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Typical range",
+              "The documented band the voice type usually covers."
+            ]
+          },
+          {
+            "cells": [
+              "Comfortable zone",
+              "The narrower stretch where the voice spends its singing time."
+            ]
+          },
+          {
+            "cells": [
+              "Span",
+              "The comfortable zone's width, counted in semitones."
+            ]
+          }
+        ]
+      },
       "items": [
         {
           "title": "Read the zone column first",
-          "body": "Songs spend their time inside a voice's comfortable zone, not at its extremes, so the row whose zone matches your easy stretch is the useful answer."
+          "body": "Songs spend their time inside a voice's comfortable zone, not at its extremes, which is why every row carries a zone column of its own."
         },
         {
           "title": "Expect the bands to overlap",
-          "body": "Vocal ranges overlap by design: a baritone's top F4 sits inside the alto's row, and the top of the bass's row is the very note the soprano's row starts on. No single boundary note decides a type."
+          "body": "Vocal ranges overlap by design: a baritone's top F4 sits inside the alto's row, and the top of the bass's row is the very note the soprano's row starts on."
         },
         {
           "title": "Read spans in semitones",
@@ -401,7 +428,7 @@
       "items": [
         {
           "title": "Walk down to the row whose zone covers your songs",
-          "body": "Take your measured low note and high note and walk down the chart until a row's comfortable zone covers the notes you actually sing, not just the two you once touched. The type whose zone swallows most of your singing is the one to try first; its extremes are a bonus, not the test."
+          "body": "Take your measured low note and high note and walk down the chart until a row's comfortable zone covers the notes you actually sing, not just the two you once touched."
         },
         {
           "title": "Put your own numbers in",
@@ -501,7 +528,7 @@
       "items": [
         {
           "title": "Read the zone column, not the boundary columns",
-          "body": "When you map a result onto the chart, the row whose comfortable zone matches your own easy stretch is the useful answer, even if your two boundary notes also fit a neighbouring row. Where your voice sounds best matters more than where it can once touch."
+          "body": "When you map a result onto the chart, read the row whose comfortable zone matches your own easy stretch, even if your two boundary notes also fit a neighbouring row. Where your voice sounds best matters more than where it can once touch."
         }
       ]
     },
@@ -589,7 +616,7 @@
   "faq": [
     {
       "question": "How many octaves is a good vocal range?",
-      "answer": "Most untrained singers span about 1.5 to 2 octaves, roughly 18 to 24 semitones. Trained singers commonly reach 2 to 3 octaves as the extremes strengthen. A wider span is not automatically better: what matters for choosing songs is the comfortable zone in the middle, which stays narrower than the full range."
+      "answer": "Most untrained singers span about 1.5 to 2 octaves, roughly 18 to 24 semitones. Trained singers commonly reach 2 to 3 octaves as the extremes strengthen."
     },
     {
       "question": "Should I count falsetto notes in my range?",
