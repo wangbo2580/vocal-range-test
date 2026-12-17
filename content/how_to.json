@@ -363,7 +363,7 @@
       "items": [
         {
           "title": "How to read a row",
-          "body": "Read each row left to right: the lowest usable note, then the comfortable zone — the tessitura where the voice spends most of its singing time — then the highest, and finally the width of that stretch in semitones."
+          "body": "Read each row left to right: the lowest usable note, then the comfortable zone, then the highest, and finally the width of that stretch in semitones."
         },
         {
           "title": "From two measured notes to a picture",
@@ -515,7 +515,7 @@
           "body": "G3 sits five semitones below middle C, and C5 one octave above it, so the span is 17 semitones, about 1.42 octaves — a healthy working range."
         },
         {
-          "title": "Find the rows your notes touch",
+          "title": "Place the two notes on the chart",
           "body": "G3 lands inside the bass, baritone and tenor rows, while C5 caps the alto's row and sits at the top of the mezzo's comfortable zone."
         },
         {
@@ -570,7 +570,20 @@
     {
       "id": "get-started",
       "title": "Ready to Take a Vocal Range Test?",
-      "body": "On the home page, the [vocal range test](/) does the measuring for you in about a minute: sing your lowest and highest sustained note into the microphone, or upload a short recording of them — or hand-enter the two notes if you already know them. It is a free vocal range test: nothing to install, nothing to pay, and your voice never leaves your device, whether you test your vocal range live through the microphone or from a recording. It reports both notes in the chart's own notation, then reads off your voice type, the semitone width and the octave span, so you can place yourself on the table above straight away."
+      "items": [
+        {
+          "title": "The test does the measuring.",
+          "body": "On the home page, the [vocal range test](/) measures your range in about a minute: sing your lowest and highest sustained note into the microphone, or upload a short recording of them — or hand-enter the two notes if you already know them."
+        },
+        {
+          "title": "Free, and private.",
+          "body": "It is a free vocal range test: nothing to install, nothing to pay, and your voice never leaves your device, whether you test your vocal range live through the microphone or from a recording."
+        },
+        {
+          "title": "Straight onto the chart.",
+          "body": "It reports both notes in the chart's own notation, then reads off your voice type, the semitone width and the octave span, so you can place yourself on the table above straight away."
+        }
+      ]
     }
   ],
   "faq": [
