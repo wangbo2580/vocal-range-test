@@ -99,17 +99,74 @@ export async function handlePay(request, env, path) {
     const url = new URL(request.url);
     const origin = url.origin;
     const nav = isNavigation(request);
-    const toPricing = (reason) =>
-      nav
-        ? Response.redirect(`${origin}/pricing/?checkout=${reason}`, 302)
-        : reason === "unknown_plan"
-          ? err(404, "unknown_tier")
-          : reason === "sign_in_required"
-            ? err(401, "unauthorized")
-            : err(503, "payments_not_ready");
+    // A new failure gets its own reason code, so the owner can tell from the
+    // pricing URL which step of the checkout broke. The visitor's copy is
+    // unchanged (the existing "unavailable" notice), with &reason=<code> naming
+    // the step; a script caller gets the same JSON as "unavailable" (the
+    // owner's payments are not ready), except the contract codes kept below.
+    const SETUP_REASONS = new Set(["no_store", "catalog", "product"]);
+    const toPricing = (reason) => {
+      if (nav) {
+        const code = SETUP_REASONS.has(reason) ? `unavailable&reason=${reason}` : reason;
+        return Response.redirect(`${origin}/pricing/?checkout=${code}`, 302);
+      }
+      if (reason === "unknown_plan") return err(404, "unknown_tier");
+      if (reason === "sign_in_required") return err(401, "unauthorized");
+      return err(503, "payments_not_ready");
+    };
+    // The order of the checks is fixed: everything that does not depend on
+    // who is asking runs first (credentials → plan → store id → catalog →
+    // product match), then sign-in, then the checkout creation. So a broken
+    // store or catalog is reported as such whoever presses buy.
     if (!credsReady(env)) return toPricing("unavailable");
     const tier = PLAN_ALIASES[url.searchParams.get("plan") ?? ""] ?? null;
     if (!tier) return toPricing("unknown_plan");
+    if (!env.WAFFO_STORE_ID) return toPricing("no_store");
+    // Resolve this site's product ids at run time from the store's catalog by
+    // metadata (ids are assigned by the platform, never literals here).
+    let client;
+    try {
+      const { WaffoPancake } = await import("@waffo/pancake-ts");
+      const { merchantId, privateKey } = payCreds(env);
+      client = new WaffoPancake({ merchantId, privateKey });
+    } catch (error) {
+      console.error("pay:checkout:catalog", error);
+      return toPricing("catalog");
+    }
+    let product;
+    let all = [];
+    try {
+      const catalog = await client.graphql.query({
+        query: `query($s:String){ subscriptionProducts(storeId:$s){ id billingPeriod metadata } onetimeProducts(storeId:$s){ id metadata } }`,
+        variables: { s: env.WAFFO_STORE_ID },
+      });
+      all = [...(catalog.data?.subscriptionProducts ?? []), ...(catalog.data?.onetimeProducts ?? [])];
+      product = all.find((p) => {
+        let meta = p.metadata;
+        if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = {}; } }
+        return meta?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && meta?.shipsite_tier_id === tier;
+      });
+    } catch (error) {
+      console.error("pay:checkout:catalog", error);
+      return toPricing("catalog");
+    }
+    if (!product) {
+      // Which tiers the store's catalog carries, so a mismatch is readable
+      // from the logs (product ids and metadata tags only, never a key).
+      console.error(
+        "pay:checkout:product",
+        new Error(
+          `no product tagged shipsite_project_id=${env.SHIPSITE_PROJECT_ID} shipsite_tier_id=${tier}; catalog: ${all
+            .map((p) => {
+              let meta = p.metadata;
+              if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = {}; } }
+              return `${p.id}:${meta?.shipsite_tier_id ?? "-"}:${meta?.shipsite_project_id ?? "-"}`;
+            })
+            .join(", ") || "(empty)"}`,
+        ),
+      );
+      return toPricing("product");
+    }
     // A signed-out visitor who presses buy signs in first, then lands back on
     // this same checkout for the same plan (auth.mjs carries ?return=).
     const user = await userForRequest(request, env);
@@ -121,28 +178,6 @@ export async function handlePay(request, env, path) {
         302,
       );
     }
-    if (!env.WAFFO_STORE_ID) return toPricing("unavailable");
-    // Resolve this site's product ids at run time from the store's catalog by
-    // metadata (ids are assigned by the platform, never literals here).
-    const { WaffoPancake } = await import("@waffo/pancake-ts");
-    const { merchantId, privateKey } = payCreds(env);
-    const client = new WaffoPancake({ merchantId, privateKey });
-    let product;
-    try {
-      const catalog = await client.graphql.query({
-        query: `query($s:String){ subscriptionProducts(storeId:$s){ id billingPeriod metadata } onetimeProducts(storeId:$s){ id metadata } }`,
-        variables: { s: env.WAFFO_STORE_ID },
-      });
-      const all = [...(catalog.data?.subscriptionProducts ?? []), ...(catalog.data?.onetimeProducts ?? [])];
-      product = all.find((p) => {
-        let meta = p.metadata;
-        if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = {}; } }
-        return meta?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && meta?.shipsite_tier_id === tier;
-      });
-    } catch {
-      return toPricing("unavailable");
-    }
-    if (!product) return toPricing("unavailable");
     let result;
     try {
       result = await client.checkout.authenticated.create({
@@ -153,14 +188,16 @@ export async function handlePay(request, env, path) {
         metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "", shipsite_tier_id: tier },
         successUrl: `${origin}/api/pay/return`,
       });
-    } catch {
+    } catch (error) {
+      console.error("pay:checkout:create", error);
       return toPricing("unavailable");
     }
     // A script caller reads the checkout URL from the JSON; the visitor's
     // browser takes the redirect to the provider's hosted checkout.
     if (!nav) return json({ checkoutUrl: result.checkoutUrl });
     return Response.redirect(result.checkoutUrl, 302);
-    } catch {
+    } catch (error) {
+      console.error("pay:checkout:outer", error);
       // A thrown error (a failure outside the caught calls) is "cannot open
       // the destination": the pricing redirect for a browser, 503 JSON for a
       // script — never a bare 5xx.
