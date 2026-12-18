@@ -111,6 +111,12 @@ const primary = {
   paywallBullet2: "90 sessions a month, with live pitch feedback",
   paywallBullet3: "Your baseline saved and tracked over time",
   paywallSecondary: "Prefer one payment? The Range Program, $19 — compare plans",
+  checkoutUnavailable:
+    "Checkout couldn’t open just now. Nothing was charged. Try the button again in a moment, or write to us from the contact page.",
+  checkoutSignIn:
+    "Buying needs a signed-in account, and sign-in isn’t available right now. Nothing was charged. Please try again later.",
+  checkoutUnknownPlan:
+    "That plan isn’t on sale at the moment. Nothing was charged. Choose one of the plans on this page.",
   compareColSinger: "Singer",
   compareColSpan: "Documented span",
   compareColFit: "Against yours",

@@ -10,6 +10,8 @@ const CHECKOUT = "/api/pay/checkout";
 type PricingCta = { label: string; href: string; primary?: boolean; action?: string; product?: string };
 type CardMeta = { figure: string; period: string; note?: string; terms?: string };
 
+import { CheckoutNotice } from "./CheckoutNotice";
+
 /** Each card's big price figure and its terms line — the same numbers the checkout charges. */
 const META: Record<string, CardMeta> = {
   Free: { figure: "$0", period: "no account" },
@@ -91,6 +93,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
       <main id="main">
         <div className="ss-container pg-page-head">
           <h1>{content.h1}</h1>
+          <CheckoutNotice t={t} />
           <Rich className="lede" text={content.heroText} />
           {updated ? (
             <p className="pg-updated">

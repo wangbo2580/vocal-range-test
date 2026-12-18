@@ -50,6 +50,11 @@ export function isNavigation(request) {
   const mode = request.headers.get("Sec-Fetch-Mode");
   if (mode) return mode === "navigate";
   const accepts = request.headers.get("Accept") ?? "";
+  // A GET or HEAD with no fetch metadata comes from a link probe or a plain
+  // HTTP client, which follows redirects: answer it as a browser's visit (a
+  // page or a redirect), never raw JSON. Only a script's explicit non-browser
+  // Accept (JSON only) is read as a script caller.
+  if (request.method === "GET" || request.method === "HEAD") return !accepts.includes("application/json") || accepts.includes("text/html");
   return accepts.includes("text/html");
 }
 
