@@ -115,11 +115,22 @@ export function ContentTable({ table }: { table: AnyTable }) {
 }
 
 /** A frozen copy section: prose lead, then its steps, table or items in the system's own carriers. */
-export function SectionList({ sections }: { sections: readonly PageSection[] }) {
+export function SectionList({
+  sections,
+  anchorsBefore,
+}: {
+  sections: readonly PageSection[];
+  /** Extra anchor ids placed just before the section with that id. */
+  anchorsBefore?: Readonly<Record<string, readonly string[]>>;
+}) {
   return (
     <>
       {sections.map((s) => (
-        <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <Rich inline text={s.body} /> : undefined}>
+        <Section
+          key={s.id}
+          id={s.id}
+          title={s.title} lead={s.body ? <Rich inline text={s.body} /> : undefined}>
+          {anchorsBefore?.[s.id]?.map((anchor) => <span key={anchor} id={anchor} className="ss-anchor" />)}
           {s.steps ? <Steps steps={s.steps} /> : null}
           {s.table ? <ContentTable table={s.table} /> : null}
           {s.items ? (

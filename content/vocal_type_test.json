@@ -14,7 +14,7 @@
     {
       "id": "answer",
       "title": "Your vocal type in one line (the answer first)",
-      "body": "A vocal type is the name for the range between the lowest and the highest note you can sing comfortably. This page's vocal type test gives that answer in under a minute: sing the two notes into your microphone and the test measures the span in semitones, then names the type whose band it sits in."
+      "body": "A vocal type is the name for the range between the lowest and the highest note you can sing comfortably. Measure at the time of day you normally sing, after a short hum: voices are usually lower and narrower first thing in the morning, and a cold reading can come out a few semitones short of what you reach in the evening."
     },
     {
       "id": "ranges",
@@ -70,8 +70,7 @@
               "C6"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-18"
+        ]
       }
     },
     {

@@ -1,7 +1,7 @@
 import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Rich, firstSentence } from "./richtext";
-import { SectionList, takeClosing, takeFaq, Faq } from "./PageParts";
+import { SectionList, takeClosing, takeFaq, Faq, formatDate, lastUpdatedOf } from "./PageParts";
 import type { NativeRouteProps } from "./registry";
 
 /** The guide: a read that hands its reader to the tools — it links to them, it does not carry them again. */
@@ -10,6 +10,16 @@ export function HowToFindYourVocalRangePage({ content, config }: NativeRouteProp
   const { closing, body } = takeClosing(content.sections);
   const { faqSection, faq, body: bodyNoFaq } = takeFaq(body, content.faq);
   const faqTitle = faqSection?.title ?? "Frequently asked questions";
+  // The frozen composition names the guide's blocks; these anchors sit before the section that carries each block.
+  const anchorsBefore: Record<string, readonly string[]> = {
+    "warm-up": ["steps"],
+    "check-with-the-calculator": ["without-a-piano"],
+    example: ["worked-example", "voice-type-chart"],
+    "what-range-tells-you": ["common-mistakes"],
+  };
+  const updated =
+    lastUpdatedOf(content) ??
+    ((content as { dateModified?: string }).dateModified ?? null);
 
   return (
     <>
@@ -19,8 +29,13 @@ export function HowToFindYourVocalRangePage({ content, config }: NativeRouteProp
         <div className="ss-container pg-page-head">
           <h1>{content.h1}</h1>
           <Rich className="lede" text={firstSentence(content.heroText)} />
+          {updated ? (
+            <p className="pg-updated">
+              Last updated <time dateTime={updated}>{formatDate(updated)}</time>
+            </p>
+          ) : null}
         </div>
-        <SectionList sections={bodyNoFaq} />
+        <SectionList sections={bodyNoFaq} anchorsBefore={anchorsBefore} />
         {faq.length || faqSection ? (
           <Section id="faq" title={faqTitle} lead={faqSection?.body ? <Rich inline text={faqSection.body} /> : undefined}>
             {faq.length ? <Faq faq={faq} /> : null}

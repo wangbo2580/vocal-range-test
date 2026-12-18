@@ -2,6 +2,7 @@
   "title": "Singer Vocal Ranges: How to Find Your Vocal Range (Free Test & Chart)",
   "description": "Singer vocal ranges explained: soprano to bass bands, documented examples and octave widths. Find your vocal range free, then read it off the vocal range chart.",
   "h1": "How to Find Your Vocal Range",
+  "dateModified": "2026-12-18",
   "heroText": "Your vocal range is the distance between the lowest note and the highest note you can sing steadily: sing those two notes and you have found it. The three steps below take about two minutes, and the calculator turns the two notes into a semitone span and a voice type.",
   "ctas": [
     {
@@ -75,8 +76,8 @@
           "body": "The breathy, flute-like sound some singers reach above their top is a different register. It is not part of this measurement."
         },
         {
-          "title": "Hold it for two seconds",
-          "body": "Same rule as the bottom: two steady seconds, or take the note below."
+          "title": "Write both notes down",
+          "body": "Note the highest note beside the lowest before you move on. The microphone test and the upload both show the note names, and the next step takes those two names exactly as they are written: letter, accidental if any, octave number."
         }
       ]
     },
@@ -148,7 +149,7 @@
         },
         {
           "title": "Calculator",
-          "body": "Already know the two notes? Enter them in the <a href=\"/vocal-range-calculator/\">vocal range calculator</a>."
+          "body": "The <a href=\"/vocal-range-calculator/\">vocal range calculator</a> gives the same span and voice type for the same two notes as the microphone test, so you can use one to confirm the other."
         }
       ]
     }
