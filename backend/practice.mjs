@@ -1,6 +1,7 @@
 import { json, err, readJson, nowIso, rateLimit } from "./util.mjs";
 import { userForRequest, entitlementsForUser } from "./auth.mjs";
 import { limits } from "./limits.mjs";
+import { settleTrialTask, accessForEntitlement, allowanceForJob } from "./trial-task.mjs";
 
 // POST /api/practice/session (backend contract): meters one guided practice
 // session for a signed-in singer whose plan includes guided practice. The
@@ -31,6 +32,23 @@ export async function handlePractice(request, env, path) {
     )
     .bind(String(user.id), month, limit)
     .first();
-  if (!row) return err(429, "quota_exhausted", { remaining: 0, limit });
+  // Settlement of this one logical job: its usage row (account, month, count)
+  // is the stable id, so a replay never writes twice. Reaching the tier's
+  // limit is hit=1 on the job that used it, once per account per month.
+  const settlement = {
+    job: "practice_session",
+    stableJobId: `practice_session:${user.id}:${month}:${row?.count ?? 0}`,
+    access: accessForEntitlement(ent),
+    allowance: allowanceForJob("practice_session", limits.free),
+    costMicros: null, // a session is covered by the plan; nothing meters it
+    windowKey: month,
+    path: "/api/practice/session",
+  };
+  if (!row) {
+    await settleTrialTask(env, request, user, { ...settlement, outcome: "error", reachedLimit: false });
+    return err(429, "quota_exhausted", { remaining: 0, limit });
+  }
+  // the tier's paid quota is not the free limit: hit stays 0 here.
+  await settleTrialTask(env, request, user, { ...settlement, outcome: "ok", reachedLimit: false });
   return json({ ok: true, remaining: Math.max(0, limit - row.count), limit });
 }

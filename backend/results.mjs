@@ -3,6 +3,7 @@ import { limits } from "./limits.mjs";
 import { json, err, readJson, nowIso, rateLimit, visitorKey, noteToSemitone } from "./util.mjs";
 import { userForRequest, entitlementsForUser } from "./auth.mjs";
 import { regeneratePlan } from "./plan.mjs";
+import { settleTrialTask, accessForEntitlement, allowanceForJob } from "./trial-task.mjs";
 
 const VOICES = new Set(["soprano", "mezzo-soprano", "alto", "tenor", "baritone", "bass"]);
 
@@ -50,9 +51,30 @@ export async function handleResults(request, env) {
     const ins = await env.DB.prepare(
       "INSERT INTO test_results (user_id, lowest_note, highest_note, semitones, voice_type, source, client_id, created_at) SELECT ?, ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM test_results WHERE user_id = ? AND created_at >= ?) < ?"
     ).bind(user.id, lowest, highest, semitones, voice, source, clientId, now, user.id, now.slice(0, 7) + "-01", quota.tests_per_month ?? Number.MAX_SAFE_INTEGER).run();
-    if (!ins.meta.changes) return err(429, "monthly_test_limit");
-    const plan = await regeneratePlan(env, user.id);
-    return json({ saved: true, result_id: ins.meta.last_row_id, plan_regenerated: Boolean(plan) });
+    // access from the entitlement this save reserved (tier incl. packs); the
+    // allowance is the free limit per 30 days, the same for every account.
+    const settlement = {
+      job: "save_result",
+      stableJobId: `save_result:${user.id}:${clientId}`,
+      access: accessForEntitlement({ tier }),
+      allowance: allowanceForJob("save_result", limits.free),
+      costMicros: null, // nothing meters a saved result server-side
+      windowKey: now.slice(0, 7),
+      path: "/api/results",
+    };
+    if (!ins.meta.changes) {
+      await settleTrialTask(env, request, user, { ...settlement, outcome: "error", reachedLimit: true });
+      return err(429, "monthly_test_limit");
+    }
+    try {
+      const plan = await regeneratePlan(env, user.id);
+      const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM test_results WHERE user_id = ? AND created_at >= ?").bind(user.id, now.slice(0, 7) + "-01").first();
+      await settleTrialTask(env, request, user, { ...settlement, outcome: "ok", reachedLimit: Boolean(settlement.allowance && count?.n >= settlement.allowance) });
+      return json({ saved: true, result_id: ins.meta.last_row_id, plan_regenerated: Boolean(plan) });
+    } catch (e) {
+      await settleTrialTask(env, request, user, { ...settlement, outcome: "error", reachedLimit: false });
+      throw e;
+    }
   }
 
   return err(405, "method_not_allowed");

@@ -8,7 +8,9 @@ import { err, json, nowIso, rateLimit, readJson } from "./util.mjs";
 const NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 // Only the Worker's own code writes commerce events (the payment webhook);
 // the browser route refuses them, so a page can never fake a payment.
-const RESERVED = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+// trial_task is written only by the Worker's own job settlement
+// (backend/trial-task.mjs): a browser's POST with the name is refused.
+const RESERVED = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "trial_task"]);
 
 const HEX = "0123456789abcdef";
 
@@ -61,7 +63,8 @@ export async function handleEvents(request, env) {
   // Housekeeping: rows older than 90 days leave the table (best effort).
   if (Math.random() < 0.02) {
     try {
-      await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+      // Trial task rows are the production measurement and never expire.
+      await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ? AND name NOT IN ('trial_task', 'trial_limit_hit')")
         .bind(new Date(Date.now() - 90 * 86400000).toISOString())
         .run();
     } catch {
