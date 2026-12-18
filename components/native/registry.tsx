@@ -8,6 +8,7 @@ import { HomePage } from "./HomePage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
 import { HowToFindYourVocalRangePage } from "./HowToFindYourVocalRangePage";
+import { VocalWarmUpsPage } from "./VocalWarmUpsPage";
 import { MethodologyPage } from "./MethodologyPage";
 import { PricingPage } from "./PricingPage";
 import { PrivacyPage } from "./PrivacyPage";
@@ -33,6 +34,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/how-to-find-your-vocal-range/": HowToFindYourVocalRangePage,
+  "/vocal-warm-ups/": VocalWarmUpsPage,
   "/methodology/": MethodologyPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,

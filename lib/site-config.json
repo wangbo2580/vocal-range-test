@@ -214,6 +214,31 @@
       "lastModified": "2026-12-13"
     },
     {
+      "path": "/vocal-warm-ups/",
+      "contentKey": "vocal_warm_ups",
+      "title": "Vocal Warm Ups: A 5-Minute Three-Step Routine | Vocal Range Test",
+      "description": "A 5-minute vocal warm up in three steps: humming, lip trills and sirens, the signs you are ready to sing, and a before-and-after range test.",
+      "index": true,
+      "canonical": "/vocal-warm-ups/",
+      "navLabel": "Vocal Warm Ups",
+      "role": "article",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/vocal-warm-ups/",
+      "coverageMode": "inherited_template",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy — Vocal Range Test",
@@ -399,6 +424,10 @@
         {
           "label": "Methodology",
           "href": "/methodology/"
+        },
+        {
+          "label": "Vocal Warm Ups",
+          "href": "/vocal-warm-ups/"
         },
         {
           "label": "Voice Type Test",

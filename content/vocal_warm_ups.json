@@ -1,0 +1,120 @@
+{
+  "title": "Vocal Warm Ups: A 5-Minute Three-Step Routine Before You Sing",
+  "description": "A 5-minute vocal warm up in three steps (humming, lip trills, sirens), the signs you are ready, and a before-and-after range test you can measure yourself.",
+  "h1": "Vocal warm ups",
+  "heroText": "Hum, trill and siren for five minutes before you sing. This warm-up releases the throat, wakes up the breath and widens your range safely, and the mic test here shows the difference.",
+  "ctas": [
+    { "label": "Test my range now", "href": "/", "primary": true },
+    { "label": "Count the span in semitones", "href": "/vocal-range-calculator/" }
+  ],
+  "sections": [
+    {
+      "id": "the-answer-first",
+      "title": "The answer first: a 5-minute, three-step warm-up before you sing",
+      "body": "<p>A good vocal warm up takes five minutes and moves from easy to hard: hum for two minutes to release the throat, do lip trills for two minutes to start the breath, then sing sirens for one minute to widen your range. Each step does a different job, so do not skip one and double another. If you have only two minutes, hum and trill; sirens are the step to drop when time is short. Singing warm ups work best when they are quiet: you should never finish a warm-up hoarse or tired.</p>",
+      "items": [
+        { "title": "2 minutes humming", "body": "Lips closed, teeth apart, a steady hum on a comfortable pitch. It releases the throat without asking the breath for anything." },
+        { "title": "2 minutes lip trills", "body": "Loose lips blowing air on a note. This is where you start the breath: steady airflow, no push." },
+        { "title": "1 minute sirens", "body": "An \"oo\" sliding from your lowest easy note to your highest and back. This widens the range you can reach today." },
+        { "title": "Measure it", "body": "Run the [microphone test](/) before and after and compare the two spans in the [vocal range calculator](/vocal-range-calculator/)." }
+      ]
+    },
+    {
+      "id": "step-1-humming",
+      "title": "Step 1: Humming to release the throat",
+      "body": "<p>Humming is the safest way to warm up your voice because the closed lips keep the airflow low and the vocal folds vibrating gently. Start on your speaking pitch, with lips closed, teeth apart and the tongue resting on the floor of your mouth. Feel a buzz on your lips and across your nose bridge; if the buzz sits in your throat, you are pressing. Keep the volume at speaking level and hum a simple five-note slide down, then up, for two minutes.</p>",
+      "items": [
+        { "title": "Stay on one comfortable pitch first", "body": "Thirty seconds of a steady hum before you move the pitch at all. It lets the throat settle." },
+        { "title": "Then slide down and up", "body": "Slide a few notes down, then a few notes up, never further than feels easy." },
+        { "title": "Check the buzz", "body": "Buzz on the lips means the sound is forward and free; a tickle or scratch in the throat means ease off the volume." }
+      ]
+    },
+    {
+      "id": "step-2-lip-trills",
+      "title": "Step 2: Lip trills to start the breath",
+      "body": "<p>Lip trills, also called lip bubbles, are the step that connects the voice to the breath. With lips loose and gently closed, blow air through them so they flap while you hum a note. Because the air and the sound have to stay balanced for the lips to keep flapping, a trill stops you from pushing with the throat. If your lips will not flap, push the corners of your mouth sideways with two fingers and try again. Do this for two minutes on a comfortable pitch, then slide up and down through your easy range.</p>",
+      "items": [
+        { "title": "Loose lips, steady air", "body": "Blow as if cooling soup: enough air to keep the lips flapping, never a blast." },
+        { "title": "Fingers if they stick", "body": "Hold the corners of your mouth back with your index fingers until the flap is steady, then let go." },
+        { "title": "Slide through the easy range", "body": "Once the flap is even, slide from low to high and back without losing the flutter." },
+        { "title": "No flap, no problem", "body": "A tongue trill (a rolled \"r\") or a puffy-cheek hum does the same job if lip trills will not come today." }
+      ]
+    },
+    {
+      "id": "step-3-sirens",
+      "title": "Step 3: Sirens to widen the range",
+      "body": "<p>Sirens are a slow slide from your lowest easy note to your highest and back down on one vowel, usually \"oo\". They stretch the range you can reach today without asking you to hold any note at the edges, which is what makes them safe. Keep the slide continuous and quiet, and stop at the point where the sound wants to break into a falsetto whisper rather than pushing through it. One minute of sirens, about five slides up and down, is enough before you sing.</p>",
+      "items": [
+        { "title": "Use \"oo\" or \"vv\"", "body": "A narrow vowel keeps the throat relaxed and the slide smooth." },
+        { "title": "Slow and quiet", "body": "A siren should take about four seconds up and four seconds down, at speaking volume." },
+        { "title": "Stop before the squeeze", "body": "The top of today's siren is where the tone starts to strain, not where you can force a sound." },
+        { "title": "Then sing", "body": "Go straight into your song while the voice is loose; do not let the warm-up run longer than the singing." }
+      ]
+    },
+    {
+      "id": "ready-signals",
+      "title": "Three signs you are warmed up",
+      "body": "<p>Clock time is only a guide; the reliable signs are what your voice does. Voice warm ups are finished when the voice feels loose, sounds even and responds quickly, usually within five minutes. If two of the three signs below are there, start singing. If none are there after ten minutes, stop and rest: a voice that will not warm is a voice asking for a day off, not a longer warm-up.</p>",
+      "items": [
+        { "title": "The buzz moves forward", "body": "Humming buzzes on the lips, not in the throat. The sound feels placed in the mask, across the nose and cheekbones." },
+        { "title": "The break shrinks", "body": "Your slide from chest voice to head voice is smooth, with a smaller crack than when you started." },
+        { "title": "High notes come easily", "body": "A note that felt stiff at the start answers at speaking volume without pushing." },
+        { "title": "You want to sing", "body": "The voice feels ready and it is a pleasure to make sound. That is the last sign and the best one." }
+      ]
+    },
+    {
+      "id": "before-after-example",
+      "title": "Worked example: test your range before and after",
+      "body": "<p>You can watch a warm-up change your range with the [microphone test](/) on this site. Before warming up, sing your lowest steady note and your highest steady note into the mic; suppose the test returns G3 to C5. Enter those in the [vocal range calculator](/vocal-range-calculator/) and it counts 17 semitones, just over one and a half octaves. Then do the three steps above and measure again; suppose the test now returns F3 to E5, which is 21 semitones, nearly two octaves. Four extra semitones from five minutes of humming and trills.</p>",
+      "items": [
+        { "title": "What the numbers prove", "body": "Your usable range today grew: the notes at both edges answer without strain, and the span is wider by a countable amount." },
+        { "title": "What they do not prove", "body": "They do not change your voice type or your anatomy. The warm-up removes tension; it does not add notes you never had." },
+        { "title": "Compare like with like", "body": "Same room, same distance from the mic, same volume both times. A louder second test adds notes the warm-up did not." },
+        { "title": "Save the second measurement", "body": "The post-warm-up pair is the one to compare against next week, in the calculator, to see steady progress." }
+      ]
+    },
+    {
+      "id": "mistakes-and-when-to-stop",
+      "title": "Common mistakes and when to stop",
+      "body": "<p>Most warm-up problems come from doing too much, too loud, too soon. Singing warm ups should be shorter than the singing they prepare, and quieter than the song. Stop at once if you feel pain, a sharp tickle or a sudden loss of voice; warmth in the throat is fine, burning is not. If you are already hoarse, rest and drink water instead of warming up: a warm-up cannot fix a cold or a strained voice, and trying will make it worse.</p>",
+      "items": [
+        { "title": "Starting too high or too loud", "body": "Begin at speaking pitch and volume. The first minute should feel almost too easy." },
+        { "title": "Skipping to the sirens", "body": "Sirens on a cold voice are the fastest way to strain. Hum and trill first, every time." },
+        { "title": "Warming up for half an hour", "body": "Ten minutes is the ceiling for most singers. A longer warm-up is practice, and tiredness before the song is a loss." },
+        { "title": "Singing through pain", "body": "Pain, a lump in the throat or a voice that cuts out means stop for the day, not switch to a softer exercise." }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "<p>These are the questions singers ask most about voice warm ups, answered briefly. The short version: five minutes, three steps, never louder than speech, and stop if it hurts. If you want to know what your two notes mean, the [guide to finding your vocal range](/how-to-find-your-vocal-range/) reads each line of the test result.</p>",
+      "items": [
+        { "title": "How long should a vocal warm up take?", "body": "About five minutes: two of humming, two of lip trills, one of sirens. Ten minutes is the most you need before singing." },
+        { "title": "Can I warm up without a piano?", "body": "Yes. Every step here is a slide, not a set of notes to match, so you only need your own voice and a quiet room." },
+        { "title": "Should I warm up every day?", "body": "Warm up before you sing, and sing most days. A light warm-up on rest days keeps the voice supple without tiring it." }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the fastest way to warm up your voice?",
+      "answer": "Two minutes of humming followed by two minutes of lip trills will have most voices ready to sing. Add one minute of sirens when the song has high notes in it."
+    },
+    {
+      "question": "Is humming enough on its own?",
+      "answer": "Humming releases the throat but does little for the breath. A short set of lip trills afterwards is what makes the difference once the song gets going."
+    },
+    {
+      "question": "Will warm ups increase my vocal range permanently?",
+      "answer": "A warm-up widens the range you can use today, usually by a few semitones at each edge. Permanent gains come from regular practice, not from the warm-up itself, and they show up when you compare measurements week to week."
+    },
+    {
+      "question": "Why do my lips not flap during lip trills?",
+      "answer": "The lips are too tense or the air is too strong. Relax the jaw, support the corners of your mouth with two fingers and blow gently; a rolled tongue \"r\" works just as well meanwhile."
+    },
+    {
+      "question": "Should I warm up before the microphone range test?",
+      "answer": "Measure once cold and once warm if you want to see the difference; otherwise warm up first. The notes you can hold steadily after warming up are the ones that describe your range, so type those into the calculator."
+    }
+  ]
+}
