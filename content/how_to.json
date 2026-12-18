@@ -2,7 +2,7 @@
   "title": "Singer Vocal Ranges: How to Find Your Vocal Range (Free Test & Chart)",
   "description": "Singer vocal ranges explained: soprano to bass bands, documented examples and octave widths. Find your vocal range free, then read it off the vocal range chart.",
   "h1": "How to Find Your Vocal Range",
-  "heroText": "You can find your vocal range in under five minutes with three methods: sing your lowest and highest sustained note into your microphone, let the test analyze a recording of you singing, or match the notes yourself against a piano. Measure your lowest and highest note — with your microphone or a recording, or by typing the two notes into the calculator — and read your voice type, semitone width and octaves straight off the chart below. This guide walks through each method so you get a range you can trust, then shows you how to read the result.",
+  "heroText": "Your vocal range is the distance between the lowest note and the highest note you can sing steadily: sing those two notes and you have found it. The three steps below take about two minutes, and the calculator turns the two notes into a semitone span and a voice type.",
   "ctas": [
     {
       "label": "Start the mic test now",
@@ -12,647 +12,171 @@
   ],
   "sections": [
     {
-      "id": "steps",
-      "title": "Test with your microphone",
-      "body": "The fastest method. Your browser listens as you sing, tracks the pitch of each sustained note, and reports the lowest and highest ones. It runs in the browser: your voice is analyzed on your device and never uploaded.",
-      "steps": [
-        {
-          "title": "Warm up for two minutes",
-          "body": "Sing a few easy scales in the middle of your voice first.",
-          "points": [
-            "A cold voice sits a note or two narrower than a warmed-up one.",
-            "The warmed-up result is the one that reflects what you can actually sing."
-          ]
-        },
-        {
-          "title": "Allow the microphone",
-          "body": "When you press start, your browser asks permission to use the microphone. Choose Allow, then pick the mic you actually speak into if several are listed.",
-          "points": [
-            "If the prompt never appears or your browser blocks it, use the recording method in the section below instead."
-          ]
-        },
-        {
-          "title": "Sing from low to high",
-          "body": "Start on a comfortable low note and hold it for a second or two so the test registers it.",
-          "points": [
-            "Slide down until the note no longer speaks cleanly.",
-            "Then start at the bottom of your range and sing upward, holding each note along the way.",
-            "Stop at the highest note you can sustain, not a quick squeak."
-          ]
-        },
-        {
-          "title": "Read the result",
-          "body": "",
-          "points": [
-            "Your lowest note, highest note, and the distance between them in semitones and octaves.",
-            "A hedged voice-type estimate.",
-            "A comfortable zone: the stretch of notes that sits easiest in your voice."
-          ]
-        }
-      ],
-      "image": {
-        "src": "/images/how-it-works-singing.png",
-        "alt": "Singer wearing headphones recording vocals into a studio microphone",
-        "credit": "Vitaly Gariev via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/woman-in-blue-shirt-and-headphones-singing-with-microphone-23225007/"
-      }
-    },
-    {
-      "id": "without-a-piano",
-      "title": "Without a piano or a microphone",
-      "body": "No instrument is needed: the [browser vocal range test](/) tracks pitch on its own, so you can test your vocal range without ever knowing which note you started on. And if the microphone is blocked, a recording works instead.",
+      "id": "the-answer-first",
+      "title": "The answer first: your range is the two notes you can sing steadily",
+      "lead": "Find the lowest note you can hold with a clear, steady tone, then the highest. Name both, and the space between them is your vocal range.",
+      "body": "<p>Steady is the word that matters. A croak, a squeak or a breathy whistle that lasts half a second does not count: a note counts when you can hold it for about two seconds at a speaking-level volume. Most untrained singers land somewhere inside a two-octave span; trained singers often span more, because training widens the steady part at both ends.</p><p>You do not need a piano teacher or a studio. A quiet room, thirty seconds of humming and one of the site's three measuring tools are enough.</p>",
       "items": [
         {
-          "title": "Upload a recording",
-          "body": "Sing your full range into your phone's recorder, then select the file in the test. The recording is decoded in your browser, never uploaded to a server, and you get the same lowest note, highest note, voice-type estimate and comfortable zone as the live test."
+          "title": "What you need",
+          "body": "A quiet room, about two minutes, and either a microphone, a recording of yourself, or the names of two notes."
         },
         {
-          "title": "Match against an online piano",
-          "body": "If you prefer notes you can see, open the [vocal range calculator](/vocal-range-calculator/), play each boundary note on the keyboard display, and enter what you sang."
-        },
-        {
-          "title": "Why a reference pitch still helps",
-          "body": "A reference pitch keeps you from starting too high. Singing a known note first anchors the bottom of your sweep, so the low end you report is a note you truly held rather than one you slid through."
+          "title": "What you get",
+          "body": "A lowest note, a highest note, the span between them in semitones, and the voice type band that span sits in."
         }
       ]
     },
     {
-      "id": "what-is-my-vocal-range",
-      "title": "What Is My Vocal Range? How the Test Decides",
-      "body": "Ask \"what is my vocal range\" and the honest answer has two parts: the range itself — every semitone between the lowest note you can hold and the highest — and your tessitura, the narrower stretch in the middle where the voice actually lives when it sings. A vocal range test reads both from the same sweep, which is why its report says more than two notes.",
-      "table": {
-        "caption": "What a vocal range test decides, and from what",
-        "columns": [
-          "Reading",
-          "What it tells you"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Lowest and highest note",
-              "The two boundary notes you held steady for a second or two at real volume — the outer edges of the range, reported in scientific pitch notation."
-            ]
-          },
-          {
-            "cells": [
-              "Span in semitones and octaves",
-              "The distance between the boundaries: roughly 18 to 24 semitones (1.5 to 2 octaves) is typical for an untrained singer."
-            ]
-          },
-          {
-            "cells": [
-              "Comfortable zone (tessitura)",
-              "Where your pitch sat during the sweep with no pushing at either end — the stretch you should pick songs and choir parts by."
-            ]
-          },
-          {
-            "cells": [
-              "Voice type (hedged estimate)",
-              "The chart row whose comfortable zone covers your easy stretch, not merely your extremes — which is why the estimate comes hedged rather than as a verdict."
-            ]
-          }
-        ]
-      },
+      "id": "warm-up",
+      "title": "Step 1: a simple warm-up",
+      "lead": "Thirty seconds is enough. A cold voice will not reach its real top note, and pushing for it is how people strain.",
       "items": [
         {
-          "title": "The boundaries set the range; they do not set the type",
-          "body": "Two notes alone cannot name a voice type, because ranges overlap heavily: a baritone's top F4 sits inside the alto's row. When you test your vocal range, the two extremes answer \"how wide\", and the chart in the next section answers \"which row\"."
+          "title": "Hum a lip buzz",
+          "body": "Close your lips loosely and hum so they flap, sliding up and down on a siren. Do it twice, for about ten seconds each."
         },
         {
-          "title": "The tessitura is the part you will actually use",
-          "body": "Songs spend their time in the middle of a voice, not at its edges. That is why the test watches where your pitch settled between the two extremes and reports that stretch as your comfortable zone — the same tessitura the chart's third column names."
-        },
-        {
-          "title": "A free voice range test beats guessing from how songs feel",
-          "body": "Singers who judge only by which songs feel easy usually mistake a transposed key for a narrow range. A free vocal range test like the browser one measures the notes themselves, in the same notation as the chart, so the answer does not move when the song does."
+          "title": "Settle on your speaking pitch",
+          "body": "Say a few words out loud, then hum at that pitch. It is your starting point: every note in the test is reached from here, not jumped to."
         }
       ]
     },
     {
-      "id": "read-table",
-      "title": "How to read a singer vocal range table",
-      "body": "A singer vocal range table puts every voice type on one yardstick, so the columns compare rather than decorate. To read one well, walk the zones first and the boundary notes second — the chart in the next section is this site's own table, and the same rules apply to any chart you meet.",
-      "table": {
-        "caption": "What each column of a singer vocal range table tells you",
-        "columns": [
-          "Column",
-          "What it tells you"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Typical range",
-              "The documented band the voice type usually covers."
-            ]
-          },
-          {
-            "cells": [
-              "Comfortable zone",
-              "The narrower stretch where the voice spends its singing time."
-            ]
-          },
-          {
-            "cells": [
-              "Span",
-              "The comfortable zone's width, counted in semitones."
-            ]
-          }
-        ]
-      },
+      "id": "lowest-note",
+      "title": "Step 2: find your lowest comfortable note",
+      "lead": "Slide down from your speaking pitch until the tone stops being clear. The last clear note above that point is your lowest note.",
       "items": [
         {
-          "title": "Read the zone column first",
-          "body": "Songs spend their time inside a voice's comfortable zone, not at its extremes, which is why every row carries a zone column of its own."
+          "title": "Sing an ah and slide down",
+          "body": "Keep the volume the same as your speaking voice. When the sound turns to a rattle or a whisper, step back up one note."
         },
         {
-          "title": "Expect the bands to overlap",
-          "body": "Vocal ranges overlap by design: a baritone's top F4 sits inside the alto's row, and the top of the bass's row is the very note the soprano's row starts on."
+          "title": "Hold it for two seconds",
+          "body": "If you cannot hold the note steadily for two seconds, it is not your lowest note. Take the one above."
         },
         {
-          "title": "Read spans in semitones",
-          "body": "Twelve semitones make one octave, and 18 to 24 semitones is a typical untrained singer. The octave number steps up on every B to C, which is why G3 carries a 3 while sitting just below middle C."
+          "title": "Name it",
+          "body": "With the microphone test or an uploaded recording the site names the note for you. Against a piano, read the key you matched (C4 is middle C)."
         }
       ]
     },
     {
-      "id": "female-examples",
-      "title": "Soprano, mezzo and alto: documented examples",
-      "body": "The three female bands overlap, and documented voices show how far real singers stretch them in both directions. Operatic sopranos treat the “soprano C” (C6) as a working note, and coloratura soprano — the highest female voice in opera — adds fast leaps, trills and runs above it; at the other end, the Guinness record for the lowest note sung by a female sits an octave and a third below the alto band.",
-      "table": {
-        "caption": "Soprano, mezzo and alto: documented examples",
-        "columns": [
-          "Voice type",
-          "Typical band",
-          "Documented readings"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Soprano",
-              "C4 to G6",
-              "Maria Callas remains the reference soprano of the 20th century; operatic sopranos work up to the “soprano C” (C6)"
-            ]
-          },
-          {
-            "cells": [
-              "Mezzo-soprano",
-              "A3 to G5",
-              "The band most mezzo-sopranos live in; its A3 floor sits inside the alto's row and its G5 ceiling inside the soprano's"
-            ]
-          },
-          {
-            "cells": [
-              "Contralto (alto)",
-              "F3 to F5",
-              "Extremes reach D3 to B♭5; Helen Leahey holds the Guinness record for the lowest note sung by a female at D2, an octave and a third below the band"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "male-examples",
-      "title": "Tenor, baritone and bass: documented examples",
-      "body": "On the male side the documented extremes sit far outside the ordinary bands, and the record notes were produced in the whistle register — the light register above a male singer's usual top — rather than in full voice. That is exactly why this site's test does not count whistle notes toward a type.",
-      "table": {
-        "caption": "Tenor, baritone and bass: documented examples",
-        "columns": [
-          "Voice type",
-          "Typical band",
-          "Documented readings"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Tenor",
-              "C3 to C5",
-              "Adam Lopez held the Guinness highest vocal note by a male from 2008 to 2018: D♯8 (4435 Hz), three semitones above the top key of a grand piano, part of a six-octave overall range"
-            ]
-          },
-          {
-            "cells": [
-              "Baritone",
-              "A2 to A4",
-              "The most common male band; its top F4 sits inside the alto's row and its floor reaches into the tenor's, which is why mixed choirs blend"
-            ]
-          },
-          {
-            "cells": [
-              "Bass",
-              "E2 to E4",
-              "Tim Storms holds the Guinness records for the lowest note produced by a human (0.189 Hz, G−7) and the widest vocal range, roughly ten octaves from G♯−5 to G♯5"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "wide-range",
-      "title": "What counts as a wide range in octaves",
-      "body": "Vocal ranges are counted in octaves, and how wide counts as wide depends on who is singing: most untrained singers span about 1.5 to 2 octaves, training commonly stretches that to 2 to 3, and the documented records run to six octaves and beyond. A wider span is not automatically better — what matters for choosing songs is the comfortable zone in the middle, which stays narrower than the full range.",
-      "table": {
-        "caption": "Octave spans: typical, trained and documented",
-        "columns": [
-          "Voice",
-          "Typical span",
-          "What it means"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Untrained",
-              "1.5–2 octaves",
-              "18 to 24 semitones; the ordinary result of the free vocal range test"
-            ]
-          },
-          {
-            "cells": [
-              "Trained",
-              "2–3 octaves",
-              "The extremes strengthen with practice; the comfortable zone improves most"
-            ]
-          },
-          {
-            "cells": [
-              "Documented extremes",
-              "6 octaves and more",
-              "Adam Lopez's six octaves; Tim Storms's roughly ten, the low end of it felt more than heard"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "compare-result",
-      "title": "Compare your own result with the table",
-      "body": "Two measured notes are all you need to place yourself on a singer vocal range table. Run the free test, then walk your result down the rows.",
-      "steps": [
-        {
-          "title": "Take your two notes",
-          "body": "Your lowest and highest sustained notes, each held a second or two at real volume. Breathy or scraped extremes do not count."
-        },
-        {
-          "title": "Find the rows your notes touch",
-          "body": "Walk down the table and note every row your two boundary notes land in — most voices touch two or three."
-        },
-        {
-          "title": "Let the comfortable zone settle it",
-          "body": "The row whose comfortable zone covers the notes you sing most is the type to try first; its extremes are a bonus, not the test."
-        },
-        {
-          "title": "Check the span",
-          "body": "Enter both notes in the [vocal range calculator](/vocal-range-calculator/) for the semitone count and octave span in exactly the table's notation."
-        }
-      ]
-    },
-    {
-      "id": "voice-type-chart",
-      "title": "Reading the vocal range chart from low to high",
-      "body": "A vocal range chart lines the six standard voice types up against one yardstick, so you can see at a glance which notes belong to whom.",
-      "table": {
-        "caption": "Vocal range chart: range, comfortable zone and semitone width by voice type",
-        "columns": [
-          "Voice type",
-          "Typical range",
-          "Comfortable zone",
-          "Span (semitones)"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Soprano",
-              "C4 to G6",
-              "G4 to E5",
-              "31"
-            ],
-            "recordKey": "vt-soprano",
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
-          },
-          {
-            "cells": [
-              "Mezzo-soprano",
-              "A3 to G5",
-              "E4 to C5",
-              "22"
-            ],
-            "recordKey": "vt-mezzo",
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
-          },
-          {
-            "cells": [
-              "Alto",
-              "F3 to C5",
-              "C4 to A4",
-              "19"
-            ],
-            "recordKey": "vt-alto",
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
-          },
-          {
-            "cells": [
-              "Tenor",
-              "D3 to A4",
-              "G3 to E4",
-              "19"
-            ],
-            "recordKey": "vt-tenor",
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
-          },
-          {
-            "cells": [
-              "Baritone",
-              "B2 to F4",
-              "E3 to C4",
-              "18"
-            ],
-            "recordKey": "vt-baritone",
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
-          },
-          {
-            "cells": [
-              "Bass",
-              "G2 to C4",
-              "B2 to G3",
-              "17"
-            ],
-            "recordKey": "vt-bass",
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Vocal_range"
-          }
-        ],
-        "lastCheckedAt": "2026-12-08"
-      },
+      "id": "highest-note",
+      "title": "Step 3: find your highest comfortable note",
+      "lead": "Slide up from your speaking pitch until the tone thins out. The last note that still sounds like your voice is your highest note.",
       "items": [
         {
-          "title": "How to read a row",
-          "body": "Read each row left to right: the lowest usable note, then the comfortable zone, then the highest, and finally the width of that stretch in semitones."
+          "title": "Sing an oo and slide up",
+          "body": "An oo is easier to keep clear than an ah at the top. Do not shout: if you have to force it, that is a note above your range."
         },
         {
-          "title": "From two measured notes to a picture",
-          "body": "The guide above shows you how to find your vocal range; this chart is what turns the two notes you measured into a picture of where your voice sits."
+          "title": "Stop before the whistle",
+          "body": "The breathy, flute-like sound some singers reach above their top is a different register. It is not part of this measurement."
         },
         {
-          "title": "Head voice and falsetto",
-          "body": "Most male singers can flute notes above their sung top in falsetto. List the fluted peak separately: a soprano-style E5 that never carries a phrase is a ceiling you can touch, not a note a song can sit on, so your working top for repertoire stays at the full-voice note below it."
+          "title": "Hold it for two seconds",
+          "body": "Same rule as the bottom: two steady seconds, or take the note below."
         }
       ]
     },
     {
-      "id": "note-names",
-      "title": "Note names and octave numbers: C4 is middle C",
-      "body": "The chart uses scientific pitch notation: the letter names the note, the number names the octave, and C4 is middle C. Every octave up adds one to the number, so the C one octave above middle C is C5, and the A orchestras tune to is A4. A soprano's row running C4 to G6 therefore reads as middle C up to the G a fifth above the C two octaves above it — no piano needed to picture it.",
+      "id": "check-with-the-calculator",
+      "title": "Check it in 60 seconds with the calculator",
+      "lead": "Once you have two note names, the site does the counting. The result comes back as a span in semitones, with octaves and your voice type beside it.",
       "items": [
         {
-          "title": "Where the number changes",
-          "body": "The octave number steps up on every B to C, so B3 is the note just below middle C and C4 starts the next octave. That is why a low note like G3, only five semitones under the C4 anchor, still carries a 3."
+          "title": "Type the two notes",
+          "body": "Open the <a href=\"/vocal-range-calculator/\">vocal range calculator</a> and enter your lowest and highest note (C4, G2, A3 and so on). It returns the semitone count, the octave span and the voice type band."
         },
         {
-          "title": "Sharps and flats are the same keys",
-          "body": "The test reports the plain letter names where it can, but F#4 and Gb4 are one and the same key. Spans are counted in semitones, so how a note is spelled never changes the distance between your two boundary notes."
+          "title": "Or let the microphone measure",
+          "body": "The <a href=\"/#tool\">microphone test on the home page</a> listens as you sing the two notes, names them and computes the same span without any typing."
         },
         {
-          "title": "Let the calculator do the counting",
-          "body": "If you already know your two notes, enter them in the [vocal range calculator](/vocal-range-calculator/): it converts the names into a semitone count and an octave span in exactly this notation."
+          "title": "Or upload a recording",
+          "body": "If you have no microphone or prefer not to allow one, upload a short recording of the two notes from the test's fallback panel and it is measured the same way."
         }
       ]
     },
     {
-      "id": "overlaps",
-      "title": "Look at the overlap, not a single boundary",
-      "body": "Ranges overlap heavily between voice types, so no single boundary note decides your type. A baritone's top note F4 sits inside the alto's row, and the top of a bass's row (C4) is the very note a soprano's row starts on — which is why mixed choirs blend instead of stacking. Treat the table as a starting point rather than a label.",
+      "id": "example",
+      "title": "Example: G3 to C5 = 17 semitones",
+      "lead": "A lowest note of G3 and a highest note of C5 give a span of 17 semitones, which is one octave and five semitones.",
       "items": [
         {
-          "title": "Walk down to the row whose zone covers your songs",
-          "body": "Take your measured low note and high note and walk down the chart until a row's comfortable zone covers the notes you actually sing, not just the two you once touched."
+          "title": "The count",
+          "body": "G3 to G4 is one octave, 12 semitones. G4 to C5 is five more. 12 + 5 = 17."
         },
         {
-          "title": "Put your own numbers in",
-          "body": "The chart only means something once it has your notes in it — measure your two notes with the [vocal range test](/) first, then pick a row."
+          "title": "What it means",
+          "body": "17 semitones sits inside the alto band and overlaps mezzo-soprano, so the calculator names alto and shows the overlap. See <a href=\"/vocal-type-test/\">which type a range belongs to</a> for the full set of bands."
         }
       ]
     },
     {
-      "id": "hz-landmarks",
-      "title": "Check with Hz landmarks (A4 = 440 Hz)",
-      "body": "The chart names notes, but the test hears frequencies, and a few Hz landmarks let you check that the two agree. The tuning reference is A4 = 440 Hz, and every octave doubles the frequency, so A3 is 220 Hz and A2 is 110 Hz; middle C, C4, sits at about 262 Hz. If the tool reports a boundary note that looks implausible — a supposed low note far above 200 Hz, say — hold that note again for a full second and watch its Hz reading against the landmarks below.",
-      "table": {
-        "caption": "Hz landmarks across the chart (A4 = 440 Hz)",
-        "columns": [
-          "Note",
-          "Frequency",
-          "Where it sits on the chart"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "A2",
-              "110.00 Hz",
-              "Baritone and bass lows"
-            ]
-          },
-          {
-            "cells": [
-              "C3",
-              "130.81 Hz",
-              "Just below tenor low, baritone mid"
-            ]
-          },
-          {
-            "cells": [
-              "E3",
-              "164.81 Hz",
-              "Alto low, baritone mid"
-            ]
-          },
-          {
-            "cells": [
-              "A3",
-              "220.00 Hz",
-              "Mezzo low, tenor mid"
-            ]
-          },
-          {
-            "cells": [
-              "C4",
-              "261.63 Hz",
-              "Middle C: soprano low, alto zone"
-            ]
-          },
-          {
-            "cells": [
-              "E4",
-              "329.63 Hz",
-              "Top of tenor's zone, inside alto's range"
-            ]
-          },
-          {
-            "cells": [
-              "A4",
-              "440.00 Hz",
-              "The reference: top of alto's zone, mezzo zone"
-            ]
-          },
-          {
-            "cells": [
-              "C5",
-              "523.25 Hz",
-              "Alto top, top of mezzo's zone"
-            ]
-          },
-          {
-            "cells": [
-              "E5",
-              "659.26 Hz",
-              "Top of soprano's zone, inside mezzo's range"
-            ]
-          },
-          {
-            "cells": [
-              "C6",
-              "1046.50 Hz",
-              "Inside the soprano's range"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "choir-vs-type",
-      "title": "A choir part is not a voice type: how to read tessitura",
-      "body": "Choir parts and voice types are different labels. In a choir, alto names the line you sing — a line often staffed by mezzo-sopranos — and tenor parts are sometimes taken by baritones with a strong top. A voice type, the kind the chart names, describes the instrument itself: its extremes, and above all its tessitura, the stretch where the voice sounds best with no pushing. Most singers can push one or two notes past their comfortable zone; the zone is what you should pick songs by.",
+      "id": "what-range-tells-you",
+      "title": "What your range can and cannot tell you",
+      "lead": "A range is one measurement. It says a lot about which songs sit well for you and nothing about how well you sing.",
       "items": [
         {
-          "title": "Read the zone column, not the boundary columns",
-          "body": "When you map a result onto the chart, read the row whose comfortable zone matches your own easy stretch, even if your two boundary notes also fit a neighbouring row. Where your voice sounds best matters more than where it can once touch."
+          "title": "It can",
+          "body": "Tell you which keys a song sits comfortably in, which choir part to ask for, and how wide your steady span is today."
+        },
+        {
+          "title": "It cannot",
+          "body": "Grade your voice, tell you whether you are in tune, or sort you into one box: published voice-type ranges overlap, and a label describes range, not voice quality."
+        },
+        {
+          "title": "It moves",
+          "body": "Your range shifts with age, training, the time of day and your health. Measure it again every few months, always the same way."
         }
       ]
-    },
-    {
-      "id": "worked-example",
-      "title": "Worked example: mapping a mic-test result onto the chart",
-      "body": "Say the mic test hears your lowest sustained note at G3 and your highest at C5.",
-      "steps": [
-        {
-          "title": "Count the span",
-          "body": "G3 sits five semitones below middle C, and C5 one octave above it, so the span is 17 semitones, about 1.42 octaves — a healthy working range."
-        },
-        {
-          "title": "Place the two notes on the chart",
-          "body": "G3 lands inside the bass, baritone and tenor rows, while C5 caps the alto's row and sits at the top of the mezzo's comfortable zone."
-        },
-        {
-          "title": "Let the zone settle it",
-          "body": "The zone around A3 to A4 — the notes that took no pushing either way — lands where the baritone, tenor and mezzo rows overlap. So the chart's honest answer is a hedged one, and the zone, not the two boundary notes, is what settles it."
-        }
-      ]
-    },
-    {
-      "id": "transposing",
-      "title": "Transposing: the position moves, the width stays",
-      "body": "The chart's rows are not all one width: soprano's typical stretch runs 31 semitones, bass's 17. The same is true of songs. Transposing a song down a third lands the song's melody three keys lower, so a song that fights you in one key can sit perfectly in another.",
-      "items": [
-        {
-          "title": "Use transposition to land in your zone",
-          "body": "If a song's tessitura sits above your comfortable zone, lower the key until the notes you sing most fall inside it. Your range's width did not change — only where the song's stretch sits on the chart."
-        },
-        {
-          "title": "Compare widths, not positions",
-          "body": "A wide span alone is not soprano material; which row a range belongs to is decided by where the stretch sits: C4 to G6 is a soprano's typical home, D3 to A4 a tenor's. Compare the position first, the width second."
-        }
-      ]
-    },
-    {
-      "id": "common-mistakes",
-      "title": "Common mistakes",
-      "body": "Three habits distort the result more than anything else.",
-      "items": [
-        {
-          "title": "Counting breathy extremes",
-          "body": "A note counts when you can hold it steady for a second or two at real volume. The scraped highest note and the croaked lowest one are outside your working range."
-        },
-        {
-          "title": "Skipping the warm-up",
-          "body": "An unwarmed sweep can sit two or three semitones narrower at both ends. Warm up, test, and take the wider of two honest runs, not the wider of two wild ones."
-        },
-        {
-          "title": "Testing once and filing it away",
-          "body": "Ranges move with practice and even with the time of day. Retest every few weeks; the trend matters more than any single result."
-        }
-      ]
-    },
-    {
-      "id": "measure-free",
-      "title": "Measure your range with the free test",
-      "body": "The browser [vocal range test](/) measures both boundary notes in about a minute: sing from your lowest to your highest sustained note into the microphone, or select a short recording if the microphone is blocked — a recording is decoded on your own device and never uploaded. The result prints your lowest note, highest note, span and a hedged voice-type estimate in the same notation as the vocal range chart above; the [vocal range calculator](/vocal-range-calculator/) answers two notes you already know without singing."
     },
     {
       "id": "faq",
-      "title": "FAQ"
+      "title": "Frequently asked questions"
     },
     {
       "id": "get-started",
-      "title": "Ready to Take a Vocal Range Test?",
+      "title": "Measure yours now",
+      "lead": "Two notes, about two minutes. The microphone test names them for you; the calculator takes them typed.",
       "items": [
         {
-          "title": "The test does the measuring.",
-          "body": "On the home page, the [vocal range test](/) measures your range in about a minute: sing your lowest and highest sustained note into the microphone, or upload a short recording of them — or hand-enter the two notes if you already know them."
+          "title": "Microphone test",
+          "body": "Sing your lowest and highest note on the <a href=\"/\">home page test</a> and get the span and your voice type."
         },
         {
-          "title": "Free, and private.",
-          "body": "It is a free vocal range test: nothing to install, nothing to pay, and your voice never leaves your device, whether you test your vocal range live through the microphone or from a recording."
-        },
-        {
-          "title": "Straight onto the chart.",
-          "body": "It reports both notes in the chart's own notation, then reads off your voice type, the semitone width and the octave span, so you can place yourself on the table above straight away."
+          "title": "Calculator",
+          "body": "Already know the two notes? Enter them in the <a href=\"/vocal-range-calculator/\">vocal range calculator</a>."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "How many octaves is a good vocal range?",
-      "answer": "Most untrained singers span about 1.5 to 2 octaves, roughly 18 to 24 semitones. Trained singers commonly reach 2 to 3 octaves as the extremes strengthen."
+      "question": "How long does it take to find my vocal range?",
+      "answer": "About two minutes: thirty seconds of humming, then a slide down and a slide up to find your two notes, and a minute to check them with the calculator or the microphone test."
     },
     {
-      "question": "Should I count falsetto notes in my range?",
-      "answer": "Count notes you can sustain with connected, full voice. Falsetto is the light, flute-like register above a singer's usual top; most men can produce it several notes higher. List it separately if you list it at all, because falsetto notes are not usable in the same way as full-voice notes when you pick repertoire."
+      "question": "Do I need a microphone?",
+      "answer": "No. A microphone lets the site name the notes for you, but you can also upload a recording, or match the notes against a piano or a tuner and type the two names into the vocal range calculator."
     },
     {
-      "question": "How is my range measured in semitones?",
-      "answer": "A semitone is the smallest step between adjacent notes on a piano. The test converts your lowest and highest note names into a count of semitones between them and divides by 12 for the octave span. Two notes an octave apart, like C4 and C5, are 12 semitones apart."
+      "question": "Should I count notes I can only just reach?",
+      "answer": "No. Count a note only if you can hold it steady for about two seconds at a comfortable volume. The notes you can barely squeak out do not belong in the range you choose songs by."
     },
     {
-      "question": "Can my vocal range change over time?",
-      "answer": "Yes. Training usually extends both ends over months, while fatigue, illness or a cold morning can temporarily shrink it. Retest your vocal range after a warm-up every few weeks — the browser test is free, so running it again costs nothing — and judge progress by the trend across several results rather than one session."
+      "question": "What is a normal vocal range?",
+      "answer": "Most untrained singers span roughly one and a half to two octaves, about 18 to 24 semitones. Trained singers often span more. A two-octave range covers the great majority of pop songs once the key suits you."
     },
     {
-      "question": "Is the vocal range test free?",
-      "answer": "Yes. The test runs in your browser: no sign-up, no download and no payment to get your lowest note, highest note, span and voice-type estimate. Your voice is analyzed on your own device — even a recording you give the voice range test is decoded in the browser and never sent to a server."
+      "question": "Can my vocal range change?",
+      "answer": "Yes. Range changes with age, training, illness and even the time of day. Voices are usually lower in the morning. Measure again every few months, and warm up the same way each time."
+    },
+    {
+      "question": "Is my voice type decided by my range alone?",
+      "answer": "Range is the main factor, but voice type also depends on where your register breaks sit and on timbre. Published ranges overlap, so the calculator names the band your span sits in and shows the overlap rather than forcing one label."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "How to Find Your Vocal Range",
-        "description": "Step-by-step guide to finding your vocal range with a free vocal range test: microphone, recording upload or piano comparison.",
-        "author": {
-          "@type": "Organization",
-          "name": "Vocal Range Test"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Vocal Range Test",
-          "url": "https://vocalrangetest.tools/"
-        },
-        "mainEntityOfPage": "https://vocalrangetest.tools/how-to-find-your-vocal-range/"
-      }
-    ]
-  }
+  ]
 }
