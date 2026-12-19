@@ -111,23 +111,6 @@ function googleReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
-// The store's products that carry this project's tag, keyed by tier id: the
-// id checkout charges with for each plan, as /api/pay/status reports them.
-async function catalogProducts(client, env) {
-  const catalog = await client.graphql.query({
-    query: `query($s:String){ subscriptionProducts(storeId:$s){ id billingPeriod metadata } onetimeProducts(storeId:$s){ id metadata } }`,
-    variables: { s: env.WAFFO_STORE_ID },
-  });
-  const all = [...(catalog.data?.subscriptionProducts ?? []), ...(catalog.data?.onetimeProducts ?? [])];
-  const out = {};
-  for (const p of all) {
-    let meta = p.metadata;
-    if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = {}; } }
-    if (meta?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && TIER_IDS.includes(meta?.shipsite_tier_id) && !out[meta.shipsite_tier_id]) out[meta.shipsite_tier_id] = p.id;
-  }
-  return { products: out, all };
-}
-
 async function tiersFromDb(env) {
   const rows = await env.DB.prepare("SELECT tier, price, practice_plan, retest_tracking, pass_days FROM plans ORDER BY rowid").all();
   const out = {};
@@ -163,17 +146,11 @@ export async function handlePay(request, env, path) {
         recovery = null; // the readiness facts still answer
       }
     }
-    let products = null;
-    if (credsReady(env) && env.WAFFO_STORE_ID) {
-      try {
-        const { WaffoPancake } = await import("@waffo/pancake-ts");
-        const { merchantId, privateKey } = payCreds(env);
-        products = (await catalogProducts(new WaffoPancake({ merchantId, privateKey }), env)).products;
-      } catch {
-        products = null; // the readiness facts still answer
-      }
-    }
-    return json({ keysBound: credsReady(env), mode: credsReady(env) ? (env.PAYMENT_MODE === "live" ? "live" : "test") : "unconnected", project: env.SHIPSITE_PROJECT_ID ?? null, products });
+    // The contract's response_schema keys only (keysBound, mode, project):
+    // an extra key fails the backend response_schema probe. The product ids
+    // checkout charges with are the store's products tagged shipsite_tier_id
+    // per plan (see the checkout handler).
+    return json({ keysBound: credsReady(env), mode: credsReady(env) ? (env.PAYMENT_MODE === "live" ? "live" : "test") : "unconnected", project: env.SHIPSITE_PROJECT_ID ?? null });
   }
 
   if (path === "/api/pay/plan" && request.method === "GET") {
