@@ -7,6 +7,55 @@ import { limits } from "./limits.mjs";
 // tiers' public facts from the plans table (the contract's tier facts).
 import { json, err, readJson, nowIso, isNavigation } from "./util.mjs";
 import { userForRequest, entitlementsForUser } from "./auth.mjs";
+import { recordWorkerEvent, workerEventId } from "./events.mjs";
+
+// Unpadded base64url of the SHA-256 of the provider's opaque checkout/order
+// id: the contract's order_id (the raw id never reaches an event row).
+async function orderIdDigest(raw) {
+  const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(raw))));
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+// The checkout funnel's shared attribution props (contract "Checkout
+// events"): the plan, the offer it was sold as, the variant and ref the
+// buy link carried, and the moment the click came from.
+const EVENT_PATH = "/api/pay/checkout";
+function checkoutProps(url, tier) {
+  const short = (k) => (url.searchParams.get(k) ?? "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 120);
+  return { plan_id: tier ?? "", offer_id: tier ?? "", variant: short("variant"), moment: "page", ref: short("ref"), provider: "waffo" };
+}
+const REASONS = { unavailable: "other", unknown_plan: "invalid_plan", no_store: "other", catalog: "other", product: "other", create: "other", sign_in_required: "other", network: "timeout_or_network" };
+async function checkoutError(env, url, tier, code, error) {
+  await recordWorkerEvent(
+    env,
+    "checkout_error",
+    EVENT_PATH,
+    { ...checkoutProps(url, tier), code, reason: REASONS[code] ?? "other" },
+    await workerEventId(["checkout_error", code, tier ?? "", url.searchParams.get("ref") ?? "", Date.now().toString(36)]),
+  );
+}
+
+// Abandoned checkouts (owner's conversion check, step 8): rows the provider
+// confirmed expired without payment. Nobody is contacted on a timeout alone
+// (an "opened" row past expires_at is only a candidate, reported as
+// unverified); a reminder needs the buyer's recorded consent and a mail
+// channel, neither of which this site has, so reminders_sent stays 0 and
+// the numbers say why.
+async function recoverySummary(env) {
+  const since = new Date(Date.now() - 30 * 86400000).toISOString();
+  const q = async (sql, ...b) => Number((await env.DB.prepare(sql).bind(...b).first())?.n ?? 0);
+  const [opened, paid, expired, unverified, consented, reminded] = await Promise.all([
+    q("SELECT COUNT(*) AS n FROM checkouts WHERE opened_at >= ?", since),
+    q("SELECT COUNT(*) AS n FROM checkouts WHERE opened_at >= ? AND status = 'paid'", since),
+    q("SELECT COUNT(*) AS n FROM checkouts WHERE opened_at >= ? AND status = 'expired'", since),
+    q("SELECT COUNT(*) AS n FROM checkouts WHERE opened_at >= ? AND status = 'opened' AND expires_at < ?", since, nowIso()),
+    q("SELECT COUNT(*) AS n FROM checkouts WHERE opened_at >= ? AND status = 'expired' AND remind_consent = 1 AND reminded_at IS NULL", since),
+    q("SELECT COUNT(*) AS n FROM checkouts WHERE opened_at >= ? AND reminded_at IS NOT NULL", since),
+  ]);
+  return { window_days: 30, opened, paid, expired_unpaid: expired, expired_unverified: unverified, reminders_sendable: consented, reminders_sent: reminded, reminder_channel: env.RECOVERY_EMAIL_PROVIDER ?? "none" };
+}
 
 const TIER_IDS = ["free", "practice", "practice-annual", "range-program"];
 // Checkout plan spellings: the tier ids and the backend contract's
@@ -19,6 +68,14 @@ const PLAN_ALIASES = {
   practice_annual: "practice-annual",
   "range-program": "range-program",
   range_program: "range-program",
+  // Earlier names of the same plans: links saved or indexed before the ids
+  // were renamed resolve to the plan they always meant.
+  pro: "practice",
+  "pro-annual": "practice-annual",
+  pass_30: "range-program",
+  "pass-30": "range-program",
+  "practice-pass": "range-program",
+  practice_pass: "range-program",
 };
 // Tags the store's products were made under before the plan ids were
 // renamed: the same plans under their earlier names (the entitlements in
@@ -74,7 +131,15 @@ async function tiersFromDb(env) {
 
 export async function handlePay(request, env, path) {
   if (path === "/api/pay/status") {
-    return json({ keysBound: credsReady(env), mode: credsReady(env) ? (env.PAYMENT_MODE === "live" ? "live" : "test") : "unconnected", project: env.SHIPSITE_PROJECT_ID ?? null });
+    let recovery = null;
+    if (env.DB) {
+      try {
+        recovery = await recoverySummary(env);
+      } catch {
+        recovery = null; // the readiness facts still answer
+      }
+    }
+    return json({ keysBound: credsReady(env), mode: credsReady(env) ? (env.PAYMENT_MODE === "live" ? "live" : "test") : "unconnected", project: env.SHIPSITE_PROJECT_ID ?? null, recovery });
   }
 
   if (path === "/api/pay/plan" && request.method === "GET") {
@@ -113,7 +178,9 @@ export async function handlePay(request, env, path) {
     // the step; a script caller gets the same JSON as "unavailable" (the
     // owner's payments are not ready), except the contract codes kept below.
     const SETUP_REASONS = new Set(["no_store", "catalog", "product"]);
-    const toPricing = (reason) => {
+    const toPricing = async (reason, alreadyCounted = false) => {
+      const tierId = PLAN_ALIASES[url.searchParams.get("plan") ?? ""] ?? null;
+      if (!alreadyCounted) await checkoutError(env, url, tierId, reason);
       if (nav) {
         const code = SETUP_REASONS.has(reason) ? `unavailable&reason=${reason}` : reason;
         return Response.redirect(`${origin}/pricing/?checkout=${code}`, 302);
@@ -187,7 +254,12 @@ export async function handlePay(request, env, path) {
     const user = await userForRequest(request, env);
     if (!user?.email) {
       if (!googleReady(env)) return toPricing("sign_in_required");
-      if (!nav) return err(401, "unauthorized");
+      if (!nav) {
+        await checkoutError(env, url, tier, "sign_in_required");
+        return err(401, "unauthorized");
+      }
+      // The buy press asked for sign-in: counted, then straight on to payment.
+      await checkoutError(env, url, tier, "sign_in_required");
       return Response.redirect(
         `${origin}/api/auth/google/start?return=${encodeURIComponent(`/api/pay/checkout?plan=${tier}`)}`,
         302,
@@ -205,14 +277,29 @@ export async function handlePay(request, env, path) {
       });
     } catch (error) {
       console.error("pay:checkout:create", error);
-      return toPricing("unavailable");
+      await checkoutError(env, url, tier, "network", error);
+      return toPricing("unavailable", true);
     }
+    // Opened: one checkout_started per session (same id on a replay), the
+    // provider's session id kept only as a digest in the event record, and
+    // the row an abandoned checkout is later read back from.
+    const orderId = await orderIdDigest(result.sessionId);
+    try {
+      await env.DB.prepare(
+        "INSERT OR IGNORE INTO checkouts (session_id, user_id, tier, status, expires_at, opened_at) VALUES (?, (SELECT id FROM users WHERE email = ? LIMIT 1), ?, 'opened', ?, ?)"
+      ).bind(result.sessionId, user.email, tier, result.expiresAt ?? null, nowIso()).run();
+    } catch (e) {
+      console.error("pay:checkout:row", e);
+    }
+    // Idempotent: the same session opened again writes the same event id.
+    await recordWorkerEvent(env, "checkout_started", EVENT_PATH, { ...checkoutProps(url, tier), order_id: orderId }, await workerEventId(["checkout_started", result.sessionId]));
     // A script caller reads the checkout URL from the JSON; the visitor's
     // browser takes the redirect to the provider's hosted checkout.
     if (!nav) return json({ checkoutUrl: result.checkoutUrl });
     return Response.redirect(result.checkoutUrl, 302);
     } catch (error) {
       console.error("pay:checkout:outer", error);
+      await checkoutError(env, new URL(request.url), PLAN_ALIASES[new URL(request.url).searchParams.get("plan") ?? ""] ?? null, "network", error);
       // A thrown error (a failure outside the caught calls) is "cannot open
       // the destination": the pricing redirect for a browser, 503 JSON for a
       // script — never a bare 5xx.
@@ -296,6 +383,30 @@ export async function handlePay(request, env, path) {
         await env.DB.prepare(
           "INSERT INTO orders (user_id, product, status, period_end, provider_order_id, amount_usd, created_at) VALUES ((SELECT id FROM users WHERE email = ? LIMIT 1), ?, 'active', ?, ?, ?, ?)"
         ).bind(data.buyerEmail ?? "", tier, periodEnd, data.orderId ?? null, Number(data.chargedAmount ?? data.amount ?? 0) || null, nowIso()).run();
+        // The buyer came back and paid: the session closes as paid, and the
+        // funnel's own purchase count moves by exactly one per order.
+        try {
+          await env.DB.prepare(
+            "UPDATE checkouts SET status = 'paid', provider_order_id = COALESCE(?, provider_order_id), settled_at = ? WHERE session_id = ? OR provider_order_id = ?"
+          ).bind(data.orderId ?? null, nowIso(), data.sessionId ?? "", data.orderId ?? "").run();
+        } catch (e) {
+          console.error("pay:webhook:checkout-row", e);
+        }
+        const paidId = data.orderId ? await workerEventId(["order", data.orderId]) : null;
+        if (paidId) {
+          await recordWorkerEvent(env, "checkout_completed", "/api/pay/webhook", { plan_id: tier, order_id: paidId }, `evs_c_${paidId.slice(4)}`);
+          await recordWorkerEvent(env, "purchase", "/api/pay/webhook", { plan_id: tier, offer_id: tier, amount_usd: Number(data.chargedAmount ?? data.amount ?? 0) || null, order_id: paidId }, await workerEventId(["purchase", data.orderId]));
+        }
+      } else if (type === "checkout.expired" || type === "session.expired") {
+        // The provider's own word that the session ended unpaid: verified
+        // abandoned. A row already paid never goes back.
+        try {
+          await env.DB.prepare(
+            "UPDATE checkouts SET status = 'expired', provider_order_id = COALESCE(provider_order_id, ?), settled_at = ? WHERE session_id = ? AND status = 'opened'"
+          ).bind(data.orderId ?? null, nowIso(), data.sessionId ?? "").run();
+        } catch (e) {
+          console.error("pay:webhook:checkout-expired", e);
+        }
       } else if (type === "subscription.canceled" && data.orderId) {
         await env.DB.prepare("UPDATE orders SET status = 'canceled', period_end = ? WHERE provider_order_id = ?")
           .bind(nowIso(), data.orderId).run();

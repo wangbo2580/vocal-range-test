@@ -10,7 +10,7 @@ const NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 // the browser route refuses them, so a page can never fake a payment.
 // trial_task is written only by the Worker's own job settlement
 // (backend/trial-task.mjs): a browser's POST with the name is refused.
-const RESERVED = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "trial_task"]);
+const RESERVED = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "checkout_error", "trial_task"]);
 
 const HEX = "0123456789abcdef";
 
@@ -37,6 +37,32 @@ function cleanProps(raw) {
     count += 1;
   }
   return out;
+}
+
+// Worker-only event id: evs_ + the first 16 hex characters of the SHA-256 of
+// a JSON array naming the event and what makes it one happening (a checkout
+// session, a provider order). The same happening written twice gets the same
+// id, so a duplicate webhook delivery inserts nothing (INSERT OR IGNORE).
+export async function workerEventId(parts) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(parts)));
+  return "evs_" + [...new Uint8Array(digest)].map((b) => HEX[b >> 4] + HEX[b & 15]).join("").slice(0, 16);
+}
+
+// One commerce event row (checkout_started, checkout_error,
+// checkout_completed, purchase). Never allowed to break the payment it
+// measures: a failed write is logged and forgotten. Props are the contract's
+// short codes only — never a key, an email or a raw provider id.
+export async function recordWorkerEvent(env, name, path, props, id) {
+  if (!env.DB) return;
+  try {
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+    )
+      .bind(id, name, path, JSON.stringify(cleanProps(props)), nowIso(), null)
+      .run();
+  } catch (error) {
+    console.error(`events:${name}`, error?.message ?? error);
+  }
 }
 
 export async function handleEvents(request, env) {

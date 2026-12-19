@@ -18,7 +18,12 @@
     {
       "id": "billing",
       "title": "Billing, cancellation and refunds",
-      "body": "Paid plans renew per their billing period until cancelled, and cancelling stops the next charge. Refunds follow the refund policy, and a refund can be requested through the refund request page. Charges are processed by Stripe."
+      "body": "Paid plans renew per their billing period until cancelled, and cancelling stops the next charge. Refunds follow the refund policy, and a refund can be requested through the refund request page. Charges are processed by Waffo."
+    },
+    {
+      "id": "breach",
+      "title": "Breach and termination",
+      "body": "If you break the rules in the section above (for example by deliberately disrupting the service, scraping its content at scale, or reselling or passing on a paid plan to someone else), the owner may first send a warning asking you to stop. If the behaviour continues, or if it is serious, the owner may suspend or terminate your account and stop providing the service. Fees already paid for the period before suspension or termination are not refunded; if a plan is terminated by the owner without a breach on your side, the unused part of the current period is refunded."
     },
     {
       "id": "liability",
