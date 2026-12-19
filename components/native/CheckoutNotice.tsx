@@ -21,12 +21,18 @@ export function CheckoutNotice({ t }: { t: UiStrings }) {
         : value === "unavailable" && (detail === "no_store" || detail === "catalog" || detail === "product")
           ? "unavailable:setup"
           : value;
-    if (key === "unavailable" || key === "unavailable:network" || key === "unavailable:setup" || key === "sign_in_required" || key === "unknown_plan")
+    // "create" is the Worker's code for a checkout the provider refused to
+    // create: the store is not approved for live payments yet.
+    const refused =
+      value === "store_not_approved" || value === "create" || (value === "unavailable" && detail === "create");
+    if (refused || key === "unavailable" || key === "unavailable:network" || key === "unavailable:setup" || key === "sign_in_required" || key === "unknown_plan")
       setReason(key);
   }, []);
   if (!reason) return null;
   const text =
-    reason === "unavailable"
+    reason === "store_not_approved" || reason === "create"
+      ? t.checkoutStoreNotApproved
+      : reason === "unavailable"
       ? t.checkoutUnavailable
       : reason === "unavailable:setup"
         ? t.checkoutNotSetUp

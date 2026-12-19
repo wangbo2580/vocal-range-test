@@ -129,6 +129,47 @@ async function tiersFromDb(env) {
   return out;
 }
 
+// The store's products, with their metadata parsed, resolved by the catalog
+// lookup checkout uses (shared with the webhook so a tier can be recovered
+// from a product id when an event carries no order/product metadata).
+async function catalogProducts(env, client) {
+  const catalog = await client.graphql.query({
+    query: `query($s:String){ subscriptionProducts(storeId:$s){ id billingPeriod metadata } onetimeProducts(storeId:$s){ id metadata } }`,
+    variables: { s: env.WAFFO_STORE_ID },
+  });
+  return [...(catalog.data?.subscriptionProducts ?? []), ...(catalog.data?.onetimeProducts ?? [])].map((p) => {
+    let meta = p.metadata;
+    if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = {}; } }
+    return { p, meta };
+  });
+}
+function parseMeta(raw) {
+  let meta = raw;
+  if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = {}; } }
+  return meta ?? {};
+}
+// The current plan id for a metadata tag, including the earlier names the
+// store's products were made under (auth.mjs reads both as the same plans).
+function tierForTag(tag) {
+  for (const [tier, legacy] of Object.entries(LEGACY_PRODUCT_TAGS)) if (legacy.includes(tag)) return tier;
+  return TIER_IDS.includes(tag) ? tag : null;
+}
+// A webhook event without order/product metadata names the product only by
+// its id: the catalog's metadata tags say which plan that is.
+async function tierForProduct(env, productId) {
+  const { WaffoPancake } = await import("@waffo/pancake-ts");
+  const { merchantId, privateKey } = payCreds(env);
+  const hit = (await catalogProducts(env, new WaffoPancake({ merchantId, privateKey }))).find(
+    ({ p, meta }) => String(p.id) === String(productId) && meta?.shipsite_project_id === env.SHIPSITE_PROJECT_ID,
+  );
+  return hit ? tierForTag(hit.meta.shipsite_tier_id) : null;
+}
+
+// Which order row an event is about: the provider's order id or its
+// subscription id, either column (renewals and cancellations of a
+// subscription may carry only one of them).
+const ORDER_MATCH = "(provider_order_id = ? OR provider_order_id = ? OR provider_subscription_id = ? OR provider_subscription_id = ?)";
+
 export async function handlePay(request, env, path) {
   // Abandoned-checkout counts live on their own route; /api/pay/status keeps
   // its contract shape (keysBound, mode, project).
@@ -288,6 +329,14 @@ export async function handlePay(request, env, path) {
       });
     } catch (error) {
       console.error("pay:checkout:create", error);
+      // A store the provider has not approved for live payments is refused
+      // every time until the approval arrives: say so plainly (reason
+      // store_not_approved), never a "try again later".
+      const message = String(error?.message ?? error?.error?.message ?? error ?? "");
+      if (/not approved for production/i.test(message) || error?.code === "store_not_approved") {
+        await checkoutError(env, url, tier, "create", error);
+        return toPricing("store_not_approved", true);
+      }
       await checkoutError(env, url, tier, "network", error);
       return toPricing("unavailable", true);
     }
@@ -378,22 +427,62 @@ export async function handlePay(request, env, path) {
     if (!event) return err(400, "invalid_signature");
     const type = event.eventType ?? event.type;
     const data = event.data ?? {};
-    const tier = data.orderMetadata?.shipsite_tier_id ?? data.productMetadata?.shipsite_tier_id ?? null;
+    // A paid order (first payment or a renewal) grants or extends; the
+    // subscription's end and cancellation close it; a refund closes it too.
+    const PAID = new Set(["order.completed", "order.paid", "checkout.completed", "subscription.active", "subscription.renewed"]);
+    const ENDED = new Set(["subscription.canceled", "subscription.expired", "subscription.canceling"]);
+    const paidStatus = data.status == null || ["completed", "active", "paid", "succeeded"].includes(String(data.status).toLowerCase());
     try {
-      if ((type === "order.completed" || type === "checkout.completed") && tier && TIER_IDS.includes(tier)) {
-        // The 30-day pass is a one-time purchase with fixed access; the
-        // subscriptions are active until the platform says otherwise.
-        let periodEnd = null;
+      // The plan: from the event's metadata when it carries one, else from
+      // the product the event names, via the store's catalog tags.
+      const rawTier = parseMeta(data.orderMetadata).shipsite_tier_id ?? parseMeta(data.productMetadata).shipsite_tier_id ?? null;
+      const productId = data.productId ?? data.product?.id ?? data.subscription?.productId ?? null;
+      const orderId = data.orderId ?? data.order?.id ?? null;
+      const subscriptionId = data.subscriptionId ?? data.subscription?.id ?? null;
+      let tier = tierForTag(rawTier ?? "");
+      if (!tier && productId) tier = await tierForProduct(env, productId);
+      const orderMatch = [orderId, subscriptionId, orderId, subscriptionId];
+      if (PAID.has(type) && paidStatus) {
+        if (!orderId || !tier) {
+          // Unverifiable: nothing is granted on an event that names neither
+          // an order nor a plan this site sells (a retry would not change it).
+          console.error("pay:webhook:unverifiable", new Error(`type=${type} order=${orderId ? "yes" : "no"} tier=${tier ?? "-"}`));
+          return json({ received: true, granted: false });
+        }
+        let periodEnd = data.currentPeriodEnd ?? data.currentPeriodEndAt ?? data.periodEnd ?? null;
         // The Range Program is a one-time purchase with fixed 30-day access;
-        // the subscriptions are active until the platform says otherwise.
-        if (tier === "range-program") {
+        // a subscription without a stated end stays active until the
+        // platform says otherwise.
+        if (!periodEnd && tier === "range-program") {
           const row = await env.DB.prepare("SELECT pass_days FROM plans WHERE tier = ?").bind(tier).first();
           const days = Number(row?.pass_days ?? 30) || 30;
           periodEnd = new Date(Date.now() + days * 86400000).toISOString();
         }
+        const amount = Number(data.chargedAmount ?? data.amount ?? 0) || null;
+        const buyer = await env.DB.prepare("SELECT id FROM users WHERE email = ? LIMIT 1").bind(data.buyerEmail ?? "").first();
+        if (!buyer?.id) {
+          // No account to grant to: the order cannot be bound to a buyer.
+          console.error("pay:webhook:no-buyer", new Error(`order=${orderId ? "yes" : "no"}`));
+          return json({ received: true, granted: false });
+        }
+        // Idempotent: a replay (or a renewal) of a known order updates its
+        // one row and extends the period; only a new order inserts, so the
+        // purchase count moves by exactly one per order.
+        const existing = await env.DB.prepare(`SELECT id FROM orders WHERE ${ORDER_MATCH}`).bind(...orderMatch).first();
+        if (existing?.id) {
+          await env.DB.prepare("UPDATE orders SET status = 'active', period_end = COALESCE(?, period_end), product_id = COALESCE(?, product_id), provider_order_id = COALESCE(?, provider_order_id), provider_subscription_id = COALESCE(?, provider_subscription_id) WHERE id = ?")
+            .bind(periodEnd, productId, orderId, subscriptionId, existing.id).run();
+          try {
+            await env.DB.prepare("UPDATE checkouts SET status = 'paid', provider_order_id = COALESCE(?, provider_order_id), settled_at = COALESCE(settled_at, ?) WHERE session_id = ? OR provider_order_id = ?")
+              .bind(orderId, nowIso(), data.sessionId ?? "", orderId).run();
+          } catch (e) {
+            console.error("pay:webhook:checkout-row", e);
+          }
+          return json({ received: true, renewed: true });
+        }
         await env.DB.prepare(
-          "INSERT INTO orders (user_id, product, status, period_end, provider_order_id, amount_usd, created_at) VALUES ((SELECT id FROM users WHERE email = ? LIMIT 1), ?, 'active', ?, ?, ?, ?)"
-        ).bind(data.buyerEmail ?? "", tier, periodEnd, data.orderId ?? null, Number(data.chargedAmount ?? data.amount ?? 0) || null, nowIso()).run();
+          "INSERT INTO orders (user_id, product, product_id, status, period_end, provider_order_id, provider_subscription_id, amount_usd, created_at) VALUES (?, ?, ?, 'active', ?, ?, ?, ?, ?)"
+        ).bind(buyer.id, tier, productId, periodEnd, orderId, subscriptionId, amount, nowIso()).run();
         // The buyer came back and paid: the session closes as paid, and the
         // funnel's own purchase count moves by exactly one per order.
         try {
@@ -418,12 +507,16 @@ export async function handlePay(request, env, path) {
         } catch (e) {
           console.error("pay:webhook:checkout-expired", e);
         }
-      } else if (type === "subscription.canceled" && data.orderId) {
-        await env.DB.prepare("UPDATE orders SET status = 'canceled', period_end = ? WHERE provider_order_id = ?")
-          .bind(nowIso(), data.orderId).run();
-      } else if (type === "refund.succeeded" && data.orderId) {
-        await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE provider_order_id = ?")
-          .bind(data.orderId).run();
+      } else if (ENDED.has(type) && (orderId || subscriptionId)) {
+        // Canceled and expired subscriptions keep the access already paid
+        // for until the period the provider states ends, then close.
+        const status = type === "subscription.canceled" ? "canceled" : "expired";
+        const until = data.currentPeriodEnd ?? data.periodEnd ?? null;
+        await env.DB.prepare(`UPDATE orders SET status = ?, period_end = COALESCE(?, period_end) WHERE ${ORDER_MATCH}`)
+          .bind(status, until, ...orderMatch).run();
+      } else if (type === "refund.succeeded" && (orderId || subscriptionId)) {
+        await env.DB.prepare(`UPDATE orders SET status = 'refunded' WHERE ${ORDER_MATCH}`)
+          .bind(...orderMatch).run();
       }
     } catch {
       // Real processing failure: answer 500 JSON so the provider retries,

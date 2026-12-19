@@ -115,6 +115,8 @@ const primary = {
     "Payments aren’t available right now. Nothing was charged.",
   checkoutNotSetUp:
     "Payments aren’t fully set up on our side yet. Nothing was charged. Please try again later.",
+  checkoutStoreNotApproved:
+    "Online payment isn’t switched on for this site yet: our payment provider is still approving our store. Nothing was charged. You can contact us to arrange payment another way.",
   checkoutNetwork:
     "The payment provider didn’t answer just now. Nothing was charged. Please try again in a moment.",
   checkoutSignIn:
