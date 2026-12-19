@@ -1,0 +1,101 @@
+{
+  "title": "Baritone Vocal Range: Notes, Chart & Check Your Own | Vocal Range Test",
+  "description": "See the baritone vocal range in scientific pitch notation, where it sits beside tenor and bass, and check your own lowest and highest note today.",
+  "h1": "What Is the Baritone Vocal Range?",
+  "heroText": "The baritone vocal range typically runs from A2 — the A two octaves below middle C — up to A4, the A above it. Enter your own lowest and highest note in the checker below to see your span in semitones and whether it lands in the baritone zone.",
+  "ctas": [
+    {
+      "label": "Test your range with the microphone",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "baritone-range-notes",
+      "title": "The baritone's notes",
+      "body": "In scientific pitch notation, the baritone voice sits from A2 to A4 — roughly two octaves. That span covers the low A two octaves below middle C, climbs through the whole of the third octave, and tops out at the A above middle C. Individual baritones overshoot both ends, but A2 to A4 is the band the voice type is named by.",
+      "items": [
+        {
+          "title": "The bottom: A2",
+          "body": "A2 is the A two octaves below middle C. A baritone reaches it with body in the tone rather than a fade into vocal fry, and most baritones can groan a little lower without that lower note counting as singable."
+        },
+        {
+          "title": "The top: A4",
+          "body": "A4 is the A directly above middle C. It is roughly where a baritone's comfortable full-voice top sits; notes above it usually need mixed coordination or a pushed effort that a tenor would not feel."
+        }
+      ]
+    },
+    {
+      "id": "baritone-chart",
+      "title": "Baritone on the vocal range chart",
+      "body": "The baritone is the middle male voice type: above the bass, below the tenor. The chart shows how the three written ranges sit against each other — note that the neighbours overlap at both ends, which is why the labels are not decided by the extremes alone."
+    },
+    {
+      "id": "baritone-vs-tenor-bass",
+      "title": "Baritone vs tenor and bass: tessitura and the passaggio",
+      "body": "Range alone does not separate these three. A baritone and a tenor can both measure A2 to A4 on a good day, and a bass-baritone can cover the whole baritone strip. What separates them is where each voice is at home — the tessitura — and where the voice shifts gears — the passaggio.",
+      "items": [
+        {
+          "title": "Tessitura decides it",
+          "body": "Tessitura is the band a voice stays in without pushing from the first bar to the last. A baritone lives roughly from the second octave's top half up to G4; a tenor's comfortable band sits a third or more higher; a bass is at home lower still. Two singers with identical measured extremes will still sing different voice parts because their comfort zones differ."
+        },
+        {
+          "title": "The passaggio marks the boundary",
+          "body": "The passaggio is the zone where the voice shifts from chest-dominant to head-dominant production. A baritone's first passaggio sits around B3 to C4 and the second around E4; a tenor's sits noticeably higher. Where your voice naturally breaks is a more reliable label than any note you have hit once."
+        },
+        {
+          "title": "Comfortable range beats extremes",
+          "body": "The one-off low growl and the squeezed peak note are party tricks; the note names that matter are the lowest and highest you can sustain with an even tone. Judge your voice by that band — for a full breakdown of the neighbouring female range, see the alto vocal range page."
+        }
+      ]
+    },
+    {
+      "id": "check-your-range",
+      "title": "Check your own range against the baritone zone",
+      "body": "Enter the lowest and highest note you can sing comfortably, exactly as in the vocal range calculator. The checker counts the semitones between them and tells you whether the span lands in the baritone zone — free, in your browser, no sign-up. It works on a small phone screen as well as desktop.",
+      "items": [
+        {
+          "title": "Lowest note",
+          "body": "Pick the lowest note you can hold with a steady tone — not a fry growl."
+        },
+        {
+          "title": "Highest note",
+          "body": "Pick the highest note you can sustain without forcing."
+        },
+        {
+          "title": "Your result",
+          "body": "The checker returns your span in semitones and whether your lowest and highest note fall inside the baritone's A2 to A4 zone."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: G2 to G4",
+      "body": "Say you measure G2 at the bottom and G4 at the top. Count the semitones: one octave is 12 semitones, G2 to G3 is one octave and G3 to G4 is another, so the span is 12 + 12 = 24 semitones. That span sits inside the baritone range — G2 is a step below the baritone's written floor and G4 a step below its ceiling — so the arithmetic supports the baritone label."
+    },
+    {
+      "id": "evidence-not-verdict",
+      "title": "A matching span is evidence, not a verdict",
+      "body": "Falling inside the baritone zone on the checker does not make you a baritone on its own. The span is one clue among three: tessitura (where the voice is at ease), timbre (the weight and colour of the tone) and where the voice breaks at the passaggio decide the voice type together. A tenor covering the same notes with a lighter bottom and a higher passaggio is still a tenor."
+    },
+    {
+      "id": "next-step",
+      "title": "Measure it properly",
+      "body": "The [vocal range calculator](/vocal-range-calculator/) above takes the notes you already know; the microphone test on the home page finds them for you, measuring your lowest and highest sustained note in the browser and comparing your result with sourced singer ranges. For a fuller classification across tessitura and passaggio, take the [vocal type test](/vocal-type-test/). Neither this page nor the test is a professional or medical assessment of your voice."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is G2 low enough to be a baritone?",
+      "answer": "Yes. G2 sits a whole step below the baritone's typical floor of A2, so a singerable G2 is more than low enough. What matters is whether the notes above it feel at home too — a low G2 with a tessitura centered in the baritone band is solid baritone evidence."
+    },
+    {
+      "question": "Can a baritone hit C5?",
+      "answer": "Some can reach C5 in falsetto or with a pushed mixed coordination, but C5 sits above the baritone's comfortable zone and is not a note a baritone is asked for repeatedly. A singer whose full, sustainable top is around C5 with ease is more likely a tenor."
+    },
+    {
+      "question": "Is baritone the most common male voice type?",
+      "answer": "Yes. The baritone is generally the most common of the male voice classifications, and most untrained male voices fall somewhere in or near its range — which is one more reason a matching span alone doesn't settle the label."
+    }
+  ]
+}

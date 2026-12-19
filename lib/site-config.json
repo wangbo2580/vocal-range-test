@@ -405,6 +405,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/baritone-vocal-range/",
+      "contentKey": "baritone-vocal-range",
+      "role": "landing_variant",
+      "title": "Baritone Vocal Range: Notes, Chart & Check Your Own",
+      "description": "See the baritone vocal range in scientific pitch notation, where it sits beside tenor and bass, and check your own lowest and highest note today.",
+      "index": true,
+      "navLabel": "Baritone range",
+      "lastModified": "2026-12-19",
+      "canonical": "/baritone-vocal-range/"
     }
   ],
   "nav": [
@@ -2021,6 +2032,10 @@
         {
           "label": "Alto Vocal Range",
           "href": "/alto-vocal-range/"
+        },
+        {
+          "label": "Baritone range",
+          "href": "/baritone-vocal-range/"
         },
         {
           "label": "Methodology",
