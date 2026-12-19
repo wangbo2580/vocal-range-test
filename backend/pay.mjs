@@ -20,6 +20,14 @@ const PLAN_ALIASES = {
   "range-program": "range-program",
   range_program: "range-program",
 };
+// Tags the store's products were made under before the plan ids were
+// renamed: the same plans under their earlier names (the entitlements in
+// auth.mjs read these ids as these plans too).
+const LEGACY_PRODUCT_TAGS = {
+  practice: ["pro"],
+  "practice-annual": ["pro-annual"],
+  "range-program": ["pass-30", "practice-pass"],
+};
 
 // Waffo: one MERCHANT_ID for both modes, one PRIVATE_KEY per mode. The
 // environment decides which set the Worker charges with, never the keys it
@@ -141,11 +149,18 @@ export async function handlePay(request, env, path) {
         variables: { s: env.WAFFO_STORE_ID },
       });
       all = [...(catalog.data?.subscriptionProducts ?? []), ...(catalog.data?.onetimeProducts ?? [])];
-      product = all.find((p) => {
+      // The plan's own tag first; else an earlier name the store's product
+      // still carries for the same plan (the plan ids were renamed after the
+      // products were made), so buy reaches sign-in and the checkout instead
+      // of a "product" notice on the pricing page.
+      const tagsFor = [tier, ...(LEGACY_PRODUCT_TAGS[tier] ?? [])];
+      const tagged = all.map((p) => {
         let meta = p.metadata;
         if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = {}; } }
-        return meta?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && meta?.shipsite_tier_id === tier;
-      });
+        return { p, meta };
+      }).filter(({ meta }) => meta?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && tagsFor.includes(meta?.shipsite_tier_id));
+      tagged.sort((a, b) => tagsFor.indexOf(a.meta.shipsite_tier_id) - tagsFor.indexOf(b.meta.shipsite_tier_id) || String(a.p.id).localeCompare(String(b.p.id)));
+      product = tagged[0]?.p;
     } catch (error) {
       console.error("pay:checkout:catalog", error);
       return toPricing("catalog");
