@@ -130,6 +130,13 @@ async function tiersFromDb(env) {
 }
 
 export async function handlePay(request, env, path) {
+  // Abandoned-checkout counts live on their own route; /api/pay/status keeps
+  // its contract shape (keysBound, mode, project).
+  if (path === "/api/pay/recovery") {
+    if (!env.DB) return err(503, "no_database");
+    return json(await recoverySummary(env));
+  }
+
   if (path === "/api/pay/status") {
     let recovery = null;
     if (env.DB) {
@@ -139,7 +146,7 @@ export async function handlePay(request, env, path) {
         recovery = null; // the readiness facts still answer
       }
     }
-    return json({ keysBound: credsReady(env), mode: credsReady(env) ? (env.PAYMENT_MODE === "live" ? "live" : "test") : "unconnected", project: env.SHIPSITE_PROJECT_ID ?? null, recovery });
+    return json({ keysBound: credsReady(env), mode: credsReady(env) ? (env.PAYMENT_MODE === "live" ? "live" : "test") : "unconnected", project: env.SHIPSITE_PROJECT_ID ?? null });
   }
 
   if (path === "/api/pay/plan" && request.method === "GET") {
