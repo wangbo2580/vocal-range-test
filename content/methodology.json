@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "What it reads",
-          "body": "The test samples your microphone audio continuously and estimates the pitch of the strongest periodic signal, which is normally your voice. It tracks that pitch in real time while you sing from your lowest note to your highest."
+          "body": "The test samples your microphone audio continuously and estimates the pitch of the strongest periodic signal, which is normally your voice. It tracks that pitch in real time while you sing from your lowest note to your highest. If you already know both note names, the [vocal range calculator](/vocal-range-calculator/) gives the same span, comfortable range and estimate without a microphone."
         },
         {
           "title": "What counts as a note",
@@ -95,13 +95,47 @@
       "body": "The detector is as accurate as the input you give it. These limits follow from the method, not from a design choice, and each one changes what the number on your result card means.",
       "table": {
         "caption": "What pulls a reading off, and what to do about it",
-        "columns": ["Condition", "What it does to the reading", "What to do"],
+        "columns": [
+          "Condition",
+          "What it does to the reading",
+          "What to do"
+        ],
         "rows": [
-          { "cells": ["Background music or another voice", "Pitch detection locks onto the strongest periodic sound, so the reading can be pulled away from your voice", "Sing in a quiet room with nothing playing"] },
-          { "cells": ["An edge note you stab at or slide through", "It may not register, so the result reads a narrower range than you sang", "Hold each edge note steadily for about a second"] },
-          { "cells": ["A very cheap laptop microphone", "It rolls off low frequencies, so a deep low note can read a semitone or two off", "Use a headset or the phone's built-in mic"] },
-          { "cells": ["Top notes sung in falsetto", "They count as sung pitches, but the test cannot tell you which mechanism produced them", "Say so when you quote the result"] },
-          { "cells": ["A range quoted alone", "Tessitura, not range alone, settles which type feels easiest", "Treat the estimate as a range of likely types"] }
+          {
+            "cells": [
+              "Background music or another voice",
+              "Pitch detection locks onto the strongest periodic sound, so the reading can be pulled away from your voice",
+              "Sing in a quiet room with nothing playing"
+            ]
+          },
+          {
+            "cells": [
+              "An edge note you stab at or slide through",
+              "It may not register, so the result reads a narrower range than you sang",
+              "Hold each edge note steadily for about a second"
+            ]
+          },
+          {
+            "cells": [
+              "A very cheap laptop microphone",
+              "It rolls off low frequencies, so a deep low note can read a semitone or two off",
+              "Use a headset or the phone's built-in mic"
+            ]
+          },
+          {
+            "cells": [
+              "Top notes sung in falsetto",
+              "They count as sung pitches, but the test cannot tell you which mechanism produced them",
+              "Say so when you quote the result"
+            ]
+          },
+          {
+            "cells": [
+              "A range quoted alone",
+              "Tessitura, not range alone, settles which type feels easiest",
+              "Treat the estimate as a range of likely types"
+            ]
+          }
         ]
       },
       "items": [

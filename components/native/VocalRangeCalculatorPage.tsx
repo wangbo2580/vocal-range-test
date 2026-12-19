@@ -14,6 +14,9 @@ export function VocalRangeCalculatorPage({ content, config }: NativeRouteProps) 
   const t = uiStringsFor(config.language);
   const { closing, body } = takeClosing(content.sections);
   const { faqSection, faq, body: bodyNoFaq } = takeFaq(body, content.faq);
+  // A second Q&A block on the page (its id starts with "faq-"): its items are questions and answers.
+  const moreFaq = bodyNoFaq.filter((s) => (s.items ?? []).length > 0 && s.id.startsWith("faq-"));
+  const bodyMain = bodyNoFaq.filter((s) => !moreFaq.includes(s));
 
   return (
     <>
@@ -24,7 +27,12 @@ export function VocalRangeCalculatorPage({ content, config }: NativeRouteProps) 
         </HeroTool>
         <article>
         <div className="ss-container"><p className="pg-updated">Last updated <time dateTime="2026-12-12">12 December 2026</time></p></div>
-        <SectionList sections={bodyNoFaq} />
+        <SectionList sections={bodyMain} />
+        {moreFaq.map((s) => (
+          <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <Rich inline text={s.body} /> : undefined}>
+            <Faq faq={(s.items ?? []).map((q) => ({ question: q.title, answer: q.body }))} />
+          </Section>
+        ))}
         {faq.length || faqSection ? (
           <Section id="faq" title={faqSection?.title ?? t.faqTitle} lead={faqSection?.body ? <Rich inline text={faqSection.body} /> : undefined}>
             <Faq faq={faq} />

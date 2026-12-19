@@ -76,13 +76,252 @@
           "What it means"
         ],
         "rows": [
-          { "cells": ["A3", "The A just below middle C — still octave 3"] },
-          { "cells": ["B3", "The last note of octave 3"] },
-          { "cells": ["C4", "Middle C — the octave number rises here"] },
-          { "cells": ["B4", "The last note of octave 4"] },
-          { "cells": ["C5", "One octave above middle C"] }
+          {
+            "cells": [
+              "A3",
+              "The A just below middle C — still octave 3"
+            ]
+          },
+          {
+            "cells": [
+              "B3",
+              "The last note of octave 3"
+            ]
+          },
+          {
+            "cells": [
+              "C4",
+              "Middle C — the octave number rises here"
+            ]
+          },
+          {
+            "cells": [
+              "B4",
+              "The last note of octave 4"
+            ]
+          },
+          {
+            "cells": [
+              "C5",
+              "One octave above middle C"
+            ]
+          }
         ]
       }
+    },
+    {
+      "id": "worked-examples",
+      "title": "Worked example: A3 to E5 is 19 semitones, step by step",
+      "body": "The vocal range calculator (many visitors type voice range calculator, which is the same thing) counts in semitones: every half step on a piano is one semitone, and 12 semitones make one octave. Here is the A3 to E5 example from the top of the page, written out the way the tool computes it.",
+      "steps": [
+        {
+          "title": "Step 1: A3 to A4 is 12 semitones",
+          "body": "A3 is the A just below middle C. Climbing from A3 to the next A up, A4, passes 12 half steps (A#3, B3, C4, C#4 and so on), so that leg is exactly 1 octave.",
+          "points": [
+            "12 semitones so far"
+          ]
+        },
+        {
+          "title": "Step 2: A4 to E5 is 7 semitones",
+          "body": "From A4 the next notes are A#4, B4, C5, C#5, D5, D#5, E5: 7 half steps.",
+          "points": [
+            "12 + 7 = 19 semitones in total"
+          ]
+        },
+        {
+          "title": "Step 3: turn 19 semitones into octaves",
+          "body": "19 is 1 octave and 7 semitones over, so the panel reads 19 semitones, about 1.6 octaves (19 ÷ 12 = 1.58). A 19-semitone span is a normal, healthy span for an untrained adult voice."
+        }
+      ],
+      "items": [
+        {
+          "title": "One more: G3 to C5 is 17 semitones",
+          "body": "G3 to G4 is 12, then G4, G#4, A4, A#4, B4, C5 adds 5: 12 + 5 = 17 semitones, about 1.4 octaves. The panel's comfortable range for it comes out A3 to A#4 (Bb4)."
+        },
+        {
+          "title": "Counting from the keyboard",
+          "body": "Count the keys you skip, not the note names: from any note to the note of the same letter one line or space higher is always 12, and the leftover half steps are what the tool adds on top."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-panel",
+      "title": "How to read the result panel: where the span, the comfortable range and the voice-type estimate come from",
+      "body": "Everything in the panel is worked out from the two notes you typed, by the same code the microphone test uses on the notes it hears. Here is exactly what it does, so you know which figure is arithmetic and which is a rule of thumb.",
+      "table": {
+        "caption": "What each line of the panel is built from",
+        "columns": [
+          "Panel line",
+          "How the calculator gets it",
+          "How much to trust it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Span in semitones",
+              "The two note names become numbers (C4 = 60), and the span is the high one minus the low one. A3 = 57, E5 = 76, 76 − 57 = 19.",
+              "Exact arithmetic, as reliable as the notes you typed."
+            ]
+          },
+          {
+            "cells": [
+              "Octaves",
+              "The span divided by 12: 19 ÷ 12 = 1.58, shown as about 1.6 octaves.",
+              "Exact arithmetic."
+            ]
+          },
+          {
+            "cells": [
+              "Comfortable range",
+              "The middle 80% of your span: 40% of the span either side of its centre, rounded to the nearest notes. For A3 to E5 that is B3 to D5.",
+              "A rule of thumb, not a measurement. It says where a span of that size usually sits comfortably, not where yours does."
+            ]
+          },
+          {
+            "cells": [
+              "Voice-type estimate",
+              "Both notes are compared with the typical windows for six classical voice types (soprano C4 to C6, mezzo-soprano A3 to A5, contralto F3 to F5, tenor C3 to A4, baritone G2 to G4, bass E2 to E4). The types whose window holds both notes are the candidates; when several fit, the one your range sits on the edge of or most centrally in wins; when none holds both, the window that shares most of your span wins. A3 to E5 fits inside mezzo-soprano and contralto and starts on the mezzo-soprano floor, so it reads Mezzo-soprano.",
+              "An estimate from two numbers. It has not heard your tone, so treat it as a starting point."
+            ]
+          },
+          {
+            "cells": [
+              "Passaggio hint",
+              "A published landmark for that voice type (for a mezzo-soprano, E4 and E5), placed beside your notes on the keyboard strip.",
+              "A landmark for the type, not a measurement of your voice."
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Why the estimate is hedged",
+          "body": "Voice type is not a range: two singers with the same A3 to E5 can be a lyric soprano and a mezzo, and the microphone test cannot tell them apart either. That is why the panel says estimate. If you want a firmer reading, warm up, test with the microphone and compare several mornings."
+        }
+      ]
+    },
+    {
+      "id": "span-comparison",
+      "title": "Where your span sits: 17, 19 and 24 semitones compared",
+      "body": "Three example ranges typed into the vocal range calculator, with the panel each one produces. Use the row closest to yours to see what your own numbers mean.",
+      "table": {
+        "caption": "Three example spans and what the panel shows for each",
+        "columns": [
+          "Notes",
+          "Semitones",
+          "Octaves",
+          "Comfortable range",
+          "Estimate"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "G3 to C5",
+              "17 (12 + 5)",
+              "about 1.4",
+              "A3 to A#4",
+              "Contralto"
+            ]
+          },
+          {
+            "cells": [
+              "A3 to E5",
+              "19 (12 + 7)",
+              "about 1.6",
+              "B3 to D5",
+              "Mezzo-soprano"
+            ]
+          },
+          {
+            "cells": [
+              "C3 to C5",
+              "24 (12 + 12)",
+              "exactly 2",
+              "D3 to A4",
+              "Tenor"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Same span, different voice",
+          "body": "17 and 19 semitones are both ordinary spans; what separates the rows is where the notes sit, low (C3) or higher (A3). A wide span does not mean a better voice, and a 24-semitone C3 to C5 belongs to a tenor while a 24-semitone C4 to C6 belongs to a soprano."
+        },
+        {
+          "title": "How most voices compare",
+          "body": "Most untrained adult voices fall between about 17 and 24 semitones of usable notes. Well below that, retest with a warm-up first; well above it, check that both notes were truly held and in tune, not a squeak or a whisper."
+        }
+      ]
+    },
+    {
+      "id": "unusual-results",
+      "title": "Results that are hard to read: under an octave, over two and a half octaves, notes the wrong way round",
+      "body": "Three results confuse people. None of them is a fault in the calculator, and each has a plain fix.",
+      "items": [
+        {
+          "title": "Under 12 semitones (less than an octave)",
+          "body": "A3 to G4 is 10 semitones, and the panel will show it. So few notes usually means one of three things: you typed a note you can only reach by squeaking or growling, you sang cold, or you mistyped an octave number (E5 instead of E4 turns 24 semitones into 12). Warm up with the [vocal warm-ups](/vocal-warm-ups/), retest, and check the octave digit before you trust a span under an octave."
+        },
+        {
+          "title": "Over 30 semitones (two and a half octaves)",
+          "body": "A span wider than C3 to F6 is rare for an untrained voice. The calculator still computes it: the voice-type line falls back to the window sharing most of your span, because no single window holds it. Check that both notes were sustained, in tune and at a volume you could use in a song; whistle register and vocal fry notes usually should not be counted."
+        },
+        {
+          "title": "The highest note is below the lowest",
+          "body": "If you type E5 in the low field and A3 in the high field, the tool stops with The highest note must be above the lowest note, and computes nothing. Swap the two notes and press Work out my range again. The same message appears if both notes are identical, since a span of zero is not a range."
+        },
+        {
+          "title": "A note name it does not recognise",
+          "body": "Write the letter, an optional # or b, and the octave number: C4, F#3, Bb5. H, solfège syllables and octave numbers alone are not read; the error names the field to fix."
+        }
+      ]
+    },
+    {
+      "id": "get-your-two-notes",
+      "title": "Get your two notes first: warm up, then test",
+      "body": "The calculator is only as good as the two notes you give it. A cold voice reads a few semitones short, so spend three minutes on a [vocal warm-up routine](/vocal-warm-ups/) (lip trills, sirens and a hum down to your lowest comfortable note) before you measure. Then run the [free microphone vocal range test on the home page](/), which names your lowest and highest note for you, or the [short vocal type test](/vocal-type-test/) if you want a second reading. Bring the two note names back here and type them in.",
+      "items": [
+        {
+          "title": "1. Warm up",
+          "body": "[Five-minute warm-ups](/vocal-warm-ups/) that loosen the voice without tiring it."
+        },
+        {
+          "title": "2. Measure",
+          "body": "The [home page mic test](/) finds your lowest and highest note by name; [upload a recording](/how-to-find-your-vocal-range/) if you have no microphone."
+        },
+        {
+          "title": "3. Type them in here",
+          "body": "Scroll back to the top, enter both notes and press Work out my range."
+        }
+      ]
+    },
+    {
+      "id": "faq-differs",
+      "title": "Common questions: why your result differs from an app's",
+      "body": "Five questions people ask after comparing this calculator with a piano app, a choir director's ear or an earlier reading of their own voice.",
+      "items": [
+        {
+          "title": "Why does my app show a different span for the same two notes?",
+          "body": "Most of the time the two notes are not the same: apps that listen pick the loudest stable pitch, so a scooped or breathy note lands on a neighbour. Type the two note names the app shows into this calculator and you get the same span it does, because the arithmetic is fixed: an octave is 12 semitones for everyone."
+        },
+        {
+          "title": "Why is my comfortable range narrower than the range I typed?",
+          "body": "On purpose. The comfortable range is the middle 80% of your span, the part most singers can use on any day without strain. The lowest and highest notes are real but they are edges, not where a song should sit."
+        },
+        {
+          "title": "Can the calculator tell a soprano from a mezzo-soprano?",
+          "body": "Not on its own. It compares your two notes with the typical windows of six voice types and names the best fit, which is why the panel calls it an estimate. Timbre, where your passaggi sit and where the voice is loudest decide between neighbouring types, and those need a teacher or a careful listen."
+        },
+        {
+          "title": "Is a bigger span better?",
+          "body": "No. Most untrained voices cover about 17 to 24 semitones of usable notes, and professionals are judged by how even and in tune that span is, not by its size. A 19-semitone range sung cleanly beats a 30-semitone range with gaps in it."
+        },
+        {
+          "title": "Why did my result change from last week?",
+          "body": "Voices move day to day: time of day, a cold, tiredness and whether you warmed up all shift the edges by a few semitones. Measure at the same time of day, after the same warm-up, and trust the reading you can repeat."
+        }
+      ]
     },
     {
       "id": "faq",
