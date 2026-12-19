@@ -998,6 +998,26 @@ ol.pg-steps { max-inline-size: calc(32em + 46px); }
 .alto-window { margin: 26px 0 0; max-inline-size: min(880px, 100%); }
 .aw-track { position: relative; height: 72px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .aw-band { position: absolute; bottom: 28px; height: 26px; border-radius: 8px; }
+/* The six voice-type bands on one scale: one lane per type, the bars aligned so their overlap shows. */
+.vt-bands { margin: 26px 0 0; max-inline-size: min(880px, 100%); }
+.vt-bands-track { padding: 24px 12px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.vt-band-row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); align-items: center; gap: 10px; height: 36px; }
+.vt-band-name { font-size: 0.8125rem; color: var(--text); text-align: right; }
+.vt-band-lane { position: relative; height: 18px; }
+.vt-band-bar { position: absolute; top: 0; height: 100%; border-radius: 6px; background: color-mix(in srgb, var(--accent) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.vt-band-low, .vt-band-high { position: absolute; top: -19px; font-size: 0.6875rem; color: var(--text-muted); white-space: nowrap; }
+.vt-band-low { left: 0; }
+.vt-band-high { right: 0; }
+.vt-band-bar.is-you { background: color-mix(in srgb, var(--accent) 55%, transparent); border-color: var(--accent); }
+.vt-band-axis { position: relative; height: 26px; margin-top: 4px; border-top: 1px solid var(--line); }
+.vt-band-tick { position: absolute; top: 5px; transform: translateX(-50%); font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
+.vt-band-tick:first-child { transform: none; }
+.vt-band-tick:last-child { transform: translateX(-100%); }
+.vt-bands figcaption { margin-top: 10px; font-size: 0.875rem; line-height: 1.5; color: var(--text-muted); max-inline-size: 60ch; }
+@media (max-width: 560px) {
+  .vt-band-row { grid-template-columns: 1fr; gap: 2px; height: auto; padding-top: 18px; }
+  .vt-band-name { text-align: left; }
+}
 .aw-part { background: color-mix(in srgb, var(--accent) 16%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
 .aw-zone { background: color-mix(in srgb, var(--accent) 36%, transparent); }
 .aw-verse { background: color-mix(in srgb, var(--accent) 8%, transparent); border: 1px dashed color-mix(in srgb, var(--accent) 35%, transparent); }
