@@ -315,7 +315,7 @@ export async function handlePay(request, env, path) {
       // the destination": the pricing redirect for a browser, 503 JSON for a
       // script — never a bare 5xx.
       return isNavigation(request)
-        ? Response.redirect(`${new URL(request.url).origin}/pricing/?checkout=unavailable`, 302)
+        ? Response.redirect(`${new URL(request.url).origin}/pricing/?checkout=unavailable&reason=network`, 302)
         : err(503, "payments_not_ready");
     }
   }

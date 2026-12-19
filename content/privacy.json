@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy — Vocal Range Test",
-  "description": "How Vocal Range Test handles your data: audio never leaves your device, payments go through Stripe, and contact messages go only to the owner.",
+  "description": "How Vocal Range Test handles your data: audio never leaves your device, payments go through Waffo, and contact messages go only to the owner.",
   "h1": "Privacy Policy",
   "heroText": "Vocal Range Test is built so that almost nothing about you ever reaches a server. This page says exactly what is and is not collected.",
   "ctas": [],
@@ -13,7 +13,7 @@
     {
       "id": "data-we-collect",
       "title": "What we collect",
-      "body": "If you buy a paid plan, our payment processor Stripe handles the payment and receives your email and billing details; we receive only a record that the plan is active. If you write to us through the message form on the contact page, we receive your message and any contact details you include, and we keep them only to reply. We do not run advertising trackers and we do not sell data."
+      "body": "If you buy a paid plan, our payment processor Waffo handles the payment and receives your email and billing details; we receive only a record that the plan is active. If you write to us through the message form on the contact page, we receive your message and any contact details you include, and we keep them only to reply. We do not run advertising trackers and we do not sell data."
     },
     {
       "id": "deletion",

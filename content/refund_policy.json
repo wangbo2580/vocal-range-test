@@ -18,7 +18,7 @@
     {
       "id": "refund-window",
       "title": "Refund window",
-      "body": "Ask within 14 days of a charge and we refund it in full, whether it is a subscription payment or the one-time Range Program. After 14 days, a refund is at our discretion and we look at each case. Refunds go back to the card you paid with through our payment provider and usually appear within a few business days."
+      "body": "Ask within 14 days of a charge and we refund it in full, whether it is a subscription payment or the one-time Range Program. After 14 days, a refund is at our discretion and we look at each case. Refunds go back to the card you paid with, through Waffo, and usually appear within a few business days."
     },
     {
       "id": "how-to-request",

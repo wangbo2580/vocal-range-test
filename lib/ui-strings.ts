@@ -112,9 +112,13 @@ const primary = {
   paywallBullet3: "Your baseline saved and tracked over time",
   paywallSecondary: "Prefer one payment? The Range Program, $19 — compare plans",
   checkoutUnavailable:
-    "Checkout couldn’t open just now. Nothing was charged. Try the button again in a moment, or write to us from the contact page.",
+    "Payments aren’t available right now. Nothing was charged.",
+  checkoutNotSetUp:
+    "Payments aren’t fully set up on our side yet. Nothing was charged. Please try again later.",
+  checkoutNetwork:
+    "The payment provider didn’t answer just now. Nothing was charged. Please try again in a moment.",
   checkoutSignIn:
-    "Buying needs a signed-in account, and sign-in isn’t available right now. Nothing was charged. Please try again later.",
+    "Please sign in and try again. Nothing was charged.",
   checkoutUnknownPlan:
     "That plan isn’t on sale at the moment. Nothing was charged. Choose one of the plans on this page.",
   compareColSinger: "Singer",

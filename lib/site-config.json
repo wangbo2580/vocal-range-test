@@ -242,7 +242,7 @@
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy — Vocal Range Test",
-      "description": "How Vocal Range Test handles your data: audio never leaves your device, payments go through Stripe, and contact messages go only to the owner.",
+      "description": "How Vocal Range Test handles your data: audio never leaves your device, payments go through Waffo, and contact messages go only to the owner.",
       "index": false,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
