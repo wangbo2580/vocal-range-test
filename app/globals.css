@@ -1,5 +1,10 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
+/* A section that sets an aside beside its text: the text keeps the reading measure and the aside takes the rest of the row, so no gap of empty column opens between them (the kit gives the text column all the room and leaves the aside at its minimum). Desktop only; a phone stacks the two on the kit's rules. */
+@media (min-width: 64rem) {
+  .ss-body[data-aside] > :first-child { flex: 0 1 55%; min-inline-size: 0; }
+  .ss-body[data-aside] > :last-child { flex: 1 1 20rem; }
+}
 
 /* Vocal Range Test's own look: stage-lit keys on a warm-black ground.
    Tokens, type and control states from design-direction.md. Every class the
