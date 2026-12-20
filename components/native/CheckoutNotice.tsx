@@ -18,10 +18,12 @@ export function CheckoutNotice({ t }: { t: UiStrings }) {
     const key =
       value === "unavailable" && detail === "network"
         ? "unavailable:network"
-        : value === "unavailable" && (detail === "no_store" || detail === "catalog" || detail === "product")
+        : value === "unavailable" && detail === "store_not_approved"
+          ? "unavailable:store"
+          : value === "unavailable" && (detail === "no_store" || detail === "catalog" || detail === "product")
           ? "unavailable:setup"
           : value;
-    if (key === "unavailable" || key === "unavailable:network" || key === "unavailable:setup" || key === "sign_in_required" || key === "unknown_plan")
+    if (key === "unavailable" || key === "unavailable:network" || key === "unavailable:setup" || key === "unavailable:store" || key === "sign_in_required" || key === "unknown_plan")
       setReason(key);
   }, []);
   if (!reason) return null;
@@ -32,6 +34,8 @@ export function CheckoutNotice({ t }: { t: UiStrings }) {
         ? t.checkoutNotSetUp
         : reason === "unavailable:network"
           ? t.checkoutNetwork
+          : reason === "unavailable:store"
+            ? t.checkoutStorePending
           : reason === "sign_in_required"
             ? t.checkoutSignIn
             : t.checkoutUnknownPlan;

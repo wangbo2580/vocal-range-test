@@ -23,7 +23,8 @@ async function userForRequest(request, env) {
 
 export async function entitlementsForUser(env, userId) {
   const orders = await env.DB.prepare(
-    "SELECT product, status, period_end FROM orders WHERE user_id = ? AND status = 'active'"
+    // 'canceling' keeps the paid period: access lasts until period_end, then lapses.
+    "SELECT product, status, period_end FROM orders WHERE user_id = ? AND status IN ('active', 'canceling')"
   ).bind(userId).all();
   const now = nowIso();
   let practice = false;
@@ -135,6 +136,19 @@ export async function handleAuth(request, env, path) {
         "INSERT INTO users (google_sub, email, name, picture, created_at) VALUES (?, ?, ?, ?, ?)"
       ).bind(googleSub, payload.email ?? null, payload.name ?? null, payload.picture ?? null, nowIso()).run();
       userId = ins.meta.last_row_id;
+    }
+    // A paid order that reached the webhook before this user row existed waits
+    // in orders_pending under the buyer's email: attach it to the account now.
+    if (payload.email) {
+      await env.DB.prepare(
+        "INSERT INTO orders (user_id, product, status, period_end, provider_order_id, buyer_email, amount_usd, created_at) " +
+        "SELECT ?, product, status, period_end, provider_order_id, buyer_email, amount_usd, created_at " +
+        "FROM orders_pending WHERE buyer_email = ? AND NOT EXISTS (" +
+        "SELECT 1 FROM orders o WHERE o.provider_order_id = orders_pending.provider_order_id)"
+      ).bind(userId, payload.email).run()
+        .catch((err) => console.error("orders_pending attach failed", err?.message || err));
+      await env.DB.prepare("DELETE FROM orders_pending WHERE buyer_email = ?").bind(payload.email).run()
+        .catch(() => {});
     }
     const sid = crypto.randomUUID();
     const expires = new Date(Date.now() + 30 * 86400000).toISOString();
