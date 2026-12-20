@@ -115,7 +115,7 @@
     {
       "id": "comfortable-range",
       "title": "How to tell whether you are an alto: find your lowest and highest note",
-      "body": "You can determine an alto online only by measuring, not by a label: find your lowest comfortable note and your highest comfortable note, then compare the two with the table on this page. Both numbers matter, but so does the stretch between them. Tessitura is the stretch of notes a voice returns to and stays in without pushing — not the widest span you can reach, but the band where the tone stays even from the first bar to the last. The alto vocal range is written F3 to F5 on the page, yet an alto's tessitura usually sits between G3 and E4: the part touches F3 and F5 at its edges and lives the rest of its life in that narrower band. Two singers can measure the same extremes and still be different voices, because the one whose tessitura sits higher will fight every verse that dips below middle C.",
+      "body": "The two numbers that decide it are the lowest and the highest note you can sing comfortably, and the stretch between them matters as much as either end. Tessitura is the stretch of notes a voice returns to and stays in without pushing — not the widest span you can reach, but the band where the tone stays even from the first bar to the last. The alto vocal range is written F3 to F5 on the page, yet an alto's tessitura usually sits between G3 and E4: the part touches F3 and F5 at its edges and lives the rest of its life in that narrower band. Two singers can measure the same extremes and still be different voices, because the one whose tessitura sits higher will fight every verse that dips below middle C.",
       "items": [
         {
           "title": "Judge comfort at the end of a song, not the first minute",
@@ -207,7 +207,7 @@
         },
         {
           "title": "Johnny Mathis and the male alto",
-          "body": "A male alto is a countertenor: a man singing in falsetto or head voice with an alto's range, roughly F3 to F5 and often higher. Johnny Mathis, with his high, light tenor and head-voice top notes, is the pop voice most often described this way; in classical music countertenors such as Andreas Scholl and David Daniels sing the alto solos in Baroque opera and oratorio."
+          "body": "Johnny Mathis is the pop voice the label follows most often: a high, light tenor whose top notes arrive in a relaxed head voice rather than a pushed chest sound, so most of a song like Chances Are sits inside one octave. In classical music the same register, sung with a trained falsetto, is called countertenor; what sets it apart from a female alto on the same notes is mostly colour, a lighter and more flute-like tone."
         }
       ]
     },
@@ -220,7 +220,7 @@
     {
       "id": "find-your-alto",
       "title": "Test your range on this site",
-      "body": "The way to settle it is to measure. Open the [vocal range test](/) on the home page, sing or hum your lowest and then your highest note into the microphone (or upload a short recording), and the tool names both notes and the span in semitones. Then compare those two notes with the note table on this page: a lowest note around F3 to A3 and a highest around D5 to F5, with a comfortable band near G3 to E4, means you are an alto. To count the span by hand from two notes you already know, use the [vocal range calculator](/vocal-range-calculator/), and for a structured answer that weighs tessitura as well as extremes, take the [voice type test](/vocal-type-test/). The easiest way to determine alto online is to type those two notes into the tester on the home page and read the verdict it gives."
+      "body": "The way to settle it is to measure. Open the [vocal range test](/) on the home page, sing or hum your lowest and then your highest note into the microphone (or upload a short recording), and the tool names both notes and the span in semitones. Then compare those two notes with the note table on this page: a lowest note around F3 to A3 and a highest around D5 to F5, with a comfortable band near G3 to E4, means you are an alto. To count the span by hand from two notes you already know, use the [vocal range calculator](/vocal-range-calculator/), and for a structured answer that weighs tessitura as well as extremes, take the [voice type test](/vocal-type-test/)."
     }
   ],
   "faq": [

@@ -60,7 +60,52 @@
           "title": "Name it",
           "body": "With the microphone test or an uploaded recording the site names the note for you. Against a piano, read the key you matched (C4 is middle C)."
         }
-      ]
+      ],
+      "asideTable": {
+        "caption": "Where the lowest comfortable note usually lands, by voice type",
+        "columns": [
+          "Voice type",
+          "Lowest note"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Bass",
+              "E2"
+            ]
+          },
+          {
+            "cells": [
+              "Baritone",
+              "G2"
+            ]
+          },
+          {
+            "cells": [
+              "Tenor",
+              "C3"
+            ]
+          },
+          {
+            "cells": [
+              "Alto",
+              "G3"
+            ]
+          },
+          {
+            "cells": [
+              "Mezzo-soprano",
+              "A3"
+            ]
+          },
+          {
+            "cells": [
+              "Soprano",
+              "C4"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "highest-note",
@@ -79,7 +124,52 @@
           "title": "Write both notes down",
           "body": "Note the highest note beside the lowest before you move on. The microphone test and the upload both show the note names, and the next step takes those two names exactly as they are written: letter, accidental if any, octave number."
         }
-      ]
+      ],
+      "asideTable": {
+        "caption": "Where the highest comfortable note usually lands, by voice type",
+        "columns": [
+          "Voice type",
+          "Highest note"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Bass",
+              "E4"
+            ]
+          },
+          {
+            "cells": [
+              "Baritone",
+              "G4"
+            ]
+          },
+          {
+            "cells": [
+              "Tenor",
+              "C5"
+            ]
+          },
+          {
+            "cells": [
+              "Alto",
+              "E5"
+            ]
+          },
+          {
+            "cells": [
+              "Mezzo-soprano",
+              "A5"
+            ]
+          },
+          {
+            "cells": [
+              "Soprano",
+              "C6"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "check-with-the-calculator",
@@ -126,6 +216,39 @@
               "Vocal range calculator",
               "Two note names, typed (C4, G2)",
               "Span in semitones and the voice type it falls in"
+            ]
+          }
+        ]
+      },
+      "asideTable": {
+        "caption": "How the calculator reads a pair of notes: A3 up to E5",
+        "columns": [
+          "Reading",
+          "Value"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Lowest note",
+              "A3"
+            ]
+          },
+          {
+            "cells": [
+              "Highest note",
+              "E5"
+            ]
+          },
+          {
+            "cells": [
+              "Span",
+              "19 semitones"
+            ]
+          },
+          {
+            "cells": [
+              "Same span in octaves",
+              "1 octave and 7 semitones"
             ]
           }
         ]
@@ -220,6 +343,33 @@
             "cells": [
               "Am I exactly one voice type?",
               "No: published bands overlap, so a label names a band, not a box"
+            ]
+          }
+        ]
+      },
+      "asideTable": {
+        "caption": "Spans in semitones, for scale",
+        "columns": [
+          "Span",
+          "Semitones"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "One octave",
+              "12"
+            ]
+          },
+          {
+            "cells": [
+              "A3 to E5, the example above",
+              "19"
+            ]
+          },
+          {
+            "cells": [
+              "Two octaves",
+              "24"
             ]
           }
         ]

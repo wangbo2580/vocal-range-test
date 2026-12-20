@@ -62,6 +62,8 @@ export type PageSection = {
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
+  /** A second, smaller table set beside a section's prose so the reading column has company. */
+  asideTable?: PageTable;
   steps?: { title: string; body: string; points?: string[]; image?: PageImage }[];
 };
 
@@ -186,6 +188,9 @@ export function sanitizePageContent(page: PageContent): PageContent {
       table: section.table
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,
+      asideTable: section.asideTable
+        ? { ...section.asideTable, caption: section.asideTable.caption ? sanitizeHeading(section.asideTable.caption) : section.asideTable.caption }
+        : section.asideTable,
     })),
     faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
   };

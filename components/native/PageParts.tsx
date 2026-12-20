@@ -129,7 +129,8 @@ export function SectionList({
         <Section
           key={s.id}
           id={s.id}
-          title={s.title} lead={s.body ? <Rich inline text={s.body} /> : undefined}>
+          title={s.title} lead={s.body ? <Rich inline text={s.body} /> : undefined}
+          aside={s.asideTable ? <ContentTable table={s.asideTable} /> : undefined}>
           {anchorsBefore?.[s.id]?.map((anchor) => <span key={anchor} id={anchor} className="ss-anchor" />)}
           {s.steps ? <Steps steps={s.steps} /> : null}
           {s.table ? <ContentTable table={s.table} /> : null}
