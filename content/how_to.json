@@ -98,7 +98,38 @@
           "title": "Or upload a recording",
           "body": "If you have no microphone or prefer not to allow one, upload a short recording of the two notes from the test's fallback panel and it is measured the same way."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Three ways to get the same reading",
+        "columns": [
+          "Way",
+          "What you give",
+          "What comes back"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Microphone test",
+              "Sing the two notes",
+              "Lowest and highest note, span in semitones, voice type"
+            ]
+          },
+          {
+            "cells": [
+              "Uploaded recording",
+              "A short recording of the two notes",
+              "Lowest and highest note, span in semitones, voice type"
+            ]
+          },
+          {
+            "cells": [
+              "Vocal range calculator",
+              "Two note names, typed (C4, G2)",
+              "Span in semitones and the voice type it falls in"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "example",
@@ -113,7 +144,34 @@
           "title": "What it means",
           "body": "17 semitones sits inside the alto band and overlaps mezzo-soprano, so the calculator names alto and shows the overlap. See <a href=\"/vocal-type-test/\">which type a range belongs to</a> for the full set of bands."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Counting G3 to C5",
+        "columns": [
+          "Stretch",
+          "Semitones"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "G3 to G4 (one octave)",
+              "12"
+            ]
+          },
+          {
+            "cells": [
+              "G4 to C5",
+              "5"
+            ]
+          },
+          {
+            "cells": [
+              "G3 to C5 (total)",
+              "17"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "what-range-tells-you",
@@ -132,7 +190,40 @@
           "title": "It moves",
           "body": "Your range shifts with age, training, the time of day and your health. Measure it again every few months, always the same way."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What to read from a range, and what not to",
+        "columns": [
+          "Question",
+          "What a range says"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Which key suits this song?",
+              "Yes: the keys that keep every note inside your steady span"
+            ]
+          },
+          {
+            "cells": [
+              "Which choir part should I ask for?",
+              "Yes: the part whose written notes sit inside your span"
+            ]
+          },
+          {
+            "cells": [
+              "How good is my singing?",
+              "No: a range is a span, not a grade on pitch or tone"
+            ]
+          },
+          {
+            "cells": [
+              "Am I exactly one voice type?",
+              "No: published bands overlap, so a label names a band, not a box"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "faq",
