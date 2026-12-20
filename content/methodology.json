@@ -130,7 +130,7 @@
     {
       "id": "not-do",
       "title": "What this test does not do",
-      "body": "Vocal Range Test measures pitch, and that is the whole job. It does not grade your tone, timing or breath, it does not teach technique, and it does not offer practice sessions itself. If your voice sounds hoarse or painful to use, a measurement page cannot help you; that is a question for a professional who can hear you in person. For everything the result card does not cover, the how-to guide explains the manual method with a piano."
+      "body": "Vocal Range Test measures pitch, and that is the whole job. It does not grade your tone, timing or breath, it does not teach technique, and it does not offer practice sessions itself. If your voice sounds hoarse or painful to use, a measurement page cannot help you; that is a question for a professional who can hear you in person. For everything the result card does not cover, the how-to guide explains the manual method with a piano. If you already know your two notes, the [vocal range calculator](/vocal-range-calculator/) converts them into a span in semitones and octaves without a microphone."
     },
     {
       "id": "who-runs",
