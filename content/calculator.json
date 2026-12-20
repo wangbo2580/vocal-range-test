@@ -66,7 +66,7 @@
         },
         {
           "title": "Where your span sits",
-          "body": "Compare your result with the [range chart on the home page](/) or, if your notes sit low for your voice, with the [alto range guide](/alto-vocal-range/), or, if they sit low, with the [baritone range guide](/baritone-vocal-range/)."
+          "body": "Compare your result with the [range chart on the home page](/) or, if your notes sit low for your voice, with the [alto vocal range](/alto-vocal-range/), or, if your notes sit low for a voice that is not yours, with the [baritone range guide](/baritone-vocal-range/)."
         }
       ],
       "table": {
@@ -76,11 +76,36 @@
           "What it means"
         ],
         "rows": [
-          { "cells": ["A3", "The A just below middle C — still octave 3"] },
-          { "cells": ["B3", "The last note of octave 3"] },
-          { "cells": ["C4", "Middle C — the octave number rises here"] },
-          { "cells": ["B4", "The last note of octave 4"] },
-          { "cells": ["C5", "One octave above middle C"] }
+          {
+            "cells": [
+              "A3",
+              "The A just below middle C — still octave 3"
+            ]
+          },
+          {
+            "cells": [
+              "B3",
+              "The last note of octave 3"
+            ]
+          },
+          {
+            "cells": [
+              "C4",
+              "Middle C — the octave number rises here"
+            ]
+          },
+          {
+            "cells": [
+              "B4",
+              "The last note of octave 4"
+            ]
+          },
+          {
+            "cells": [
+              "C5",
+              "One octave above middle C"
+            ]
+          }
         ]
       }
     },
