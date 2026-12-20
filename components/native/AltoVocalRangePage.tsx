@@ -42,6 +42,9 @@ export function AltoVocalRangePage({ content, config }: NativeRouteProps) {
   const { faqSection, faq, body } = takeFaq(content.sections, content.faq);
   const faqTitle = faqSection?.title ?? "Frequently asked questions";
   const songsIdx = body.findIndex((s) => s.id === "alto-songs");
+  const faqIdx = body.findIndex(
+    (s) => s.id === content.sections[content.sections.findIndex((x) => x.id === "faq") + 1]?.id,
+  );
 
   return (
     <>
@@ -55,12 +58,16 @@ export function AltoVocalRangePage({ content, config }: NativeRouteProps) {
         {songsIdx === -1 ? <SectionList sections={body} /> : (<>
           <SectionList sections={body.slice(0, songsIdx + 1)} />
           <AltoWindowFigure />
-          <SectionList sections={body.slice(songsIdx + 1)} />
         </>)}
+        {faq.length || faqSection ? null : <SectionList sections={body.slice(songsIdx + 1)} />}
         {faq.length || faqSection ? (
-          <Section id="faq" title={faqTitle} lead={faqSection?.body ? <Rich inline text={faqSection.body} /> : undefined}>
-            {faq.length ? <Faq faq={faq} /> : null}
-          </Section>
+          faqIdx === -1 ? <SectionList sections={body.slice(songsIdx + 1)} /> : (<>
+            <SectionList sections={body.slice(songsIdx + 1, faqIdx)} />
+            <Section id="faq" title={faqTitle} lead={faqSection?.body ? <Rich inline text={faqSection.body} /> : undefined}>
+              {faq.length ? <Faq faq={faq} /> : null}
+            </Section>
+            <SectionList sections={body.slice(faqIdx)} />
+          </>)
         ) : null}
         <Section id="try-your-line" className="ss-closing-band">
           <div className="closing-inner">
@@ -68,7 +75,8 @@ export function AltoVocalRangePage({ content, config }: NativeRouteProps) {
               Ready to hold a pencil against your own line? The{" "}
               <a href="/vocal-range-calculator/">vocal range calculator</a> counts any span in semitones, and{" "}
               <a href="/how-to-find-your-vocal-range/">how to find your vocal range</a> walks the measuring itself
-              step by step.
+              step by step. Lower voices can compare on the{" "}
+              <a href="/baritone-vocal-range/">baritone vocal range</a> page.
             </p>
             {firstCta || secondCta ? (
               <div className="cta-row">

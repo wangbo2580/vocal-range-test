@@ -13,12 +13,12 @@
   "sections": [
     {
       "id": "what-is-alto",
-      "title": "What counts as an alto",
-      "body": "Alto is short for contralto in solo contexts, and it is the lowest standard female voice part in a choir. Three things define it together, and looking at only one of them mislabels people.",
+      "title": "The two meanings of alto: part and pitch",
+      "body": "What is an alto? The word carries two meanings, and keeping them apart is the key to the whole alto music definition. In a choir, alto is a part: the lower of the two standard female or boys' lines in an SATB score, written roughly F3 to F5. As a voice, alto (short for contralto in solo writing) is a singer whose voice range sits at the lower, darker end, with a comfortable band around C4 to E5. The alto range on paper is therefore a job description, while your own alto singing range is a measurement: the lowest and highest note you can produce cleanly. Three things define the voice together, and looking at only one of them mislabels people.",
       "items": [
         {
           "title": "The notes",
-          "body": "The written alto part in choral music runs from about F3, the F below middle C, to F5. A typical alto's comfortable range sits between C4 and E5, and a true contralto can reach F3 or lower with weight."
+          "body": "The written alto part in choral music runs from about F3, the F below middle C, to F5. A typical alto voice range in performance sits between C4 and E5, and a true contralto can reach F3 or lower with weight."
         },
         {
           "title": "Timbre",
@@ -27,28 +27,32 @@
       ]
     },
     {
-      "id": "comfortable-range",
-      "title": "Comfortable range and tessitura",
-      "body": "Tessitura is the stretch of notes a voice returns to and stays in without pushing — not the widest span you can reach, but the band where the tone stays even from the first bar to the last. The alto vocal range is written F3 to F5 on the page, yet an alto's tessitura usually sits between G3 and E4: the part touches F3 and F5 at its edges and lives the rest of its life in that narrower band. Two singers can measure the same extremes and still be different voices, because the one whose tessitura sits higher will fight every verse that dips below middle C.",
+      "id": "alto-1-alto-2",
+      "title": "Alto 1 and Alto 2 in a choir: roles and ranges",
+      "body": "When a choir splits its altos, the alto 1 alto 2 split is by pitch, not by talent. Alto 1 (sometimes written Alto I or 'first alto') takes the higher line and Alto 2 the lower one; the two share the same F3 to F5 written range at its outer edges but sit on different shelves inside it.",
       "items": [
         {
-          "title": "Judge comfort at the end of a song, not the first minute",
-          "body": "Sing three songs back to back. Comfort shows up as consistency: the tone in the last chorus sounds like the tone in the first. A voice working above its tessitura usually still sounds fine for thirty seconds and frayed after five minutes."
+          "title": "Alto 1: the upper shelf",
+          "body": "Alto 1 usually sings from about C4 to E5, with many arrangements asking for F5 or even G5 at the top of a climax. Alto 1 often crosses above the second sopranos at cadences and carries the third of the chord when the melody sits on top."
         },
         {
-          "title": "Count where the melody actually spends its time",
-          "body": "Ignore the peak note and tally the band the verses and choruses sit in. A song whose notes mostly fall between G3 and E4 is an alto's song even when one note touches G5 in a passing run."
+          "title": "Alto 2: the lower shelf",
+          "body": "Alto 2 usually sings from about F3 to C5, holding the fifth of the chord just above the tenors. A low Alto 2 is the voice a director hears as the 'floor' of the women's sound, and it needs the F3 and G3 below middle C to come out with weight, not a whisper."
         },
         {
-          "title": "Notice your transpose reflex",
-          "body": "If you instinctively drop the key of most songs you sing, your comfortable range sits lower than the label you have been using — that habit is a more honest measure of tessitura than any single note you have hit once."
+          "title": "How directors assign the split",
+          "body": "Directors listen for where each singer's tone is evenest. If C4 to A4 feels effortless and the top speaks freely, you sing Alto 1; if the same notes feel high and the G3 to E4 band rings, you sing Alto 2. Switching between the two from song to song is normal in amateur choirs."
+        },
+        {
+          "title": "The same labels in arranged and barbershop music",
+          "body": "In four-part women's and close-harmony writing the parts are often named Alto 1 and Alto 2 outright (sometimes 'Alto' and 'Contralto'), and in some published pop and jazz arrangements 'Alto 2' is simply the line that doubles the men's melody an octave up. Read the part, not the label, before deciding which shelf suits you."
         }
       ]
     },
     {
       "id": "alto-vs-mezzo-tenor",
-      "title": "Alto vs mezzo-soprano and tenor",
-      "body": "Alto vs mezzo-soprano is the boundary singers ask about most, and the honest answer is that the two overlap across most of the A3 to F5 strip on paper — which is why the comparison works on where each voice is at home, not on a dividing line drawn through one note.",
+      "title": "Where alto ends: mezzo-soprano and tenor borders",
+      "body": "Alto vs mezzo-soprano is the boundary singers ask about most, and the honest answer is that the two overlap across most of the G3 to F5 strip on paper: a mezzo-soprano's typical range is G3 to A5, an alto's roughly F3 to F5. Which is why the comparison works on where each voice is at home, not on a dividing line drawn through one note. The next voice down is described on the [baritone vocal range](/baritone-vocal-range/) page.",
       "table": {
         "caption": "How alto sits against its neighbours",
         "columns": [
@@ -71,7 +75,7 @@
           {
             "cells": [
               "Mezzo-soprano",
-              "A3 to A5",
+              "G3 to A5",
               "Overlaps alto at the bottom but is comfortable higher, around A4 to D5"
             ],
             "status": "working",
@@ -82,8 +86,8 @@
           {
             "cells": [
               "Tenor",
-              "C3 to C5",
-              "The male voice with a similar written range to alto, sounding an octave lower"
+              "C3 to A4",
+              "The male voice just below alto; its written range looks like alto's, sounding an octave lower"
             ],
             "status": "working",
             "recordKey": "alto-compare-tenor",
@@ -100,7 +104,7 @@
         },
         {
           "title": "Alto vs tenor: the same staff, an octave apart",
-          "body": "In choral scores the tenor part is written C3 to C5 and the alto part F3 to F5, so the two often sit on similar staff positions — but the tenor line sounds an octave below the alto's notes. That is why a tenor and an alto can hold neighbouring lines that share written notes while sounding at opposite ends of the chord, and why the two parts blend so easily when an SATB arrangement needs the middle filled."
+          "body": "A tenor's sounding range is about C3 to A4, so the tenor sits just below the alto: his top notes are the alto's middle, and an alto's F3 is about as low as he goes. In choral scores the tenor part is written an octave higher than it sounds (C4 to A5 on the page), so the tenor line and the alto line often share staff positions while sounding at opposite ends of the chord. That is why the two parts blend so easily when an SATB arrangement needs the middle filled."
         },
         {
           "title": "Contralto range: the deepest of the three",
@@ -109,8 +113,41 @@
       ]
     },
     {
+      "id": "comfortable-range",
+      "title": "How to tell whether you are an alto: find your lowest and highest note",
+      "body": "You can determine an alto online only by measuring, not by a label: find your lowest comfortable note and your highest comfortable note, then compare the two with the table on this page. Both numbers matter, but so does the stretch between them. Tessitura is the stretch of notes a voice returns to and stays in without pushing — not the widest span you can reach, but the band where the tone stays even from the first bar to the last. The alto vocal range is written F3 to F5 on the page, yet an alto's tessitura usually sits between G3 and E4: the part touches F3 and F5 at its edges and lives the rest of its life in that narrower band. Two singers can measure the same extremes and still be different voices, because the one whose tessitura sits higher will fight every verse that dips below middle C.",
+      "items": [
+        {
+          "title": "Judge comfort at the end of a song, not the first minute",
+          "body": "Sing three songs back to back. Comfort shows up as consistency: the tone in the last chorus sounds like the tone in the first. A voice working above its tessitura usually still sounds fine for thirty seconds and frayed after five minutes."
+        },
+        {
+          "title": "Count where the melody actually spends its time",
+          "body": "Ignore the peak note and tally the band the verses and choruses sit in. A song whose notes mostly fall between G3 and E4 is an alto's song even when one note touches G5 in a passing run."
+        },
+        {
+          "title": "Notice your transpose reflex",
+          "body": "If you instinctively drop the key of most songs you sing, your comfortable range sits lower than the label you have been using — that habit is a more honest measure of tessitura than any single note you have hit once."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Warm up, then hum down",
+          "body": "Sing a comfortable 'mm' down a five-note scale until the sound thins to a breath. The last clear note is your lowest note; for an alto it usually lands between F3 and A3."
+        },
+        {
+          "title": "Siren up on an 'oo'",
+          "body": "Slide up from your speaking pitch until the tone turns light or cuts off. The last note you can hold for two seconds is your highest note; for an alto it usually lands between D5 and F5."
+        },
+        {
+          "title": "Compare the two with the table",
+          "body": "Write both notes in scientific pitch (F3, E5). A lowest note near F3 to A3 with a highest near D5 to F5, and a tessitura around G3 to E4, is the alto pattern; higher on both ends reads mezzo-soprano, lower reads tenor for a male voice."
+        }
+      ]
+    },
+    {
       "id": "alto-songs",
-      "title": "Songs that suit altos and how to choose them",
+      "title": "How to choose songs for an alto",
       "body": "The alto songs that feel best keep their verses in the G3 to C4 dip below middle C and save their only climbs for a chorus that stays inside E5. Use this checklist on any song before you commit to it.",
       "steps": [
         {
@@ -154,7 +191,7 @@
         },
         {
           "title": "Annie Lennox",
-          "body": "A true contralto whose recorded lows reach F3 — the note the written alto part starts on."
+          "body": "Annie Lennox (Eurythmics) has one of the best-known alto voices in pop: a centered, almost tenor-like weight around G3 to B3 and a speaking-in-tune delivery that rarely climbs above D5."
         },
         {
           "title": "Karen Carpenter",
@@ -162,14 +199,28 @@
         },
         {
           "title": "Adele",
-          "body": "Her verses sit in the alto window while the choruses climb, a good working example of the alto–mezzo boundary in one singer."
+          "body": "Adele's chest voice sits low and thick, with much of her material between F3 and C5 and the big belted peaks arriving at D5 to E5 rather than in soprano territory. Her 'Rolling in the Deep' verse sits around A3 to C4."
+        },
+        {
+          "title": "Amy Winehouse",
+          "body": "Amy Winehouse is a textbook alto: a dark, straight-toned low register that lives in the G3 to C4 band in verses, with a top that reaches E5 but is used for colour rather than for most of the song."
+        },
+        {
+          "title": "Johnny Mathis and the male alto",
+          "body": "A male alto is a countertenor: a man singing in falsetto or head voice with an alto's range, roughly F3 to F5 and often higher. Johnny Mathis, with his high, light tenor and head-voice top notes, is the pop voice most often described this way; in classical music countertenors such as Andreas Scholl and David Daniels sing the alto solos in Baroque opera and oratorio."
         }
       ]
     },
     {
+      "id": "faq",
+      "title": "FAQ: male alto, alto scale, alto pitch",
+      "body": "Three quick answers to the questions altos type into a search box.",
+      "items": []
+    },
+    {
       "id": "find-your-alto",
-      "title": "Test your lowest and highest note on this site",
-      "body": "You can settle the question in two minutes on this site instead of guessing. The [vocal range test](/) on the home page listens through your microphone as you sweep from your lowest note to your highest, then shows the note names, the semitone span and your comfortable range next to the table above. If you already know your two notes, the [vocal range calculator](/vocal-range-calculator/) converts them straight into semitones and octaves, and [how to find your vocal range](/how-to-find-your-vocal-range/) walks the measuring itself step by step. For the low side of the chart, see [what the baritone range is](/baritone-vocal-range/)."
+      "title": "Test your range on this site",
+      "body": "The way to settle it is to measure. Open the [vocal range test](/) on the home page, sing or hum your lowest and then your highest note into the microphone (or upload a short recording), and the tool names both notes and the span in semitones. Then compare those two notes with the note table on this page: a lowest note around F3 to A3 and a highest around D5 to F5, with a comfortable band near G3 to E4, means you are an alto. To count the span by hand from two notes you already know, use the [vocal range calculator](/vocal-range-calculator/), and for a structured answer that weighs tessitura as well as extremes, take the [voice type test](/vocal-type-test/). The easiest way to determine alto online is to type those two notes into the tester on the home page and read the verdict it gives."
     }
   ],
   "faq": [
@@ -180,6 +231,18 @@
     {
       "question": "Can an alto hit soprano notes?",
       "answer": "Many altos can touch C6 in head voice or falsetto, but that does not make them sopranos. Voice type follows the range you can sustain with good tone repeatedly, plus your timbre and tessitura. One squeaked high note is not data."
+    },
+    {
+      "question": "Can a man be an alto?",
+      "answer": "Yes. A male alto is a countertenor, a man who sings in falsetto or head voice with an alto's range of roughly F3 to F5 and often above. In Renaissance and Baroque music the alto solos were written for castrati and are sung today by countertenors such as Andreas Scholl and David Daniels; in pop, Johnny Mathis and Prince are the voices most often described as male alto."
+    },
+    {
+      "question": "What is the alto scale?",
+      "answer": "There is no scale that belongs to the alto. 'Alto scale' usually means a warm-up or sight-reading exercise written inside the alto's comfortable range, about C4 to E5, often a major scale starting on F3 or G3 and stopping at F5. Any scale is an alto scale if you can sing it evenly inside that band."
+    },
+    {
+      "question": "What pitch is alto?",
+      "answer": "Alto pitch is not one note but a band: the written alto part runs from F3 (about 175 Hz) to F5 (about 698 Hz), and an alto's speaking and singing voice tends to centre between G3 and B3. In a chord the alto line most often holds the third or fifth, below the soprano and above the tenor."
     },
     {
       "question": "Am I alto or mezzo if my range is C3 to C6?",
