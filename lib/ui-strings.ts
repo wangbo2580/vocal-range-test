@@ -117,6 +117,8 @@ const primary = {
     "Payments aren’t fully set up on our side yet. Nothing was charged. Please try again later.",
   checkoutNetwork:
     "The payment provider didn’t answer just now. Nothing was charged. Please try again in a moment.",
+  checkoutStorePending:
+    "Our payment store is still awaiting the provider’s approval for live payments. Nothing was charged. Please try again in a few days.",
   checkoutSignIn:
     "Please sign in and try again. Nothing was charged.",
   checkoutUnknownPlan:
