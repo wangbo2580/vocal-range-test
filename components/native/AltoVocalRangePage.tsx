@@ -76,8 +76,10 @@ export function AltoVocalRangePage({ content, config }: NativeRouteProps) {
               <a href="/vocal-range-calculator/">vocal range calculator</a> counts any span in semitones, and{" "}
               <a href="/how-to-find-your-vocal-range/">how to find your vocal range</a> walks the measuring itself
               step by step. Lower voices can compare on the{" "}
-              <a href="/baritone-vocal-range/">baritone vocal range</a> page. Higher voices can compare on the{" "}
-              <a href="/soprano-vocal-range/">soprano vocal range</a> page.
+              <a href="/baritone-vocal-range/">baritone vocal range</a> page. If the reading came out{" "}
+              <a href="/how-to-find-your-vocal-range/#common-mistakes">smaller than it feels</a>, a cold morning voice, a{" "}
+              breathy low or a half-sung top note are the usual reasons; the test is worth repeating on a{" "}
+              good day before you settle on a label.
             </p>
             {firstCta || secondCta ? (
               <div className="cta-row">
