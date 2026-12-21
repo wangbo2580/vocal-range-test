@@ -2,12 +2,15 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Faq, Section } from "@/components/Layout";
 import type { NativeRouteProps } from "./registry";
 import { Rich } from "./richtext";
-import { SectionList, takeFaq } from "./PageParts";
+import { SectionList, takeFaq, formatDate, lastUpdatedOf } from "./PageParts";
 
 /** /soprano-vocal-range/ — article in the same family as /alto-vocal-range/. */
 export function SopranoVocalRangePage({ content, config }: NativeRouteProps) {
   const { faqSection, faq, body } = takeFaq(content.sections, content.faq);
   const [firstCta, secondCta] = content.ctas ?? [];
+  const updated =
+    lastUpdatedOf(content) ??
+    ((content as { dateModified?: string }).dateModified ?? null);
 
   return (
     <>
@@ -17,6 +20,11 @@ export function SopranoVocalRangePage({ content, config }: NativeRouteProps) {
           <div className="ss-container pg-page-head">
             <h1>{content.h1}</h1>
             <Rich className="lede" text={content.heroText} />
+            {updated ? (
+              <p className="pg-updated">
+                Last updated <time dateTime={updated}>{formatDate(updated)}</time>
+              </p>
+            ) : null}
           </div>
           <SectionList sections={body} />
           {faq.length || faqSection ? (
