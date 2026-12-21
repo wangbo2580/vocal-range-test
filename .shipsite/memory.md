@@ -26,6 +26,7 @@ _(none yet)_
 - 2026-12-10 · QA keeps finding: site-outcome:checkout-manage-missing: the site sells a subscription and its pricing page offers no way to manage or cancel it, on the page or in its menus (a control marked data-shipsite-billing-portal  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_770c6c0d-c8f-infra-qa)
 
 ## Lessons
+- 2026-12-21 · 交给工程师的内容说明里的数字（半音数、音程等）提交前先自己验算 — why: 12-21 首页核对示例把 F3–G5 写成 22 个半音，实际是 26（F3=MIDI 53，G5=MIDI 79）；若工程师照抄，线上会出现读者当场能核出的错数，要再发一次修改 (from dijiang:turn_d5bb0839c71d4aaa9447)
 - 2026-12-20 · Webhook verification uses the SDK's `publicKey` option (not a secret name); local signed-fixture tests need the PEM key given raw, and a signature failure logs "pay: webhook signature rejected" with its reason. — why: Two turns were lost to harness signature errors that looked like Worker failures. (from run_7647a12a-742)
 - 2026-12-13 · 首页渲染实测四缺陷及修复值已写入 visual_recipe：手机 720px 以下 nav flex-wrap 且表格进自带横向滚动盒；上传区 hover/drag-over 用 2px 实线 #E3A93F 加填充加深（发丝级反馈会被拒）；全站禁 1px 分隔线，改色阶分区；麦克风 Start 按钮到达即就绪（P18：主按钮不禁用可读输入），aria-disabled 形态只用于手动 Compute。 — why: run 首页 render measured_broken 连续点名这四项；契约已含修复，下轮设计直接沿用，勿回退。 (from run_037d4e7c-21a-design)
 - 2026-12-13 · render_draft 的 HTML 正文严禁外部链接（Wikipedia、竞品站等），一律用站内链接（如 /methodology/）与站内 /images/ 路径，否则渲染被拒。 — why: run 本轮 render_draft 因正文含 Wikipedia 外链被 design_comp_external_url 拒绝一次，改为站内链接后通过。 (from run_037d4e7c-21a-design)

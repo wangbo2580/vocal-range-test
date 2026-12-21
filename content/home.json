@@ -2,7 +2,7 @@
   "title": "Vocal Range Test: Find Your Lowest & Highest Note",
   "description": "Free vocal range test in your browser. Sing into your mic or upload a recording to get your lowest and highest note, the span in semitones, and a voice-type estimate.",
   "h1": "Vocal Range Test",
-  "heroText": "Sing two notes into your microphone — your lowest and your highest — and this free vocal range test returns both in note names, plus the span in semitones and octaves, your comfortable range, and a voice-type estimate. Everything runs in your browser and nothing is uploaded. If the browser blocks your microphone, upload a recording instead and get the same result. Already know your notes? Type them into the [vocal range calculator](/vocal-range-calculator/).",
+  "heroText": "Sing two notes into your microphone — your lowest and your highest — and this free vocal range test returns both in note names, plus the span in semitones and octaves, your comfortable range, and a voice-type estimate. Everything runs in your browser and nothing is uploaded. If the browser blocks your microphone, upload a recording instead and get the same result. Already know your notes? Type them into the [vocal range calculator](/vocal-range-calculator/). If you are asking \"what is my vocal range?\", the short guide under the tool explains how to read the two notes.",
   "ctas": [
     {
       "label": "Start the free test",
@@ -228,6 +228,174 @@
         "credit": "Rajesh Syangtan via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/woman-playing-a-musical-keyboard-and-singing-19262080/"
       }
+    },
+    {
+      "id": "what-is-vocal-range",
+      "title": "What a vocal range is: lowest note to highest note",
+      "body": "A vocal range is the stretch between the lowest note you can sing clearly and the highest note you can sing clearly, written as those two note names. That is the whole answer to \"what is my vocal range\": two notes and the distance between them. Everything else, including your voice type, is read from where those two notes sit and how the voice sounds in between. This voice range test measures both notes from your microphone or from a recording you upload.",
+      "items": [
+        {
+          "title": "Lowest note",
+          "body": "The lowest pitch you can sustain with a clear, steady tone, not a croak or a breathy rumble."
+        },
+        {
+          "title": "Highest note",
+          "body": "The highest pitch you can hold without the tone breaking or disappearing into air. Falsetone counts, and the test tells you where it started."
+        },
+        {
+          "title": "The span",
+          "body": "The number of semitones between the two, also given in octaves. Most untrained voices cover about 1.5 to 2 octaves, roughly 18 to 24 semitones."
+        }
+      ]
+    },
+    {
+      "id": "how-a-range-is-written",
+      "title": "How a vocal range is written and read",
+      "body": "Notes are written in scientific pitch notation: a letter for the pitch class, an optional sharp or flat, and a number for the octave. Middle C is C4. The octave number changes at C, not at A: the B below middle C is B3, and the next semitone up is C4.",
+      "table": {
+        "caption": "Reading a note name",
+        "columns": [
+          "Note",
+          "Where it sits"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "C3",
+              "One octave below middle C"
+            ]
+          },
+          {
+            "cells": [
+              "F3",
+              "The fourth below middle C: C3, C♯3, D3, E♭3, E3, F3"
+            ]
+          },
+          {
+            "cells": [
+              "B3",
+              "The last note of octave 3"
+            ]
+          },
+          {
+            "cells": [
+              "C4",
+              "Middle C. The octave number rises here"
+            ]
+          },
+          {
+            "cells": [
+              "G5",
+              "A fifth above C5, which is one octave above middle C"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Counting semitones",
+          "body": "Each octave is 12 semitones. Count 12 for every octave between the two notes, then the semitones from C up to the upper note's letter, then back down from the lower note's letter to its C. The [vocal range calculator](/vocal-range-calculator/) does this the moment you type."
+        },
+        {
+          "title": "Reading a range line",
+          "body": "When a guide writes a range as A3 to A5, the first note is the lowest and the second the highest. Read voice-type guides this way, for example the [soprano vocal range](/soprano-vocal-range/) and the [baritone vocal range](/baritone-vocal-range/)."
+        }
+      ]
+    },
+    {
+      "id": "check-it-yourself",
+      "title": "Check it yourself: F3 to G5",
+      "body": "Here is the working for one pair of notes, so you can check any range line you read. From F3 to G5: F3 to F4 is 12 semitones, F4 to F5 is another 12, and F5 to G5 is 2 more, so the span is 26 semitones, which is two octaves and a whole tone.",
+      "table": {
+        "caption": "F3 to G5, step by step",
+        "columns": [
+          "Step",
+          "Semitones",
+          "Running total"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "F3 up to F4",
+              "12",
+              "12"
+            ]
+          },
+          {
+            "cells": [
+              "F4 up to F5",
+              "12",
+              "24"
+            ]
+          },
+          {
+            "cells": [
+              "F5 up to G5",
+              "2",
+              "26"
+            ]
+          },
+          {
+            "cells": [
+              "Span",
+              "26 semitones",
+              "2 octaves and a tone"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Which voice type it commonly fits",
+          "body": "In a female voice, F3 to G5 sits in the mezzo-soprano band and reaches the top of the [alto vocal range](/alto-vocal-range/): the low F3 is at the bottom of what most female voices sustain, and G5 is a solid high note. In a male voice the same span is a high tenor or countertenor range, since few baritones reach G5 in chest voice."
+        },
+        {
+          "title": "Why the same span reads as more than one type",
+          "body": "The number of semitones alone does not name a voice type. A 26-semitone span could be F3 to G5 or B2 to C♯5, and where it sits, plus the singer's sex and timbre, decides whether a teacher calls it mezzo, alto or tenor. The [voice type test](/vocal-type-test/) weighs those together."
+        }
+      ]
+    },
+    {
+      "id": "enter-your-notes",
+      "title": "Enter your two notes in the tool above",
+      "body": "Once you know your two note names, you do not need the microphone: open **Test with** in the tool at the top of this page, choose **Two note names**, type your lowest and highest note, and read the span, your comfortable range and the voice-type estimate. The [tool](#tool) stays on this page, so nothing you have entered is lost.",
+      "items": [
+        {
+          "title": "Use the format the tool reads",
+          "body": "Letter, optional sharp or flat, octave number: G3, B♭4, C♯5. Middle C is C4."
+        },
+        {
+          "title": "Lowest first",
+          "body": "Type the lower note in the first field and the higher in the second. The tool tells you if they are inverted."
+        },
+        {
+          "title": "Not sure of your note names yet?",
+          "body": "Take the microphone voice range test on this page first and it names both notes for you."
+        }
+      ]
+    },
+    {
+      "id": "when-result-differs",
+      "title": "When the result doesn't match what you feel",
+      "body": "The two notes are a measurement of this session, on this day, with this voice. Four things most often make a measured range feel wrong.",
+      "items": [
+        {
+          "title": "Tessitura, not extremes",
+          "body": "Tessitura is where your voice sits comfortably for most of a song. A baritone with a wide top may be able to sing a tenor's highest note, yet not live there. The range line shows the edges, not where you sing best."
+        },
+        {
+          "title": "Comfortable notes versus the extremes",
+          "body": "The extreme notes are the ones you reach once. Your comfortable range is narrower, and it is what you should choose song keys by; the result panel marks it on the keyboard strip."
+        },
+        {
+          "title": "An unwarmed voice",
+          "body": "A cold voice often misses its top few semitones and its very lowest notes. Hum for five minutes, then test again; the [how-to guide](/how-to-find-your-vocal-range/) has a short warm-up."
+        },
+        {
+          "title": "The break, or passaggio",
+          "body": "Around the passaggio the tone changes quality and a slide can stop short. Hold a steady note on each side of the break rather than sliding through it. To work the span out from two notes you already trust, use the [vocal range calculator](/vocal-range-calculator/)."
+        }
+      ]
     },
     {
       "id": "start-now",

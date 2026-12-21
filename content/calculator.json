@@ -2,7 +2,7 @@
   "title": "Vocal Range Calculator — Enter Your Notes, Get Your Range",
   "description": "Enter your lowest and highest note and the vocal range calculator returns the span in semitones and octaves, your comfortable range and a voice-type estimate.",
   "h1": "Vocal Range Calculator",
-  "heroText": "Enter the lowest and highest note you can sing (A3 and E5, say) and the vocal range calculator returns the span in semitones and octaves, your comfortable range, and a voice-type estimate based on where those two notes sit. It reads scientific pitch notation, so middle C is written C4. Don't know your notes yet? Find them with the [microphone test](/) on the home page, or record yourself and follow the [upload guide](/how-to-find-your-vocal-range/).",
+  "heroText": "Enter the lowest and highest note you can sing (A3 and E5, say) and the vocal range calculator returns the span in semitones and octaves, your comfortable range, and a voice-type estimate based on where those two notes sit. It reads scientific pitch notation, so middle C is written C4. Don't know your notes yet? Find them with the [microphone test](/) on the home page, or record yourself and follow the [upload guide](/how-to-find-your-vocal-range/). This voice range calculator also works with note names from any other test.",
   "ctas": [
     {
       "label": "Find my notes with the mic test",
@@ -108,6 +108,192 @@
           }
         ]
       }
+    },
+    {
+      "id": "worked-c3-c5",
+      "title": "Worked example: C3 to C5 is 24 semitones",
+      "body": "C3 to C5 is exactly two octaves, so the span is 24 semitones. The calculator counts it this way: from C3 up to C4 is 12 semitones, and from C4 up to C5 is another 12.",
+      "table": {
+        "caption": "C3 to C5, step by step",
+        "columns": [
+          "Step",
+          "Semitones",
+          "Running total"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "C3 up to C4 (middle C)",
+              "12",
+              "12"
+            ]
+          },
+          {
+            "cells": [
+              "C4 up to C5",
+              "12",
+              "24"
+            ]
+          },
+          {
+            "cells": [
+              "Span",
+              "24 semitones",
+              "2 octaves, 0 semitones"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "What the result says",
+          "body": "24 semitones, 2.0 octaves. A two-octave span is what most trained voices cover with usable, stable notes."
+        },
+        {
+          "title": "Which voices carry it",
+          "body": "C3 to C5 spans the upper end of the [baritone vocal range](/baritone-vocal-range/) and the lower end of a tenor's, and sits below most female voices. Type it in and the estimate names the closest types."
+        }
+      ]
+    },
+    {
+      "id": "worked-e3-c5",
+      "title": "Worked example: E3 to C5 is 20 semitones",
+      "body": "E3 to C5 is 20 semitones, or one octave and a major sixth. From E3 up to E4 is 12 semitones; from E4 up to C5 is 8 more (E4, F4, F♯4, G4, A♭4, A4, B♭4, B4, C5).",
+      "table": {
+        "caption": "E3 to C5, step by step",
+        "columns": [
+          "Step",
+          "Semitones",
+          "Running total"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "E3 up to E4",
+              "12",
+              "12"
+            ]
+          },
+          {
+            "cells": [
+              "E4 up to C5",
+              "8",
+              "20"
+            ]
+          },
+          {
+            "cells": [
+              "Span",
+              "20 semitones",
+              "1 octave and 8 semitones"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "What the result says",
+          "body": "20 semitones, about 1.7 octaves. This is a typical span for an untrained voice: a little over an octave and a half."
+        },
+        {
+          "title": "Which voices carry it",
+          "body": "E3 to C5 sits inside the [alto vocal range](/alto-vocal-range/) for a female voice, and inside the lower half of a tenor's range for a male one. The calculator's voice-type estimate names both and tells you which it leans to."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-result",
+      "title": "How to read the result: semitones and octaves",
+      "body": "The calculator gives the same distance twice: a count of semitones, and a count of octaves with the leftover semitones. They say the same thing at two resolutions.",
+      "table": {
+        "caption": "The same span in both units",
+        "columns": [
+          "Semitones",
+          "Octaves",
+          "What it means"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "12",
+              "1 octave",
+              "An octave: the same note, higher"
+            ]
+          },
+          {
+            "cells": [
+              "17",
+              "1 octave, 5 semitones",
+              "About 1.4 octaves: a common untrained span"
+            ]
+          },
+          {
+            "cells": [
+              "20",
+              "1 octave, 8 semitones",
+              "About 1.7 octaves"
+            ]
+          },
+          {
+            "cells": [
+              "24",
+              "2 octaves",
+              "Two octaves: most trained voices"
+            ]
+          },
+          {
+            "cells": [
+              "26",
+              "2 octaves, 2 semitones",
+              "Two octaves and a tone, for example F3 to G5"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Semitones are the exact unit",
+          "body": "Every semitone is one key on a piano, black or white. Voice-type bands are defined in semitones, which is why the calculator counts them first."
+        },
+        {
+          "title": "Octaves are for talking",
+          "body": "Singers and teachers say \"two octaves\" more often than \"24 semitones\". Divide the semitone count by 12 for octaves; the remainder is the extra semitones."
+        }
+      ]
+    },
+    {
+      "id": "your-two-notes",
+      "title": "Your two notes, into the calculator above",
+      "body": "Type your lowest note in the first field and your highest in the second, then press **Work out my range**. The [calculator](#calc-tool) at the top of this page reads scientific pitch notation, so G3, B♭4 and C♯5 all work, and it answers with the span in semitones and octaves, your comfortable range and a voice-type estimate.",
+      "items": [
+        {
+          "title": "Already have a result from the mic test?",
+          "body": "The home [vocal range test](/) names both notes for you. Bring them here to try variations, such as what a semitone higher top would change."
+        },
+        {
+          "title": "Want to hear the notes?",
+          "body": "The microphone test on the home page plays each detected note back and draws it on a keyboard strip."
+        }
+      ]
+    },
+    {
+      "id": "check-three-things",
+      "title": "When the numbers don't match, check these three things",
+      "body": "A span that looks too small or too large next to a voice-type chart almost always comes from one of three things.",
+      "items": [
+        {
+          "title": "1. The octave numbers",
+          "body": "Middle C is C4, and the octave number changes at C, not at A. If you typed your top note as C6 when you meant C5, the span is 12 semitones too wide. The table above shows where each number starts."
+        },
+        {
+          "title": "2. The two notes are a one-off best",
+          "body": "A highest note you reached once makes the span read larger than your everyday voice. Retest with notes you can hold for a second or two on any day; the [how-to guide](/how-to-find-your-vocal-range/) shows how."
+        },
+        {
+          "title": "3. The voice-type chart you compare with",
+          "body": "Published ranges describe trained classical voices and differ between sources. A female span of F3 to G5 is named mezzo by some charts and alto by others, and a male one is a high tenor. Read the estimate as a hedge, and if your notes sit low for a female voice, compare with the [soprano vocal range](/soprano-vocal-range/) as well before settling."
+        }
+      ]
     },
     {
       "id": "faq",

@@ -68,7 +68,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <main id="main">
         <HeroTool title={content.h1} lead={content.heroText}>
-          <RangeTestTool t={t} offer={ENTRY_OFFER} />
+          <RangeTestTool t={t} offer={ENTRY_OFFER} id="tool" />
         </HeroTool>
         {howSection ? (
           <Section
