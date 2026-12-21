@@ -416,6 +416,17 @@
       "navLabel": "Baritone range",
       "lastModified": "2026-12-19",
       "canonical": "/baritone-vocal-range/"
+    },
+    {
+      "path": "/soprano-vocal-range/",
+      "contentKey": "soprano-vocal-range",
+      "role": "article",
+      "title": "Soprano Vocal Range: Notes, Subtypes & How to Tell If You Are One",
+      "description": "The soprano range in scientific pitch notation, how it differs from mezzo-soprano and alto, the soprano subtypes, and a test to see if you are one.",
+      "index": true,
+      "navLabel": "Soprano Range",
+      "lastModified": "2026-12-21",
+      "canonical": "/soprano-vocal-range/"
     }
   ],
   "nav": [
@@ -431,6 +442,10 @@
         {
           "label": "Calculator",
           "href": "/vocal-range-calculator/"
+        },
+        {
+          "label": "Soprano Range",
+          "href": "/soprano-vocal-range/"
         },
         {
           "label": "Methodology",
@@ -2032,6 +2047,10 @@
         {
           "label": "Alto Vocal Range",
           "href": "/alto-vocal-range/"
+        },
+        {
+          "label": "Soprano Range",
+          "href": "/soprano-vocal-range/"
         },
         {
           "label": "Baritone range",

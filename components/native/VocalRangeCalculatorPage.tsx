@@ -39,7 +39,8 @@ export function VocalRangeCalculatorPage({ content, config }: NativeRouteProps) 
                 Re-checking a reading you already took? See{" "}
                 <a href="/methodology/">how accurate vocal range tests are</a> and where readings go wrong. Weighing a
                 choir part? See <a href="/alto-vocal-range/">where the alto vocal range sits</a> and which line to try
-                first.
+                first. Working with a higher voice? See
+                <a href="/soprano-vocal-range/">the soprano vocal range</a> and its subtypes.
               </p>
               <div className="cta-row">
                 <a className="btn btn-primary" href={TOOL_HREF}>

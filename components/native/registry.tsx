@@ -19,6 +19,7 @@ import { VocalTypeTestPage } from "./VocalTypeTestPage";
 import { VocalRangeCalculatorPage } from "./VocalRangeCalculatorPage";
 import { AltoVocalRangePage } from "./AltoVocalRangePage";
 import { BaritoneVocalRangePage } from "./BaritoneVocalRangePage";
+import { SopranoVocalRangePage } from "./SopranoVocalRangePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -46,5 +47,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/vocal-range-calculator/": VocalRangeCalculatorPage,
   "/alto-vocal-range/": AltoVocalRangePage,
   "/baritone-vocal-range/": BaritoneVocalRangePage,
+  "/soprano-vocal-range/": SopranoVocalRangePage,
 };
 

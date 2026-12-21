@@ -1,0 +1,164 @@
+{
+  "title": "Soprano Vocal Range: Notes, Subtypes & How to Tell If You Are One",
+  "description": "The soprano range in scientific pitch notation, how it differs from mezzo-soprano and alto, the soprano subtypes, and a test to see if you are one.",
+  "h1": "Soprano Vocal Range: Notes, Subtypes and How to Check Your Own",
+  "heroText": "The soprano is the highest of the standard voice types, and the soprano range runs from about C4 — middle C — up to G5 or higher in the upper register. That span on paper tells you what a soprano part is written to ask for, not what your own voice is. This page gives the notes in scientific pitch notation, the boundaries with mezzo-soprano and alto, the four soprano subtypes, and a step-by-step test you can run at home to see whether soprano is your voice.",
+  "ctas": [
+    {
+      "label": "Test your range in the browser",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Turn your notes into a voice-type estimate",
+      "href": "/vocal-range-calculator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "soprano-range-notes",
+      "title": "The soprano range in scientific pitch notation",
+      "body": "In scientific pitch notation, middle C is C4 and each octave number changes at C, so a typical soprano range is written C4 to G5 or higher. That lower boundary is where soprano meets its neighbours: a mezzo-soprano typically reaches down to G3 while still carrying weight, and an alto (contralto) reaches F3 or lower with fullness — the [alto vocal range](/alto-vocal-range/) page describes that lower shelf in full. The upper boundary is softer: many sopranos sail past G5 into the sixth octave, and the highest categories of soprano treat A5 and above as working notes rather than party tricks.",
+      "items": [
+        {
+          "title": "The notes",
+          "body": "C4 to G5 or higher covers the common soprano range. The written soprano part in choral music sits inside that span, and most soprano melodies live between C5 and A5 at their brightest moments."
+        },
+        {
+          "title": "The mezzo boundary",
+          "body": "Mezzo-soprano and soprano overlap across most of C4 to A5 on paper. The tell is comfort: a soprano's tone stays easy and ringy around F5 to A5, where a mezzo starts to work, while a mezzo keeps weight down at G3 to B3 that a soprano cannot match."
+        },
+        {
+          "title": "The alto boundary",
+          "body": "The alto or contralto range, roughly F3 to F5, sits a clear shelf below. A soprano can often phonate down to G3, but the notes come out light and colourless — an alto's low register has body there. The gap between the two voices is widest at the bottom of the staff, not the top."
+        }
+      ]
+    },
+    {
+      "id": "soprano-subtypes",
+      "title": "Coloratura, lyric, dramatic and soubrette: the soprano subtypes",
+      "body": "Soprano is not one voice but a family of them, and the classical subtypes sort sopranos by where the voice is at home, how it carries and what weight it has — not simply by how high it goes.",
+      "items": [
+        {
+          "title": "Coloratura soprano",
+          "body": "The highest and lightest subtype, built for fast runs, trills and extensions above the staff. Coloraturas typically sing comfortably into the sixth octave — C6 and beyond — trading some weight in the middle for agility on top."
+        },
+        {
+          "title": "Lyric soprano",
+          "body": "The most common subtype: a warm, even voice from about C4 to G5 that carries best in the middle and upper-middle. Lyric sopranos sing the great majority of soprano roles and almost all pop melody written for high voices."
+        },
+        {
+          "title": "Dramatic soprano",
+          "body": "A heavier, darker instrument that cuts through a full orchestra. Its range is similar on paper, roughly B3 to G5, but the voice is at home lower in the staff than a lyric's and pays for its power with less agility on top."
+        },
+        {
+          "title": "Soubrette",
+          "body": "A light, bright voice with a shorter range, usually described as sitting from about C4 to D5, that acts well and speaks easily in the middle register. Soubrettes often move into lyric repertoire as the voice matures."
+        }
+      ]
+    },
+    {
+      "id": "at-home-test",
+      "title": "How to test whether you are a soprano at home",
+      "body": "You need a reference for pitch — a tuned instrument, a drone, or the site's browser test, which listens to your microphone and names each note for you. Warm up first with a few minutes of gentle humming; a cold voice measures a size smaller than it is.",
+      "items": [
+        {
+          "title": "Step 1: Find your lowest comfortable note",
+          "body": "Sing 'ah' on a comfortable mid note and slide down step by step. Stop at the last note that still sounds like a voice with tone behind it, not a rattle or a whisper. That note is your floor — for a soprano it will usually sit around B3 to C4 or a little below."
+        },
+        {
+          "title": "Step 2: Find your highest comfortable note",
+          "body": "From the same mid note, slide up on 'oo' or 'wee'. Mark the highest note you can sing cleanly and hold for a couple of seconds. For a soprano that is typically G5 or higher; for a mezzo, somewhere around A5 with the top approached as effort."
+        },
+        {
+          "title": "Step 3: Locate your register changes",
+          "body": "Note where chest voice gives way to a lighter, headier sound — usually somewhere in the upper fourth octave for high voices — and where falsetto or whistle register begins above your full-voice top. Write both notes down: a soprano's first register change typically sits higher than a mezzo's or alto's."
+        },
+        {
+          "title": "Step 4: Compare the pattern, not one note",
+          "body": "A high floor, a register change in the upper middle and a top near or above G5 all point to soprano. If your floor sits at G3 or lower with real weight, read the [alto page](/alto-vocal-range/) before deciding. Then run the free test on the home page to confirm the notes with a real pitch detector instead of your ear."
+        }
+      ]
+    },
+    {
+      "id": "self-testing-mistakes",
+      "title": "Common mistakes when testing your own range",
+      "body": "Most wrong self-diagnoses come from four predictable errors. Each one inflates the range, usually at the top, which is why so many singers label themselves soprano on paper and then struggle with soprano songs.",
+      "items": [
+        {
+          "title": "Counting falsetto as full voice",
+          "body": "The light, flutey sound above your full-voice top is falsetto (or whistle register), and it is a separate register. Your measured range for voice typing is chest plus head voice — where the tone connects and carries. Add falsetto as a footnote, not as your top note."
+        },
+        {
+          "title": "Forcing the top notes",
+          "body": "Straining out one squeaked high note after five tries does not make it part of your range. A note counts when you can sing it cleanly on the first attempt and hold it. Pushing does two things: mislabels you a step or two high, and risks strain."
+        },
+        {
+          "title": "Misusing a piano app",
+          "body": "A piano app is fine as a reference only if you match a note you can hold steady — tap a key, sing its pitch back, check the needle. Two common failures are reading the label off the wrong octave (C5 is not middle C) and singing along with the key while the app still displays the piano's note, not yours. The browser test avoids both by naming the note it hears from your microphone."
+        },
+        {
+          "title": "Testing cold",
+          "body": "An unwarmed voice loses its top before it loses its bottom, so a cold test pushes you toward a lower label. Five minutes of humming and gentle sirens first gives numbers worth keeping."
+        }
+      ]
+    },
+    {
+      "id": "fach-vs-range",
+      "title": "Fach vs range: why your notes alone don't decide your voice type",
+      "body": "Fach is the German system that sorts classical voices by everything together — range, tessitura, weight, timbre and how the voice carries — into categories like lyric soprano or dramatic soprano. Its central lesson applies outside opera too: two singers with identical extremes can be different voice types, because what matters is where the voice is at home. Tessitura, the band of notes a voice can sing for a whole evening without tiring, is the number that predicts which songs feel good. A singer whose tessitura sits at C4 to E5 may touch A5 on a good day and still be a mezzo at heart.",
+      "items": [
+        {
+          "title": "What a vocal teacher adds",
+          "body": "A teacher hears your voice from the outside, hears the register changes you can only feel, and watches for the habits — pushing, breath gripping — that distort a self-test. One lesson can settle a question a month of apps cannot, and if you sing regularly, it is worth far more than any tool. This page and the test on this site are starting points, not substitutes for that ear."
+        },
+        {
+          "title": "Why tessitura beats range",
+          "body": "Choose songs by where the melody spends its time, not by its single highest note. A song that peaks at G5 but lives at A4 to D5 is comfortable for many mezzos; a song that lives at E5 to G5 is true soprano territory even if it never goes above A5."
+        }
+      ]
+    },
+    {
+      "id": "high-note-exercises",
+      "title": "Exercises to extend soprano high notes safely",
+      "body": "High notes are built by coordination, not force: the aim of every exercise below is to let the top connect to the rest of the voice rather than to push it out. Do a few minutes a day; consistency beats marathon sessions, and nothing here should hurt — if it does, stop.",
+      "items": [
+        {
+          "title": "Lip trills",
+          "body": "Blow air through relaxed, buzzing lips and slide a siren from your mid range up to your top. The back-pressure of the trill keeps the larynx low and lets you visit high pitches without weight. Five ascending sirens is a full set."
+        },
+        {
+          "title": "Sirens on 'ng' or 'oo'",
+          "body": "Slide from your lowest easy note to your highest and back on a single closed vowel, keeping the tone connected through the register change. The slide, not the endpoint, is the exercise: it teaches the two registers to meet."
+        },
+        {
+          "title": "Vowel narrowing",
+          "body": "As a pitch rises, vowels naturally narrow — 'ah' drifts toward 'aw', 'ee' toward 'ih'. Practise a scale on 'ah' while letting it narrow on the top notes instead of keeping the jaw wide. Wide vowels on high notes are one of the most common causes of strain."
+        },
+        {
+          "title": "The yawn",
+          "body": "The lifted soft palate and open throat of the start of a yawn is the shape free high notes want. Yawn, keep that openness, and sing a sustained note in your upper register. If the tone floats rather than pushes, you have the shape."
+        }
+      ]
+    },
+    {
+      "id": "starting-point",
+      "title": "A starting point, not an assessment",
+      "body": "Everything on this page — the note boundaries, the subtypes, the at-home test — gives you an estimate to start from. It is not a professional voice classification and it is not a medical assessment of your voice; if singing hurts or your voice changes in ways that worry you, see a doctor or a voice professional rather than a website. What you can do right now is measure: run the free test on the home page to get your lowest and highest notes detected by a real pitch detector, then feed those notes into the [vocal range calculator](/vocal-range-calculator/) for a voice-type estimate and a comparison with known singers. Re-test every few weeks and watch the baseline move — that is the number that tells you whether the exercises are working."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can a soprano sing lower than C4?",
+      "answer": "Many can phonate down to G3 or even lower, but the notes lose the weight and colour a mezzo or alto carries there. Range typing uses where the tone stays usable, not the last sound the throat can make."
+    },
+    {
+      "question": "Is whistle register part of the soprano range?",
+      "answer": "No. Whistle register sits above falsetto and is a separate, flute-like production. For voice typing it is noted as a curiosity, not counted toward your singable range."
+    },
+    {
+      "question": "Can I be a soprano if I am male?",
+      "answer": "The soprano label describes pitch and tessitura, not gender. Countertenors sing in the alto range, and some rare male voices sing in the soprano register, but for a male voice the measured notes matter — the test will place you where your voice actually sits."
+    }
+  ]
+}
