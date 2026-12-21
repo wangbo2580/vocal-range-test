@@ -159,10 +159,21 @@ export async function handlePay(request, env, path) {
     const tiers = await tiersFromDb(env);
     if (asked) {
       if (!TIER_IDS.includes(asked)) return err(404, "unknown_tier");
-      return json({ tier: asked, ...tiers[asked] });
+      return json({ tier: asked, price: tiers[asked].price, limits: tiers[asked].limits });
     }
+    // A signed-out caller gets only what the pricing page already says: the
+    // free plan, its limits, and every sold plan's limits (owner-accounts.md
+    // "lists every plan's limits under plans, for every caller"). No
+    // entitlement-shaped field (grants, renewal, days left), no buyer fact:
+    // those come with the verified session below.
     const user = await userForRequest(request, env);
-    if (!user) return json({ tier: "free", limits: limits.free, tiers });
+    if (!user) {
+      const publicLimits = {};
+      for (const id of TIER_IDS) {
+        if (tiers[id]) publicLimits[id] = { price: tiers[id].price, limits: tiers[id].limits };
+      }
+      return json({ paid: false, plan: "free", tier: "free", limits: limits.free, used: {}, renews: null, tiers: publicLimits, plans: publicLimits });
+    }
     const ent = await entitlementsForUser(env, user.id);
     return json({ tier: ent.tier, limits: limits[ent.tier], entitlements: ent.entitlements, tiers });
   }
