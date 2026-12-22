@@ -131,7 +131,9 @@ export function SectionList({
           id={s.id}
           title={s.title} lead={s.body ? <Rich inline text={s.body} /> : undefined}
           aside={
-            s.asideTable && !s.table ? (
+            /* A small table alone in the column beside a long list leaves the
+               column half empty: it leads in the flow instead. */
+            s.asideTable && !s.table && !(s.items && s.items.length >= 2) ? (
               <ContentTable table={s.asideTable} />
             ) : s.asideTable && s.table && s.items?.length ? (
             <ul className="points">
@@ -147,7 +149,7 @@ export function SectionList({
             ) : undefined
           }>{anchorsBefore?.[s.id]?.map((anchor) => <span key={anchor} id={anchor} className="ss-anchor" />)}
           {s.steps ? <Steps steps={s.steps} /> : null}
-          {s.asideTable && s.table ? <ContentTable table={s.asideTable} /> : null}
+          {s.asideTable && (s.table || (s.items && s.items.length >= 2)) ? <ContentTable table={s.asideTable} /> : null}
           {s.table ? <ContentTable table={s.table} /> : null}
           {/* A section with both tables keeps them in the flow and gives the column to its list. */}
           {s.asideTable && s.table && s.items?.length ? null : s.items ? (
