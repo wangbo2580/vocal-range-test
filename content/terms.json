@@ -1,45 +1,53 @@
 {
   "title": "Terms of Service — Vocal Range Test",
-  "description": "The terms for using Vocal Range Test and its paid plans: what the service provides, your account, and how refunds and disputes are handled.",
+  "description": "Understand your Vocal Range Test account, practice limits, renewal, cancellation, refunds and acceptable use.",
   "h1": "Terms of Service",
-  "heroText": "How the service works, what your account covers, and how billing and refunds are handled.",
+  "heroText": "Use the free tools without an account. Review these terms before signing in or choosing a paid plan.",
   "ctas": [],
   "sections": [
     {
-      "id": "service",
-      "title": "The service",
-      "body": "Vocal Range Test provides browser-based pitch measurement tools free of charge, and paid plans that add guided practice sessions and related features. Paid plans and their prices are listed on the pricing page. The tools give measurements and estimates for information; they are not instruction and not a professional assessment of your voice."
+      "id": "part-1",
+      "title": "Who provides the tools",
+      "body": "Vocal Range Test · Operated by an individual based in China. Reach the operator at [hello@vocalrangetest.tools](mailto:hello@vocalrangetest.tools). Use the site only if you can legally accept these terms. Paid plans are for adults aged 18 or older purchasing for their own use."
     },
     {
-      "id": "acceptance",
-      "title": "Using the site",
-      "body": "Use the tools as they are provided and do not attempt to disrupt, scrape at scale, or resell the service. Paid plans are for your own use."
+      "id": "part-2",
+      "title": "What a result means",
+      "body": "We provide estimates for personal music practice. Noise, microphones, accompaniment and technique can change a reading. Voice type and suggested ranges are approximate. A pitch check measures pitch alone. No score, range increase, audition outcome or other improvement is guaranteed. Stop if singing feels uncomfortable. These tools do not provide medical advice or a professional assessment."
     },
     {
-      "id": "billing",
-      "title": "Billing, cancellation and refunds",
-      "body": "Paid plans renew per their billing period until cancelled, and cancelling stops the next charge. Refunds follow the refund policy, and a refund can be requested through the refund request page. Charges are processed by Waffo."
+      "id": "part-3",
+      "title": "Your content and account",
+      "body": "Use audio you own or have permission to analyze. You keep your rights in your recordings. Protect your Google account and tell us about unauthorized use. Do not resell access, bypass limits, interfere with the service, infringe others’ rights or use the tools to impersonate anyone. The site design and software belong to their respective owners. You may keep and share your own results."
     },
     {
-      "id": "breach",
-      "title": "Breach and termination",
-      "body": "If you break the rules in the section above (for example by deliberately disrupting the service, scraping its content at scale, or reselling or passing on a paid plan to someone else), the owner may first send a warning asking you to stop. If the behaviour continues, or if it is serious, the owner may suspend or terminate your account and stop providing the service. Fees already paid for the period before suspension or termination are not refunded; if a plan is terminated by the owner without a breach on your side, the unused part of the current period is refunded."
+      "id": "part-4",
+      "title": "Plans and delivery",
+      "body": "Prices are in USD. Monthly Practice costs $6.99 each month. Yearly Practice costs $69 charged in full each year. Each offers 90 guided sessions per month. Both renew automatically until canceled. The $19 Range Program is one payment for 30 days and 60 guided sessions, with a day-30 comparison and no renewal. View [pricing](/pricing/) for availability. A completed guided exercise uses one session. Listening or stopping early uses none. A final course retest is still available on day 30 if the regular allowance is exhausted. Unused sessions do not roll over or have cash value."
     },
     {
-      "id": "liability",
-      "title": "Disclaimers",
-      "body": "The site is provided as is, without warranties. To the extent the law allows, the owner is not liable for indirect or consequential loss arising from use of the site or its results."
+      "id": "part-5",
+      "title": "Payment and access",
+      "body": "Where checkout is offered, Waffo Pancake acts as merchant of record and handles payments, tax and refunds. Review the final amount, any applicable taxes and billing period before paying. Access starts after payment confirmation. Sign in to [My practice](/practice/) with the same account. If a payment is pending, check its status or contact us before paying again. Existing orders keep the terms on their receipt."
     },
     {
-      "id": "law",
-      "title": "Contact and changes",
-      "body": "Questions about these terms go through the contact page message form. Material changes to these terms are announced on this page."
+      "id": "part-6",
+      "title": "Cancellation and refunds",
+      "body": "For subscriptions, open My practice → Manage subscription and cancel in the billing portal, or [contact us](/contact/) before renewal. Cancellation stops the next renewal and preserves the current paid period unless refunded. It does not automatically refund a charge. Request a full refund within 14 days of each charge, including renewals and one-time purchases. See the [refund policy](/refund-policy/) and [request form](/refund/)."
+    },
+    {
+      "id": "part-7",
+      "title": "Service limits and termination",
+      "body": "We may restrict access for abuse or a serious breach, with notice when practical. If we end a paid plan without a breach by you, we refund the unused part of the current period. This does not reduce the 14-day refund promise or mandatory rights. We cannot promise uninterrupted operation. Where permitted by law, liability excludes indirect losses. Nothing here excludes liability that cannot legally be limited."
+    },
+    {
+      "id": "part-8",
+      "title": "Questions and disputes",
+      "body": "For problems, copyright complaints or account closure, [contact us](/contact/). Include the relevant page, what happened and how to reply. You retain any mandatory local consumer protections and access to competent courts or dispute procedures. Material changes will be posted here. See the [privacy policy](/privacy/) for data handling."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service",
-    "url": "https://vocalrangetest.tools/terms/"
+    "@type": "WebPage"
   }
 }

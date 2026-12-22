@@ -1,42 +1,29 @@
 {
-  "title": "Contact Us — Vocal Range Test",
-  "description": "Write to the owner of Vocal Range Test: report a wrong result, suggest a feature, ask about billing or request deletion of your data.",
-  "h1": "Contact Us",
-  "heroText": "The message form below is the way to reach us. Every message goes straight to the owner, and we reply within a few business days.",
+  "title": "Contact Vocal Range Test",
+  "description": "Get help with a result, missing access, billing, privacy, account closure or a copyright concern.",
+  "h1": "Contact Vocal Range Test",
+  "heroText": "Vocal Range Test · Operated by an individual based in China. We aim to reply within two business days.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-to-write-about",
-      "title": "What to write about",
-      "body": "Anything about the site or your account. Pick the subject closest to yours and include what each one needs, so we can act on the first message.",
-      "items": [
-        {
-          "title": "A result that looks wrong",
-          "body": "Tell us your lowest note and highest note as the test reported them (for example E3 to C5 in scientific pitch notation), what you sang, and what you expected. If the voice-type estimate said bass but you sing soprano parts, that context helps us check whether the detection missed notes."
-        },
-        {
-          "title": "A missing feature or an idea",
-          "body": "Say what you tried to do and where you got stuck. Requests go on the list we build from; we cannot promise a date, but we read every one."
-        },
-        {
-          "title": "Billing, plans and refunds",
-          "body": "For a refund, use the dedicated refund page so your request carries the right details: the email on the receipt, the plan, and the charge date. Other billing questions are fine here."
-        },
-        {
-          "title": "Privacy and deletion",
-          "body": "Ask what we hold about you or ask us to delete it. Include the email address on your account. Recordings from the tests are never uploaded, so there is nothing of that kind to delete."
-        }
-      ]
+      "id": "part-1",
+      "title": "Billing and missing access",
+      "body": "Sign in to [My practice](/practice/) using your purchase account. If access is still pending, send the receipt email, plan name, payment date and order ID if available. Avoid paying again. For a refund, use the [refund form](/refund/)."
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "We build and run the test, but we are not vocal teachers or medical professionals. We cannot give singing training advice, diagnose a voice problem, or settle disputes about the song keys in your practice material. For those, a qualified teacher or doctor is the right door."
+      "id": "part-2",
+      "title": "Data and account requests",
+      "body": "In My practice, open Account and data to export or delete practice records. To close your account, write from your sign-in address. Tell us if you also need to cancel renewal. See [privacy](/privacy/) and [device history](/cookies/)."
     },
     {
-      "id": "expect",
-      "title": "What to expect",
-      "body": "The owner reads every message personally. Most replies go out within a few business days, longer when a question needs checking against a test run. If you reported a wrong result, we may ask you to run the microphone test once more and send the note names it showed."
+      "id": "part-3",
+      "title": "Technical issues",
+      "body": "Tell us your browser, device and the step that failed. If you want to report a wrong reading, include the expected and displayed notes. Do not send recordings, passwords or payment credentials."
+    },
+    {
+      "id": "part-4",
+      "title": "Copyright and other complaints",
+      "body": "Include the specific page, the work or right involved, your connection to it and a reply address. We will review the issue, request clarification if needed and explain the outcome."
     }
   ],
   "schema": {

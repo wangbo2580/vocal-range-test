@@ -1,5 +1,6 @@
 name = "shipsite-site-prj-25083a81-ab6-vocal-range-tes"
 main = "worker.mjs"
+keep_vars = true
 compatibility_date = "2026-07-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
@@ -18,11 +19,15 @@ enabled = true
 [version_metadata]
 binding = "CF_VERSION_METADATA"
 
-[vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-25083a81-ab6-vocal-range-tes.shipsite-preview.dev"
-SHIPSITE_ENVIRONMENT = "production"
-# Accounts never counted in the trial_task measurement (comma separated emails).
-MEASUREMENT_EXCLUDE_EMAILS = ""
+# Keep the managed runtime settings, including the existing checkout and support bindings.
+[[d1_databases]]
+binding = "DB"
+database_name = "vocal-range-test-db-prod"
+database_id = "8aa86a58-f6e1-49ee-94bd-00b303a9bceb"
+
+
+[triggers]
+crons = ["43 19 * * *"]
 
 [env.preview]
 name = "shipsite-site-prj-25083a81-ab6-vocal-range-tes-preview"

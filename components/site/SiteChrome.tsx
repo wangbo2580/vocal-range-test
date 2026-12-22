@@ -100,7 +100,9 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
             </section>
           ))}
         </nav>
-        <p className="smallprint">{config.footerNote}</p>
+        <p className="smallprint">Vocal Range Test · Operated by an individual based in China · <a href="mailto:hello@vocalrangetest.tools">hello@vocalrangetest.tools</a></p>
+        <p className="smallprint"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/cookies/">Cookies &amp; storage</a> · <a href="/refund-policy/">Refund policy</a> · <a href="/refund/">Request a refund</a> · <a href="/contact/">Contact</a></p>
+        <p className="smallprint">Trademarks belong to their owners. No endorsement is implied.</p>
       </div>
     </footer>
   );

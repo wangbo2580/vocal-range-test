@@ -86,16 +86,5 @@ export async function handleEvents(request, env) {
   await env.DB.prepare(
     "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
   ).bind(id, name, path, props, occurredAt, null).run();
-  // Housekeeping: rows older than 90 days leave the table (best effort).
-  if (Math.random() < 0.02) {
-    try {
-      // Trial task rows are the production measurement and never expire.
-      await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ? AND name NOT IN ('trial_task', 'trial_limit_hit')")
-        .bind(new Date(Date.now() - 90 * 86400000).toISOString())
-        .run();
-    } catch {
-      // A failed cleanup never fails the insert it rode along on.
-    }
-  }
   return json({ ok: true, id });
 }

@@ -1,40 +1,63 @@
 {
   "title": "Privacy Policy — Vocal Range Test",
-  "description": "How Vocal Range Test handles your data: audio never leaves your device, payments go through Waffo, and contact messages go only to the owner.",
+  "description": "How Vocal Range Test uses audio, browser history, sign-in details, training results and orders.",
   "h1": "Privacy Policy",
-  "heroText": "Vocal Range Test is built so that almost nothing about you ever reaches a server. This page says exactly what is and is not collected.",
+  "heroText": "Your microphone and recordings stay on your device. You decide whether to keep results for another visit or save them to an account.",
   "ctas": [],
   "sections": [
     {
-      "id": "audio",
-      "title": "Your audio",
-      "body": "Both tools process audio entirely in your browser. Microphone input and files you select are analyzed on your device and are never uploaded, recorded or stored by us. Closing the page discards everything."
+      "id": "part-1",
+      "title": "Who handles your information",
+      "body": "Vocal Range Test · Operated by an individual based in China. Email [hello@vocalrangetest.tools](mailto:hello@vocalrangetest.tools) about access, corrections, deletion or complaints. The operator controls the information used to run this service."
     },
     {
-      "id": "data-we-collect",
-      "title": "What we collect",
-      "body": "If you buy a paid plan, our payment processor Waffo handles the payment and receives your email and billing details; we receive only a record that the plan is active. If you write to us through the message form on the contact page, we receive your message and any contact details you include, and we keep them only to reply. We do not run advertising trackers and we do not sell data."
+      "id": "part-2",
+      "title": "Audio and range results",
+      "body": "The browser estimates pitch from your microphone or a recording you select. File analysis accepts up to 20 MB and checks up to the first two minutes. These tools do not send audio to our server, identify speakers or make voiceprints. Stopping a live exercise releases the microphone. A downloaded card or text file stays wherever you save it."
     },
     {
-      "id": "deletion",
-      "title": "Access and deletion",
-      "body": "You can ask what we hold about you or ask us to delete it by sending a note through the contact page form. Because audio never reaches us, there is nothing to delete there; requests concern payment records and contact messages only."
+      "id": "part-3",
+      "title": "On this device",
+      "body": "To carry a result between tools, we keep the latest note range, any practice limits, method, date and a result ID for the tab session. If you choose Remember on this device, up to 20 results stay in this browser for 30 days after the last saved result. Expired results are ignored and removed on the next visit to a tool or [storage settings](/cookies/). Anyone using this browser profile may see saved ranges. You can clear them without signing in."
     },
     {
-      "id": "changes",
+      "id": "part-4",
+      "title": "Google sign-in and practice",
+      "body": "Google supplies an account ID, verified email profile name and profile picture URL so we can sign you in and match your purchases. Saving a result sends its ID, notes and method. The account stores the span and any voice type label associated with the result. Guided sessions save your chosen limits, targets, note differences in cents, exercise, order, timing and usage. Free trials of the five notes do not upload a take. We use these records to deliver your plan and show progress."
+    },
+    {
+      "id": "part-5",
+      "title": "Orders, support and service operation",
+      "body": "Waffo Pancake is the merchant of record. It collects checkout and payment details under its own [privacy notice](https://www.waffo.ai/privacy). We use order and customer references, product, amount, currency, dates, status and billing events to grant access, manage renewals and reconcile refunds. We do not collect your full payment card number. Contact and refund forms store the reply email, message, form path, browser information and time. Email sent directly goes to the project mailbox."
+    },
+    {
+      "id": "part-6",
+      "title": "Hosting and measurement",
+      "body": "Cloudflare hosts the service and database. Requests expose network and browser information needed to serve pages, limit abuse and diagnose faults. Shipsite tools support site operation and aggregate measurement. First-party events may include a page path, referring host, campaign tag, device category, time, step, error code or export format. They do not require a persistent analytics ID. We do not sell your data or use your recordings for advertising. See [cookies and storage](/cookies/) for controls."
+    },
+    {
+      "id": "part-7",
+      "title": "Purposes and international processing",
+      "body": "Where a legal basis is required, we rely on providing the service you request, complying with legal obligations, and legitimate interests in security, support and basic performance measurement. Optional device history depends on your choice. The operator in China and service providers in other countries may process information outside your home country. Contact us for information about applicable transfer safeguards or to object to processing."
+    },
+    {
+      "id": "part-8",
+      "title": "How long records stay",
+      "body": "Sign-in state lasts up to 10 minutes and the session cookie lasts up to 30 days. Cookie expiry ends access and does not itself erase database records. Saved account results and exercises remain until you delete them or request account deletion. Canceling a plan does not delete history. Deleting practice data removes saved test and range entries and erases target notes and pitch errors from session records. Usage evidence and orders remain separate. We run a daily cleanup of ordinary site event logs older than 90 days and support messages closed for over 90 days. Open or disputed cases on hold are retained until resolved. Payment, checkout, refund and usage evidence is managed separately and excluded from this cleanup. Contact us to request removal. Records needed for tax, fraud prevention or an unresolved dispute may have to remain."
+    },
+    {
+      "id": "part-9",
+      "title": "Your choices",
+      "body": "Open [My practice](/practice/) → Account and data to export your records or delete practice data. Browser history is separate. To close the account, contact us from your sign-in email and identify the account. We may verify ownership before acting. Where applicable, you may request a copy, correction, restriction, objection, portability or erasure, withdraw consent and complain to your local data protection authority. We will explain any limits on a request. The service is intended for adults. Contact us if a child has provided information."
+    },
+    {
+      "id": "part-10",
       "title": "Changes",
-      "body": "If this policy changes materially, the revised version replaces this page, so check back here for the current terms."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "We will update this page and its date when practices change. We will request a new choice where required."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "url": "https://vocalrangetest.tools/privacy/"
+    "@type": "WebPage"
   }
 }

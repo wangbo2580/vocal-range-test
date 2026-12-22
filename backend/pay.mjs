@@ -1,3 +1,4 @@
+import { settle, catalogMatch } from './settlement.mjs';
 import { limits } from "./limits.mjs";
 // Payment-platform routes (Waffo): the Practice subscription ($6.99/mo) and
 // its annual billing ($69/yr) and the one-time Range Program ($19, 30 days)
@@ -119,7 +120,7 @@ async function tiersFromDb(env) {
     out[r.tier] = {
       price: r.price,
       limits: tierLimits,
-      guided_practice_per_month: tierLimits.guided_sessions_per_month ?? null,
+      guided_practice_per_month: r.tier==="range-program"?null:tierLimits.guided_sessions_per_month ?? null,
       renews: r.tier === "range-program" ? false : r.tier === "free" ? null : true,
       practice_plan: Boolean(r.practice_plan),
       retest_tracking: Boolean(r.retest_tracking),
@@ -215,7 +216,8 @@ export async function handlePay(request, env, path) {
     // who is asking runs first (credentials → plan → store id → catalog →
     // product match), then sign-in, then the checkout creation. So a broken
     // store or catalog is reported as such whoever presses buy.
-    if (!credsReady(env)) return toPricing("unavailable");
+    if(request.method==='HEAD'||!credsReady(env))return toPricing("unavailable");
+    if(env.SHIPSITE_ENVIRONMENT!=='preview' && env.VRT_ENABLE_CHECKOUT!=='yes')return toPricing("unavailable");
     const tier = PLAN_ALIASES[url.searchParams.get("plan") ?? ""] ?? null;
     if (!tier) return toPricing("unknown_plan");
     if (!env.WAFFO_STORE_ID) return toPricing("no_store");
@@ -225,16 +227,16 @@ export async function handlePay(request, env, path) {
     try {
       const { WaffoPancake } = await import("@waffo/pancake-ts");
       const { merchantId, privateKey } = payCreds(env);
-      client = new WaffoPancake({ merchantId, privateKey });
+      client = new WaffoPancake({merchantId,privateKey,environment:env.SHIPSITE_ENVIRONMENT==='preview'?'test':'prod'});
     } catch (error) {
-      console.error("pay:checkout:catalog", error);
+      console.error("pay:checkout:catalog");
       return toPricing("catalog");
     }
     let product;
     let all = [];
     try {
       const catalog = await client.graphql.query({
-        query: `query($s:String){ subscriptionProducts(storeId:$s){ id billingPeriod metadata } onetimeProducts(storeId:$s){ id metadata } }`,
+        query: `query($s:String){ subscriptionProducts(storeId:$s){ id billingPeriod metadata status prices { currency priceInfo { amount } } } onetimeProducts(storeId:$s){ id metadata status prices { currency priceInfo { amount } } } }`,
         variables: { s: env.WAFFO_STORE_ID },
       });
       all = [...(catalog.data?.subscriptionProducts ?? []), ...(catalog.data?.onetimeProducts ?? [])];
@@ -249,26 +251,15 @@ export async function handlePay(request, env, path) {
         return { p, meta };
       }).filter(({ meta }) => meta?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && tagsFor.includes(meta?.shipsite_tier_id));
       tagged.sort((a, b) => tagsFor.indexOf(a.meta.shipsite_tier_id) - tagsFor.indexOf(b.meta.shipsite_tier_id) || String(a.p.id).localeCompare(String(b.p.id)));
-      product = tagged[0]?.p;
+      product = tagged.find(({p})=>catalogMatch(p,tier))?.p;
     } catch (error) {
-      console.error("pay:checkout:catalog", error);
+      console.error("pay:checkout:catalog");
       return toPricing("catalog");
     }
     if (!product) {
       // Which tiers the store's catalog carries, so a mismatch is readable
       // from the logs (product ids and metadata tags only, never a key).
-      console.error(
-        "pay:checkout:product",
-        new Error(
-          `no product tagged shipsite_project_id=${env.SHIPSITE_PROJECT_ID} shipsite_tier_id=${tier}; catalog: ${all
-            .map((p) => {
-              let meta = p.metadata;
-              if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = {}; } }
-              return `${p.id}:${meta?.shipsite_tier_id ?? "-"}:${meta?.shipsite_project_id ?? "-"}`;
-            })
-            .join(", ") || "(empty)"}`,
-        ),
-      );
+      console.error("pay:checkout:product");
       return toPricing("product");
     }
     // A signed-out visitor who presses buy signs in first, then lands back on
@@ -287,6 +278,11 @@ export async function handlePay(request, env, path) {
         302,
       );
     }
+    const current=await entitlementsForUser(env,user.id);
+    if(current.entitlements.guided_practice)return toPricing("already_active");
+    const pending=await env.DB.prepare("SELECT 1 FROM checkouts WHERE user_id=? AND status='opened' AND (expires_at>? OR (expires_at IS NULL AND opened_at>?)) LIMIT 1").bind(user.id,nowIso(),new Date(Date.now()-1800000).toISOString()).first();
+    if(pending)return nav?Response.redirect(origin+'/?paid=return',302):err(409,"checkout_pending");
+    const ref=crypto.randomUUID();
     let result;
     try {
       result = await client.checkout.authenticated.create({
@@ -294,11 +290,11 @@ export async function handlePay(request, env, path) {
         currency: "USD",
         buyerIdentity: user.email,
         buyerEmail: user.email,
-        metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "", shipsite_tier_id: tier },
+        metadata: { vrt_ref:ref, shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "", shipsite_tier_id: tier },
         successUrl: `${origin}/api/pay/return`,
       });
     } catch (error) {
-      console.error("pay:checkout:create", error);
+      console.error("pay:checkout:create");
       // The provider refusing the session because the store is not approved
       // for production payments is its own step: the pricing URL says so
       // (reason=store_not_approved) instead of the generic unavailable.
@@ -316,11 +312,12 @@ export async function handlePay(request, env, path) {
     // the row an abandoned checkout is later read back from.
     const orderId = await orderIdDigest(result.sessionId);
     try {
-      await env.DB.prepare(
-        "INSERT OR IGNORE INTO checkouts (session_id, user_id, tier, status, expires_at, opened_at) VALUES (?, (SELECT id FROM users WHERE email = ? LIMIT 1), ?, 'opened', ?, ?)"
-      ).bind(result.sessionId, user.email, tier, result.expiresAt ?? null, nowIso()).run();
-    } catch (e) {
-      console.error("pay:checkout:row", e);
+      await env.DB.batch([
+        env.DB.prepare("INSERT INTO checkouts(session_id,user_id,tier,status,expires_at,opened_at) VALUES(?,?,?,'opened',?,?)").bind(result.sessionId,user.id,tier,result.expiresAt??null,nowIso()),
+        env.DB.prepare("INSERT INTO checkout_links(ref,session_id) VALUES(?,?)").bind(ref,result.sessionId)
+      ]);
+    } catch {
+      return toPricing("network");
     }
     // Idempotent: the same session opened again writes the same event id.
     await recordWorkerEvent(env, "checkout_started", EVENT_PATH, { ...checkoutProps(url, tier), order_id: orderId }, await workerEventId(["checkout_started", result.sessionId]));
@@ -329,7 +326,7 @@ export async function handlePay(request, env, path) {
     if (!nav) return json({ checkoutUrl: result.checkoutUrl });
     return Response.redirect(result.checkoutUrl, 302);
     } catch (error) {
-      console.error("pay:checkout:outer", error);
+      console.error("pay:checkout:outer");
       await checkoutError(env, new URL(request.url), PLAN_ALIASES[new URL(request.url).searchParams.get("plan") ?? ""] ?? null, "network", error);
       // A thrown error (a failure outside the caught calls) is "cannot open
       // the destination": the pricing redirect for a browser, 503 JSON for a
@@ -364,7 +361,7 @@ export async function handlePay(request, env, path) {
     }
     const { WaffoPancake } = await import("@waffo/pancake-ts");
     const { merchantId, privateKey } = payCreds(env);
-    const client = new WaffoPancake({ merchantId, privateKey });
+    const client = new WaffoPancake({merchantId,privateKey,environment:env.SHIPSITE_ENVIRONMENT==='preview'?'test':'prod'});
     let link;
     try {
       const { portalUrl } = await client.auth.createCustomerPortalLink({
@@ -395,174 +392,15 @@ export async function handlePay(request, env, path) {
       // A WAFFO_WEBHOOK_PUBLIC_KEY var, when set, replaces them: it exists
       // only so a local Worker can be driven with fixtures signed by a test
       // key; the deployed Workers leave it unset and use Waffo's keys.
-      event = verifyWebhook(body, request.headers.get("X-Waffo-Signature"), env.WAFFO_WEBHOOK_PUBLIC_KEY ? { publicKey: env.WAFFO_WEBHOOK_PUBLIC_KEY } : undefined);
+      const environment=env.SHIPSITE_ENVIRONMENT==='preview'?'test':'prod';
+      const publicKey=environment==='test'?env.WAFFO_WEBHOOK_PUBLIC_KEY:undefined;
+      event=verifyWebhook(body,request.headers.get("X-Waffo-Signature"),{environment,publicKey});
     } catch (e) {
-      console.warn("pay: webhook signature rejected: " + (e?.message ?? e));
+      console.warn("payment signature rejected");
       return err(400, "invalid_signature");
     }
     if (!event) return err(400, "invalid_signature");
-    const type = event.eventType ?? event.type ?? event.event_type ?? "";
-    const data = event.data ?? {};
-    // Provider field names, read defensively: the SDK's camelCase paths and
-    // the raw payload's snake_case spellings both resolve.
-    const pick = (...keys) => {
-      for (const k of keys) if (data[k] !== undefined && data[k] !== null) return data[k];
-      return undefined;
-    };
-    const meta = (m) => { if (typeof m === "string") { try { m = JSON.parse(m); } catch { m = {}; } } return m ?? {}; };
-    const orderMeta = meta(pick("orderMetadata", "order_metadata", "metadata"));
-    const productMeta = meta(pick("productMetadata", "product_metadata"));
-    const project = orderMeta.shipsite_project_id ?? productMeta.shipsite_project_id ?? null;
-    const tier = orderMeta.shipsite_tier_id ?? productMeta.shipsite_tier_id ?? null;
-    const orderId = pick("orderId", "order_id") ?? null;
-    const sessionId = pick("sessionId", "checkoutSessionId", "session_id", "checkout_session_id") ?? null;
-    const buyerEmail = String(pick("buyerEmail", "buyer_email", "customerEmail", "customer_email") ?? "").trim().toLowerCase();
-    const amount = Number(pick("chargedAmount", "charged_amount", "amount", "amount_usd", "total", "paidAmount", "paid_amount")) || null;
-    const isoDate = (v) => {
-      if (v === undefined || v === null || v === "") return null;
-      const ms = typeof v === "number" ? v * (v < 1e12 ? 1000 : 1) : Date.parse(v);
-      return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
-    };
-    // The project tag on a paid event must be this site's: a provider order
-    // of another project is acknowledged without side effects.
-    if (project && env.SHIPSITE_PROJECT_ID && project !== env.SHIPSITE_PROJECT_ID) return json({ received: true });
-    const isActivation = type === "order.completed" || type === "checkout.completed" || type === "order.paid";
-    const isRenewal = type === "subscription.renewed" || type === "subscription.payment_succeeded" || type === "subscription.activated" || type === "subscription.recovered" || type === "order.renewed";
-    const isCancel = type === "subscription.canceled" || type === "subscription.cancelled";
-    const isExpired = type === "subscription.expired" || type === "subscription.ended" || type === "order.expired";
-    const isRefund = type === "refund.succeeded" || type === "refund.completed" || type === "refund.settled" || type === "payment.refunded" || type === "order.refunded";
-    const isCheckoutExpired = type === "checkout.expired" || type === "session.expired";
-    if (!isActivation && !isRenewal && !isCancel && !isExpired && !isRefund && !isCheckoutExpired) {
-      // Unmapped event: named in the log (the type only, never the payload).
-      console.log("pay:webhook:unhandled", JSON.stringify({ type }));
-      return json({ received: true });
-    }
-    // A period end from the plans table when the event carries none: the
-    // annual plan bills yearly, everything else monthly, the Range Program
-    // for its pass_days.
-    const planPeriodEnd = async (plan, from = Date.now()) => {
-      if (plan === "range-program") {
-        const row = await env.DB.prepare("SELECT pass_days FROM plans WHERE tier = ?").bind(plan).first();
-        const days = Number(row?.pass_days ?? 30) || 30;
-        return new Date(from + days * 86400000).toISOString();
-      }
-      const row = await env.DB.prepare("SELECT tier, price FROM plans WHERE tier = ?").bind(plan ?? "").first();
-      const yearly = plan === "practice-annual" || plan === "pro-annual";
-      const months = yearly ? 12 : 1;
-      return new Date(from + months * 30 * 86400000).toISOString();
-    };
-    const closeCheckouts = async (status) => {
-      try {
-        await env.DB.prepare(
-          "UPDATE checkouts SET status = ?, provider_order_id = COALESCE(?, provider_order_id), settled_at = ? WHERE (session_id = ? OR provider_order_id = ?) AND status = 'opened'"
-        ).bind(status, orderId, nowIso(), sessionId ?? "", orderId ?? "").run();
-      } catch (e) {
-        console.error("pay:webhook:checkout-row", e);
-      }
-    };
-    const refundId = pick("refundId", "refund_id") ?? null;
-    try {
-      if (isActivation && tier && TIER_IDS.includes(tier) && (orderId || sessionId)) {
-        // The 30-day pass is a one-time purchase with fixed access; the
-        // subscriptions are active until the platform says otherwise.
-        const periodEnd = isoDate(pick("currentPeriodEnd", "current_period_end", "periodEnd", "period_end", "accessEndsAt", "access_ends_at")) ?? (await planPeriodEnd(tier));
-        // Idempotent activation, keyed by the provider's order id: a retry
-        // or replay of a paid order finds the row it already made and
-        // neither inserts a second one nor emits a second purchase event.
-        const existing = orderId
-          ? await env.DB.prepare("SELECT id, status FROM orders WHERE provider_order_id = ? UNION ALL SELECT id, status FROM orders_pending WHERE provider_order_id = ? LIMIT 1").bind(orderId, orderId).first()
-          : null;
-        let inserted = false;
-        if (!existing) {
-          const row = buyerEmail ? await env.DB.prepare("SELECT id FROM users WHERE email = ? LIMIT 1").bind(buyerEmail).first() : null;
-          if (row?.id) {
-            const res = await env.DB.prepare(
-              "INSERT INTO orders (user_id, product, status, period_end, provider_order_id, amount_usd, created_at, buyer_email) SELECT ?, ?, 'active', ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM orders WHERE provider_order_id = ?)"
-            ).bind(row.id, tier, periodEnd, orderId, amount, nowIso(), buyerEmail || null, orderId).run();
-            inserted = Number(res.meta?.changes ?? 0) > 0;
-          } else {
-            // Unknown buyer: the webhook arrived before the users row exists.
-            // The order is kept by buyer email and attaches on sign-in
-            // (auth.mjs); with no email at all it cannot be attached, so it
-            // is logged and the provider is asked to retry.
-            if (!buyerEmail) {
-              console.error("pay:webhook:unknown-buyer", new Error(`activation of order digest ${orderId ? await orderIdDigest(orderId) : "none"} carries no buyer email`));
-              return err(500, "webhook_error");
-            }
-            const res = await env.DB.prepare(
-              "INSERT INTO orders_pending (buyer_email, user_id, product, status, period_end, provider_order_id, amount_usd, created_at) SELECT ?, NULL, ?, 'active', ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM orders_pending WHERE provider_order_id = ?)"
-            ).bind(buyerEmail, tier, periodEnd, orderId, amount, nowIso(), orderId).run();
-            inserted = Number(res.meta?.changes ?? 0) > 0;
-            console.error("pay:webhook:pending-buyer", `order for ${buyerEmail} waits for sign-in`);
-          }
-        }
-        // The buyer came back and paid: the session closes as paid, and the
-        // funnel's own purchase count moves by exactly one per order.
-        await closeCheckouts("paid");
-        const paidId = orderId ? await orderIdDigest(orderId) : null;
-        if (inserted && paidId) {
-          await recordWorkerEvent(env, "checkout_completed", "/api/pay/webhook", { plan_id: tier, order_id: paidId }, `evs_c_${paidId.slice(4)}`);
-          await recordWorkerEvent(env, "purchase", "/api/pay/webhook", { plan_id: tier, offer_id: tier, amount_usd: amount, order_id: paidId }, await workerEventId(["purchase", orderId]));
-        }
-      } else if (isRenewal && orderId) {
-        // A renewal extends the order's paid period: the event's own period
-        // end when it carries one, else one billing period of the order's
-        // plan from the end it already had, else from now. Never a second
-        // order, and a replay of the same renewal changes nothing.
-        const own = isoDate(pick("currentPeriodEnd", "current_period_end", "periodEnd", "period_end"));
-        const order = await env.DB.prepare("SELECT product, period_end, status FROM orders WHERE provider_order_id = ?").bind(orderId).first();
-        let periodEnd = own;
-        if (!periodEnd) {
-          const from = order?.period_end ? Math.max(Date.parse(order.period_end) || 0, Date.now()) : Date.now();
-          periodEnd = await planPeriodEnd(order?.product ?? tier, from);
-        }
-        const extended = order?.period_end && !own && Date.parse(order.period_end) >= Date.parse(periodEnd);
-        await env.DB.prepare("UPDATE orders SET period_end = ?, status = CASE WHEN status IN ('canceled','canceling','expired') THEN status ELSE 'active' END WHERE provider_order_id = ?")
-          .bind(periodEnd, orderId).run();
-        await env.DB.prepare("UPDATE orders_pending SET period_end = ? WHERE provider_order_id = ?").bind(periodEnd, orderId).run();
-        if (!extended) {
-          const paidId = await orderIdDigest(orderId);
-          await recordWorkerEvent(env, "purchase", "/api/pay/webhook", { plan_id: order?.product ?? tier ?? "", offer_id: order?.product ?? tier ?? "", amount_usd: amount, order_id: paidId }, await workerEventId(["renewal", orderId, periodEnd]));
-        }
-      } else if (isCancel && orderId) {
-        // Canceling keeps what was paid: the order stays granted until its
-        // period_end (entitlementsForUser reads 'canceling' like 'active'),
-        // then lapses. The platform's expired/ended event closes it.
-        const order = await env.DB.prepare("SELECT product, period_end FROM orders WHERE provider_order_id = ?").bind(orderId).first();
-        const periodEnd = isoDate(pick("currentPeriodEnd", "current_period_end", "periodEnd", "period_end")) ?? order?.period_end ?? (await planPeriodEnd(order?.product ?? tier));
-        for (const table of ["orders", "orders_pending"]) {
-          await env.DB.prepare(`UPDATE ${table} SET status = 'canceling', period_end = ? WHERE provider_order_id = ? AND status IN ('active')`).bind(periodEnd, orderId).run();
-        }
-      } else if (isExpired && orderId) {
-        // The paid period ran out (after a cancellation or a failed
-        // renewal): the order closes and the entitlement lapses.
-        for (const table of ["orders", "orders_pending"]) {
-          await env.DB.prepare(`UPDATE ${table} SET status = 'expired' WHERE provider_order_id = ? AND status IN ('active','canceling')`).bind(orderId).run();
-        }
-      } else if (isRefund && orderId) {
-        // A refund revokes the access it paid for, subscriptions and the
-        // one-time Range Program alike (refunds deduplicated by refund id
-        // in the event; a replay finds the row already refunded).
-        for (const table of ["orders", "orders_pending"]) {
-          await env.DB.prepare(`UPDATE ${table} SET status = 'refunded' WHERE provider_order_id = ?`).bind(orderId).run();
-        }
-        const paidId = await orderIdDigest(orderId);
-        await recordWorkerEvent(env, "refund", "/api/pay/webhook", { plan_id: tier ?? "", amount_usd: amount, order_id: paidId, refund_id: refundId ?? undefined }, await workerEventId(["refund", orderId, refundId ?? ""]));
-      } else if (isCheckoutExpired) {
-        // The provider's own word that the session ended unpaid: the row
-        // closes as expired. A row already paid never goes back.
-        await closeCheckouts("expired");
-      } else {
-        console.log("pay:webhook:skipped", JSON.stringify({ type, has_order: Boolean(orderId), has_tier: Boolean(tier) }));
-      }
-    } catch {
-      // Real processing failure: answer 500 JSON so the provider retries,
-      // and nothing here is granted on a partial write.
-      console.error("pay:webhook:handle", type, orderId ? await orderIdDigest(orderId) : "no-order");
-      return err(500, "webhook_error");
-    }
-    return json({ ok: true });
+    return settle(env,event);
   }
   return null;
 }
-

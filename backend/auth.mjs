@@ -1,3 +1,4 @@
+import { purchases } from "./windows.mjs";
 // The site's own Google sign-in: five fixed /api/auth/* routes, sessions in D1.
 import { json, err, cookieValue, setCookie, nowIso, rateLimit, visitorKey, isNavigation } from "./util.mjs";
 
@@ -14,7 +15,7 @@ async function userForRequest(request, env) {
     "SELECT u.id, u.google_sub, u.email, u.name, u.picture, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?"
   ).bind(sid).first();
   if (!row) return null;
-  if (row.expires_at < nowIso()) {
+  if (row.expires_at <= nowIso()) {
     await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(sid).run();
     return null;
   }
@@ -22,44 +23,9 @@ async function userForRequest(request, env) {
 }
 
 export async function entitlementsForUser(env, userId) {
-  const orders = await env.DB.prepare(
-    // 'canceling' keeps the paid period: access lasts until period_end, then lapses.
-    "SELECT product, status, period_end FROM orders WHERE user_id = ? AND status IN ('active', 'canceling')"
-  ).bind(userId).all();
-  const now = nowIso();
-  let practice = false;
-  let practiceAnnual = false;
-  let tracking = false;
-  let programDays = null;
-  for (const o of orders.results ?? []) {
-    // Legacy product ids (pro, pro-annual, pass-30, practice-pass) keep the
-    // same entitlements they granted when bought: a carried buyer loses
-    // nothing when the tiers change.
-    if (!o.period_end || o.period_end > now) {
-      if (o.product === "practice" || o.product === "practice-annual" || o.product === "pro" || o.product === "pro-annual") {
-        practice = true;
-        tracking = true;
-        if (o.product === "practice-annual" || o.product === "pro-annual") practiceAnnual = true;
-      }
-    }
-    if (o.product === "range-program" || o.product === "pass-30" || o.product === "practice-pass") {
-      if (o.period_end && o.period_end > now) {
-        programDays = Math.max(programDays ?? 0, Math.ceil((new Date(o.period_end) - new Date(now)) / 86400000));
-      }
-    }
-  }
-  let tier = "free";
-  if (practice) tier = practiceAnnual ? "practice-annual" : "practice";
-  else if (programDays !== null) tier = "range-program";
-  return {
-    tier,
-    renews: practice ? true : tier === "range-program" ? false : null,
-    entitlements: {
-      guided_practice: practice || programDays !== null,
-      progress_tracking: tracking,
-      days_remaining: practice ? null : programDays,
-    },
-  };
+  const [plan] = await purchases(env,userId,Date.now());
+  return {tier:plan?.tier ?? "free", renews:plan?.renews ?? null,
+    entitlements:{guided_practice:!!plan,progress_tracking:!!plan,days_remaining:plan?.days_remaining??null}};
 }
 
 export async function handleAuth(request, env, path) {
@@ -106,7 +72,7 @@ export async function handleAuth(request, env, path) {
     const state = url.searchParams.get("state");
     const expected = cookieValue(request, "vrt_oauth");
     const returnTo = cookieValue(request, "vrt_return") || "/";
-    const safeReturn = returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/";
+    const safeReturn = returnTo.startsWith("/") && !returnTo.startsWith("//") && !returnTo.includes("\\") ? returnTo : "/";
     if (!nav && !code) return json({ error: "unauthorized" }, 401);
     if (!credsReady(env)) return Response.redirect(`${url.origin}/?auth=unavailable`, 302);
     if (!code || !state || state !== expected) return Response.redirect(`${url.origin}/?auth=failed`, 302);
@@ -123,7 +89,14 @@ export async function handleAuth(request, env, path) {
     });
     if (!tokenRes.ok) return Response.redirect(`${url.origin}/?auth=failed`, 302);
     const tokens = await tokenRes.json();
-    const payload = JSON.parse(atob(tokens.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    if (!tokens.access_token) return Response.redirect(`${url.origin}/?auth=failed`,302);
+    const info=await fetch("https://openidconnect.googleapis.com/v1/userinfo",{
+      headers:{Authorization:"Bearer "+tokens.access_token}
+    });
+    const payload=info.ok ? await info.json() : {};
+    if(!payload.sub || !payload.email || payload.email_verified!==true)
+      return Response.redirect(`${url.origin}/?auth=failed`,302);
+    payload.email=payload.email.trim().toLowerCase();
     const googleSub = payload.sub;
     const existing = await env.DB.prepare("SELECT id FROM users WHERE google_sub = ?").bind(googleSub).first();
     let userId;
@@ -139,17 +112,10 @@ export async function handleAuth(request, env, path) {
     }
     // A paid order that reached the webhook before this user row existed waits
     // in orders_pending under the buyer's email: attach it to the account now.
-    if (payload.email) {
-      await env.DB.prepare(
-        "INSERT INTO orders (user_id, product, status, period_end, provider_order_id, buyer_email, amount_usd, created_at) " +
-        "SELECT ?, product, status, period_end, provider_order_id, buyer_email, amount_usd, created_at " +
-        "FROM orders_pending WHERE buyer_email = ? AND NOT EXISTS (" +
-        "SELECT 1 FROM orders o WHERE o.provider_order_id = orders_pending.provider_order_id)"
-      ).bind(userId, payload.email).run()
-        .catch((err) => console.error("orders_pending attach failed", err?.message || err));
-      await env.DB.prepare("DELETE FROM orders_pending WHERE buyer_email = ?").bind(payload.email).run()
-        .catch(() => {});
-    }
+    await env.DB.batch([
+      env.DB.prepare("INSERT OR IGNORE INTO orders(user_id,product,status,period_end,provider_order_id,buyer_email,amount_usd,created_at) SELECT ?,product,status,period_end,provider_order_id,buyer_email,amount_usd,created_at FROM orders_pending WHERE lower(buyer_email)=? AND provider_order_id IS NOT NULL").bind(userId,payload.email),
+      env.DB.prepare("DELETE FROM orders_pending WHERE lower(buyer_email)=? AND EXISTS (SELECT 1 FROM orders WHERE orders.user_id=? AND orders.provider_order_id=orders_pending.provider_order_id)").bind(payload.email,userId)
+    ]);
     const sid = crypto.randomUUID();
     const expires = new Date(Date.now() + 30 * 86400000).toISOString();
     await env.DB.prepare("INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)").bind(sid, userId, expires).run();

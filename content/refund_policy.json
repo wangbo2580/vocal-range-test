@@ -1,29 +1,39 @@
 {
   "title": "Refund Policy — Vocal Range Test",
-  "description": "How refunds, cancellations and one-time purchases work on Vocal Range Test, and how to request a refund for Practice or the Range Program.",
+  "description": "How the 14-day full refund applies to subscriptions, renewals and the one-time course on Vocal Range Test.",
   "h1": "Refund Policy",
-  "heroText": "This page explains what happens to your money when you cancel a subscription or ask for a refund on Vocal Range Test.",
+  "heroText": "Request a full refund within 14 days of each charge. This includes the first payment, subscription renewals and the one-time Range Program.",
   "ctas": [],
   "sections": [
     {
-      "id": "subscriptions",
-      "title": "Subscriptions",
-      "body": "Practice is a subscription: $6.99 a month, or $69 a year. You can cancel at any time from your account or by writing to us. Cancelling stops the next charge; you keep access until the end of the period you already paid for. We do not refund periods you used before cancelling."
+      "id": "part-1",
+      "title": "What is covered",
+      "body": "The window starts on the date of each charge. We use the date you first send the request, even if we reply later. Use of guided sessions does not reduce a refund requested within the window. Monthly Practice is $6.99 per month, yearly Practice is $69 per year and the 30-day course is $19 once. Earlier plans retain the terms that applied when purchased."
     },
     {
-      "id": "one-time-purchases",
-      "title": "One-time purchases",
-      "body": "The Range Program is a one-time purchase of $19. It is not a subscription and never renews. If it is not what you expected, the same refund request below applies to it."
-    },
-    {
-      "id": "refund-window",
-      "title": "Refund window",
-      "body": "Ask within 14 days of a charge and we refund it in full, whether it is a subscription payment or the one-time Range Program. After 14 days, a refund is at our discretion and we look at each case. Refunds go back to the card you paid with, through Waffo, and usually appear within a few business days."
-    },
-    {
-      "id": "how-to-request",
+      "id": "part-2",
       "title": "How to request a refund",
-      "body": "Use the form on our refund request page. It takes one minute and asks for everything we need to find your payment."
+      "body": "Use the [refund form](/refund/) or email [hello@vocalrangetest.tools](mailto:hello@vocalrangetest.tools). Include the checkout email, plan and charge date. An order ID is helpful if available. Do not include card numbers, passwords or verification codes."
+    },
+    {
+      "id": "part-3",
+      "title": "Processing and timing",
+      "body": "We aim to reply within two business days. We may need to confirm ownership or locate the charge. Waffo Pancake handles the refund to the original payment method. Allow several business days after processing. The timing depends on your payment provider. Contact us if the credit is missing."
+    },
+    {
+      "id": "part-4",
+      "title": "After 14 days",
+      "body": "A change of mind after the window does not carry an automatic full refund. Report duplicate or unauthorized charges, failed delivery or a material service fault with the relevant dates. We will check the payment and access records and explain the available remedy. Your statutory rights and any stronger purchase terms still apply."
+    },
+    {
+      "id": "part-5",
+      "title": "Stopping a subscription",
+      "body": "Go to [My practice](/practice/) → Manage subscription → Cancel, or contact us before renewal. Cancellation stops future billing and leaves the current period available until it ends. A cancellation alone does not request a refund. Refunded access can end when the payment is reversed. To stop renewal as well, cancel it or request both actions in your message. The one-time course never renews."
+    },
+    {
+      "id": "part-6",
+      "title": "Disputes",
+      "body": "You can contact us for help before opening a dispute. This does not limit your right to contact your bank or payment provider. If a dispute is open, let us know so we can avoid duplicate credits."
     }
   ],
   "schema": {

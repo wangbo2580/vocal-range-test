@@ -7,7 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
-import AnalyticsTags from "../components/AnalyticsTags";
+// Optional third-party tags remain unmounted until their configuration and consent flow are verified.
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -18,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       {children}
-      <AnalyticsTags />
+
     </>
   );
 }

@@ -1,34 +1,29 @@
 {
-  "title": "Cookie Notice — Vocal Range Test",
-  "description": "Which cookies Vocal Range Test sets, which it does not, and how to clear or block them in your browser.",
-  "h1": "Cookie Notice",
-  "heroText": "Vocal Range Test sets a small number of cookies, and only for things you asked for: keeping you signed in and remembering that you closed this notice.",
+  "title": "Cookies and storage — Vocal Range Test",
+  "description": "Control saved ranges on this device and understand what sign-in cookies do.",
+  "h1": "Cookies and storage",
+  "heroText": "The free test works without an account. You can keep a range for the current tab or choose to remember results on this device.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What we set",
-      "body": "When you sign in, a session cookie keeps you signed in between visits. When you close this notice, a preference cookie remembers that choice so it does not open again. Neither follows you to other sites and neither is used for advertising.",
-      "items": [
-        {
-          "title": "Session cookie",
-          "body": "Set at sign-in. Keeps your account session open. Cleared when you sign out."
-        },
-        {
-          "title": "Notice preference",
-          "body": "Set when you dismiss this notice. Stores one yes/no value, nothing else."
-        }
-      ]
+      "id": "part-1",
+      "title": "Your range",
+      "body": "The latest range can follow you between tools in this tab using session storage. Your browser may restore the tab. Device history is optional. Turning it on keeps up to 20 results in local storage for 30 days after the last save. On the next visit after expiry we discard that history. Turning it off clears the saved history and this tab’s stored range. Close any other open tabs to clear copies still in memory. Account records are separate."
     },
     {
-      "id": "what-we-do-not-set",
-      "title": "What we do not set",
-      "body": "The microphone test and the audio file analysis run entirely in your browser. Your recording never leaves your device, so no test result is stored in a cookie or sent anywhere. We set no advertising or cross-site tracking cookies."
+      "id": "part-2",
+      "title": "Sign-in cookies",
+      "body": "Google sign-in uses vrt_oauth to check the response and vrt_return to bring you back. Both last up to 10 minutes and are cleared after successful sign-in. The vrt_session cookie lasts up to 30 days or until sign-out. Blocking cookies can prevent account and billing access."
     },
     {
-      "id": "clearing",
-      "title": "Clearing and blocking",
-      "body": "Every browser lets you delete cookies or block them per site, usually under privacy settings. Blocking all cookies means the sign-in session will not stay open, but both tests still work. The details of what else we collect sit in our [privacy policy](/privacy/)."
+      "id": "part-3",
+      "title": "Measurement",
+      "body": "The site uses first-party aggregate events without a persistent analytics identifier. Our browser event reporter respects Global Privacy Control and Do Not Track. These signals do not prevent operational records needed to provide a service or verify payments. The tools do not need an advertising cookie or a session replay service."
+    },
+    {
+      "id": "part-4",
+      "title": "Other services",
+      "body": "Google sign-in and Waffo checkout or billing may use their own cookies when you open them. To remove stored data, use the controls above or clear site data in your browser. Read the [privacy policy](/privacy/) for account and support records."
     }
   ],
   "schema": {

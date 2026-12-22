@@ -1,0 +1,38 @@
+{
+  "/": {
+    "title": "Free Vocal Range Test – Find Your Lowest and Highest Notes",
+    "description": "Sing two notes, choose a recording or type your notes. See your vocal range in octaves and semitones, hear the notes and save a free range card."
+  },
+  "/vocal-range-calculator/": {
+    "title": "Vocal Range Calculator – Count Octaves and Semitones",
+    "description": "Enter your lowest and highest notes to calculate your vocal range. Hear both notes and see the span in octaves and semitones without a microphone."
+  },
+  "/rate-my-singing/": {
+    "title": "Rate My Singing – Free Five-Note Pitch Test",
+    "description": "Sing back five notes and see which ones came out high or low. Retry the same notes and compare your pitch in cents across two takes."
+  },
+  "/vocal-pitch-monitor/": {
+    "title": "Vocal Pitch Monitor – What Note Am I Singing?",
+    "description": "Find the note you’re singing and see its frequency in Hz. Lock a target note to track how far your voice moves above or below it."
+  },
+  "/alto-vocal-range/": {
+    "title": "Alto Vocal Range – Compare Alto 1 and Alto 2",
+    "description": "Compare upper and lower alto parts. Try a repeated phrase, check the notes you can sustain and see how a key change affects your song."
+  },
+  "/vocal-warm-ups/": {
+    "title": "Vocal Warm-Ups – Start in Your Comfortable Range",
+    "description": "Pick a starting note and follow a five-minute vocal warm-up with humming and short patterns. Adjust the starting pitch to suit your voice."
+  },
+  "/song-key-for-my-voice/": {
+    "title": "What Key Should I Sing In? Vocal Transposition Calculator",
+    "description": "Compare your range with a song’s highest and lowest notes. Find a key change in semitones or see why moving the whole song won’t solve the problem."
+  },
+  "/pricing/": {
+    "title": "Vocal Range Test Pricing – Practice and 30-Day Program",
+    "description": "Compare the free vocal range test, monthly or yearly Practice and the one-time 30-Day Range Program. Check session allowances and renewal terms."
+  },
+  "/practice/": {
+    "title": "My Practice – Vocal Range Test",
+    "description": "Sign in to continue your guided exercises and review your progress."
+  }
+}

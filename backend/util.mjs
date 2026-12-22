@@ -62,13 +62,13 @@ export function cookieValue(request, name) {
   const header = request.headers.get("Cookie") ?? "";
   for (const part of header.split(";")) {
     const [k, ...rest] = part.trim().split("=");
-    if (k === name) return decodeURIComponent(rest.join("="));
+    if (k === name) { try { return decodeURIComponent(rest.join("=")); } catch { return null; } }
   }
   return null;
 }
 
 export function setCookie(name, value, maxAgeSeconds, extra = "") {
-  const parts = [`${name}=${encodeURIComponent(value)}`, "Path=/", "HttpOnly", "SameSite=Lax", `Max-Age=${maxAgeSeconds}`];
+  const parts = [`${name}=${encodeURIComponent(value)}`, "Path=/", "HttpOnly", "Secure", "SameSite=Lax", `Max-Age=${maxAgeSeconds}`];
   if (extra) parts.push(extra);
   return parts.join("; ");
 }
@@ -78,13 +78,13 @@ export function nowIso() {
 }
 
 // Scientific pitch notation: A2, C#4, Fb3 …
-const NOTE_RE = /^([A-G])(#|b)(-?\d)$/;
+const NOTE_RE = /^([A-G])(#|b)?(-?\d)$/;
 
 export function noteToSemitone(note) {
   const m = NOTE_RE.exec(String(note ?? "").trim());
   if (!m) return null;
   const base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]];
-  const alter = m[2] === "#" ? 1 : -1;
+  const alter = m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0;
   return (Number(m[3]) + 1) * 12 + base + alter;
 }
 

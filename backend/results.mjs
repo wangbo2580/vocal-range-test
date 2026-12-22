@@ -1,81 +1,62 @@
-import { limits } from "./limits.mjs";
-// Saved test results (signed-in retest tracking) — POST and GET /api/results.
-import { json, err, readJson, nowIso, rateLimit, visitorKey, noteToSemitone } from "./util.mjs";
-import { userForRequest, entitlementsForUser } from "./auth.mjs";
-import { regeneratePlan } from "./plan.mjs";
-import { settleTrialTask, accessForEntitlement, allowanceForJob } from "./trial-task.mjs";
+import {limits} from './limits.mjs';
+import {json,err,readJson,nowIso,rateLimit,noteToSemitone as midi,semitoneToNote as note} from './util.mjs';
+import {userForRequest,entitlementsForUser} from './auth.mjs';
+import {settleTrialTask,accessForEntitlement,allowanceForJob} from './trial-task.mjs';
 
-const VOICES = new Set(["soprano", "mezzo-soprano", "alto", "tenor", "baritone", "bass"]);
-
-export async function handleResults(request, env) {
-  const user = await userForRequest(request, env);
-  if (!user) return err(401, "unauthorized");
-
-  const { tier } = await entitlementsForUser(env, user.id);
-  const quota = limits[tier];
-  if (request.method === "GET") {
-    if (!rateLimit(`results-get:${visitorKey(request)}`, 60, 3600)) return err(429, "too_many_requests");
-    const rows = await env.DB.prepare(
-      "SELECT id, lowest_note, highest_note, semitones, voice_type, source, created_at FROM test_results WHERE user_id = ? ORDER BY created_at DESC LIMIT ?"
-    ).bind(user.id, quota.saved_baselines ?? quota.saved_local_baselines).all();
-    return json({
-      results: (rows.results ?? []).map((r) => ({
-        result_id: r.id,
-        lowest_note: r.lowest_note,
-        highest_note: r.highest_note,
-        semitones: r.semitones,
-        voice_type: r.voice_type,
-        source: r.source,
-        created_at: r.created_at,
-      })),
-    });
+const fields='id result_id,lowest_note,highest_note,semitones,voice_type,source,created_at';
+const voices=['soprano','mezzo-soprano','alto','tenor','baritone','bass','unknown'];
+export async function handleResults(request,env){
+  const user=await userForRequest(request,env);
+  if(!user)return err(401,'unauthorized');
+  if(!rateLimit('results:'+user.id,90,3600))return err(429,'too_many_requests');
+  const db=env.DB,uid=user.id;
+  if(request.method==='GET'){
+    const {results}=await db.prepare(`SELECT ${fields} FROM test_results WHERE user_id=? ORDER BY created_at DESC,id DESC LIMIT ?`)
+      .bind(uid,limits.free.saved_history_entries).all();
+    return json({results});
   }
-
-  if (request.method === "POST") {
-    if (!rateLimit(`results-post:${visitorKey(request)}`, 30, 3600)) return err(429, "too_many_requests");
-    const body = await readJson(request);
-    const lowest = String(body.lowest_note ?? "").trim();
-    const highest = String(body.highest_note ?? "").trim();
-    const semitones = Number(body.semitones);
-    const voice = String(body.voice_type ?? "").trim();
-    const source = String(body.source ?? "").trim();
-    const clientId = String(body.client_id ?? "").trim();
-    if (!noteToSemitone(lowest) || !noteToSemitone(highest)) return err(400, "invalid note name or range");
-    if (!Number.isInteger(semitones) || semitones < 1 || semitones > 60) return err(400, "invalid note name or range");
-    if (!VOICES.has(voice)) return err(400, "invalid note name or range");
-    if (source !== "mic" && source !== "manual") return err(400, "invalid note name or range");
-    if (!clientId || clientId.length > 64) return err(400, "invalid note name or range");
-    const dup = await env.DB.prepare("SELECT id FROM test_results WHERE client_id = ?").bind(clientId).first();
-    if (dup) return err(409, "duplicate_client_id");
-    const now = nowIso();
-    const ins = await env.DB.prepare(
-      "INSERT INTO test_results (user_id, lowest_note, highest_note, semitones, voice_type, source, client_id, created_at) SELECT ?, ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM test_results WHERE user_id = ? AND created_at >= ?) < ?"
-    ).bind(user.id, lowest, highest, semitones, voice, source, clientId, now, user.id, now.slice(0, 7) + "-01", quota.tests_per_month ?? Number.MAX_SAFE_INTEGER).run();
-    // access from the entitlement this save reserved (tier incl. packs); the
-    // allowance is the free limit per 30 days, the same for every account.
-    const settlement = {
-      job: "save_result",
-      stableJobId: `save_result:${user.id}:${clientId}`,
-      access: accessForEntitlement({ tier }),
-      allowance: allowanceForJob("save_result", limits.free),
-      costMicros: null, // nothing meters a saved result server-side
-      windowKey: now.slice(0, 7),
-      path: "/api/results",
-    };
-    if (!ins.meta.changes) {
-      await settleTrialTask(env, request, user, { ...settlement, outcome: "error", reachedLimit: true });
-      return err(429, "monthly_test_limit");
-    }
-    try {
-      const plan = await regeneratePlan(env, user.id);
-      const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM test_results WHERE user_id = ? AND created_at >= ?").bind(user.id, now.slice(0, 7) + "-01").first();
-      await settleTrialTask(env, request, user, { ...settlement, outcome: "ok", reachedLimit: Boolean(settlement.allowance && count?.n >= settlement.allowance) });
-      return json({ saved: true, result_id: ins.meta.last_row_id, plan_regenerated: Boolean(plan) });
-    } catch (e) {
-      await settleTrialTask(env, request, user, { ...settlement, outcome: "error", reachedLimit: false });
-      throw e;
-    }
+  if(request.method!=='POST')return err(405,'method_not_allowed');
+  const b=await readJson(request);
+  const low=midi(b.lowest_note),high=midi(b.highest_note),distance=high-low;
+  if(low===null||high===null||low<0||high>127||distance<1||distance>60||
+    (b.semitones!==undefined&&b.semitones!==distance))return err(400,'invalid_range');
+  const voice=b.voice_type||'unknown';
+  if(!voices.includes(voice)||!['manual','mic','recording','upload','file'].includes(b.source)||
+    typeof b.client_id!=='string'||!/^[A-Za-z0-9_-]{1,64}$/.test(b.client_id))return err(400,'invalid_result');
+  const key=uid+':'+b.client_id,now=nowIso();
+  const ins=await db.prepare('INSERT OR IGNORE INTO test_results(user_id,lowest_note,highest_note,semitones,voice_type,source,client_id,created_at) VALUES(?,?,?,?,?,?,?,?)')
+    .bind(uid,note(low),note(high),distance,voice,b.source,key,now).run();
+  const row=await db.prepare(`SELECT ${fields} FROM test_results WHERE user_id=? AND client_id=?`).bind(uid,key).first();
+  if(!row||row.lowest_note!==note(low)||row.highest_note!==note(high)||row.voice_type!==voice||row.source!==b.source)return err(409,'result_conflict');
+  if(ins.meta.changes){
+    const ent=await entitlementsForUser(env,uid);
+    await settleTrialTask(env,request,user,{job:'save_result',stableJobId:'save_result:'+key,access:accessForEntitlement(ent),
+      allowance:allowanceForJob('save_result',limits.free),costMicros:null,windowKey:now.slice(0,7),
+      path:'/api/results',outcome:'ok',reachedLimit:false});
   }
+  return json({saved:true,result_id:row.result_id,plan_regenerated:false,replayed:!ins.meta.changes});
+}
 
-  return err(405, "method_not_allowed");
+// Owner-requested data portability. Never export session cookies or payment identifiers.
+export async function handleData(request,env,path){
+  const user=await userForRequest(request,env);
+  if(!user)return err(401,'unauthorized');
+  if(!rateLimit('privacy:'+user.id,8,3600))return err(429,'too_many_requests');
+  const q=sql=>env.DB.prepare(sql).bind(user.id);
+  if(request.method==='GET'&&path==='/api/me/export'){
+    const reads=[`SELECT ${fields} FROM test_results`, 'SELECT id,result_id,low,high,chosen_at FROM range_selections',
+      'SELECT order_id,day_no,phase,targets,cents,finished,units FROM training_sessions',
+      'SELECT id,product,status,period_end,created_at FROM orders',
+      'SELECT plan_item_id,day_index,completed_at FROM practice_progress'];
+    const rows=await env.DB.batch(reads.map(sql=>q(sql+' WHERE user_id=?')));
+    return json({profile:{email:user.email,name:user.name},...Object.fromEntries(['results','ranges','takes','orders','legacy'].map((k,i)=>[k,rows[i].results]))});
+  }
+  if(request.method==='DELETE'&&path==='/api/me/practice'){
+    if((await readJson(request)).confirm!=='DELETE_MY_PRACTICE')return err(400,'confirmation_required');
+    // Retain only the minimum usage evidence, not the singer's pitch or range.
+    await env.DB.batch([q("UPDATE training_sessions SET targets='[]',cents='[]',score=0,phase='erased' WHERE user_id=?"),
+      ...['practice_progress','practice_plan_items','range_selections','test_results'].map(table=>q('DELETE FROM '+table+' WHERE user_id=?'))]);
+    return json({deleted:true,orders_retained:true,usage_retained:true});
+  }
+  return err(405,'method_not_allowed');
 }

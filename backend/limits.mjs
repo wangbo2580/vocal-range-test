@@ -7,5 +7,5 @@ export const limits = {
   free: { guided_sessions_per_month: null, saved_history_entries: 20 },
   practice,
   "practice-annual": practice,
-  "range-program": { guided_sessions_per_month: 60, saved_history_entries: 20 },
+  "range-program": { guided_sessions_per_course: 60, saved_history_entries: 20 },
 };

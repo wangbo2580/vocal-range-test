@@ -1,0 +1,309 @@
+body.A {
+  overflow-wrap: anywhere;
+}
+body.A a {
+  color: inherit;
+  text-decoration: none;
+}
+.A .brand svg {
+  width: 35px;
+  height: 35px;
+}
+.A .bar nav a {
+  font-size: 15px;
+  font-weight: 600;
+}
+.A nav a:hover,
+.A .minor a,
+.A .utility a,
+.A .subnav a,
+.A dialog a {
+  color: #ffcd76;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.A .minor a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.A .subnav .subnav {
+  width: 100%;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.A .links {
+  justify-content: center;
+  margin: 32px auto;
+}
+.A .stack {
+  min-width: 0;
+}
+.A .stack a.primary,
+.A a.primary {
+  color: var(--on);
+  text-decoration: none;
+}
+.A .brand span {
+  display: inline-flex;
+}
+.A .surface .wave {
+  max-width: none;
+}
+.A .disc svg {
+  width: 30px;
+  height: 30px;
+}
+.A button:disabled {
+  cursor: default;
+}
+.A button.primary:disabled {
+  opacity: 0.6;
+}
+.A progress,
+.A meter {
+  width: min(330px, 85%);
+  height: 12px;
+  accent-color: var(--accent);
+}
+.A .utility {
+  padding: clamp(18px, 4vw, 40px);
+  text-align: center;
+}
+.A .utility > .stack {
+  margin: auto;
+  max-width: 655px;
+  gap: 18px;
+}
+.A .utility h2,
+.A .offers h2,
+.A .utility h3 {
+  font-family: var(--show);
+  font-weight: 400;
+  line-height: 1.3;
+  font-size: clamp(21px, 3vw, 30px);
+}
+.A .utility .keys {
+  margin-top: 25px;
+}
+.A .utility p,
+.A .offers p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.A .readout {
+  font: 400 64px/1.1 var(--show);
+  color: var(--accent);
+}
+.A .offers {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  margin: 24px auto;
+}
+.A .offers article {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+.A .offers article a,
+.A .offers article button {
+  margin-top: auto;
+}
+.A .song,
+.A .utility select {
+  border: 1px solid #897456;
+  background: #18140d;
+  color: var(--fg);
+  border-radius: 8px;
+  padding: 11px;
+  font: inherit;
+  max-width: 100%;
+}
+.A .stack p {
+  max-width: 59ch;
+  margin-inline: auto;
+}
+.A .utility details {
+  text-align: left;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.A summary {
+  cursor: pointer;
+}
+.A dialog {
+  margin: auto;
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 30px;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.A dialog a {
+  display: block;
+  min-height: 36px;
+}
+.A dialog::backdrop {
+  background: #000b;
+}
+.A .flow .readings {
+  flex-wrap: wrap;
+}
+.A input[hidden] {
+  display: none !important;
+}
+.A a:focus-visible,
+.A button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.A .notice {
+  color: var(--accent);
+  text-align: center;
+  padding: 12px;
+}
+.A .stack strong {
+  color: #ffda93;
+}
+.A .sel label {
+  min-width: 0;
+}
+.A .sel select {
+  width: 100%;
+  min-width: 95px;
+}
+.A .row {
+  flex-wrap: wrap;
+}
+.A .utility .stack .primary {
+  max-width: 100%;
+  white-space: normal;
+  height: auto;
+  padding-block: 13px;
+}
+@media (max-width: 650px) {
+  .A .brand svg {
+    width: 29px;
+    height: 29px;
+  }
+  .A .utility .row {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+  .A .utility .sel {
+    display: flex;
+    gap: 10px;
+    max-width: 100%;
+  }
+  .A .utility .primary {
+    min-width: 0;
+  }
+  .A .stack .outline {
+    white-space: normal;
+    height: auto;
+    min-height: 48px;
+  }
+  .A .flow .stack {
+    width: 100%;
+  }
+}
+.A .keys button {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+.A .keys button:not(.black) {
+  padding-inline: 0;
+}
+.A .outline:not(:focus-visible) {
+  outline: none;
+}
+.A .focus .primary {
+  width: fit-content;
+  justify-self: center;
+  max-width: 100%;
+}
+.A .scope .focus {
+  align-self: center;
+  justify-self: center;
+}
+.A .brand span svg {
+  max-width: 100%;
+}
+.A .flow button:not(.link) {
+  text-decoration: none;
+}
+.A .reading span {
+  font-variant-numeric: tabular-nums;
+}
+.A .utility[hidden] {
+  display: none !important;
+}
+.A a.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (min-width: 700px) {
+  .A .scope .focus .primary {
+    width: 300px;
+    max-width: 100%;
+  }
+}
+@media (max-width: 420px) {
+  .A .keys button {
+    font-size: 9px;
+  }
+  .A .scope .focus .primary {
+    min-width: min(202px, 100%);
+    font-size: 16px;
+    padding-inline: 11px;
+  }
+  .A .stack .readings {
+    max-width: 100%;
+  }
+  .A .flow .stack .readings button {
+    padding-inline: 5px;
+  }
+}
+.A .scope .focus .primary {
+  justify-content: center;
+}
+.A [data-state='home'] .scope .focus {
+  grid-column: 1;
+  justify-self: center;
+}
+.A .keys button:not(.black) {
+  line-height: 1.25;
+}
+.A .utility a.primary,
+.A .flow a.primary {
+  padding: 12px 22px;
+  line-height: 1.3;
+}
+.A .stack .sel select {
+  font-size: 16px;
+}
+.A .brand span {
+  flex-shrink: 0;
+}
+.A .intro h1:focus {
+  outline: none;
+}
+@media (max-width: 365px) {
+  .A .stack .row .outline {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .A .scope .ends b {
+    font-size: 18px;
+  }
+}

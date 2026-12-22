@@ -1,30 +1,19 @@
 {
-  "title": "Request a Refund — Vocal Range Test",
-  "description": "Request a refund for Practice or the Range Program through our contact form: what to include and what happens next.",
-  "h1": "Request a Refund",
-  "heroText": "Write to us through the form on the contact page and we refund eligible charges within 14 days of payment.",
-  "ctas": [
-    {
-      "label": "Open the refund form",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Request a refund — Vocal Range Test",
+  "description": "Send a refund request to Vocal Range Test using your receipt email, plan and charge date.",
+  "h1": "Request a refund",
+  "heroText": "Request a full refund within 14 days of a charge, including a renewal or one-time purchase. Sending this form starts a review.",
+  "ctas": [],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How to ask",
-      "body": "We handle refunds through the message form on our contact page. Open it, choose the billing subject, and your message reaches the owner directly. Include three things so we can find the payment: the email address on the receipt, the plan name (Practice or Range Program), and roughly when you were charged."
+      "id": "part-1",
+      "title": "After you send",
+      "body": "We aim to reply within two business days. A saved message is not a confirmed refund. Waffo Pancake returns approved refunds to the original payment method. Posting times vary. Read the [refund policy](/refund-policy/)."
     },
     {
-      "id": "what-happens-next",
-      "title": "What happens next",
-      "body": "We read every request and reply within a few business days. If the charge falls inside the 14-day window described in our refund policy, the refund goes back to the card you paid with, through Waffo, and usually appears within a few business days after we process it. If something about the charge looks wrong to you, say so in the same message; we would rather fix it than argue."
-    },
-    {
-      "id": "before-you-ask",
-      "title": "Before you ask",
-      "body": "Cancelling a Practice subscription does not need a refund request: cancel from your account or ask us to cancel, and you keep access until the paid period ends. The full terms sit in our refund policy, and the [pricing page](/pricing/) shows what each plan includes before you buy."
+      "id": "part-2",
+      "title": "Need to stop the next charge?",
+      "body": "Go to [My practice](/practice/) → Manage subscription to cancel renewal, or include a cancellation request in the message. Canceling a subscription alone does not refund an earlier payment. The $19 course never renews."
     }
   ],
   "schema": {

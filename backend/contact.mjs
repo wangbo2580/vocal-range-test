@@ -18,6 +18,7 @@ export async function handleContact(request, env) {
   const email = String(body.email ?? "").trim();
   if (!message) return err(400, "message_required");
   if (message.length > 5000) return err(400, "message_too_long");
+  if (email.length>254 || String(body.name??"").length>160) return err(400,"contact_too_long");
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err(400, "invalid_email");
   await env.DB.prepare(
     "INSERT INTO shipsite_contact_messages (created_at, email, name, message, path, user_agent) VALUES (?, ?, ?, ?, ?, ?)"
